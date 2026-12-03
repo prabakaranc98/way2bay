@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+# raw downloads are large (OSM extract ~660 MB) and reproducible with `make fetch`;
+# keep the provenance manifest and the AV data README
+data/raw/*
+!data/raw/MANIFEST.json
+!data/raw/av/
+data/raw/av/*
+!data/raw/av/README.md
+data/interim/
+eval/reference_cache/
+eval/questions.json
+eval/paraphrases.json
+eval/questions_v1.json
+tests/screenshots/
+lab/results/mock__*
+# secrets never go in the repo
+.env
+*.key

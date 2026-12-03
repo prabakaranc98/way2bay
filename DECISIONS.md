@@ -1,0 +1,151 @@
+# Decisions log — way2bay
+
+Newest first. Gate passes, kills, scope changes, method and stack choices.
+
+## 2026-12-03 — Lab harness: provider-agnostic, FreeHand-style option, budget guard; Lab deployable
+- Context: the owner will supply an OpenRouter key and several models, and pointed to Microsoft
+  Research's FreeHand (one bash tool, descriptive prompt, model-edited context, a meter; "presets
+  are a crutch/cage"). FreeHand's README was read; its paper (arXiv 2612.02442) was not.
+- Decision: `lab/harness/` with one `step()` interface over Anthropic (official SDK), OpenRouter
+  (OpenAI-compatible) and a free mock. There are three harnesses: closed-book, 8 bespoke tools,
+  and FreeHand-style. The FreeHand-style one replaces bash with a read-only DuckDB SQL tool
+  (external access off, config locked), because bash would run with the owner's permissions.
+  Every run has a hard `--max-usd` budget.
+- Why: it tests a live claim (minimal scaffolding beats bespoke tools on frontier models; the
+  reverse on weaker ones) on a task we can score, at a capped cost.
+- Removed: `lab/run_llm.py` (Claude-only, superseded) and `pipeline/fetch_osm.py` (Overpass path,
+  replaced by the Geofabrik extract).
+- The Lab page now deploys with the map (`/lab/`); it contains no secrets or private data.
+- Revisit if: OpenRouter cost reporting proves unreliable (then price per model from
+  `/api/v1/models`), or the owner wants FreeHand itself run unmodified in a container.
+
+## 2026-12-03 — AI companies: Firecrawl budget cut to 120 calls; stage and segment added
+- The owner flagged Firecrawl credits as scarce. The research agent's cap went from about 300 to
+  120 calls total. Stage (pre-seed through public) and AI segment are filled only from sources
+  already fetched.
+
+## 2026-12-03 — v1: owner asked for vibe, rooms, ecosystem, mobility, nature, palette and a Lab
+- Scope added on the owner's request: fern palette (owner's roles; night values derived and
+  contrast-checked), 14 lenses, HUD studio/1BR rents, LODES tech jobs, k-means neighborhood
+  types, DBSCAN culture corridors, Wikidata fame, Wikipedia stories, kindness/curiosity
+  categories, robotaxi notes, Zoox trip flows (CPUC), contours, satellite/topo, land cover,
+  creeks, trails, `tools.json`, a local Lab page.
+- Discipline kept: v1 and v1.1 questions frozen before their code; references from raw sources;
+  post-hoc changes below.
+- Not done: Claude runs in the Lab (cost and credentials need the owner); GitHub repo and deploy.
+
+## 2026-12-03 — v1 post-hoc changes (all after seeing results)
+- Parser: a category word inside a matched place name ("Glen Park" → park) no longer counts as a
+  category. Found by V07's parse check; general bug.
+- Fame: a Wikidata item mapped under 3+ different names is a brand (Amazon delivery stations),
+  so no fame. Place-label nodes are not landmarks. Multi-segment landmarks (Golden Gate Bridge)
+  collapse to one point. Found by looking at the Famous lens; no frozen question covered it.
+- Types legend: ordered type colours skip the palest ramp step so the least-urban type stays
+  visible on the light basemap.
+- Frozen-parse conflict: v0 Q06 expects `studio_snapshot`; v1 V01 expects `rooms` for nearly the
+  same words. The parser now returns `rooms`, which includes the owner's Zumper snapshot. Q06's
+  answer still passes; its parse check does not.
+
+## 2026-12-03 — Data choices for v1
+- HUD Small Area FMR FY2027 for studio/1BR: public, by ZIP, recent movers. Zumper stays a
+  hand-read snapshot and is never scraped.
+- Robotaxis: no operator publishes a service boundary, so none is drawn. Zoox trips come from
+  the CPUC Q3 2026 filing (30% redacted). Waymo's tract and ZIP fields are fully redacted there.
+- Land cover: ESA WorldCover 2021 (10 m, CC BY 4.0), reprojected to Web Mercator for the overlay
+  so it registers with the basemap; shares computed on the native grid.
+- AI companies: researched with Firecrawl search/scrape only, from public sources with a URL and
+  date per figure. No paid enrichment providers (cost, and licensed data shouldn't be
+  republished on a public site).
+- Wikipedia summaries were rate-limited (HTTP 429) without a contact address in the User-Agent;
+  the fetch retries slowly and the site shows whatever has arrived.
+
+## 2026-12-03 — Status: v0 built, objective met (20/24), not deployed
+- Phase 2–4 work done in one pass: pipeline, baseline (owner's page), harness, site, tests.
+- Not done: the owner's sign-off on the Phase 1 objects, the GitHub repository and the Pages
+  deploy (outward-facing; waiting for the owner), and the Phase 5 gate (unattended running).
+- Revisit if: the owner's own-words questions (EVAL.md, next experiment 1) score below 18/24.
+
+## 2026-12-03 — Planner v2: percentile scaling, exclude special-use and tiny tracts (post-hoc)
+- Context: the browser smoke test showed planner v1's top pick was McLaren Park tract 9805.01
+  (a park, ACS rent $336, 100% renters). One subsidized outlier set the rent minimum, which
+  compressed every other tract. Q24 passed because it only checks the formula is implemented
+  consistently.
+- Decision: scale each criterion between its 5th and 95th percentiles and clip; candidates
+  exclude Census special land-use tracts (98xx) and tracts under 500 residents.
+- Why: the failure was outlier dominance, and both changes target exactly that.
+- Revisit if: the owner judges the top 10 for their own weights and disagrees.
+
+## 2026-12-03 — Calm index: SF neighborhoods under 2,000 residents/km² get no score (post-hoc)
+- Context: eval run 1, Q15. The calm top 10 was McLaren Park, the Presidio, Lincoln Park,
+  Golden Gate Park and other places almost nobody lives.
+- Decision: calm is undefined below 2,000 residents/km². Predicted before re-running that Q15
+  would still fail at 2/4 (Noe Valley and the Richmond rank lower); it did. Not tuned further.
+- Revisit if: a microclimate or noise layer is added; test it against the owner's prior first.
+
+## 2026-12-03 — Three bug fixes found by eval run 1
+- `in_sf` was tested against simplified neighborhood outlines and dropped edge points (Q22
+  167 vs 169). Fixed: test against the unsimplified union.
+- Unnamed OSM shops and cafés were dropped (Q17 65 vs 66). Fixed: keep them, labeled
+  "no name in OSM". Peaks and parks still require a name.
+- A curated note merged into an OSM place took the OSM category (Gray Area became "gallery"
+  and vanished from builder queries, Q21). Fixed: places match on their curated layer too.
+
+## 2026-12-03 — Definition mismatches left failing (Q12, Q14)
+- Q12: the site answers "stations within 30 min of Palo Alto" with typical door-to-door
+  minutes; the frozen reference uses in-vehicle minutes. Q14: the site counts both SFPD
+  vehicle-theft subcategories; the reference counts one.
+- Decision: leave both as failures and ask the owner which definition they mean. Changing
+  either to pass would trade a defensible reading for the test's reading.
+
+## 2026-12-03 — OSM via Geofabrik extract, not Overpass
+- Context: every public Overpass mirror returned 502/504 for Bay-wide queries.
+- Decision: download the Geofabrik Northern California extract (658 MB, 2026-12-01) and filter
+  it locally with pyosmium (29 s). Ways become their node-centroid; relations are skipped.
+- Why: reproducible, no dependence on an overloaded public API.
+
+## 2026-12-03 — Transit: add VTA; "best" = fastest journey
+- VTA's feed is open and current; adding it raised tract coverage from 458 to 785 of 1,765.
+  AC Transit (token) and SamTrans (511.org key) stay out until the owner has keys.
+- "Best" was frozen as min over deadlines of (deadline − departure), which adds up to 5 min of
+  slack and would fail Q08/Q09 by construction. Redefined as the fastest journey before the
+  first eval run.
+
+## 2026-12-03 — Curated places: no coordinate without a source
+- A subagent geocoded the owner's 71 places from Overpass/Photon responses only; 57 verified.
+  The 14 unverified (mostly AI labs with mailbox-only addresses) are listed under Notes and kept
+  off the map. AGI House has no SF location (agihouse.org).
+
+## 2026-12-03 — Phase 1 objects drafted; build v0 under the owner's direct request
+- Context: workspace rule says no building before the Phase 1 gate. The owner asked to build
+  now. The eight objects were concrete enough to write in one pass from the owner's brief and
+  their "Road to SF" page.
+- Decision: draft all eight objects, freeze `eval/questions.yaml` and the formulas in EVAL.md
+  *before* writing site code, then build. Gate box "owner sign-off" stays open.
+- Why: keeps the framework's protection (no tuning on the eval, baseline named) while doing
+  what was asked.
+- Revisit if: the owner changes the user, problem or objective. The eval is then re-frozen.
+
+## 2026-12-03 — Stack: static MapLibre site, Python pipeline, no server
+- Options: (a) static site + precomputed data; (b) small API server (FastAPI + PostGIS);
+  (c) notebook-only.
+- Decision: (a). MapLibre GL JS from a pinned CDN build, OpenFreeMap vector tiles (free,
+  no key), AWS Terrain Tiles for hillshade and 3D. Vanilla ES modules, no build step.
+  Ranking/parsing logic lives in pure modules that also run under Node for the eval.
+- Why: GitHub Pages hosting, $0, one operator, nothing to keep alive.
+- Revisit if: queries need live data or routing that can't be precomputed (e.g. driving).
+
+## 2026-12-03 — "Agents": deterministic parser first, LLM layer only if it earns its place
+- Context: the brief asks for "agents + GIS". On a static site an LLM needs a user-supplied
+  key, and a generic agent wrapper is API glue (the owner's 5% guard).
+- Decision: v0 ships (1) a rule-based free-text → structured-query parser, scored on the
+  frozen questions, and (2) `llms.txt` + documented JSON files so any outside agent (Claude
+  Code, a notebook) can query the same data. A bring-your-own-key LLM layer is deferred.
+- Revisit if: the parser scores < 18/24, and the failures are language variety, not missing
+  data. Then the LLM layer has a measured job to do.
+
+## 2026-12-03 — Data source substitutions
+- Census API now requires a key → use ACS table-based summary files (bulk, nationwide),
+  streamed and filtered to Bay Area tracts. Same numbers, no key.
+- gtfs.sfmta.com timed out → current Muni feed from muni-gtfs.apps.sfmta.com (listed in the
+  Mobility Database as the active SFMTA feed, mdb 2886); service 2026-08-29..2027-01-15.
+- Public Overpass instance overloaded → use mirrors with backoff; record which one answered.

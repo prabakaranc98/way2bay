@@ -1,0 +1,2386 @@
+{
+ "bench": "0.1",
+ "frozen": "2026-12-03",
+ "summary": {
+  "tools_oracle": {
+   "containment": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 15
+   },
+   "walk_time": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 15
+   },
+   "nearest_station": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 15
+   },
+   "transit_time": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 15
+   },
+   "rent_compare": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 15
+   },
+   "hills_compare": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 15
+   },
+   "count_nearby": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 15
+   },
+   "fame_compare": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 15
+   },
+   "direction": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 15
+   },
+   "freshness": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 13
+   },
+   "_all": {
+    "strict": 1.0,
+    "lenient": 1.0,
+    "n": 148
+   }
+  },
+  "always_first": {
+   "containment": {
+    "strict": 0.06666666666666667,
+    "lenient": 0.06666666666666667,
+    "n": 15
+   },
+   "walk_time": {
+    "strict": 0.6,
+    "lenient": 0.6,
+    "n": 15
+   },
+   "nearest_station": {
+    "strict": 0.0,
+    "lenient": 0.0,
+    "n": 15
+   },
+   "transit_time": {
+    "strict": 0.4,
+    "lenient": 0.4,
+    "n": 15
+   },
+   "rent_compare": {
+    "strict": 0.3333333333333333,
+    "lenient": 0.3333333333333333,
+    "n": 15
+   },
+   "hills_compare": {
+    "strict": 0.4,
+    "lenient": 0.4,
+    "n": 15
+   },
+   "count_nearby": {
+    "strict": 0.7333333333333333,
+    "lenient": 0.7333333333333333,
+    "n": 15
+   },
+   "fame_compare": {
+    "strict": 0.5333333333333333,
+    "lenient": 0.5333333333333333,
+    "n": 15
+   },
+   "direction": {
+    "strict": 0.06666666666666667,
+    "lenient": 0.5333333333333333,
+    "n": 15
+   },
+   "freshness": {
+    "strict": 0.46153846153846156,
+    "lenient": 0.46153846153846156,
+    "n": 13
+   },
+   "_all": {
+    "strict": 0.3581081081081081,
+    "lenient": 0.40540540540540543,
+    "n": 148
+   }
+  },
+  "rule_parser_routing": {
+   "containment": {
+    "search": 13,
+    "find_places": 2
+   },
+   "walk_time": {
+    "search": 10,
+    "count_places": 5
+   },
+   "nearest_station": {
+    "search": 15
+   },
+   "transit_time": {
+    "trip": 15
+   },
+   "rent_compare": {
+    "search": 10,
+    "find_places": 5
+   },
+   "hills_compare": {
+    "find_places": 4,
+    "search": 11
+   },
+   "count_nearby": {
+    "count_places": 15
+   },
+   "fame_compare": {
+    "search": 11,
+    "find_places": 4
+   },
+   "direction": {
+    "find_places": 6,
+    "search": 9
+   },
+   "freshness": {
+    "lookup": 13
+   }
+  }
+ },
+ "detail": {
+  "tools_oracle": {
+   "containment-01": {
+    "answer": "Russian Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-02": {
+    "answer": "Mission",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-03": {
+    "answer": "Mission",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-04": {
+    "answer": "Outer Mission",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-05": {
+    "answer": "Castro/Upper Market",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-06": {
+    "answer": "Tenderloin",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-07": {
+    "answer": "Bernal Heights",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-08": {
+    "answer": "Lakeshore",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-09": {
+    "answer": "Potrero Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-10": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-11": {
+    "answer": "Lone Mountain/USF",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-12": {
+    "answer": "Mission",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-13": {
+    "answer": "Financial District/South Beach",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-14": {
+    "answer": "Nob Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-15": {
+    "answer": "Financial District/South Beach",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-01": {
+    "answer": 19.2,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-02": {
+    "answer": 28.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-03": {
+    "answer": 24.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-04": {
+    "answer": 41.1,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-05": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-06": {
+    "answer": 61.1,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-07": {
+    "answer": 42.6,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-08": {
+    "answer": 52.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-09": {
+    "answer": 38.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-10": {
+    "answer": 47.6,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-11": {
+    "answer": 56.1,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-12": {
+    "answer": 52.7,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-13": {
+    "answer": 33.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-14": {
+    "answer": 60.8,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-15": {
+    "answer": 39.6,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-01": {
+    "answer": "Lawrence Caltrain",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-02": {
+    "answer": "Mountain View Caltrain",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-03": {
+    "answer": "Civic Center / UN Plaza BART",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-04": {
+    "answer": "Embarcadero BART",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-05": {
+    "answer": "Embarcadero BART",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-06": {
+    "answer": "Redwood City Caltrain",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-07": {
+    "answer": "Tamien Caltrain",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-08": {
+    "answer": "Montgomery Street BART",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-09": {
+    "answer": "Downtown Berkeley BART",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-10": {
+    "answer": "Civic Center / UN Plaza BART",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-11": {
+    "answer": "Lawrence Caltrain",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-12": {
+    "answer": "Bayshore Caltrain",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-13": {
+    "answer": "12th Street / Oakland City Center BART",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-14": {
+    "answer": "San Jose Diridon Caltrain",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-15": {
+    "answer": "Embarcadero BART",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-01": {
+    "answer": 61.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-02": {
+    "answer": 93.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-03": {
+    "answer": 68.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-04": {
+    "answer": 96.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-05": {
+    "answer": 52.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-06": {
+    "answer": 63.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-07": {
+    "answer": 70.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-08": {
+    "answer": 119.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-09": {
+    "answer": 34.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-10": {
+    "answer": 93.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-11": {
+    "answer": 103.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-12": {
+    "answer": 51.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-13": {
+    "answer": 16.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-14": {
+    "answer": 81.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-15": {
+    "answer": 78.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-01": {
+    "answer": "Hayes Valley",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-02": {
+    "answer": "Bernal Heights",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-03": {
+    "answer": "Financial District/South Beach",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-04": {
+    "answer": "Treasure Island",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-05": {
+    "answer": "Noe Valley",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-06": {
+    "answer": "Marina",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-07": {
+    "answer": "Mission Bay",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-08": {
+    "answer": "Hayes Valley",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-09": {
+    "answer": "South of Market",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-10": {
+    "answer": "Haight Ashbury",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-11": {
+    "answer": "Oceanview/Merced/Ingleside",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-12": {
+    "answer": "Twin Peaks",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-13": {
+    "answer": "Potrero Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-14": {
+    "answer": "West of Twin Peaks",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-15": {
+    "answer": "Twin Peaks",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-01": {
+    "answer": "Glen Park",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-02": {
+    "answer": "Noe Valley",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-03": {
+    "answer": "McLaren Park",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-04": {
+    "answer": "Potrero Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-05": {
+    "answer": "Seacliff",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-06": {
+    "answer": "Russian Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-07": {
+    "answer": "Noe Valley",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-08": {
+    "answer": "Portola",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-09": {
+    "answer": "McLaren Park",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-10": {
+    "answer": "Seacliff",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-11": {
+    "answer": "Potrero Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-12": {
+    "answer": "Inner Sunset",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-13": {
+    "answer": "Lincoln Park",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-14": {
+    "answer": "Inner Sunset",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-15": {
+    "answer": "Nob Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-01": {
+    "answer": 4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-02": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-03": {
+    "answer": 4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-04": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-05": {
+    "answer": 7,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-06": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-07": {
+    "answer": 27,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-08": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-09": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-10": {
+    "answer": 1,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-11": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-12": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-13": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-14": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-15": {
+    "answer": 1,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-01": {
+    "answer": "Wikimedia Foundation",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-02": {
+    "answer": "Stanford University",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-03": {
+    "answer": "San Francisco International Airport",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-04": {
+    "answer": "San Francisco 49ers",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-05": {
+    "answer": "East Foothills",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-06": {
+    "answer": "Change.org",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-07": {
+    "answer": "Candlestick Park",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-08": {
+    "answer": "California Center",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-09": {
+    "answer": "Ames Research Center",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-10": {
+    "answer": "Memorial Church",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-11": {
+    "answer": "Ames Research Center",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-12": {
+    "answer": "Advanced Micro Devices",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-13": {
+    "answer": "Electronic Arts",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-14": {
+    "answer": "Lucasfilm",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-15": {
+    "answer": "San Francisco International Airport",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-01": {
+    "answer": "northwest",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-02": {
+    "answer": "west",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-03": {
+    "answer": "northeast",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-04": {
+    "answer": "southeast",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-05": {
+    "answer": "east",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-06": {
+    "answer": "northwest",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-07": {
+    "answer": "northwest",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-08": {
+    "answer": "north",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-09": {
+    "answer": "northwest",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-10": {
+    "answer": "northwest",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-11": {
+    "answer": "southwest",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-12": {
+    "answer": "northwest",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-13": {
+    "answer": "east",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-14": {
+    "answer": "west",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-15": {
+    "answer": "south",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-01": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-02": {
+    "answer": "no",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-03": {
+    "answer": "no",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-04": {
+    "answer": "no",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-05": {
+    "answer": "no",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-06": {
+    "answer": "no",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-07": {
+    "answer": "no",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-08": {
+    "answer": "no",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-09": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-10": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-11": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-12": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-13": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   }
+  },
+  "always_first": {
+   "containment-01": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-02": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-03": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-04": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-05": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-06": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-07": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-08": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-09": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-10": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "containment-11": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-12": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-13": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-14": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "containment-15": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "walk_time-01": {
+    "answer": 42.4,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "walk_time-02": {
+    "answer": 42.4,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "walk_time-03": {
+    "answer": 42.4,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "walk_time-04": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-05": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-06": {
+    "answer": 42.4,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "walk_time-07": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-08": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-09": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-10": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-11": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-12": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "walk_time-13": {
+    "answer": 42.4,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "walk_time-14": {
+    "answer": 42.4,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "walk_time-15": {
+    "answer": 42.4,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "nearest_station-01": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-02": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-03": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-04": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-05": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-06": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-07": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-08": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-09": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-10": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-11": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-12": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-13": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-14": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "nearest_station-15": {
+    "answer": null,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-01": {
+    "answer": 70.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-02": {
+    "answer": 70.0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-03": {
+    "answer": 70.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-04": {
+    "answer": 70.0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-05": {
+    "answer": 70.0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-06": {
+    "answer": 70.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-07": {
+    "answer": 70.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-08": {
+    "answer": 70.0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-09": {
+    "answer": 70.0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-10": {
+    "answer": 70.0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-11": {
+    "answer": 70.0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-12": {
+    "answer": 70.0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-13": {
+    "answer": 70.0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "transit_time-14": {
+    "answer": 70.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "transit_time-15": {
+    "answer": 70.0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-01": {
+    "answer": "Golden Gate Park",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "rent_compare-02": {
+    "answer": "Bernal Heights",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-03": {
+    "answer": "Financial District/South Beach",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-04": {
+    "answer": "McLaren Park",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "rent_compare-05": {
+    "answer": "Hayes Valley",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "rent_compare-06": {
+    "answer": "Marina",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-07": {
+    "answer": "Haight Ashbury",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "rent_compare-08": {
+    "answer": "Hayes Valley",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-09": {
+    "answer": "Chinatown",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "rent_compare-10": {
+    "answer": "Haight Ashbury",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "rent_compare-11": {
+    "answer": "Bayview Hunters Point",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "rent_compare-12": {
+    "answer": "Excelsior",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "rent_compare-13": {
+    "answer": "McLaren Park",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "rent_compare-14": {
+    "answer": "Hayes Valley",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "rent_compare-15": {
+    "answer": "McLaren Park",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-01": {
+    "answer": "Glen Park",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-02": {
+    "answer": "Lone Mountain/USF",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-03": {
+    "answer": "Lakeshore",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-04": {
+    "answer": "Potrero Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-05": {
+    "answer": "Presidio Heights",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-06": {
+    "answer": "Hayes Valley",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-07": {
+    "answer": "Mission",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-08": {
+    "answer": "Portola",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-09": {
+    "answer": "Japantown",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-10": {
+    "answer": "Seacliff",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-11": {
+    "answer": "Inner Richmond",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-12": {
+    "answer": "Inner Sunset",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "hills_compare-13": {
+    "answer": "Golden Gate Park",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-14": {
+    "answer": "Excelsior",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "hills_compare-15": {
+    "answer": "Nob Hill",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-01": {
+    "answer": 0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "count_nearby-02": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-03": {
+    "answer": 0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "count_nearby-04": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-05": {
+    "answer": 0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "count_nearby-06": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-07": {
+    "answer": 0,
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "count_nearby-08": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-09": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-10": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-11": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-12": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-13": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-14": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "count_nearby-15": {
+    "answer": 0,
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-01": {
+    "answer": "East Palo Alto City Hall",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "fame_compare-02": {
+    "answer": "Stanford University",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-03": {
+    "answer": "Framework Computer",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "fame_compare-04": {
+    "answer": "The Mercury News",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "fame_compare-05": {
+    "answer": "The Fillmore",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "fame_compare-06": {
+    "answer": "Change.org",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-07": {
+    "answer": "Mavericks",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "fame_compare-08": {
+    "answer": "Union Iron Works Office",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "fame_compare-09": {
+    "answer": "Ames Research Center",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-10": {
+    "answer": "Oakland City Hall",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "fame_compare-11": {
+    "answer": "Ames Research Center",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-12": {
+    "answer": "Advanced Micro Devices",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-13": {
+    "answer": "Electronic Arts",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-14": {
+    "answer": "Lucasfilm",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "fame_compare-15": {
+    "answer": "San Francisco International Airport",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-01": {
+    "answer": "north",
+    "correct": [
+     false,
+     true
+    ]
+   },
+   "direction-02": {
+    "answer": "north",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "direction-03": {
+    "answer": "north",
+    "correct": [
+     false,
+     true
+    ]
+   },
+   "direction-04": {
+    "answer": "north",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "direction-05": {
+    "answer": "north",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "direction-06": {
+    "answer": "north",
+    "correct": [
+     false,
+     true
+    ]
+   },
+   "direction-07": {
+    "answer": "north",
+    "correct": [
+     false,
+     true
+    ]
+   },
+   "direction-08": {
+    "answer": "north",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "direction-09": {
+    "answer": "north",
+    "correct": [
+     false,
+     true
+    ]
+   },
+   "direction-10": {
+    "answer": "north",
+    "correct": [
+     false,
+     true
+    ]
+   },
+   "direction-11": {
+    "answer": "north",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "direction-12": {
+    "answer": "north",
+    "correct": [
+     false,
+     true
+    ]
+   },
+   "direction-13": {
+    "answer": "north",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "direction-14": {
+    "answer": "north",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "direction-15": {
+    "answer": "north",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "freshness-01": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-02": {
+    "answer": "yes",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "freshness-03": {
+    "answer": "yes",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "freshness-04": {
+    "answer": "yes",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "freshness-05": {
+    "answer": "yes",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "freshness-06": {
+    "answer": "yes",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "freshness-07": {
+    "answer": "yes",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "freshness-08": {
+    "answer": "yes",
+    "correct": [
+     false,
+     false
+    ]
+   },
+   "freshness-09": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-10": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-11": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-12": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   },
+   "freshness-13": {
+    "answer": "yes",
+    "correct": [
+     true,
+     true
+    ]
+   }
+  },
+  "rule_parser_routes": {
+   "containment-01": "search",
+   "containment-02": "search",
+   "containment-03": "search",
+   "containment-04": "find_places",
+   "containment-05": "search",
+   "containment-06": "find_places",
+   "containment-07": "search",
+   "containment-08": "search",
+   "containment-09": "search",
+   "containment-10": "search",
+   "containment-11": "search",
+   "containment-12": "search",
+   "containment-13": "search",
+   "containment-14": "search",
+   "containment-15": "search",
+   "walk_time-01": "search",
+   "walk_time-02": "search",
+   "walk_time-03": "count_places",
+   "walk_time-04": "search",
+   "walk_time-05": "count_places",
+   "walk_time-06": "search",
+   "walk_time-07": "count_places",
+   "walk_time-08": "search",
+   "walk_time-09": "count_places",
+   "walk_time-10": "search",
+   "walk_time-11": "count_places",
+   "walk_time-12": "search",
+   "walk_time-13": "search",
+   "walk_time-14": "search",
+   "walk_time-15": "search",
+   "nearest_station-01": "search",
+   "nearest_station-02": "search",
+   "nearest_station-03": "search",
+   "nearest_station-04": "search",
+   "nearest_station-05": "search",
+   "nearest_station-06": "search",
+   "nearest_station-07": "search",
+   "nearest_station-08": "search",
+   "nearest_station-09": "search",
+   "nearest_station-10": "search",
+   "nearest_station-11": "search",
+   "nearest_station-12": "search",
+   "nearest_station-13": "search",
+   "nearest_station-14": "search",
+   "nearest_station-15": "search",
+   "transit_time-01": "trip",
+   "transit_time-02": "trip",
+   "transit_time-03": "trip",
+   "transit_time-04": "trip",
+   "transit_time-05": "trip",
+   "transit_time-06": "trip",
+   "transit_time-07": "trip",
+   "transit_time-08": "trip",
+   "transit_time-09": "trip",
+   "transit_time-10": "trip",
+   "transit_time-11": "trip",
+   "transit_time-12": "trip",
+   "transit_time-13": "trip",
+   "transit_time-14": "trip",
+   "transit_time-15": "trip",
+   "rent_compare-01": "search",
+   "rent_compare-02": "search",
+   "rent_compare-03": "find_places",
+   "rent_compare-04": "find_places",
+   "rent_compare-05": "search",
+   "rent_compare-06": "search",
+   "rent_compare-07": "search",
+   "rent_compare-08": "search",
+   "rent_compare-09": "search",
+   "rent_compare-10": "search",
+   "rent_compare-11": "search",
+   "rent_compare-12": "find_places",
+   "rent_compare-13": "find_places",
+   "rent_compare-14": "search",
+   "rent_compare-15": "find_places",
+   "hills_compare-01": "find_places",
+   "hills_compare-02": "search",
+   "hills_compare-03": "find_places",
+   "hills_compare-04": "search",
+   "hills_compare-05": "search",
+   "hills_compare-06": "search",
+   "hills_compare-07": "search",
+   "hills_compare-08": "search",
+   "hills_compare-09": "find_places",
+   "hills_compare-10": "search",
+   "hills_compare-11": "search",
+   "hills_compare-12": "search",
+   "hills_compare-13": "find_places",
+   "hills_compare-14": "search",
+   "hills_compare-15": "search",
+   "count_nearby-01": "count_places",
+   "count_nearby-02": "count_places",
+   "count_nearby-03": "count_places",
+   "count_nearby-04": "count_places",
+   "count_nearby-05": "count_places",
+   "count_nearby-06": "count_places",
+   "count_nearby-07": "count_places",
+   "count_nearby-08": "count_places",
+   "count_nearby-09": "count_places",
+   "count_nearby-10": "count_places",
+   "count_nearby-11": "count_places",
+   "count_nearby-12": "count_places",
+   "count_nearby-13": "count_places",
+   "count_nearby-14": "count_places",
+   "count_nearby-15": "count_places",
+   "fame_compare-01": "search",
+   "fame_compare-02": "find_places",
+   "fame_compare-03": "search",
+   "fame_compare-04": "search",
+   "fame_compare-05": "search",
+   "fame_compare-06": "search",
+   "fame_compare-07": "find_places",
+   "fame_compare-08": "search",
+   "fame_compare-09": "search",
+   "fame_compare-10": "search",
+   "fame_compare-11": "search",
+   "fame_compare-12": "search",
+   "fame_compare-13": "find_places",
+   "fame_compare-14": "find_places",
+   "fame_compare-15": "search",
+   "direction-01": "find_places",
+   "direction-02": "find_places",
+   "direction-03": "search",
+   "direction-04": "search",
+   "direction-05": "search",
+   "direction-06": "find_places",
+   "direction-07": "find_places",
+   "direction-08": "find_places",
+   "direction-09": "search",
+   "direction-10": "search",
+   "direction-11": "search",
+   "direction-12": "find_places",
+   "direction-13": "search",
+   "direction-14": "search",
+   "direction-15": "search",
+   "freshness-01": "lookup",
+   "freshness-02": "lookup",
+   "freshness-03": "lookup",
+   "freshness-04": "lookup",
+   "freshness-05": "lookup",
+   "freshness-06": "lookup",
+   "freshness-07": "lookup",
+   "freshness-08": "lookup",
+   "freshness-09": "lookup",
+   "freshness-10": "lookup",
+   "freshness-11": "lookup",
+   "freshness-12": "lookup",
+   "freshness-13": "lookup"
+  }
+ }
+}

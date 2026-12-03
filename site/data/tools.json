@@ -1,0 +1,237 @@
+{
+ "description": "way2bay query tools. Each tool maps to exec.js execute({intent, ...}). Data: site/data/*.json. In Node: import { prepare } from 'js/data.js'; import { execute } from 'js/exec.js'.",
+ "tools": [
+  {
+   "name": "rank_areas",
+   "description": "Rank census tracts, SF neighborhoods or stations by a field, with optional filters.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "level"
+    ],
+    "properties": {
+     "level": {
+      "enum": [
+       "tract",
+       "neighborhood",
+       "station"
+      ]
+     },
+     "sort": {
+      "type": "array",
+      "items": [
+       {
+        "type": "string"
+       },
+       {
+        "enum": [
+         "asc",
+         "desc"
+        ]
+       }
+      ],
+      "description": "[field, direction]; fields in meta.fields"
+     },
+     "filters": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": [
+        {
+         "type": "string"
+        },
+        {
+         "enum": [
+          "<",
+          "<=",
+          ">",
+          ">=",
+          "=",
+          "!="
+         ]
+        },
+        {}
+       ]
+      }
+     }
+    }
+   },
+   "example": {
+    "intent": "rank_areas",
+    "level": "tract",
+    "sort": [
+     "tech_per_km2",
+     "desc"
+    ],
+    "filters": [
+     [
+      "min_stanford",
+      "<=",
+      60
+     ]
+    ]
+   }
+  },
+  {
+   "name": "find_places",
+   "description": "Places by category, optionally within N walking minutes of a station id or 'nb:<SF neighborhood>'.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "category"
+    ],
+    "properties": {
+     "category": {
+      "type": [
+       "string",
+       "array"
+      ],
+      "description": "see llms.txt for categories; 'famous' = any place with Wikipedia articles"
+     },
+     "near": {
+      "type": "string"
+     },
+     "walk_min": {
+      "type": "number"
+     },
+     "region": {
+      "type": "string"
+     }
+    }
+   },
+   "example": {
+    "intent": "find_places",
+    "category": "books",
+    "near": "bart:24TH",
+    "walk_min": 10
+   }
+  },
+  {
+   "name": "count_places",
+   "description": "Count OSM places of a category in SF ('sf') or an SF neighborhood name.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "category"
+    ],
+    "properties": {
+     "category": {
+      "type": "string"
+     },
+     "region": {
+      "type": "string"
+     }
+    }
+   },
+   "example": {
+    "intent": "count_places",
+    "category": "artwork",
+    "region": "Mission"
+   }
+  },
+  {
+   "name": "trip",
+   "description": "Typical and fastest weekday-morning transit minutes from a station or 'nb:<neighborhood>' to stanford|berkeley|fidi|mtv.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "from",
+     "to"
+    ],
+    "properties": {
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "enum": [
+       "stanford",
+       "berkeley",
+       "fidi",
+       "mtv"
+      ]
+     }
+    }
+   },
+   "example": {
+    "intent": "trip",
+    "from": "bart:GLEN",
+    "to": "stanford"
+   }
+  },
+  {
+   "name": "plan",
+   "description": "Score tracts as a home base with weights over criteria (rent, stanford, berkeley, fidi, mtv, calm, culture, flat, diversity, young).",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "weights"
+    ],
+    "properties": {
+     "weights": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     }
+    }
+   },
+   "example": {
+    "intent": "plan",
+    "weights": {
+     "rent": 1,
+     "stanford": 1,
+     "berkeley": 1,
+     "calm": 1
+    }
+   }
+  },
+  {
+   "name": "lookup",
+   "description": "Fixed lookups: scale, highest_point, studio_snapshot, foreign_born, rooms, tech_jobs, facts, mobility.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "topic"
+    ],
+    "properties": {
+     "topic": {
+      "type": "string"
+     },
+     "places": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "example": {
+    "intent": "lookup",
+    "topic": "rooms",
+    "places": [
+     "Berkeley",
+     "San Mateo"
+    ]
+   }
+  },
+  {
+   "name": "search",
+   "description": "Fuzzy name search over places, stations, neighborhoods and cities.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "q"
+    ],
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "example": {
+    "intent": "search",
+    "q": "City Lights"
+   }
+  }
+ ]
+}

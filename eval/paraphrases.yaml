@@ -1,0 +1,30 @@
+# Held-out paraphrases for the free-text parser. Frozen 2026-12-03, before parse.js existed.
+# Same expected parse as the matching question in questions.yaml, different wording.
+# The parser is never tuned on these; the score is reported as-is. A large gap between
+# questions.yaml and this file means the parser memorized phrasings, which is the evidence
+# an LLM layer would need to justify itself.
+
+- {id: Q01, text: "Is SF really smaller than Manhattan? Compare the land areas"}
+- {id: Q02, text: "tallest hill in the city"}
+- {id: Q03, text: "least hilly parts of san francisco for cycling"}
+- {id: Q04, text: "overlay manhattan on the map at true size"}
+- {id: Q05, text: "cheapest neighborhoods in the city by rent"}
+- {id: Q06, text: "studio prices palo alto versus san mateo"}
+- {id: Q07, text: "census tracts under $2,500 rent that are 15 min on foot from a caltrain stop"}
+- {id: Q08, text: "caltrain travel time san francisco to palo alto in the morning"}
+- {id: Q09, text: "embarcadero to downtown berkeley by bart, how many minutes?"}
+- {id: Q10, text: "parts of SF where both stanford and berkeley are an hour or less away"}
+- {id: Q11, text: "commute from glen park to stanford"}
+- {id: Q12, text: "caltrain stops less than 30 minutes from palo alto"}
+- {id: Q13, text: "highest crime density neighborhoods in SF"}
+- {id: Q14, text: "which areas have the most car break ins"}
+- {id: Q15, text: "quietest residential neighborhoods"}
+- {id: Q16, text: "city lights bookstore"}
+- {id: Q17, text: "count of bookstores in SF"}
+- {id: Q18, text: "book shops near 24th street mission bart, 10 minutes walking"}
+- {id: Q19, text: "most ethnically mixed neighborhoods in san francisco"}
+- {id: Q20, text: "percent immigrants san francisco compared to santa clara county"}
+- {id: Q21, text: "maker spaces and AI hacker venues in san francisco"}
+- {id: Q22, text: "scenic lookouts and peaks in SF"}
+- {id: Q23, text: "coffee near 4th and king within a 10 minute walk"}
+- {id: Q24, text: "where should I live? balance rent, stanford, berkeley and calm"}

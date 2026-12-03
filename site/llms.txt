@@ -1,0 +1,63 @@
+# way2bay
+
+> Open-data map of San Francisco and the Bay Area for people moving there: rent, transit time to
+> Stanford / Berkeley / FiDi / Mountain View, hills, calm vs busy, culture, builder venues, and
+> SF police incident density. Every value has a named, dated source (see data/meta.json).
+> All files are static JSON/GeoJSON (WGS84). No API key, no server.
+
+## Files
+
+- [data/tracts.geojson](data/tracts.geojson): 1,765 Bay Area census tracts (9 counties). One feature = one tract.
+- [data/neighborhoods.geojson](data/neighborhoods.geojson): 41 San Francisco Analysis Neighborhoods (DataSF), with SFPD and street-tree metrics.
+- [data/stations.geojson](data/stations.geojson): 79 BART and Caltrain stations with transit minutes to the four targets.
+- [data/places.geojson](data/places.geojson): ~13,500 OpenStreetMap points of interest plus the owner's curated places (`curated: true`, `note`).
+- [data/transit_lines.geojson](data/transit_lines.geojson): BART, Caltrain, Muni Metro and VTA light-rail lines.
+- [data/manhattan_on_sf.geojson](data/manhattan_on_sf.geojson): Manhattan's outline moved onto SF at true scale.
+- [data/rooms.geojson](data/rooms.geojson): Bay ZIPs with HUD FY2027 fair-market rent (`hud_0br` studio, `hud_1br`, `hud_2br`).
+- [data/corridors.geojson](data/corridors.geojson): culture corridors (DBSCAN clusters of bookshops, galleries, stages, cafés).
+- [data/bikeshare.geojson](data/bikeshare.geojson): Bay Wheels stations. [data/av_flows.geojson](data/av_flows.geojson): top Zoox tract-to-tract trip flows (CPUC Q3 2026).
+- [data/mobility.json](data/mobility.json): robotaxi and mobility notes; every fact has `source_url` and a date.
+- [data/stories.json](data/stories.json): sourced facts; Wikipedia summaries for areas and places (CC BY-SA).
+- [data/creeks.geojson](data/creeks.geojson), [data/trails.geojson](data/trails.geojson): named creeks (`seasonal`, `culvert`) and trails (`sac_scale`, `surface`). [data/landcover.png](data/landcover.png) + [data/landcover.json](data/landcover.json): ESA WorldCover overlay, classes and Bay-wide shares.
+- [data/tools.json](data/tools.json): 7 query tools with JSON Schemas and runnable examples.
+- [data/meta.json](data/meta.json): field dictionary (`fields`: label, fmt, src, better, note), sources with retrieval dates, owner's hand-read Zumper studio rents, and published-vs-computed trip times.
+
+## Key tract fields
+
+- `id` (GEOID), `name`, `county`, `city`, `neighborhood` (SF only), `lon`/`lat` (representative point)
+- Rent (ACS 2020-2024, all renters, gross = rent + utilities): `rent_median`, `rent_studio`, `rent_1br`; `*_capped: true` means $3,501 or more
+- Transit minutes (BART + Caltrain + Muni + VTA GTFS, weekday arriving 8-10 am, incl. walk to the first stop): `min_stanford`, `min_berkeley`, `min_fidi`, `min_mtv` (typical = median incl. waiting); `best_*` (fastest journey). Absent = no stop within a 20-minute walk.
+- `walk_caltrain_min`, `nearest_caltrain`, `walk_bart_min`, `nearest_bart` (straight-line m x 1.3 / 80 m/min)
+- People: `pop`, `pop_density` (per km²), `median_age`, `pct_25_34`, `pct_foreign_born`, `n_foreign_born`, `diversity` (Simpson, 7 groups), `pct_bachelors_plus`, `pct_grad_degree`, `income_median`
+- Commute mode shares: `pct_transit`, `pct_bike`, `pct_walk`, `pct_wfh`
+- Terrain (USGS 3DEP): `elev_mean_m`, `slope_mean_pct`, `pct_steep` (share steeper than 10%)
+- Opportunity (LODES 2023): `jobs_total`, `jobs_tech`, `jobs_per_km2`, `tech_per_km2`
+- Neighborhood type (k-means): `type` (0 = most urban), `type_name`; profiles in `meta.types`
+- Nature (ESA WorldCover): `pct_tree`, `pct_grass`, `pct_shrub`, `pct_wetland`, `pct_green`
+- Robotaxi: `zoox_pickups` (Jul–Sep 2026)
+- Texture (OSM): `lively` (food & drink places per km²), `n_cafes`, `culture_1km` (bookshops, libraries, museums, galleries, stages within a 1 km walk), `calm` (0-1 percentile composite)
+
+## Neighborhood-only fields (SF)
+
+`incidents`, `incidents_per_km2`, `property_per_km2`, `violent_per_km2`, `car_breakins`, `drug_per_km2`, `night_share` (SFPD reports 2025-12-01 to 2026-11-30, distinct incident ids), `trees_per_km2`, `rent_median_wavg` (renter-weighted mean of tract medians), `n_books`, `n_cafe`, `n_museum`, ...
+
+## Place categories (`cat`)
+
+books, library, museum, gallery, stage, cinema, art_shop, cafe, market, community, climbing, bike_shop,
+viewpoint, peak, trailhead, park, hackerspace, coworking, research, university;
+grocery, bakery, public_bookcase, community_garden, food_bank, artwork, historic, attraction, observatory, landmark, org_hq, ferry;
+places may carry `fame` (Wikipedia languages), `wiki`, `wdesc`; AI companies carry `funding_usd`, `funding_as_of`, `funding_src`, `last_round*`;
+curated-only: food_street, investor, big_tech, ai_infra, ai_startup, startup_hub, accelerator, bookshop_notable, grocer_notable, builders, ai_lab, company, campus, outdoors, culture, calm, busy, care.
+
+## Caveats
+
+- ACS rent is far below current asking rent (long rent-controlled tenancies, subsidized units). Use `meta.snapshot_rents` for asking-rent bands.
+- SamTrans and AC Transit buses are not in the transit model yet; tracts far from rail look slower than they are.
+- Incident density is per km² of land, not per resident.
+- OSM data © OpenStreetMap contributors, ODbL 1.0.
+
+## Query code
+
+The same pure functions the page uses run in Node: `js/data.js` (`prepare`), `js/parse.js` (`parse(text, gaz)`),
+`js/exec.js` (`execute(query, D)`), `js/query.js` (`rankAreas`, `plan`, `findPlaces`). In the browser console:
+`way2bay.ask("bookshops within a 10 minute walk of 24th St Mission BART")`.

@@ -1,0 +1,923 @@
+{
+ "retrieved": "2026-12-03",
+ "entries": [
+  {
+   "id": "waymo",
+   "operator": "Waymo",
+   "mode": "robotaxi",
+   "status": "public service",
+   "area_text": "Driverless ride-hail from San Francisco down the Peninsula to San Jose and Campbell. Waymo's service-area map labels San Francisco, Daly City, Brisbane, South San Francisco, San Bruno, Millbrae, Burlingame, San Mateo, Foster City, Belmont, Redwood City, Atherton, Menlo Park, Portola Valley, Palo Alto, Mountain View, Los Altos, Sunnyvale, San Jose and Campbell. The map shows no East Bay or North Bay service. The state-approved operating area (August 2026) is much larger than the area served today. Airports: SFO (limited riders) and SJC. Freeway routes are paused as of 2026-12-03.",
+   "since": "2024-06",
+   "access": "Waymo app (iOS, Android). Waymo's FAQ says anyone can download the app and ride in San Francisco. Waymo told the CPUC that access may be limited where capacity is limited. SFO access is still limited to some riders. Freeway access uses an in-app interest list.",
+   "facts": [
+    {
+     "text": "Waymo opened its San Francisco service to anyone with the app on 2024-06-25.",
+     "source_url": "https://waymo.com/blog/2024/06/waymo-one-is-now-open-to-everyone-in-san-francisco/",
+     "source_title": "Waymo One is now open to everyone in San Francisco",
+     "published": "2024-06-25"
+    },
+    {
+     "text": "Waymo's FAQ lists the San Francisco Bay Area as a service area and says anyone can download the app and ride in San Francisco.",
+     "source_url": "https://waymo.com/faq/",
+     "source_title": "FAQ - Waymo",
+     "published": null
+    },
+    {
+     "text": "Waymo says it operates 24 hours a day, 7 days a week.",
+     "source_url": "https://support.google.com/waymo/answer/9059119?hl=en",
+     "source_title": "Service areas - Waymo Help",
+     "published": null
+    },
+    {
+     "text": "Waymo's Bay Area service-area map image labels cities from San Francisco and Daly City south to San Jose and Campbell, with no East Bay coverage.",
+     "source_url": "https://support.google.com/waymo/answer/9059119?hl=en",
+     "source_title": "Service areas - Waymo Help",
+     "published": null
+    },
+    {
+     "text": "On 2025-12-01 Waymo extended its San Francisco service down to San Jose.",
+     "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
+     "source_title": "Announcements - Waymo Help",
+     "published": "2025-12-01"
+    },
+    {
+     "text": "On 2026-05-20 Waymo added more destinations in San Jose and Campbell.",
+     "source_url": "https://support.google.com/waymo/answer/17105528?hl=en",
+     "source_title": "Expanded San Francisco Bay Area service area - Waymo Help",
+     "published": "2026-05-20"
+    },
+    {
+     "text": "On 2026-10-27 Waymo said it would add more of the southern Bay Area over the next week, including a BART connection at Berryessa Station.",
+     "source_url": "https://waymo.com/blog/shorts/more-places/",
+     "source_title": "From the road - October 27, 2026 (Waymo)",
+     "published": "2026-10-27"
+    },
+    {
+     "text": "Waymo began SFO rides on 2026-01-29 for a select number of riders, starting at the SFO Rental Car Center.",
+     "source_url": "https://waymo.com/blog/2026/01/waymo-rides-at-sfo/",
+     "source_title": "Clear skies and autonomous Waymo rides at SFO",
+     "published": "2026-01-29"
+    },
+    {
+     "text": "Waymo's help center lists SFO pickups at the Grand Hyatt at SFO, the International Terminal (Courtyard G, Level 1) and the Rental Car Center.",
+     "source_url": "https://support.google.com/waymo/answer/14298153?hl=en",
+     "source_title": "Airport service - Waymo Help",
+     "published": null
+    },
+    {
+     "text": "Waymo says SFO access is offered to a limited number of riders and will open to all riders later.",
+     "source_url": "https://support.google.com/waymo/answer/14298153?hl=en",
+     "source_title": "Airport service - Waymo Help",
+     "published": null
+    },
+    {
+     "text": "SFO says Waymo rides are available to select Waymo users as part of the final phase of a pilot program.",
+     "source_url": "https://www.flysfo.com/passengers/ground-transportation/autonomous-rides",
+     "source_title": "Autonomous Rides | San Francisco International Airport",
+     "published": "2026-04-21"
+    },
+    {
+     "text": "Waymo began serving San Jose Mineta International Airport (SJC) on 2025-11-12.",
+     "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
+     "source_title": "Announcements - Waymo Help",
+     "published": "2025-11-12"
+    },
+    {
+     "text": "SJC lists Waymo pickups at Terminal A Stop 9 and Terminal B Stop 7.",
+     "source_url": "https://www.flysanjose.com/app-based-rideshares",
+     "source_title": "App-Based Rideshares | San Jose Mineta Intl. Airport (SJC)",
+     "published": null
+    },
+    {
+     "text": "Waymo's help page says freeway routes are currently paused and freeway access is limited to some riders.",
+     "source_url": "https://support.google.com/waymo/answer/16580405",
+     "source_title": "Freeway routes - Waymo Help",
+     "published": null
+    },
+    {
+     "text": "Waymo paused Bay Area ride-hailing from 2026-11-23 for storms and king tides and began gradually resuming on 2026-11-25.",
+     "source_url": "https://waymo.com/blog/shorts/sfbasevereweather/",
+     "source_title": "From the road - November 22, 2026 (Waymo)",
+     "published": "2026-11-22"
+    },
+    {
+     "text": "Since 2026-11-05 riders can earn $2.85 in Waymo Cash when they pair a Waymo ride with an eligible Bay Area transit trip paid with the same linked Visa card within two hours.",
+     "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
+     "source_title": "Announcements - Waymo Help",
+     "published": "2026-11-05"
+    },
+    {
+     "text": "The CPUC approved Waymo's expanded driverless deployment area in Northern and Southern California, effective 2026-08-14.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/waymo-al-4-disposition-letter-20260814.pdf",
+     "source_title": "Disposition of Waymo Advice Letter 0004 and 0004-A (CPUC)",
+     "published": "2026-08-14"
+    },
+    {
+     "text": "The CPUC-posted Northern California map shows a DMV-approved operating area (approved 2025-11-21) from the Sonoma coast and Sacramento south to the San Jose area. This is a permitted area, not the current rider service area.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/waymo-driverless-deployment-odd---northern-california.pdf",
+     "source_title": "Waymo Operational Design Domain Map - Northern California (CPUC)",
+     "published": null
+    },
+    {
+     "text": "The CPUC posts Waymo notices of airport authorization for SFO, San Jose, Palo Alto and San Carlos airports.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
+     "source_title": "Autonomous Vehicle Program Permits Issued (CPUC)",
+     "published": null
+    },
+    {
+     "text": "Waymo reported 1,528,823 driverless deployment trips in California in September 2026. Trip geography in the public file is redacted.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/waymo-deployment-2026q3.zip",
+     "source_title": "Waymo Deployment quarterly report, Q3 2026 (CPUC)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": "data/raw/av/cpuc_waymo_deployment_2026q3.zip",
+    "url": "https://support.google.com/waymo/answer/9059119?hl=en",
+    "note": "Waymo publishes no GeoJSON or KML. Its service area is shown only as an image on the help page. The CPUC ODD map is a PDF image of the permitted area, not the service area: https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/waymo-driverless-deployment-odd---northern-california.pdf . The CPUC Q3 2026 file saved here has census-tract fields, but every trip count by tract is redacted."
+   },
+   "places": [
+    {
+     "name": "SFO Rental Car Center (Waymo pickup and dropoff)",
+     "query_hint": "Rental Car Center, San Francisco International Airport"
+    },
+    {
+     "name": "Grand Hyatt at SFO (Waymo pickup and dropoff)",
+     "query_hint": "Grand Hyatt at SFO, San Francisco International Airport"
+    },
+    {
+     "name": "SFO International Terminal, Courtyard G, Level 1 (Waymo pickup and dropoff)",
+     "query_hint": "International Terminal, San Francisco International Airport"
+    },
+    {
+     "name": "SJC Terminal A, Stop 9 (Waymo pickup)",
+     "query_hint": "Terminal A, San Jose Mineta International Airport"
+    },
+    {
+     "name": "SJC Terminal B, Stop 7 at the Rental Car Center (Waymo pickup)",
+     "query_hint": "Rental Car Center, San Jose Mineta International Airport"
+    },
+    {
+     "name": "Berryessa BART station (Waymo transit connection)",
+     "query_hint": "Berryessa BART Station, San Jose, CA"
+    }
+   ]
+  },
+  {
+   "id": "zoox",
+   "operator": "Zoox",
+   "mode": "robotaxi",
+   "status": "limited",
+   "area_text": "Free driverless rides in a purpose-built robotaxi across nearly all of San Francisco, after an expansion on 2026-12-01. Riders come off a waitlist. Hours are 7 a.m. to 2 a.m. daily. CPUC trip records for Q3 2026 also show pickups in ZIP 94404 in San Mateo County. No fares: Zoox holds only CPUC pilot permits.",
+   "since": null,
+   "access": "Join the waitlist in the Zoox app. Riders admitted to the Zoox Explorers program ride free. The Zoox Rider Lounge in Union Square offers free loop rides to people on the waitlist.",
+   "facts": [
+    {
+     "text": "Zoox says it now serves nearly all of San Francisco, adding Parkmerced, Bayview, Sunset, Richmond, West Portal, Presidio, Haight and Bernal Heights to the eastern side it has served since March.",
+     "source_url": "https://zoox.com/journal/zoox-robotaxi-in-san-francisco",
+     "source_title": "Zoox is expanding its service in San Francisco",
+     "published": "2026-12-01"
+    },
+    {
+     "text": "Zoox runs San Francisco service from 7:00 a.m. to 2:00 a.m., seven days a week.",
+     "source_url": "https://zoox.com/journal/zoox-robotaxi-in-san-francisco",
+     "source_title": "Zoox is expanding its service in San Francisco",
+     "published": "2026-12-01"
+    },
+    {
+     "text": "San Francisco rides are free, riders are admitted from a waitlist, and Zoox has no estimate for when the waitlist will end.",
+     "source_url": "https://zoox.com/journal/zoox-robotaxi-in-san-francisco",
+     "source_title": "Zoox is expanding its service in San Francisco",
+     "published": "2026-12-01"
+    },
+    {
+     "text": "The Zoox Explorers program has been live in San Francisco since Fall 2025.",
+     "source_url": "https://zoox.com/journal/zoox-robotaxi-in-san-francisco",
+     "source_title": "Zoox is expanding its service in San Francisco",
+     "published": "2026-12-01"
+    },
+    {
+     "text": "The CPUC lists Zoox with Drivered Pilot and Driverless Pilot permits only.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
+     "source_title": "Autonomous Vehicle Program Permits Issued (CPUC)",
+     "published": null
+    },
+    {
+     "text": "The CPUC says fares may not be charged for rides in its AV pilot programs.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs",
+     "source_title": "Autonomous Vehicle Passenger Service Programs (CPUC)",
+     "published": null
+    },
+    {
+     "text": "The DMV lists Zoox among AV deployment permit holders as of 2026-11-05.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "The DMV's Zoox San Francisco map marks northeastern San Francisco as a deployment area and the rest of the city as driverless testing.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/zoox-approved-areas-of-operation-for-driverless-testing-and-deployment/",
+     "source_title": "Zoox Approved Areas of Operation for Driverless Testing and Deployment (California DMV)",
+     "published": null
+    },
+    {
+     "text": "Zoox reported 14,053, 14,579 and 14,066 driverless pilot trips to the CPUC for July, August and September 2026.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/av-pilot-2026q3.zip",
+     "source_title": "AV Pilot quarterly reports, Q3 2026 (CPUC)",
+     "published": null
+    },
+    {
+     "text": "In Zoox's Q3 2026 trip records, unredacted pickups are in 14 San Francisco ZIP codes and ZIP 94404 in San Mateo County. About 30% of rows are fully redacted.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/av-pilot-2026q3.zip",
+     "source_title": "AV Pilot quarterly reports, Q3 2026 (CPUC)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": true,
+    "file": "data/raw/av/cpuc_av_pilot_2026q3.zip",
+    "url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/av-pilot-2026q3.zip",
+    "note": "Regulator trip records, not a service-area boundary: 'AV Pilot 2026Q3/Zoox/Driverless/Q3_2026_CPUC_PUBLIC_Driverless_Trip-Level.csv' gives pickup and dropoff census tract and ZIP for each trip (about 30% of rows redacted). The Zoox service area itself is shown only in the Zoox app and as a DMV JPG map: https://www.dmv.ca.gov/portal/uploads/2026/11/Zoox-SF.jpg ."
+   },
+   "places": [
+    {
+     "name": "Zoox Rider Lounge",
+     "query_hint": "Union Square, San Francisco, CA"
+    }
+   ]
+  },
+  {
+   "id": "nuro_lucid_uber",
+   "operator": "Nuro (with Lucid and Uber)",
+   "mode": "robotaxi (planned, Uber app only)",
+   "status": "testing",
+   "area_text": "No public rides yet. Driverless testing of Lucid Gravity robotaxis began on 2026-11-24 in Palo Alto, Mountain View, Los Altos and Sunnyvale, with more Bay Area cities planned for 2027. Public launch on Uber is expected in Q1 2027. Whether Nuro runs any delivery service in the Bay Area now could not be confirmed.",
+   "since": null,
+   "access": "None for the public. Employee rides are to start soon. After launch, rides will be offered only through the Uber app.",
+   "facts": [
+    {
+     "text": "Nuro, Lucid and Uber began fully driverless testing on Bay Area public roads on 2026-11-24, in Palo Alto, Mountain View, Los Altos and Sunnyvale.",
+     "source_url": "https://www.nuro.ai/blog/nuro-lucid-uber-begin-driverless-testing-on-public-roads",
+     "source_title": "Nuro, Lucid, and Uber Begin Driverless Testing on Public Roads in the San Francisco Bay Area",
+     "published": "2026-11-24"
+    },
+    {
+     "text": "Nuro has tested the Lucid Gravity robotaxi with a safety driver in the Bay Area and Houston since December 2025.",
+     "source_url": "https://www.nuro.ai/blog/nuro-lucid-uber-begin-driverless-testing-on-public-roads",
+     "source_title": "Nuro, Lucid, and Uber Begin Driverless Testing on Public Roads in the San Francisco Bay Area",
+     "published": "2026-11-24"
+    },
+    {
+     "text": "The program is expected to launch to the public in the San Francisco Bay Area in Q1 2027, only on the Uber network.",
+     "source_url": "https://www.nuro.ai/blog/nuro-lucid-uber-begin-driverless-testing-on-public-roads",
+     "source_title": "Nuro, Lucid, and Uber Begin Driverless Testing on Public Roads in the San Francisco Bay Area",
+     "published": "2026-11-24"
+    },
+    {
+     "text": "The CPUC issued Nuro a Drivered AV Passenger Service Pilot permit (TCP0047827-P) that expires on 2029-05-07.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/nuro-tcp-p-permit-20260507.pdf",
+     "source_title": "Nuro Class P Charter-Party Permit (CPUC)",
+     "published": null
+    },
+    {
+     "text": "The DMV allows Nuro driverless testing of the Lucid Gravity and the R3 robot in Santa Clara and San Mateo counties at up to 45 mph.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "The DMV lists a Nuro deployment permit for San Mateo and Santa Clara counties at 25 to 35 mph.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "No official machine-readable area found. Nuro's Q3 2026 CPUC report has per-vehicle totals only, with no geography."
+   },
+   "places": [
+    {
+     "name": "Palo Alto (Nuro driverless testing city)",
+     "query_hint": "Palo Alto, CA"
+    },
+    {
+     "name": "Mountain View (Nuro driverless testing city)",
+     "query_hint": "Mountain View, CA"
+    },
+    {
+     "name": "Los Altos (Nuro driverless testing city)",
+     "query_hint": "Los Altos, CA"
+    },
+    {
+     "name": "Sunnyvale (Nuro driverless testing city)",
+     "query_hint": "Sunnyvale, CA"
+    }
+   ]
+  },
+  {
+   "id": "tesla",
+   "operator": "Tesla",
+   "mode": "ride-hail with a human safety driver (not driverless)",
+   "status": "limited",
+   "area_text": "Tesla runs a Bay Area ride-hailing service with a safety driver, using FSD (Supervised) under a charter-party (TCP) permit. It is not a driverless service, and Tesla holds no CPUC AV permit. Tesla does not publish the Bay Area service area on its Robotaxi pages (unknown). SJC lists Tesla pickup stops.",
+   "since": null,
+   "access": "Unknown. Tesla's Robotaxi page does not list the Bay Area. SJC links to Tesla's FSD rideshare terms of service.",
+   "facts": [
+    {
+     "text": "Tesla's Q2 2026 Update lists the SF Bay Area with status 'Safety Driver' and says Bay Area operations use FSD (Supervised) under CA TCP permit TCP0046782-A.",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049213/exhibit991.htm",
+     "source_title": "Tesla Q2 2026 Update (SEC Exhibit 99.1)",
+     "published": null
+    },
+    {
+     "text": "Tesla's Q3 2026 Update does not mention the Bay Area.",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm",
+     "source_title": "Tesla Q3 2026 Update (SEC Exhibit 99.1)",
+     "published": null
+    },
+    {
+     "text": "Tesla's Robotaxi page lists autonomous rides in Austin, Dallas, Fort Worth, Houston, Miami, Orlando, San Antonio and Tampa, and does not list the Bay Area.",
+     "source_url": "https://www.tesla.com/robotaxi",
+     "source_title": "Robotaxi | Tesla",
+     "published": null
+    },
+    {
+     "text": "The DMV lists Tesla Robotaxi LLC only among holders of permits to test with a safety driver (list as of 2026-11-17).",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "Tesla is not on the DMV driverless testing or deployment lists (both updated 2026-11-05).",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "Tesla does not appear on the CPUC list of AV program permits.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
+     "source_title": "Autonomous Vehicle Program Permits Issued (CPUC)",
+     "published": null
+    },
+    {
+     "text": "SJC lists Tesla pickups at Terminal A Stop 1 and Terminal B Stop 8.",
+     "source_url": "https://www.flysanjose.com/app-based-rideshares",
+     "source_title": "App-Based Rideshares | San Jose Mineta Intl. Airport (SJC)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "No official service-area map or data found."
+   },
+   "places": [
+    {
+     "name": "SJC Terminal A, Stop 1 (Tesla pickup)",
+     "query_hint": "Terminal A, San Jose Mineta International Airport"
+    },
+    {
+     "name": "SJC Terminal B, Stop 8 (Tesla pickup)",
+     "query_hint": "Terminal B, San Jose Mineta International Airport"
+    }
+   ]
+  },
+  {
+   "id": "cruise",
+   "operator": "Cruise (GM)",
+   "mode": "robotaxi",
+   "status": "ended",
+   "area_text": "No service. GM stopped funding Cruise robotaxi development in December 2024.",
+   "since": null,
+   "access": "None.",
+   "facts": [
+    {
+     "text": "GM said on 2024-12-10 that it will no longer fund Cruise's robotaxi development work.",
+     "source_url": "https://news.gm.com/home.detail.html/Pages/news/us/en/2024/dec/1210-gm.html",
+     "source_title": "GM to refocus autonomous driving development on personal vehicles",
+     "published": "2024-12-10"
+    },
+    {
+     "text": "Cruise is not on the CPUC list of AV program permits.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
+     "source_title": "Autonomous Vehicle Program Permits Issued (CPUC)",
+     "published": null
+    },
+    {
+     "text": "Cruise is not on the DMV lists of AV testing or deployment permit holders.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "The CPUC lists Cruise's 2023 deployment expansion approval as stayed per D.23-11-052.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/phase-i-driverless-autonomous-vehicle-deployment-program-advice-letter-status",
+     "source_title": "Phase I Driverless AV Deployment Program Advice Letter Status (CPUC)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "Not applicable."
+   },
+   "places": []
+  },
+  {
+   "id": "weride",
+   "operator": "WeRide",
+   "mode": "robotaxi (pilot)",
+   "status": "testing",
+   "area_text": "Driverless testing approved in San Jose and Santa Clara, daytime, up to 50 mph. CPUC pilot permits allow free rides only. Very few passenger trips reported in Q3 2026.",
+   "since": null,
+   "access": "Unknown. No public sign-up found.",
+   "facts": [
+    {
+     "text": "The DMV allows WeRide driverless testing in San Jose and Santa Clara in daytime, at up to 50 mph.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "The CPUC lists WeRide Corp. with Drivered Pilot and Driverless Pilot permits.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
+     "source_title": "Autonomous Vehicle Program Permits Issued (CPUC)",
+     "published": null
+    },
+    {
+     "text": "WeRide reported 29.7 driverless passenger-service miles across three vehicles to the CPUC for Q3 2026.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/av-pilot-2026q3.zip",
+     "source_title": "AV Pilot quarterly reports, Q3 2026 (CPUC)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "No official machine-readable area found. WeRide's CPUC report has per-vehicle totals only."
+   },
+   "places": []
+  },
+  {
+   "id": "tensor",
+   "operator": "Tensor Auto (formerly AutoX)",
+   "mode": "robotaxi (pilot)",
+   "status": "testing",
+   "area_text": "Driverless testing approved in San Jose. CPUC Drivered Pilot permit only (free rides with a safety driver).",
+   "since": null,
+   "access": "Unknown. No public sign-up found.",
+   "facts": [
+    {
+     "text": "The DMV allows Tensor Auto driverless testing in San Jose at all hours, at up to 45 mph.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "The CPUC lists Tensor Auto Inc. with a Drivered Pilot permit.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
+     "source_title": "Autonomous Vehicle Program Permits Issued (CPUC)",
+     "published": null
+    },
+    {
+     "text": "Tensor reported 110 passenger-service miles with one vehicle and 67 external passengers to the CPUC for Q3 2026.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/av-pilot-2026q3.zip",
+     "source_title": "AV Pilot quarterly reports, Q3 2026 (CPUC)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "No official machine-readable area found."
+   },
+   "places": []
+  },
+  {
+   "id": "automo_usa",
+   "operator": "AutoMo USA LLC",
+   "mode": "driverless testing (no passenger service)",
+   "status": "testing",
+   "area_text": "Driverless testing approved in parts of San Francisco (Downtown, Potrero Hill, Presidio Heights, Richmond, Sunset) and in Sunnyvale north of El Camino Real. No CPUC passenger permit.",
+   "since": null,
+   "access": "None.",
+   "facts": [
+    {
+     "text": "The DMV allows AutoMo USA driverless testing in San Francisco (Downtown, Potrero Hill, Presidio Heights, Richmond, Sunset) at up to 35 mph and in Sunnyvale north of El Camino Real at up to 45 mph.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "AutoMo USA is not on the CPUC list of AV passenger program permits.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
+     "source_title": "Autonomous Vehicle Program Permits Issued (CPUC)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "No official machine-readable area found."
+   },
+   "places": []
+  },
+  {
+   "id": "mercedes_benz",
+   "operator": "Mercedes-Benz",
+   "mode": "automated driving feature on privately owned cars (not a ride service)",
+   "status": "limited",
+   "area_text": "DMV deployment approval for freeways and highways in the Bay Area and other California regions, daytime, up to 40 mph.",
+   "since": null,
+   "access": "Owners of equipped Mercedes-Benz cars. Not a ride service.",
+   "facts": [
+    {
+     "text": "The DMV lists a Mercedes-Benz deployment permit for California freeways and highways in the Bay Area, Los Angeles, Sacramento and San Diego, daytime, at up to 40 mph.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "Not applicable."
+   },
+   "places": []
+  },
+  {
+   "id": "av_freight_and_other_testing",
+   "operator": "Aurora and other permit holders",
+   "mode": "autonomous trucking and testing with a safety driver",
+   "status": "unknown",
+   "area_text": "California allowed heavy-duty AV permits from April 2026. Whether any autonomous freight runs in the Bay Area now could not be confirmed. Many companies hold DMV permits to test with a safety driver anywhere in the state.",
+   "since": null,
+   "access": "None.",
+   "facts": [
+    {
+     "text": "New DMV rules adopted on 2026-04-28 remove the ban on AVs of 10,001 pounds GVWR or more, opening California to AV freight permits.",
+     "source_url": "https://www.dmv.ca.gov/portal/news-and-media/new-autonomous-vehicle-regulations-strengthen-oversight-and-enforcement-authorize-trucks-and-transit/",
+     "source_title": "New Autonomous Vehicle Regulations Strengthen Oversight and Enforcement, Authorize Trucks and Transit (California DMV)",
+     "published": "2026-04-28"
+    },
+    {
+     "text": "The same rules allow AV transit vehicles up to 14,001 pounds GVWR operated by public entities or universities.",
+     "source_url": "https://www.dmv.ca.gov/portal/news-and-media/new-autonomous-vehicle-regulations-strengthen-oversight-and-enforcement-authorize-trucks-and-transit/",
+     "source_title": "New Autonomous Vehicle Regulations Strengthen Oversight and Enforcement, Authorize Trucks and Transit (California DMV)",
+     "published": "2026-04-28"
+    },
+    {
+     "text": "The DMV lists 25 holders of permits to test with a safety driver as of 2026-11-17, including Aurora, Gatik, Kodiak, May Mobility and PlusAI.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "Motional is not on the DMV testing-with-driver list as of 2026-11-17.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "Aurora filed CPUC pilot reports through Q1 2026 but is not listed as a reporting carrier for Q2 or Q3 2026.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting",
+     "source_title": "AV Program Quarterly Reporting (CPUC)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "Not applicable."
+   },
+   "places": []
+  },
+  {
+   "id": "presto_contra_costa",
+   "operator": "Contra Costa Transportation Authority (with Beep and May Mobility)",
+   "mode": "autonomous shuttle pilot",
+   "status": "ended",
+   "area_text": "PRESTO shuttle pilots in Walnut Creek (Rossmoor), Martinez and San Ramon (Bishop Ranch). The program site describes them in the past tense. End dates not confirmed.",
+   "since": null,
+   "access": "None now.",
+   "facts": [
+    {
+     "text": "CCTA says the three PRESTO pilots provided over 4,600 rides and logged more than 100,000 autonomous miles.",
+     "source_url": "https://ridepresto.com/",
+     "source_title": "Ride PRESTO (CCTA)",
+     "published": null
+    },
+    {
+     "text": "PRESTO Rossmoor launched in summer 2024 with Beep, using two shuttles on a one-mile loop with attendants on board.",
+     "source_url": "https://ccta.ca.gov/projects/innovate-680/automated-driving-systems/",
+     "source_title": "Automated Driving Systems (Contra Costa Transportation Authority)",
+     "published": null
+    },
+    {
+     "text": "PRESTO Martinez partnered with May Mobility for seven self-driving vehicles, with an attendant on board.",
+     "source_url": "https://ccta.ca.gov/projects/innovate-680/automated-driving-systems/",
+     "source_title": "Automated Driving Systems (Contra Costa Transportation Authority)",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "Not applicable."
+   },
+   "places": []
+  },
+  {
+   "id": "treasure_island_loop",
+   "operator": "Treasure Island Mobility Management Agency (TIMMA)",
+   "mode": "autonomous shuttle pilot",
+   "status": "ended",
+   "area_text": "Free attended AV shuttle on Treasure Island, August to December 2023. Ended.",
+   "since": "2023-08",
+   "access": "None now.",
+   "facts": [
+    {
+     "text": "The Treasure Island Loop autonomous shuttle pilot ran from August to December 2023, and passenger service ended in December 2023.",
+     "source_url": "https://www.sfcta.org/projects/treasure-island-autonomous-shuttle-pilot",
+     "source_title": "Treasure Island Autonomous Shuttle Pilot | SFCTA",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "Not applicable."
+   },
+   "places": []
+  },
+  {
+   "id": "regulators",
+   "operator": "CPUC, California DMV, SFMTA",
+   "mode": "regulator data",
+   "status": "limited",
+   "area_text": "The CPUC publishes quarterly AV passenger-service data with census-tract and ZIP fields, but Waymo's and most of Zoox's geographic fields are redacted. The DMV lists permit holders with approved locations as text and map images. SFMTA says the state alone regulates AVs and links to no AV datasets.",
+   "since": null,
+   "access": "Public web pages and downloadable zip files.",
+   "facts": [
+    {
+     "text": "The CPUC posts quarterly AV pilot and deployment reports as spreadsheets, and its page was last updated on 2026-11-17.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting",
+     "source_title": "AV Program Quarterly Reporting (CPUC)",
+     "published": null
+    },
+    {
+     "text": "The CPUC says Waymo and Zoox confidentiality claims are under review and the claimed fields are redacted in public reports.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting",
+     "source_title": "AV Program Quarterly Reporting (CPUC)",
+     "published": null
+    },
+    {
+     "text": "In the Q3 2026 files, every trip count in Waymo's monthly census-tract table is redacted.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/waymo-deployment-2026q3.zip",
+     "source_title": "Waymo Deployment quarterly report, Q3 2026 (CPUC)",
+     "published": null
+    },
+    {
+     "text": "In the Q3 2026 files, Zoox's driverless trip-level table gives pickup and dropoff tract and ZIP for about 70% of trips.",
+     "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/av-pilot-2026q3.zip",
+     "source_title": "AV Pilot quarterly reports, Q3 2026 (CPUC)",
+     "published": null
+    },
+    {
+     "text": "Q3 2026 pilot reports came from Nuro, Tensor, Waymo, WeRide Corp and Zoox.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting",
+     "source_title": "AV Program Quarterly Reporting (CPUC)",
+     "published": null
+    },
+    {
+     "text": "The CPUC permit page posts a Driverless Deployment ODD statement and Northern California map for Waymo only.",
+     "source_url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
+     "source_title": "Autonomous Vehicle Program Permits Issued (CPUC)",
+     "published": null
+    },
+    {
+     "text": "The DMV lists AV deployment permits for Mercedes-Benz, Nuro, Waymo and Zoox as of 2026-11-05.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "The DMV lists driverless testing permits for AutoMo USA, Nuro, Tensor, Waymo, WeRide and Zoox as of 2026-11-05.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/",
+     "source_title": "Autonomous Vehicle Permit Holders (California DMV)",
+     "published": null
+    },
+    {
+     "text": "The DMV's Waymo page lists the Jaguar I-Pace, Zeekr Ojai and Hyundai Ioniq 5, all times of day, all speeds, with approved ODD maps as images.",
+     "source_url": "https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicle-testing-permit-holders/waymo-approved-areas-of-operation-for-driverless-testing-and-deployment/",
+     "source_title": "Waymo Approved Areas of Operation for Driverless Testing and Deployment (California DMV)",
+     "published": null
+    },
+    {
+     "text": "SFMTA says the State of California has sole authority to regulate AVs and asks residents to report AV incidents through 311.",
+     "source_url": "https://www.sfmta.com/projects/autonomous-vehicles-avs-policy",
+     "source_title": "Autonomous Vehicles (AVs) Policy | SFMTA",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": true,
+    "file": "data/raw/av/cpuc_av_pilot_2026q3.zip",
+    "url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting",
+    "note": "Two Q3 2026 CPUC zips are saved in data/raw/av (see README.md there). Only the Zoox driverless trip-level CSV has usable pickup and dropoff geography. Waymo's tract and ZIP fields are redacted. No ZIP-level pickup counts are published for Waymo."
+   },
+   "places": []
+  },
+  {
+   "id": "bay_wheels",
+   "operator": "Lyft",
+   "mode": "bike share (classic and e-bikes)",
+   "status": "public service",
+   "area_text": "Docked bike share with e-bikes in San Francisco, the East Bay and San Jose. Bay Wheels is now branded Lyft Bike.",
+   "since": null,
+   "access": "Lyft or Lyft Bike app, or tap a Clipper card (new 19-digit Clipper cards not yet supported).",
+   "facts": [
+    {
+     "text": "Lyft says Bay Wheels is now Lyft Bike, with bikes in San Francisco, the East Bay and San Jose.",
+     "source_url": "https://www.lyft.com/bikes/bay-wheels",
+     "source_title": "Lyft Bike - Bay Area Bikeshare | Lyft",
+     "published": null
+    },
+    {
+     "text": "A single ride costs $1.00 to unlock plus $0.19 per minute, and e-bikes cost $0.49 per minute.",
+     "source_url": "https://www.lyft.com/bikes/bay-wheels",
+     "source_title": "Lyft Bike - Bay Area Bikeshare | Lyft",
+     "published": null
+    },
+    {
+     "text": "Riders can unlock with the app or a Clipper card, but new 19-digit Clipper cards are not yet compatible.",
+     "source_url": "https://www.lyft.com/bikes/bay-wheels",
+     "source_title": "Lyft Bike - Bay Area Bikeshare | Lyft",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "Station map is on the operator page. No file saved here."
+   },
+   "places": []
+  },
+  {
+   "id": "sf_bay_ferry",
+   "operator": "San Francisco Bay Ferry",
+   "mode": "ferry",
+   "status": "public service",
+   "area_text": "Commuter routes: Oakland & Alameda, Alameda Seaplane, Alameda Short Hop, Harbor Bay, Oakland Alameda Water Shuttle, Richmond, South San Francisco and Vallejo, plus special-event routes to Chase Center and Oracle Park.",
+   "since": null,
+   "access": "Tap on and tap off with Clipper or a contactless bank card, or buy tickets in the SF Bay Ferry app or on board.",
+   "facts": [
+    {
+     "text": "SF Bay Ferry lists routes to Oakland & Alameda, Alameda Seaplane, Alameda Short Hop, Harbor Bay, the Oakland Alameda Water Shuttle, Richmond, South San Francisco and Vallejo.",
+     "source_url": "https://www.sfbayferry.com/",
+     "source_title": "Home - San Francisco Bay Ferry",
+     "published": null
+    },
+    {
+     "text": "Riders tap on and tap off with Clipper or a contactless bank card, or buy tickets in the app or on board.",
+     "source_url": "https://www.sfbayferry.com/",
+     "source_title": "Home - San Francisco Bay Ferry",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "Not checked for GTFS in this task."
+   },
+   "places": [
+    {
+     "name": "Alameda Seaplane Terminal",
+     "query_hint": "Alameda Seaplane Terminal, Alameda, CA"
+    }
+   ]
+  },
+  {
+   "id": "clipper",
+   "operator": "Clipper (Metropolitan Transportation Commission)",
+   "mode": "fare payment",
+   "status": "public service",
+   "area_text": "Regional transit card for about two dozen Bay Area transit services. Next-Generation Clipper cards are rolling out.",
+   "since": null,
+   "access": "Clipper card, Clipper in a mobile wallet, or a contactless bank card.",
+   "facts": [
+    {
+     "text": "Clipper calls itself the Bay Area's all-in-one transit card, usable on 24 transit services.",
+     "source_url": "https://www.clippercard.com/",
+     "source_title": "Home | Clipper",
+     "published": null
+    },
+    {
+     "text": "Clipper is upgrading cards to Next-Generation Clipper.",
+     "source_url": "https://www.clippercard.com/",
+     "source_title": "Home | Clipper",
+     "published": null
+    },
+    {
+     "text": "Riders can tap to pay with a Clipper card, a mobile wallet or a contactless bank card.",
+     "source_url": "https://www.clippercard.com/",
+     "source_title": "Home | Clipper",
+     "published": null
+    },
+    {
+     "text": "Clipper offers 50% off Bay Area transit for income-eligible adults.",
+     "source_url": "https://www.clippercard.com/",
+     "source_title": "Home | Clipper",
+     "published": null
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "Not applicable."
+   },
+   "places": []
+  },
+  {
+   "id": "caltrain",
+   "operator": "Caltrain",
+   "mode": "commuter rail (electric San Francisco to San Jose)",
+   "status": "public service",
+   "area_text": "Electric trains between San Francisco and San Jose since 2024-09-21. Stations south of Tamien use the South County Connector with a transfer.",
+   "since": "2024-09",
+   "access": "Clipper and other fare media (not detailed here).",
+   "facts": [
+    {
+     "text": "Caltrain launched its electrified schedule on 2024-09-21, running zero-emission service from San Francisco to San Jose.",
+     "source_url": "https://www.caltrain.com/news/caltrain-commences-fully-electrified-service",
+     "source_title": "Caltrain Commences Fully Electrified Service",
+     "published": "2024-09-21"
+    },
+    {
+     "text": "Riders from stations south of Tamien use the South County Connector and transfer to electric trains.",
+     "source_url": "https://www.caltrain.com/news/caltrain-commences-fully-electrified-service",
+     "source_title": "Caltrain Commences Fully Electrified Service",
+     "published": "2024-09-21"
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "GTFS already in data/raw/gtfs (not part of this task)."
+   },
+   "places": []
+  },
+  {
+   "id": "bart",
+   "operator": "BART",
+   "mode": "rapid transit",
+   "status": "public service",
+   "area_text": "BART now runs only Fleet of the Future cars, after retiring its original fleet in April 2024. The current car count was not confirmed.",
+   "since": null,
+   "access": "Clipper and other fare media (not detailed here).",
+   "facts": [
+    {
+     "text": "BART retired its original train cars at a ceremony and final ride in April 2024.",
+     "source_url": "https://www.bart.gov/about/projects/legacy",
+     "source_title": "Legacy Fleet Decommissioning | BART",
+     "published": null
+    },
+    {
+     "text": "BART said 706 Fleet of the Future cars were certified for service, 30 more than the legacy fleet.",
+     "source_url": "https://www.bart.gov/news/articles/2024/news20240311",
+     "source_title": "BART invites the public to \"ride into history\" at a legacy car retirement (BART news)",
+     "published": "2024-04-16"
+    }
+   ],
+   "geodata": {
+    "official": false,
+    "file": null,
+    "url": null,
+    "note": "GTFS already in data/raw/gtfs (not part of this task)."
+   },
+   "places": []
+  }
+ ],
+ "bikeshare": {
+  "stations": 661,
+  "feed_updated": 1796310394,
+  "source": "gbfs"
+ }
+}

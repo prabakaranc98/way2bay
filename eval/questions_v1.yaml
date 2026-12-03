@@ -1,0 +1,89 @@
+# way2bay v1 frozen questions (new layers). Frozen 2026-12-03, before any v1 code was written.
+# Same rules as questions.yaml: pass rules fixed here, references recomputed from raw sources
+# in eval/reference_v1.py, changes logged in DECISIONS.md.
+#
+# Fixed definitions:
+#   HUD rent for a city = median over ZIPs (ZCTA 2020 representative point inside the Census
+#                         place polygon) of FY2027 Small Area FMR for that bedroom count
+#   tech jobs           = LEHD LODES8 WAC 2023, all jobs (S000, JT00), CNS09 (Information) + CNS12
+#                         (Professional, Scientific, and Technical Services), blocks summed to tracts
+#   walk minutes        = straight-line metres x 1.3 / 80 (as in v0)
+#   famous              = number of Wikipedia language editions (Wikidata sitelinks) of an OSM
+#                         feature's wikidata tag
+#   target cities       = San Francisco, Berkeley, Oakland, Daly City, San Mateo, Redwood City,
+#                         Palo Alto, Mountain View, Los Altos, Los Gatos
+
+- id: V01
+  text: What does a studio cost in Berkeley vs San Mateo?
+  parse: {intent: lookup, topic: rooms, places: [Berkeley, San Mateo], bedrooms: 0}
+  check: HUD FY2027 studio value for each city equals the reference median within $1.
+
+- id: V02
+  text: Studio and one-bedroom rent across my target cities
+  parse: {intent: lookup, topic: rooms}
+  check: All 10 target cities present, each with HUD studio, HUD 1BR and ACS 1BR; HUD values equal the reference within $1.
+
+- id: V03
+  text: Where are the most tech jobs?
+  parse: {intent: rank_areas, level: tract, sort: [tech_jobs, desc]}
+  check: Top 5 tracts by tech jobs equal the reference set from raw LODES.
+
+- id: V04
+  text: Tech jobs in San Francisco vs Santa Clara County
+  parse: {intent: lookup, topic: tech_jobs, places: [San Francisco, Santa Clara County]}
+  check: Both totals equal the reference sums from raw LODES (exact).
+
+- id: V05
+  text: What kind of neighborhood is the Inner Sunset?
+  parse: {intent: search, q: Inner Sunset}
+  check: >
+    The profile shows a neighborhood type. Segmentation quality: refitting k-means with 5
+    other random seeds gives adjusted Rand index >= 0.8 against the shipped labels (types are
+    stable, not seed noise).
+
+- id: V06
+  text: Famous places in North Beach
+  parse: {intent: find_places, category: famous, near: North Beach}
+  check: Top 3 by Wikipedia language editions among OSM features inside North Beach equal the reference.
+
+- id: V07
+  text: Little free libraries within a 15 minute walk of Glen Park BART
+  parse: {intent: find_places, category: public_bookcase, near: Glen Park, walk_min: 15}
+  check: Set equals the reference haversine set from raw OSM (<= 923 m).
+
+- id: V08
+  text: How many murals and public artworks are in the Mission?
+  parse: {intent: count_places, category: artwork, region: Mission}
+  check: Equals the reference count of OSM tourism=artwork inside the Mission neighborhood polygon.
+
+- id: V09
+  text: Grocery stores within a 10 minute walk of Downtown Berkeley BART
+  parse: {intent: find_places, category: grocery, near: Downtown Berkeley, walk_min: 10}
+  check: Set equals the reference set of OSM shop=supermarket|greengrocer within 615 m.
+
+- id: V10
+  text: Where are the culture corridors?
+  parse: {intent: layer, layer: corridors}
+  check: >
+    Prior check. At least 2 of {City Lights, Dog Eared Books, Moe's Books} fall inside a
+    culture-corridor polygon, and no corridor polygon is larger than 3 km².
+
+- id: V11
+  text: Is Waymo or Zoox available where I'd live?
+  parse: {intent: lookup, topic: mobility}
+  check: Every operator statement shown has a source URL and a date; no service-area polygon is drawn unless the operator or a regulator publishes it as data.
+
+- id: V12
+  text: Tell me interesting facts about San Francisco
+  parse: {intent: lookup, topic: facts}
+  check: At least 20 facts, every one with a source (a dataset key in meta.sources or a Wikipedia URL).
+
+- id: V13
+  text: (agents) call way2bay as a tool
+  parse: {intent: tools}
+  check: site/data/tools.json lists every query intent with a JSON Schema; each tool's example runs through exec.js without error and returns a non-empty result.
+
+- id: V14
+  text: (map) contours and satellite
+  parse: {intent: layer, layer: terrain}
+  check: Browser smoke test shows contour lines and the satellite basemap without page errors.

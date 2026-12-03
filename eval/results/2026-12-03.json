@@ -1,0 +1,125 @@
+{
+ "date": "2026-12-03",
+ "passed": 20,
+ "of": 24,
+ "checks": {
+  "Q01": {
+   "pass": true,
+   "detail": "SF 122.11 km\u00b2 vs ALAND 120.91 (1.0%); Manhattan 59.15 vs 58.68 (0.8%)"
+  },
+  "Q02": {
+   "pass": true,
+   "detail": "Mount Davidson 284.3 m (published 928 ft = 282.9 m)"
+  },
+  "Q03": {
+   "pass": true,
+   "detail": "steepest 3 ['Glen Park', 'Twin Peaks', 'Lincoln Park']; 5/5 prior-flat in flattest 8"
+  },
+  "Q04": {
+   "pass": true,
+   "detail": "source 59.15 km\u00b2; browser rebuild error at SF 0.013%, at Oakland 0.012%"
+  },
+  "Q05": {
+   "pass": true,
+   "detail": "reference ['McLaren Park', 'Chinatown', 'Tenderloin', 'Visitacion Valley', 'Bayview Hunters Point']; site ['McLaren Park', 'Chinatown', 'Tenderloin', 'Visitacion Valley', 'Bayview Hunters Point']"
+  },
+  "Q06": {
+   "pass": true,
+   "detail": "Palo Alto 3125, San Mateo 2450"
+  },
+  "Q07": {
+   "pass": true,
+   "detail": "Jaccard 1.000 (reference 14, site 14; only-ref [], only-site [])"
+  },
+  "Q08": {
+   "pass": true,
+   "detail": "site best 39 / typical 50 min; direct GTFS 39.0 min"
+  },
+  "Q09": {
+   "pass": true,
+   "detail": "site best 22 / typical 31 min; direct GTFS 22.0 min; published 22-25"
+  },
+  "Q10": {
+   "pass": true,
+   "detail": "1 neighborhoods, consistent=True: ['Mission Bay']"
+  },
+  "Q11": {
+   "pass": true,
+   "detail": "site best 59 / typical 70 min; lower bound 28.0+21.0=49.0"
+  },
+  "Q12": {
+   "pass": false,
+   "detail": "reference ['caltrain:belmont', 'caltrain:burlingame', 'caltrain:california_ave', 'caltrain:college_park', 'caltrain:hayward_park', 'caltrain:hillsdale', 'caltrain:lawrence', 'caltrain:menlo_park', 'caltrain:mountain_view', 'caltrain:palo_alto', 'caltrain:place_MLBR', 'caltrain:redwood_city', 'caltrain:san_antonio', 'caltrain:san_carlos', 'caltrain:san_mateo', 'caltrain:santa_clara', 'caltrain:sj_diridon', 'caltrain:south_sf', 'caltrain:sunnyvale']; site ['caltrain:belmont', 'caltrain:california_ave', 'caltrain:hillsdale', 'caltrain:lawrence', 'caltrain:menlo_park', 'caltrain:mountain_view', 'caltrain:palo_alto', 'caltrain:redwood_city', 'caltrain:san_antonio', 'caltrain:san_carlos', 'caltrain:san_mateo', 'caltrain:santa_clara', 'caltrain:sunnyvale']"
+  },
+  "Q13": {
+   "pass": true,
+   "detail": "reference ['Tenderloin', 'South of Market', 'Chinatown']; site ['Tenderloin', 'South of Market', 'Chinatown']"
+  },
+  "Q14": {
+   "pass": false,
+   "detail": "reference ('Larceny - From Vehicle' only) ['Mission', 'South of Market', 'Financial District/South Beach']; site (both vehicle subcategories) ['Mission', 'South of Market', 'Bayview Hunters Point']"
+  },
+  "Q15": {
+   "pass": false,
+   "detail": "2/4 owner calm areas in calm top 10 {'Sunset': True, 'Richmond': False, 'Noe Valley': False, 'Glen Park': True}; top 10 = ['Seacliff', 'Twin Peaks', 'Bayview Hunters Point', 'West of Twin Peaks', 'Glen Park', 'Sunset/Parkside', 'Oceanview/Merced/Ingleside', 'Inner Sunset', 'Portola', 'Presidio Heights']"
+  },
+  "Q16": {
+   "pass": true,
+   "detail": "top 'City Lights' 3 m from reference"
+  },
+  "Q17": {
+   "pass": true,
+   "detail": "reference 66 OSM shop=books in SF (1 unnamed); site 66"
+  },
+  "Q18": {
+   "pass": true,
+   "detail": "reference 4, site 4; only-ref []; only-site []"
+  },
+  "Q19": {
+   "pass": true,
+   "detail": "reference ['Lincoln Park', 'Treasure Island', 'Western Addition'] (0.800, 0.758, 0.753); site ['Lincoln Park', 'Treasure Island', 'Western Addition']"
+  },
+  "Q20": {
+   "pass": true,
+   "detail": "reference {San Francisco: 0.3405, Santa Clara County: 0.4152}; site {'San Francisco': 0.3404746848783778, 'Santa Clara County': 0.415213714487602}"
+  },
+  "Q21": {
+   "pass": false,
+   "detail": "3/5 {'Noisebridge': True, 'Frontier Tower': True, 'Gray Area': True, 'The Interval': False, 'AGI House SF': False}"
+  },
+  "Q22": {
+   "pass": true,
+   "detail": "reference 169, site 169; named {'twin peaks': True, 'mount davidson': True, 'bernal heights': True}"
+  },
+  "Q23": {
+   "pass": true,
+   "detail": "reference 16 (0 unnamed), site 16; only-ref 0, only-site 0"
+  },
+  "Q24": {
+   "pass": true,
+   "detail": "top 3 reference [('06075025800', 0.745), ('06001402500', 0.742), ('06075023400', 0.739)]; site [('06075025800', 0.745), ('06001402500', 0.742), ('06075023400', 0.739)]; candidates 747"
+  }
+ },
+ "parser": {
+  "questions": {
+   "correct": 23,
+   "n": 24,
+   "failures": {
+    "Q06": "topic: got 'rooms', expected 'studio_snapshot'"
+   }
+  },
+  "paraphrases": {
+   "correct": 22,
+   "n": 24,
+   "failures": {
+    "Q06": "topic: got 'rooms', expected 'studio_snapshot'",
+    "Q12": "filters: got [['system', '=', 'caltrain'], ['min_stanford', '<', 30]], expected [['system', '=', 'caltrain'], ['min_stanford', '<=', 30]]"
+   }
+  }
+ },
+ "payload": {
+  "raw_mb": 6.81,
+  "gzip_mb": 1.25
+ },
+ "max_exec_ms_node": 26.5
+}

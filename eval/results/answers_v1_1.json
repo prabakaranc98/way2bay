@@ -1,0 +1,47 @@
+{
+ "N01": {
+  "names": [
+   "Islais Creek"
+  ],
+  "parsed": {
+   "intent": "find_places",
+   "category": "creek",
+   "near": "bart:GLEN"
+  }
+ },
+ "N02": {
+  "top": "Golden Gate Park",
+  "top3": [
+   [
+    "Golden Gate Park",
+    0.742
+   ],
+   [
+    "McLaren Park",
+    0.585
+   ],
+   [
+    "Presidio",
+    0.549
+   ]
+  ]
+ },
+ "N03": {
+  "shares": {
+   "tree": 0.3119,
+   "grass": 0.212,
+   "shrub": 0.0028
+  }
+ },
+ "N04": {
+  "names": [
+   "Poppy Lane"
+  ],
+  "parsed": {
+   "intent": "find_places",
+   "category": "trail",
+   "near": "bart:GLEN",
+   "walk_min": 15
+  }
+ }
+}

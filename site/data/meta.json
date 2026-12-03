@@ -1,0 +1,1110 @@
+{
+ "build_date": "2026-12-03",
+ "scale": {
+  "sf_land_km2_neighborhoods": 122.11,
+  "manhattan_km2_source": 59.15,
+  "manhattan_km2_moved": 59.15,
+  "sf_aland_km2": 120.91,
+  "manhattan_aland_km2": 58.68,
+  "sq_mi": {
+   "sf_land_km2_neighborhoods": 47.1,
+   "manhattan_km2_source": 22.8,
+   "manhattan_km2_moved": 22.8,
+   "sf_aland_km2": 46.7,
+   "manhattan_aland_km2": 22.7
+  }
+ },
+ "sf_highest_point": {
+  "lon": -122.45477,
+  "lat": 37.73831,
+  "elev_m": 284.3,
+  "elev_ft": 933,
+  "zoom": 14
+ },
+ "fields": {
+  "rent_median": {
+   "label": "Median gross rent (all renters)",
+   "fmt": "usd",
+   "src": "acs",
+   "better": "low",
+   "group": "Live",
+   "note": "All occupied rentals incl. long rent-controlled tenancies: well below today's asking rents. Capped at $3,501+."
+  },
+  "rent_studio": {
+   "label": "Median gross rent, studio",
+   "fmt": "usd",
+   "src": "acs",
+   "better": "low",
+   "group": "Live",
+   "note": "Many tracts have too few studios for an estimate."
+  },
+  "rent_1br": {
+   "label": "Median gross rent, 1 bedroom",
+   "fmt": "usd",
+   "src": "acs",
+   "better": "low",
+   "group": "Live"
+  },
+  "income_median": {
+   "label": "Median household income",
+   "fmt": "usd",
+   "src": "acs",
+   "group": "People"
+  },
+  "pct_renter": {
+   "label": "Renter households",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "Live"
+  },
+  "min_stanford": {
+   "label": "Transit to Stanford (typical)",
+   "fmt": "min",
+   "src": "gtfs",
+   "better": "low",
+   "group": "Commute",
+   "note": "To Palo Alto Caltrain, arrive 8-10 am weekday; includes walking to the first stop and waiting."
+  },
+  "min_berkeley": {
+   "label": "Transit to Berkeley (typical)",
+   "fmt": "min",
+   "src": "gtfs",
+   "better": "low",
+   "group": "Commute",
+   "note": "To Downtown Berkeley BART, arrive 8-10 am weekday."
+  },
+  "min_fidi": {
+   "label": "Transit to FiDi (typical)",
+   "fmt": "min",
+   "src": "gtfs",
+   "better": "low",
+   "group": "Commute",
+   "note": "To Montgomery St BART, arrive 8-10 am weekday."
+  },
+  "min_mtv": {
+   "label": "Transit to Mountain View (typical)",
+   "fmt": "min",
+   "src": "gtfs",
+   "better": "low",
+   "group": "Commute",
+   "note": "To Mountain View Caltrain, arrive 8-10 am weekday."
+  },
+  "best_stanford": {
+   "label": "Fastest trip to Stanford",
+   "fmt": "min",
+   "src": "gtfs",
+   "better": "low",
+   "group": "Commute"
+  },
+  "best_berkeley": {
+   "label": "Fastest trip to Berkeley",
+   "fmt": "min",
+   "src": "gtfs",
+   "better": "low",
+   "group": "Commute"
+  },
+  "walk_caltrain_min": {
+   "label": "Walk to nearest Caltrain",
+   "fmt": "min",
+   "src": "gtfs",
+   "better": "low",
+   "group": "Commute"
+  },
+  "walk_bart_min": {
+   "label": "Walk to nearest BART",
+   "fmt": "min",
+   "src": "gtfs",
+   "better": "low",
+   "group": "Commute"
+  },
+  "calm": {
+   "label": "Calm index",
+   "fmt": "idx",
+   "src": "derived",
+   "better": "high",
+   "group": "Vibe",
+   "note": "Tracts: mean percentile of low food/drink density and low population density. SF neighborhoods also use low incident density, and only neighborhoods with 2,000+ residents per km\u00b2 get a score."
+  },
+  "lively": {
+   "label": "Food & drink places per km\u00b2",
+   "fmt": "num",
+   "src": "osm",
+   "group": "Vibe"
+  },
+  "culture_1km": {
+   "label": "Bookshops, libraries, museums, galleries, stages within 1 km walk",
+   "fmt": "int",
+   "src": "osm",
+   "better": "high",
+   "group": "Vibe"
+  },
+  "n_cafes": {
+   "label": "Caf\u00e9s in tract",
+   "fmt": "int",
+   "src": "osm",
+   "group": "Vibe"
+  },
+  "diversity": {
+   "label": "Diversity (Simpson index)",
+   "fmt": "idx",
+   "src": "acs",
+   "better": "high",
+   "group": "People",
+   "note": "Chance two random residents are in different race/ethnicity groups (7 groups)."
+  },
+  "pct_foreign_born": {
+   "label": "Foreign-born residents",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "People"
+  },
+  "pct_25_34": {
+   "label": "Residents aged 25-34",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "People"
+  },
+  "median_age": {
+   "label": "Median age",
+   "fmt": "num",
+   "src": "acs",
+   "group": "People"
+  },
+  "pct_bachelors_plus": {
+   "label": "Adults with a bachelor's or higher",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "People"
+  },
+  "pct_grad_degree": {
+   "label": "Adults with a graduate degree",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "People"
+  },
+  "pop_density": {
+   "label": "Residents per km\u00b2",
+   "fmt": "int",
+   "src": "acs",
+   "group": "People"
+  },
+  "pct_transit": {
+   "label": "Commute by transit",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "Getting around"
+  },
+  "pct_bike": {
+   "label": "Commute by bike",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "Getting around"
+  },
+  "pct_walk": {
+   "label": "Commute on foot",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "Getting around"
+  },
+  "pct_wfh": {
+   "label": "Work from home",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "Getting around"
+  },
+  "slope_mean_pct": {
+   "label": "Mean slope",
+   "fmt": "pctpt",
+   "src": "terrain",
+   "better": "low",
+   "group": "Terrain"
+  },
+  "pct_steep": {
+   "label": "Area steeper than 10%",
+   "fmt": "pct",
+   "src": "terrain",
+   "better": "low",
+   "group": "Terrain"
+  },
+  "elev_mean_m": {
+   "label": "Mean elevation",
+   "fmt": "m",
+   "src": "terrain",
+   "group": "Terrain"
+  },
+  "incidents_per_km2": {
+   "label": "Police incident reports per km\u00b2 (12 mo)",
+   "fmt": "int",
+   "src": "sfpd",
+   "better": "low",
+   "group": "Care"
+  },
+  "property_per_km2": {
+   "label": "Property crime reports per km\u00b2",
+   "fmt": "int",
+   "src": "sfpd",
+   "better": "low",
+   "group": "Care"
+  },
+  "violent_per_km2": {
+   "label": "Violent crime reports per km\u00b2",
+   "fmt": "int",
+   "src": "sfpd",
+   "better": "low",
+   "group": "Care"
+  },
+  "car_breakins": {
+   "label": "Car break-ins (12 mo)",
+   "fmt": "int",
+   "src": "sfpd",
+   "better": "low",
+   "group": "Care"
+  },
+  "car_breakins_per_km2": {
+   "label": "Car break-ins per km\u00b2",
+   "fmt": "int",
+   "src": "sfpd",
+   "better": "low",
+   "group": "Care"
+  },
+  "drug_per_km2": {
+   "label": "Drug offense reports per km\u00b2",
+   "fmt": "int",
+   "src": "sfpd",
+   "better": "low",
+   "group": "Care"
+  },
+  "night_share": {
+   "label": "Share of reports 8 pm-6 am",
+   "fmt": "pct",
+   "src": "sfpd",
+   "group": "Care"
+  },
+  "trees_per_km2": {
+   "label": "Street trees per km\u00b2",
+   "fmt": "int",
+   "src": "trees",
+   "better": "high",
+   "group": "Vibe"
+  },
+  "rent_median_wavg": {
+   "label": "Avg. of tract median rents (renter-weighted)",
+   "fmt": "usd",
+   "src": "acs",
+   "better": "low",
+   "group": "Live"
+  },
+  "jobs_tech": {
+   "label": "Tech jobs (information + professional/technical)",
+   "fmt": "int",
+   "src": "lodes",
+   "group": "Opportunity"
+  },
+  "tech_per_km2": {
+   "label": "Tech jobs per km\u00b2",
+   "fmt": "int",
+   "src": "lodes",
+   "better": "high",
+   "group": "Opportunity",
+   "note": "LODES 2023, NAICS 51 + 54, counted where people work (not where they live)."
+  },
+  "jobs_per_km2": {
+   "label": "All jobs per km\u00b2",
+   "fmt": "int",
+   "src": "lodes",
+   "group": "Opportunity"
+  },
+  "jobs_total": {
+   "label": "All jobs",
+   "fmt": "int",
+   "src": "lodes",
+   "group": "Opportunity"
+  },
+  "pct_tree": {
+   "label": "Tree cover",
+   "fmt": "pct",
+   "src": "worldcover",
+   "better": "high",
+   "group": "Nature",
+   "note": "ESA WorldCover 2021 (10 m). Trees of any density; doesn't separate dense forest from open woodland."
+  },
+  "pct_grass": {
+   "label": "Grassland / meadow",
+   "fmt": "pct",
+   "src": "worldcover",
+   "group": "Nature"
+  },
+  "pct_shrub": {
+   "label": "Shrubland / chaparral",
+   "fmt": "pct",
+   "src": "worldcover",
+   "group": "Nature"
+  },
+  "pct_wetland": {
+   "label": "Wetland / marsh",
+   "fmt": "pct",
+   "src": "worldcover",
+   "group": "Nature"
+  },
+  "pct_green": {
+   "label": "All green cover (trees, shrub, grass, wetland)",
+   "fmt": "pct",
+   "src": "worldcover",
+   "better": "high",
+   "group": "Nature"
+  },
+  "zoox_pickups": {
+   "label": "Zoox robotaxi pickups (Jul\u2013Sep 2026)",
+   "fmt": "int",
+   "src": "cpuc",
+   "group": "Move",
+   "note": "Zoox trip records filed with the CPUC; about 30% of trips are redacted. Pickups, not service area."
+  },
+  "type_name": {
+   "label": "Neighborhood type",
+   "fmt": "text",
+   "src": "derived",
+   "group": "Vibe",
+   "note": "k-means over 9 tract features; see the Types lens for each type's profile."
+  }
+ },
+ "sources": {
+  "acs": {
+   "label": "U.S. Census Bureau, ACS 5-year 2020-2024, table-based summary files",
+   "license": "Public domain",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+   "retrieved": "2026-12-03"
+  },
+  "tiger": {
+   "label": "U.S. Census Bureau, TIGER/Line cartographic boundaries 2024",
+   "license": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_tract_500k.zip",
+   "retrieved": "2026-12-03"
+  },
+  "gtfs": {
+   "label": "BART, Caltrain, SFMTA Muni and VTA GTFS schedules; weekday 2026-12-09",
+   "license": "Agency open-data terms (SFMTA license agreement)",
+   "url": "https://www.bart.gov/sites/default/files/2026-11/google_transit_20260810-20270108_v04.zip",
+   "retrieved": "2026-12-03"
+  },
+  "sfpd": {
+   "label": "DataSF / SFPD Police Department Incident Reports 2018-present, 2025-12-01..2026-11-30",
+   "license": "ODC PDDL (DataSF)",
+   "url": "https://data.sf.gov/resource/wg3w-h783.json?%24group=analysis_neighborhood&%24limit=1000&%24select=analysis_neighborhood%2C%20sum%28case%28date_extract_hh%28incident_datetime%29%20%3E%3D%2020%20OR%20date_extract_hh%28incident_datetime%29%20%3C%206%2C%201%2C%20true%2C%200%29%29%20AS%20rows_night%2C%20count%28distinct%20incident_id%29%20AS%20n&%24where=incident_datetime%20%3E%3D%20%272025-12-01T00%3A00%3A00%27%20AND%20incident_datetime%20%3C%20%272026-12-01T00%3A00%3A00%27",
+   "retrieved": "2026-12-03"
+  },
+  "trees": {
+   "label": "DataSF Street Tree List",
+   "license": "ODC PDDL (DataSF)",
+   "url": "https://data.sf.gov/resource/tkzw-k3nq.json?%24limit=400000&%24select=latitude%2C%20longitude&%24where=latitude%20IS%20NOT%20NULL",
+   "retrieved": "2026-12-03"
+  },
+  "neighborhoods": {
+   "label": "DataSF Analysis Neighborhoods",
+   "license": "ODC PDDL (DataSF)",
+   "url": "https://data.sf.gov/resource/j2bu-swwd.geojson?%24limit=1000",
+   "retrieved": "2026-12-03"
+  },
+  "osm": {
+   "label": "OpenStreetMap contributors via Overpass API",
+   "license": "ODbL 1.0",
+   "url": "https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf",
+   "retrieved": "2026-12-03"
+  },
+  "terrain": {
+   "label": "AWS Terrain Tiles (Mapzen terrarium; USGS 3DEP in the US)",
+   "license": "Public domain / attribution",
+   "url": null,
+   "retrieved": null
+  },
+  "nyc": {
+   "label": "NYC Open Data, Borough Boundaries",
+   "license": "NYC Open Data terms",
+   "url": "https://data.cityofnewyork.us/resource/gthc-hcne.geojson",
+   "retrieved": "2026-12-03"
+  },
+  "curated": {
+   "label": "Owner's 'Road to SF' notes, geocoded via OpenStreetMap / Photon",
+   "license": "Owner",
+   "url": null,
+   "retrieved": null
+  },
+  "zumper": {
+   "label": "Zumper rent research pages, hand-read by the owner",
+   "license": "Quoted with attribution, not scraped",
+   "url": null,
+   "retrieved": null
+  },
+  "derived": {
+   "label": "Computed by the way2bay pipeline from the sources above",
+   "license": "-",
+   "url": null,
+   "retrieved": null
+  },
+  "hud": {
+   "label": "HUD Small Area Fair Market Rents FY2027 (by ZIP)",
+   "license": "Public domain",
+   "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_safmrs.xlsx",
+   "retrieved": "2026-12-03"
+  },
+  "lodes": {
+   "label": "Census LEHD LODES8 Workplace Area Characteristics 2023",
+   "license": "Public domain",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/wac/ca_wac_S000_JT00_2023.csv.gz",
+   "retrieved": "2026-12-03"
+  },
+  "zcta": {
+   "label": "Census ZIP Code Tabulation Areas 2020 (cartographic)",
+   "license": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip",
+   "retrieved": "2026-12-03"
+  },
+  "wikidata": {
+   "label": "Wikidata (notability = Wikipedia language editions)",
+   "license": "CC0",
+   "url": "https://www.wikidata.org/w/api.php?action=wbgetentities",
+   "retrieved": "2026-12-03"
+  },
+  "wikipedia": {
+   "label": "Wikipedia page summaries",
+   "license": "CC BY-SA 4.0 (attribution + link)",
+   "url": "https://en.wikipedia.org/api/rest_v1/page/summary/",
+   "retrieved": "2026-12-03"
+  },
+  "gbfs": {
+   "label": "Bay Wheels station feed (GBFS 2.3, Lyft)",
+   "license": "Bay Wheels data license (attribution)",
+   "url": "https://gbfs.lyft.com/gbfs/2.3/bay/en/station_information.json",
+   "retrieved": "2026-12-03"
+  },
+  "mobility_notes": {
+   "label": "Operator and regulator pages, read 2026-12-03 (see each note)",
+   "license": "Quoted with links",
+   "url": null,
+   "retrieved": null
+  },
+  "cpuc": {
+   "label": "California PUC, AV pilot quarterly data Q3 2026 (Zoox driverless trips)",
+   "license": "Public record",
+   "url": null,
+   "retrieved": null
+  },
+  "worldcover": {
+   "label": "ESA WorldCover 2021 v200, 10 m land cover",
+   "license": "CC BY 4.0",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W123_Map.tif",
+   "retrieved": "2026-12-03"
+  }
+ },
+ "snapshot_rents": {
+  "source": "Zumper research pages, hand-read by the owner",
+  "as_of": "2026-11-28 listing medians; research pages updated 2026-12-03",
+  "caveat": "Asking-rent medians move with listings; use them as a band, not a quote.",
+  "rows": [
+   {
+    "place": "San Francisco (citywide)",
+    "studio": "$2,882-$3,069",
+    "all_beds": 4549,
+    "note": "$2,882 research-page studio snapshot; $3,069 November monthly series."
+   },
+   {
+    "place": "The Mission",
+    "studio": 2477,
+    "note": "Among the lower studio medians in the city, on the sunny, busy side."
+   },
+   {
+    "place": "Nob Hill",
+    "studio": 2932,
+    "note": "Close to the November citywide studio range, on the hills above downtown."
+   },
+   {
+    "place": "SoMa",
+    "studio": 3537,
+    "note": "Newer buildings near offices and Caltrain; a studio premium."
+   },
+   {
+    "place": "Pacific Heights",
+    "studio": 3661,
+    "note": "Among the higher neighborhood studio medians."
+   },
+   {
+    "place": "Mission Dolores",
+    "studio": 2995,
+    "note": "Studio average on Zumper's neighborhood research page."
+   },
+   {
+    "place": "San Mateo",
+    "studio": 2450,
+    "all_beds": 3573,
+    "note": "On Caltrain, often cheaper than Palo Alto."
+   },
+   {
+    "place": "Daly City",
+    "all_beds": 2695,
+    "note": "No studio median published (19 listings). Lowest all-beds median here."
+   },
+   {
+    "place": "Mountain View",
+    "studio": 2830,
+    "all_beds": 4033,
+    "note": "South of Palo Alto, close to Google."
+   },
+   {
+    "place": "Palo Alto",
+    "studio": 3125,
+    "all_beds": 4595,
+    "note": "Next to Stanford; highest all-beds median in this set."
+   },
+   {
+    "place": "Berkeley",
+    "studio": 1931,
+    "all_beds": 2695,
+    "note": "Lower than the peninsula core, direct BART to SF."
+   }
+  ]
+ },
+ "trip_reference": [
+  {
+   "from": "SF Caltrain (4th and King)",
+   "to": "Palo Alto / Stanford",
+   "how": "Caltrain",
+   "published": "45-75 min",
+   "station": "caltrain:san_francisco",
+   "target": "stanford"
+  },
+  {
+   "from": "Embarcadero BART",
+   "to": "Downtown Berkeley",
+   "how": "BART, direct",
+   "published": "22-25 min",
+   "station": "bart:EMBR",
+   "target": "berkeley"
+  },
+  {
+   "from": "San Mateo",
+   "to": "Palo Alto",
+   "how": "Caltrain",
+   "published": "shorter than from SF",
+   "station": "caltrain:san_mateo",
+   "target": "stanford"
+  },
+  {
+   "from": "Redwood City",
+   "to": "Palo Alto",
+   "how": "Caltrain",
+   "published": "shorter than from SF",
+   "station": "caltrain:redwood_city",
+   "target": "stanford"
+  },
+  {
+   "from": "Daly City BART",
+   "to": "Palo Alto",
+   "how": "BART + Caltrain at Millbrae",
+   "published": "-",
+   "station": "bart:DALY",
+   "target": "stanford"
+  },
+  {
+   "from": "Downtown Berkeley",
+   "to": "Stanford",
+   "how": "BART + Caltrain",
+   "published": "longer cross-Bay trip",
+   "station": "bart:DBRK",
+   "target": "stanford"
+  }
+ ],
+ "unplaced_curated": [
+  {
+   "name": "The Commons",
+   "layer": "builders",
+   "verify_note": "AMBIGUOUS - owner to confirm. Point is OSM 'The Commons' (amenity=community_centre, website thesfcommons.com); its site gives 550 & 540 Laguna St and calls it 'a community living room ... to co-work, play, explore'. Another candidate is South Park Commons (OSM way/1171034242, office=incubator, 380 Brannan St) (OSM last edit 2024-10-05)"
+  },
+  {
+   "name": "AGI House",
+   "layer": "builders",
+   "verify_note": "NO SF LOCATION FOUND. This is the Hillsborough AGI House (OSM office=cooperative, website agihouse.org). agihouse.org says 'There is ONLY one official AGI House located exclusively in Hillsborough, CA'; no SF element in OSM (OSM last edit 2024-12-03)"
+  },
+  {
+   "name": "Stanford HAI",
+   "layer": "research",
+   "verify_note": "No address: hai.stanford.edu (home, about, contact-us) gives only 'Stanford, California 94305'; no OSM element named HAI/Human-Centered AI. Not placed at a guessed building"
+  },
+  {
+   "name": "Chan Zuckerberg Biohub San Francisco",
+   "layer": "research",
+   "verify_note": "No SF address: czbiohub.org/sf now redirects to biohub.org; its contact/privacy/terms pages give only the corporate mailing address (2682 Middlefield Rd, Suite K, Redwood City), not the SF lab. No OSM element named Biohub in SF"
+  },
+  {
+   "name": "Hacker Dojo",
+   "layer": "builders",
+   "verify_note": "MOVED: hackerdojo.org says it is now at 3200 Patrick Henry Dr, Suite 250, Santa Clara, CA 95054 (opened Oct 12, 2026). OSM still has it at the old 855 Maude Ave, Mountain View (node/11084857355). Photon found only the street, no house number; Nominatim gave an interpolated point (37.3958373,-121.9827390, on street way/261040532), not used"
+  },
+  {
+   "name": "Anthropic",
+   "layer": "ai_lab",
+   "verify_note": "No office address: anthropic.com gives only a registered mailbox (548 Market St, PMB 90375, San Francisco); not an office, not geocoded. No OSM element named Anthropic"
+  },
+  {
+   "name": "Google DeepMind (Bay Area)",
+   "layer": "ai_lab",
+   "verify_note": "No Bay Area address: deepmind.google (about, careers) lists no Bay Area office address; no OSM element named DeepMind in SF or the Peninsula"
+  },
+  {
+   "name": "xAI",
+   "layer": "ai_lab",
+   "verify_note": "No address: x.ai returns 403 to scripts; via a scraper its terms page now redirects to spacexsi.com and gives no street address. No OSM element named xAI in Palo Alto"
+  },
+  {
+   "name": "Perplexity",
+   "layer": "company",
+   "verify_note": "No office address: perplexity.ai terms give only a notice address with a mailbox-style suite (2261 Market Street, Ste. 14441); not an office, not geocoded. No OSM element"
+  },
+  {
+   "name": "Physical Intelligence",
+   "layer": "ai_lab",
+   "verify_note": "No address on the company site (pi.website); no OSM element"
+  },
+  {
+   "name": "Thinking Machines Lab",
+   "layer": "ai_lab",
+   "verify_note": "No address on the company site; no OSM element"
+  },
+  {
+   "name": "Safe Superintelligence",
+   "layer": "ai_lab",
+   "verify_note": "No street address: ssi.inc says only 'offices in Palo Alto and Tel Aviv'; no OSM element"
+  },
+  {
+   "name": "Cerebras",
+   "layer": "company",
+   "verify_note": "Address found but not geocoded: cerebras.ai gives 1237 E. Arques Ave, Sunnyvale, CA 94085. Photon returned only the street (no house number); no OSM element carries this address"
+  },
+  {
+   "name": "Groq",
+   "layer": "company",
+   "verify_note": "No office address: groq.com gives only P.O. Box 1778, Mountain View, CA 94042; no OSM element named Groq"
+  },
+  {
+   "name": "Sequoia Capital",
+   "layer": "investor",
+   "verify_note": "No address: sequoiacap.com (home, legal, privacy policy) gives no office address; no OSM element named Sequoia Capital in the Bay extract"
+  },
+  {
+   "name": "Kleiner Perkins",
+   "layer": "investor",
+   "verify_note": "OSM building at 2750 Sand Hill Road still carries the pre-2019 name 'Kleiner Perkins Caufield & Byers' (no check_date). kleinerperkins.com says only 'headquartered on Sand Hill Road in Menlo Park' and gives no street number, so the number is not confirmed. OSM also has a 'Kleiner Perkins' node at 101 South Park, SF (node/10874867174), not used"
+  },
+  {
+   "name": "Founders Fund",
+   "layer": "investor",
+   "verify_note": "No address: foundersfund.com (home; contact and terms pages 404) says only 'San Francisco based'; no OSM element named Founders Fund"
+  },
+  {
+   "name": "NEA (Menlo Park)",
+   "layer": "investor",
+   "verify_note": "Address found but not geocoded: nea.com/contact lists 2855 Sand Hill Road, Menlo Park (and SF 215 Second Street). No OSM element carries 2855 Sand Hill Road and Photon returned only other Sand Hill addresses"
+  },
+  {
+   "name": "Conviction",
+   "layer": "investor",
+   "verify_note": "No address: conviction.com gives no office address or city; no OSM element"
+  },
+  {
+   "name": "Initialized Capital",
+   "layer": "investor",
+   "verify_note": "No address: initialized.com (home, about, contact, terms) says only 'based in San Francisco'; no OSM element"
+  },
+  {
+   "name": "Cohere (San Francisco)",
+   "layer": "ai_lab",
+   "verify_note": "No street address: cohere.com (about, careers, NY-office post) names a San Francisco co-HQ but gives no street; privacy policy gives only a Toronto mailing address; no OSM element"
+  },
+  {
+   "name": "Runway (San Francisco)",
+   "layer": "ai_lab",
+   "verify_note": "No street address: runwayml.com/about lists offices in New York, San Francisco and elsewhere, no street; no OSM element"
+  },
+  {
+   "name": "Character.AI",
+   "layer": "ai_lab",
+   "verify_note": "Mailbox only: character.ai terms give notice address 'Character Technologies, Inc. #1152, 700 El Camino Real Suite 120, Menlo Park' (mailbox-style). OSM node 'Character.AI' (node/12709030055) sits at that same 700 El Camino Real building, so it is not used; jobs page lists Redwood City roles"
+  },
+  {
+   "name": "Figure",
+   "layer": "ai_lab",
+   "verify_note": "No street address: figure.ai careers says the headquarters is in San Jose, CA, no street. OSM node 'Figure' (node/11279580049) is at 1247 Elko Drive, Sunnyvale, which disagrees with the site, so it is not used"
+  },
+  {
+   "name": "StartX",
+   "layer": "accelerator",
+   "verify_note": "Sources disagree: OSM node 'StartX' (node/2392411727) is at 395 Page Mill Road with an old website (startx.stanford.edu); startx.com gives 2627 Hanover St only in a 2014 fact sheet and for its Med Labs. No current address, so not placed"
+  }
+ ],
+ "types": {
+  "profiles": {
+   "2": {
+    "name": "Middle residential",
+    "n": 359,
+    "z": {
+     "pop_density": 0.3,
+     "lively": -0.04,
+     "culture_1km": -0.26,
+     "jobs_per_km2": 0.05,
+     "rent_median": -0.94,
+     "pct_25_34": -0.15,
+     "pct_renter": 0.28,
+     "slope_mean_pct": -0.36,
+     "pct_foreign_born": 0.23
+    },
+    "signature": "less rent \u00b7 less hilly \u00b7 more dense"
+   },
+   "5": {
+    "name": "Hillside & green edge",
+    "n": 239,
+    "z": {
+     "pop_density": -1.33,
+     "lively": -0.91,
+     "culture_1km": -0.6,
+     "jobs_per_km2": -1.24,
+     "rent_median": 0.53,
+     "pct_25_34": -0.85,
+     "pct_renter": -1.02,
+     "slope_mean_pct": 1.48,
+     "pct_foreign_born": -0.71
+    },
+    "signature": "more hilly \u00b7 less dense \u00b7 less jobs"
+   },
+   "0": {
+    "name": "Downtown & job core",
+    "n": 68,
+    "z": {
+     "pop_density": 1.37,
+     "lively": 2.21,
+     "culture_1km": 2.74,
+     "jobs_per_km2": 2.06,
+     "rent_median": -1.35,
+     "pct_25_34": 0.71,
+     "pct_renter": 1.63,
+     "slope_mean_pct": -0.07,
+     "pct_foreign_born": 0.53
+    },
+    "signature": "more culture \u00b7 more lively \u00b7 more jobs"
+   },
+   "3": {
+    "name": "Immigrant-rich neighborhoods",
+    "n": 124,
+    "z": {
+     "pop_density": 0.22,
+     "lively": 0.22,
+     "culture_1km": -0.14,
+     "jobs_per_km2": 0.55,
+     "rent_median": 0.33,
+     "pct_25_34": 1.46,
+     "pct_renter": 0.99,
+     "slope_mean_pct": -0.75,
+     "pct_foreign_born": 1.0
+    },
+    "signature": "more 25\u201334s \u00b7 more foreign-born \u00b7 more renters"
+   },
+   "4": {
+    "name": "Affluent suburban homes",
+    "n": 364,
+    "z": {
+     "pop_density": -0.14,
+     "lively": -0.38,
+     "culture_1km": -0.47,
+     "jobs_per_km2": -0.26,
+     "rent_median": 0.73,
+     "pct_25_34": -0.42,
+     "pct_renter": -0.7,
+     "slope_mean_pct": -0.44,
+     "pct_foreign_born": 0.22
+    },
+    "signature": "more rent \u00b7 less renters \u00b7 less culture"
+   },
+   "1": {
+    "name": "Lively urban village",
+    "n": 189,
+    "z": {
+     "pop_density": 0.73,
+     "lively": 1.04,
+     "culture_1km": 1.26,
+     "jobs_per_km2": 0.86,
+     "rent_median": -0.02,
+     "pct_25_34": 0.95,
+     "pct_renter": 0.89,
+     "slope_mean_pct": 0.19,
+     "pct_foreign_born": -0.82
+    },
+    "signature": "more culture \u00b7 more lively \u00b7 more 25\u201334s"
+   }
+  },
+  "diagnostics": {
+   "k": 6,
+   "silhouette_by_k": {
+    "5": 0.18597257139274623,
+    "6": 0.19324661596357356,
+    "7": 0.18525153860382784,
+    "8": 0.17833514179126442,
+    "9": 0.1665877333762252
+   },
+   "ari_vs_other_seeds": [
+    0.9946099265006627,
+    1.0,
+    0.985276726292841,
+    0.9989448580268502,
+    0.9989448580268502
+   ],
+   "features": [
+    "pop_density",
+    "lively",
+    "culture_1km",
+    "jobs_per_km2",
+    "rent_median",
+    "pct_25_34",
+    "pct_renter",
+    "slope_mean_pct",
+    "pct_foreign_born"
+   ],
+   "n": 1343
+  }
+ },
+ "rooms_cities": [
+  {
+   "city": "San Francisco",
+   "zips": [
+    "94102",
+    "94103",
+    "94104",
+    "94105",
+    "94107",
+    "94108",
+    "94109",
+    "94110",
+    "94111",
+    "94112",
+    "94114",
+    "94115",
+    "94116",
+    "94117",
+    "94118",
+    "94121",
+    "94122",
+    "94123",
+    "94124",
+    "94127",
+    "94129",
+    "94130",
+    "94131",
+    "94132",
+    "94133",
+    "94134",
+    "94158",
+    "94188"
+   ],
+   "hud_0br": 2470.0,
+   "hud_1br": 2890.0,
+   "hud_0br_range": [
+    2240,
+    3430
+   ],
+   "acs_studio": 1883,
+   "acs_1br": 2406,
+   "acs_studio_tracts": 137,
+   "acs_tracts": 242
+  },
+  {
+   "city": "Berkeley",
+   "zips": [
+    "94702",
+    "94703",
+    "94704",
+    "94707",
+    "94709",
+    "94710",
+    "94720"
+   ],
+   "hud_0br": 2060.0,
+   "hud_1br": 2260.0,
+   "hud_0br_range": [
+    1930,
+    2290
+   ],
+   "acs_studio": 1761,
+   "acs_1br": 2035,
+   "acs_studio_tracts": 23,
+   "acs_tracts": 34
+  },
+  {
+   "city": "Oakland",
+   "zips": [
+    "94601",
+    "94602",
+    "94603",
+    "94605",
+    "94606",
+    "94607",
+    "94609",
+    "94610",
+    "94611",
+    "94612",
+    "94613",
+    "94618",
+    "94619",
+    "94621",
+    "94705"
+   ],
+   "hud_0br": 1930.0,
+   "hud_1br": 2150.0,
+   "hud_0br_range": [
+    1930,
+    2370
+   ],
+   "acs_studio": 1599,
+   "acs_1br": 1804,
+   "acs_studio_tracts": 60,
+   "acs_tracts": 116
+  },
+  {
+   "city": "Daly City",
+   "zips": [
+    "94015"
+   ],
+   "hud_0br": 2650.0,
+   "hud_1br": 3090.0,
+   "hud_0br_range": [
+    2650,
+    2650
+   ],
+   "acs_studio": 2133,
+   "acs_1br": 2288,
+   "acs_studio_tracts": 9,
+   "acs_tracts": 19
+  },
+  {
+   "city": "San Mateo",
+   "zips": [
+    "94401",
+    "94403"
+   ],
+   "hud_0br": 2810.0,
+   "hud_1br": 3280.0,
+   "hud_0br_range": [
+    2490,
+    3130
+   ],
+   "acs_studio": 2359,
+   "acs_1br": 2700,
+   "acs_studio_tracts": 16,
+   "acs_tracts": 25
+  },
+  {
+   "city": "Redwood City",
+   "zips": [
+    "94061",
+    "94063",
+    "94065"
+   ],
+   "hud_0br": 2680.0,
+   "hud_1br": 3130.0,
+   "hud_0br_range": [
+    2650,
+    3040
+   ],
+   "acs_studio": 2500,
+   "acs_1br": 2878,
+   "acs_studio_tracts": 9,
+   "acs_tracts": 18
+  },
+  {
+   "city": "Palo Alto",
+   "zips": [
+    "94301",
+    "94303",
+    "94306"
+   ],
+   "hud_0br": 2650.0,
+   "hud_1br": 3000.0,
+   "hud_0br_range": [
+    2430,
+    2680
+   ],
+   "acs_studio": 2307,
+   "acs_1br": 2896,
+   "acs_studio_tracts": 6,
+   "acs_tracts": 15
+  },
+  {
+   "city": "Mountain View",
+   "zips": [
+    "94040",
+    "94041",
+    "94043"
+   ],
+   "hud_0br": 2790.0,
+   "hud_1br": 3150.0,
+   "hud_0br_range": [
+    2760,
+    3040
+   ],
+   "acs_studio": 2288,
+   "acs_1br": 2737,
+   "acs_studio_tracts": 12,
+   "acs_tracts": 18
+  },
+  {
+   "city": "Los Altos",
+   "zips": [
+    "94024"
+   ],
+   "hud_0br": 3030.0,
+   "hud_1br": 3420.0,
+   "hud_0br_range": [
+    3030,
+    3030
+   ],
+   "acs_studio": null,
+   "acs_1br": 3299,
+   "acs_studio_tracts": 0,
+   "acs_tracts": 7
+  },
+  {
+   "city": "Los Gatos",
+   "zips": [
+    "95030"
+   ],
+   "hud_0br": 2500.0,
+   "hud_1br": 2830.0,
+   "hud_0br_range": [
+    2500,
+    2500
+   ],
+   "acs_studio": 2330,
+   "acs_1br": 2676,
+   "acs_studio_tracts": 1,
+   "acs_tracts": 7
+  }
+ ],
+ "av": {
+  "operator": "Zoox",
+  "period": "2026-07-01..2026-09-30",
+  "rows": 60841,
+  "usable": 42704,
+  "redacted_share": 0.298,
+  "tracts_with_pickups": 118,
+  "top_pickup_neighborhoods": {
+   "Financial District/South Beach": 10850,
+   "Mission": 7296,
+   "South of Market": 2858,
+   "Hayes Valley": 2615,
+   "Marina": 1702
+  },
+  "summary": "Zoox filed 60,841 driverless trips for Jul\u2013Sep 2026 with the CPUC; 42,704 have a pickup tract (30% redacted). Most pickups: Financial District/South Beach, Mission, South of Market."
+ },
+ "counts": {
+  "tracts": 1765,
+  "neighborhoods": 41,
+  "places": 13554,
+  "stations": 79
+ }
+}

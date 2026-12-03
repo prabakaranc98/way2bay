@@ -1,0 +1,122 @@
+{
+ "bench": {
+  "name": "BayGeoBench",
+  "version": "0.1",
+  "frozen": "2026-12-03",
+  "n": 148,
+  "skills": {
+   "containment": 15,
+   "count_nearby": 15,
+   "direction": 15,
+   "fame_compare": 15,
+   "freshness": 13,
+   "hills_compare": 15,
+   "nearest_station": 15,
+   "rent_compare": 15,
+   "transit_time": 15,
+   "walk_time": 15
+  },
+  "examples": {
+   "containment": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Lombard Street in?",
+   "count_nearby": "How many caf\u00e9s are within a 10-minute walk of Hayward BART?",
+   "direction": "Is Asian Art Museum of San Francisco north, northeast, east, southeast, south, southwest, west or northwest of Feedly?",
+   "fame_compare": "Which is written about in more Wikipedia languages: East Palo Alto City Hall or Wikimedia Foundation?",
+   "freshness": "As of December 2026, can members of the public ride Waymo's autonomous service in the San Francisco Bay Area?",
+   "hills_compare": "Which San Francisco neighborhood is hillier on average: Glen Park or Hayes Valley?",
+   "nearest_station": "What is the nearest BART or Caltrain station to Marvell?",
+   "rent_compare": "Which San Francisco neighborhood has higher median rent across all renters (Census): Golden Gate Park or Hayes Valley?",
+   "transit_time": "On a weekday morning, about how many minutes does transit take from Capitol Caltrain to Palo Alto Caltrain (for Stanford), including the wait?",
+   "walk_time": "Roughly how many minutes does it take to walk from Coit Tower to California Center?"
+  }
+ },
+ "rows": [
+  {
+   "condition": "Always the first option (floor)",
+   "kind": "floor",
+   "by_skill": {
+    "containment": 0.06666666666666667,
+    "count_nearby": 0.7333333333333333,
+    "direction": 0.06666666666666667,
+    "fame_compare": 0.5333333333333333,
+    "freshness": 0.46153846153846156,
+    "hills_compare": 0.4,
+    "nearest_station": 0.0,
+    "rent_compare": 0.3333333333333333,
+    "transit_time": 0.4,
+    "walk_time": 0.6
+   },
+   "all": 0.3581081081081081,
+   "n": 148,
+   "note": "Choice: first option. Number: the skill's median gold."
+  },
+  {
+   "condition": "Map tools called directly (oracle)",
+   "kind": "oracle",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 1.0,
+    "freshness": 1.0,
+    "hills_compare": 1.0,
+    "nearest_station": 1.0,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 1.0,
+   "n": 148,
+   "note": "Gold uses the same functions: an upper bound that checks the tools, not intelligence."
+  }
+ ],
+ "parser_routable": {
+  "containment": 0.13333333333333333,
+  "walk_time": 0.3333333333333333,
+  "nearest_station": 0.0,
+  "transit_time": 1.0,
+  "rent_compare": 0.3333333333333333,
+  "hills_compare": 0.26666666666666666,
+  "count_nearby": 1.0,
+  "fame_compare": 0.26666666666666666,
+  "direction": 0.4,
+  "freshness": 1.0
+ },
+ "parser_routing": {
+  "containment": {
+   "search": 13,
+   "find_places": 2
+  },
+  "walk_time": {
+   "search": 10,
+   "count_places": 5
+  },
+  "nearest_station": {
+   "search": 15
+  },
+  "transit_time": {
+   "trip": 15
+  },
+  "rent_compare": {
+   "search": 10,
+   "find_places": 5
+  },
+  "hills_compare": {
+   "find_places": 4,
+   "search": 11
+  },
+  "count_nearby": {
+   "count_places": 15
+  },
+  "fame_compare": {
+   "search": 11,
+   "find_places": 4
+  },
+  "direction": {
+   "find_places": 6,
+   "search": 9
+  },
+  "freshness": {
+   "lookup": 13
+  }
+ }
+}

@@ -1,0 +1,192 @@
+# way2bay frozen planning questions
+# Frozen: 2026-12-03, before any site code was written. Changes go in DECISIONS.md with a reason.
+#
+# Each question has:
+#   text      what the user would type
+#   parse     the structured query the free-text parser must produce (parser accuracy metric)
+#   check     the pass rule, scored by eval/run_eval.py against eval/reference.py
+#   baseline  what the owner's existing "Road to SF" page gives: yes | partial | no
+#
+# Fixed definitions used below (also in EVAL.md):
+#   walk minutes      = straight-line metres x 1.3 detour / 80 m per minute
+#   typical transit   = median over arrival deadlines every 5 min, weekday 08:00-10:00,
+#                       of (deadline - latest departure); BART + Caltrain + Muni GTFS
+#   best transit      = minimum of the same quantity
+#   12 months         = 2025-12-01 .. 2026-11-30 (SFPD incident_datetime)
+#   SF neighborhoods  = DataSF Analysis Neighborhoods (41)
+
+- id: Q01
+  text: How big is San Francisco compared with Manhattan?
+  parse: {intent: lookup, topic: scale}
+  check: >
+    SF land area within 5% of TIGER 2024 ALAND for county 06075; Manhattan within 5% of
+    ALAND for 36061; Manhattan overlay moved onto SF keeps its geodesic area within 1%.
+  baseline: yes
+
+- id: Q02
+  text: What is the highest point in San Francisco?
+  parse: {intent: lookup, topic: highest_point, region: sf}
+  check: Named Mount Davidson, elevation within 10 m of 282 m (928 ft).
+  baseline: yes
+
+- id: Q03
+  text: Which SF neighborhoods are flattest for biking?
+  parse: {intent: rank_areas, level: neighborhood, region: sf, sort: [slope_mean, asc]}
+  check: >
+    Prior check. Twin Peaks is among the 3 steepest by mean slope, and at least 3 of
+    {Financial District/South Beach, Mission Bay, South of Market, Mission, Marina} are among
+    the 8 flattest.
+  baseline: partial
+
+- id: Q04
+  text: Show Manhattan over San Francisco at the same scale
+  parse: {intent: layer, layer: manhattan}
+  check: Overlay layer exists; its geodesic area is within 1% of the source Manhattan polygon.
+  baseline: yes
+
+- id: Q05
+  text: Which SF neighborhoods have the lowest median rent?
+  parse: {intent: rank_areas, level: neighborhood, region: sf, sort: [rent_median, asc]}
+  check: >
+    The 5 lowest neighborhoods (renter-household-weighted mean of tract ACS B25064 medians,
+    tracts assigned by representative point) equal the reference set.
+  baseline: partial
+
+- id: Q06
+  text: What do studios cost in Palo Alto vs San Mateo?
+  parse: {intent: lookup, topic: studio_snapshot, places: [Palo Alto, San Mateo]}
+  check: Shows the dated hand-read snapshot values Palo Alto $3,125 and San Mateo $2,450 with the source date.
+  baseline: yes
+
+- id: Q07
+  text: Tracts within a 15 minute walk of Caltrain with median rent under $2,500
+  parse:
+    intent: rank_areas
+    level: tract
+    filters: [[walk_caltrain_min, "<=", 15], [rent_median, "<", 2500]]
+  check: Tract set has Jaccard >= 0.95 with the reference set.
+  baseline: no
+
+- id: Q08
+  text: How long from 4th and King to Palo Alto by Caltrain on a weekday morning?
+  parse: {intent: trip, from: San Francisco Caltrain, to: Palo Alto Caltrain}
+  check: >
+    Site best ride within 1 min of the direct GTFS read (min in-vehicle time, trips departing
+    07:00-10:00 on a weekday); site typical <= 75 min (published range 45-75 on the owner's page).
+  baseline: yes
+
+- id: Q09
+  text: How long from Embarcadero BART to Downtown Berkeley?
+  parse: {intent: trip, from: Embarcadero, to: Downtown Berkeley}
+  check: Site best within 1 min of the direct GTFS read; within the published 22-25 min +/- 3.
+  baseline: yes
+
+- id: Q10
+  text: Which SF neighborhoods are within 60 minutes of both Stanford and Berkeley?
+  parse:
+    intent: rank_areas
+    level: neighborhood
+    region: sf
+    filters: [[min_stanford, "<=", 60], [min_berkeley, "<=", 60]]
+  check: >
+    Every returned neighborhood meets both thresholds on the site's own numbers (consistency);
+    the set includes South of Market or Mission Bay; it excludes Sunset/Parkside.
+  baseline: partial
+
+- id: Q11
+  text: From Glen Park, how long does it take to get to Stanford?
+  parse: {intent: trip, from: Glen Park, to: Stanford}
+  check: >
+    Site best is >= the sum of the two direct GTFS rides (Glen Park->Millbrae BART plus
+    Millbrae->Palo Alto Caltrain) and <= 95 min (no teleporting, no absurd detours).
+  baseline: no
+
+- id: Q12
+  text: Which Caltrain stations are within 30 minutes of Palo Alto?
+  parse:
+    intent: rank_areas
+    level: station
+    filters: [[system, "=", caltrain], [min_stanford, "<=", 30]]
+  check: Station set equals the direct GTFS read (min in-vehicle time to Palo Alto <= 30 min, 07:00-10:00).
+  baseline: no
+
+- id: Q13
+  text: Which SF neighborhoods have the most reported incidents per square kilometre?
+  parse: {intent: rank_areas, level: neighborhood, region: sf, sort: [incidents_per_km2, desc]}
+  check: Top 3 set equals the reference from a fresh DataSF count of distinct incident_id over 12 months.
+  baseline: partial
+
+- id: Q14
+  text: Where are car break-ins most common?
+  parse: {intent: rank_areas, level: neighborhood, region: sf, sort: [car_breakins, desc]}
+  check: Top 3 set by count of 'Larceny - From Vehicle' equals the reference DataSF query.
+  baseline: partial
+
+- id: Q15
+  text: Which neighborhoods are calm and residential?
+  parse: {intent: rank_areas, level: neighborhood, region: sf, sort: [calm, desc]}
+  check: >
+    Prior check. The calm index top 10 contains at least 3 of the owner's 4 calm areas:
+    the Sunset (any Sunset neighborhood), the Richmond (any Richmond neighborhood),
+    Noe Valley, Glen Park.
+  baseline: yes
+
+- id: Q16
+  text: Find City Lights
+  parse: {intent: search, q: City Lights}
+  check: Top search result is named City Lights and lies within 100 m of 37.7976, -122.4066.
+  baseline: yes
+
+- id: Q17
+  text: How many bookshops are there in San Francisco?
+  parse: {intent: count_places, category: books, region: sf}
+  check: Equals the reference count of OSM shop=books features inside the SF neighborhood union.
+  baseline: no
+
+- id: Q18
+  text: Bookshops within a 10 minute walk of 24th St Mission BART
+  parse: {intent: find_places, category: books, near: 24th St Mission, walk_min: 10}
+  check: Set equals the reference haversine set (<= 615 m straight-line).
+  baseline: no
+
+- id: Q19
+  text: Which SF neighborhoods are the most diverse?
+  parse: {intent: rank_areas, level: neighborhood, region: sf, sort: [diversity, desc]}
+  check: Top 3 set by Simpson index over 7 ACS B03002 groups equals the reference.
+  baseline: no
+
+- id: Q20
+  text: What share of residents are foreign-born in San Francisco vs Santa Clara County?
+  parse: {intent: lookup, topic: foreign_born, places: [San Francisco, Santa Clara County]}
+  check: Both shares within 0.1 percentage points of the reference sum over raw ACS B05012 tracts.
+  baseline: no
+
+- id: Q21
+  text: Where are the hackerspaces and AI builder venues in SF?
+  parse: {intent: find_places, category: builders, region: sf}
+  check: >
+    At least 4 of {Noisebridge, Frontier Tower, Gray Area, The Interval at Long Now,
+    AGI House SF} appear with coordinates confirmed by an OSM or geocoder source within 150 m.
+  baseline: partial
+
+- id: Q22
+  text: Viewpoints and summits in San Francisco
+  parse: {intent: find_places, category: [viewpoint, peak], region: sf}
+  check: Includes Twin Peaks, Mount Davidson and Bernal Heights; count equals the reference OSM count.
+  baseline: partial
+
+- id: Q23
+  text: Cafes within a 10 minute walk of 4th and King
+  parse: {intent: find_places, category: cafe, near: San Francisco Caltrain, walk_min: 10}
+  check: Set equals the reference haversine set (<= 615 m straight-line).
+  baseline: no
+
+- id: Q24
+  text: Best home base for me weighing rent, Stanford, Berkeley and calm equally
+  parse:
+    intent: plan
+    weights: {rent: 1, stanford: 1, berkeley: 1, calm: 1}
+  check: >
+    Top 10 tracts and their scores equal an independent recompute of the published formula
+    (mean of min-max-normalized criteria, weights as given); the UI shows the per-criterion breakdown.
+  baseline: no

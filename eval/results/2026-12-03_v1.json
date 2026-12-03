@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-03",
+ "passed": 11,
+ "of_scored_here": 13,
+ "checks": {
+  "V01": {
+   "pass": true,
+   "detail": "Berkeley site 2060 ref 2060.0; San Mateo site 2810 ref 2810.0"
+  },
+  "V02": {
+   "pass": true,
+   "detail": "10 cities; missing values []; HUD mismatches []"
+  },
+  "V03": {
+   "pass": true,
+   "detail": "reference top 5 ['06075011700', '06075061501', '06081611700', '06085504601', '06085504602']; site ['06075011700', '06075061501', '06081611700', '06085504601', '06085504602']"
+  },
+  "V04": {
+   "pass": true,
+   "detail": "reference {'San Francisco': 219279, 'Santa Clara County': 276069}; site {'San Francisco': 219279, 'Santa Clara County': 276069}"
+  },
+  "V05": {
+   "pass": true,
+   "detail": "Inner Sunset type shown: Lively urban village; refit ARI vs shipped labels [0.994, 0.995, 0.999, 0.987, 0.989] (note: tract features are rounded in the shipped file)"
+  },
+  "V06": {
+   "pass": false,
+   "detail": "reference [(\"Fisherman's Wharf\", 22), ('Coit Tower', 20), ('North Beach', 11)]; site [('Coit Tower', 20), ('Telegraph Hill', 9), ('Mus\u00e9e M\u00e9canique', 6)]"
+  },
+  "V07": {
+   "pass": true,
+   "detail": "reference 5, site 5; only-ref []; only-site []"
+  },
+  "V08": {
+   "pass": true,
+   "detail": "reference 120; site 120"
+  },
+  "V09": {
+   "pass": true,
+   "detail": "reference 1, site 1; only-ref []; only-site [] (the site's grocery also includes health-food and farm shops)"
+  },
+  "V10": {
+   "pass": false,
+   "detail": "{'City Lights': True, 'Dog Eared Books': False, \"Moe's Books\": False}; 16 corridors, largest 0.305 km\u00b2"
+  },
+  "V11": {
+   "pass": true,
+   "detail": "18 operators, 88 facts, 0 without a source; retrieved 2026-12-03; polygons drawn: False"
+  },
+  "V12": {
+   "pass": true,
+   "detail": "25 facts; unsourced []"
+  },
+  "V13": {
+   "pass": true,
+   "detail": "7/7 tools run with a schema; missing intents []; failures []"
+  },
+  "V14": {
+   "pass": false,
+   "detail": "browser smoke test (tests/smoke_browser.py)"
+  }
+ },
+ "parser": {
+  "correct": 14,
+  "n": 14,
+  "failures": {}
+ }
+}

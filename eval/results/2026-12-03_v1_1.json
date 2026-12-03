@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-03",
+ "passed": 4,
+ "of": 4,
+ "checks": {
+  "N01": {
+   "pass": true,
+   "detail": "reference ['Islais Creek']; site ['Islais Creek']"
+  },
+  "N04": {
+   "pass": true,
+   "detail": "reference 1, site 1; only-ref []; only-site []"
+  },
+  "N02": {
+   "pass": true,
+   "detail": "reference Golden Gate Park (0.742); site [['Golden Gate Park', 0.742], ['McLaren Park', 0.585], ['Presidio', 0.549]]"
+  },
+  "N03": {
+   "pass": true,
+   "detail": "reference {tree: 0.3119, grass: 0.2120, shrub: 0.0028}; site {'tree': 0.3119, 'grass': 0.212, 'shrub': 0.0028}"
+  }
+ },
+ "parser": {
+  "N01": true,
+  "N04": true
+ }
+}

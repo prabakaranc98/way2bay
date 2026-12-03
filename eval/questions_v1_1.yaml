@@ -1,0 +1,24 @@
+# way2bay v1.1 frozen questions (Nature lens: creeks, trails, land cover). Frozen 2026-12-03,
+# before any Nature code was written. References recomputed from raw sources in eval/reference_v1_1.py.
+#
+# Fixed definitions:
+#   creeks      = OSM waterway=stream|river ways with a name, inside the core Bay bbox
+#   trails      = OSM highway=path|bridleway|track ways with a name (not sidewalks: footway=sidewalk excluded)
+#   land cover  = ESA WorldCover 2021 v200 (10 m); class shares computed on the 10 m grid
+#   near        = straight-line distance from the station to the nearest vertex of the line
+
+- id: N01
+  text: Creeks near Glen Park BART
+  check: The set of named creeks with any vertex within 1,500 m of Glen Park BART equals the reference set from raw OSM.
+
+- id: N02
+  text: Which San Francisco neighborhood has the most tree cover?
+  check: Top neighborhood by tree-cover share equals the reference zonal statistic recomputed from the WorldCover raster.
+
+- id: N03
+  text: How much of the core Bay Area is tree cover, grassland and shrubland?
+  check: Each share is within 0.5 percentage points of the reference computed from the raw raster window.
+
+- id: N04
+  text: Named trails within a 15 minute walk of Glen Park BART
+  check: The set of trail names with a vertex within 923 m (15 walk minutes) of Glen Park BART equals the reference set from raw OSM.

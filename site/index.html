@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>way2bay · a field guide to San Francisco and the Bay</title>
+  <meta name="description" content="A map for moving to San Francisco and the Bay Area: rent, transit to Stanford and Berkeley, hills, calm and busy streets, culture, builders. Every number sourced and dated.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // pick the theme before paint (saved choice wins over OS setting)
+    (function () {
+      var t = localStorage.getItem("way2bay-theme");
+      if (t) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="way2bay home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22c5-9 9-9 13 0s8 9 13 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="9" r="3" fill="currentColor"/></svg>
+      <span>way2bay</span>
+    </a>
+    <form class="ask" id="ask" autocomplete="off" role="search">
+      <label class="sr-only" for="ask-input">Ask or search</label>
+      <input id="ask-input" type="search" placeholder="Ask the map: “studio rent in Berkeley vs San Mateo”, “murals in the Mission”, “famous places in North Beach”" aria-describedby="ask-hint">
+      <button type="submit" aria-label="Run">Go</button>
+      <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+    </form>
+    <div class="top-actions">
+      <button id="theme-btn" class="icon-btn" title="Light / dark" aria-label="Toggle light or dark">◐</button>
+      <button id="panel-btn" class="icon-btn only-mobile" aria-label="Show panel">☰</button>
+    </div>
+  </header>
+
+  <aside id="panel" class="panel" aria-label="Controls">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="explore" aria-selected="true">Explore</button>
+      <button role="tab" data-tab="plan">Plan</button>
+      <button role="tab" data-tab="compare">Compare <span id="cmp-count" class="badge" hidden></span></button>
+      <button role="tab" data-tab="stories">Stories</button>
+      <button role="tab" data-tab="sources">Sources</button>
+    </nav>
+
+    <section id="results" class="results" hidden aria-live="polite"></section>
+
+    <section class="tab" data-tab="explore">
+      <p id="ask-hint" class="hint">Try:
+        <button class="chip ex">studio and one-bedroom rent across my target cities</button>
+        <button class="chip ex">famous places in North Beach</button>
+        <button class="chip ex">bookshops within a 10 minute walk of 24th St Mission BART</button>
+        <button class="chip ex">how long from Glen Park to Stanford?</button>
+        <button class="chip ex">is Waymo or Zoox available where I'd live?</button>
+        <button class="chip ex">grocery stores within a 10 minute walk of Downtown Berkeley BART</button>
+      </p>
+      <h2 class="h">Lens</h2>
+      <div id="lenses" class="seg" role="radiogroup" aria-label="Lens"></div>
+      <h1 id="lens-title" class="lens-title"></h1>
+      <p id="lens-blurb" class="blurb"></p>
+
+      <div id="target-row" class="row" hidden>
+        <label for="target">Trip to</label>
+        <select id="target">
+          <option value="stanford">Stanford (Palo Alto Caltrain)</option>
+          <option value="berkeley">Berkeley (Downtown Berkeley BART)</option>
+          <option value="fidi">FiDi (Montgomery St BART)</option>
+          <option value="mtv">Mountain View (Caltrain)</option>
+        </select>
+      </div>
+      <div class="row" id="metric-row">
+        <label for="metric">Color areas by</label>
+        <select id="metric"></select>
+      </div>
+      <p id="metric-note" class="note"></p>
+      <div id="lens-extra"></div>
+
+      <h2 class="h">Layers</h2>
+      <div class="toggles" id="toggles"></div>
+
+      <h2 class="h">Places <span class="muted" id="place-count"></span></h2>
+      <div id="cats" class="cats"></div>
+    </section>
+
+    <section class="tab" data-tab="plan" hidden>
+      <p class="blurb">Find a home base. Each criterion is scaled 0–1 across candidate tracts (1 = better), then averaged with your weights. Candidates are tracts with a transit time to Stanford: within a 20-minute walk of BART, Caltrain, Muni or VTA.</p>
+      <div id="weights" class="weights"></div>
+      <h2 class="h">Limits</h2>
+      <div class="limits">
+        <label>Rent at most <input id="f-rent" type="number" step="100" min="0" placeholder="any"> $</label>
+        <label>Stanford at most <input id="f-stan" type="number" step="5" min="0" placeholder="any"> min</label>
+        <label>Berkeley at most <input id="f-berk" type="number" step="5" min="0" placeholder="any"> min</label>
+        <label>Region
+          <select id="f-region">
+            <option value="">Whole Bay</option>
+            <option value="San Francisco">San Francisco</option>
+            <option value="San Mateo|Santa Clara">Peninsula &amp; South Bay</option>
+            <option value="Alameda|Contra Costa">East Bay</option>
+          </select>
+        </label>
+      </div>
+      <button id="run-plan" class="primary">Rank tracts</button>
+      <div id="plan-out"></div>
+    </section>
+
+    <section class="tab" data-tab="compare" hidden>
+      <p class="blurb">Pin areas from their profile card (“Pin to compare”), up to four.</p>
+      <div id="compare-out"></div>
+    </section>
+
+    <section class="tab" data-tab="stories" hidden>
+      <div id="stories-out"></div>
+    </section>
+
+    <section class="tab" data-tab="sources" hidden>
+      <div id="sources-out"></div>
+    </section>
+  </aside>
+
+  <main id="map" aria-label="Map"></main>
+  <div id="basemaps" class="basemaps" role="radiogroup" aria-label="Base map">
+    <button role="radio" data-base="map" aria-checked="true">Map</button>
+    <button role="radio" data-base="satellite" aria-checked="false">Satellite</button>
+    <button role="radio" data-base="topo" aria-checked="false">Topo</button>
+  </div>
+
+  <div id="legend" class="legend" aria-live="polite"></div>
+  <section id="profile" class="profile" hidden aria-live="polite"></section>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/maplibre-contour@0.2.0/dist/index.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

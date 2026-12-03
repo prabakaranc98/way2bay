@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>way2bay Lab · how well do models know the Bay?</title>
+  <link rel="icon" href="../site/favicon.svg" type="image/svg+xml">
+  <style>
+    /* Fern palette, same roles as the map (forest titles, deep-fern links, fern = the one mark, olive labels, bark = stories, charcoal = about) */
+    :root { color-scheme: light; --forest:#1d4a32; --deep-fern:#23502a; --fern:#2f6b2e; --moss:#55704b; --olive:#666c3a; --sage:#8fa588; --lichen:#a7b8a0; --bark:#6b4f36; --charcoal:#2b2f28;
+      --page:#f6f5ef; --surface:#fbfaf6; --surface-2:#efeee6; --ink:#2b2f28; --ink-2:#5d6557; --line:#dcdccf; --s1:#3567b0; --s2:#c2602a; --s3:#0f8f76; --other:#7b8275;
+      --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif; --cond:"Avenir Next Condensed","Avenir Next","Arial Narrow",system-ui,sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --forest:#d2e2c8; --deep-fern:#8fa588; --fern:#86bb72; --moss:#9db58f; --olive:#bfc38a; --lichen:#7d8f76; --bark:#cfa27a; --charcoal:#d7dbd2;
+      --page:#121712; --surface:#181e18; --surface-2:#202820; --ink:#e6ebe3; --ink-2:#a3ad9c; --line:#2c352c; --s1:#6a9ae6; --s2:#dc7a3e; --s3:#22a88d; --other:#8f978a; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 var(--sans); }
+    main { max-width: 1040px; margin: 0 auto; padding: 28px 22px 80px; }
+    a { color: var(--deep-fern); text-decoration-color: var(--fern); text-underline-offset: 2px; }
+    header .eyebrow { font-family: var(--cond); text-transform: uppercase; letter-spacing: .08em; color: var(--olive); font-size: 13px; }
+    h1 { font-family: var(--cond); color: var(--forest); font-size: 38px; line-height: 1.1; margin: 6px 0 10px; }
+    h2 { font-family: var(--cond); color: var(--forest); font-size: 24px; margin: 40px 0 8px; border-top: 1px solid var(--line); padding-top: 18px; }
+    h3 { font-family: var(--cond); color: var(--olive); font-size: 15px; text-transform: uppercase; letter-spacing: .06em; margin: 18px 0 6px; }
+    .lead { font-size: 18px; max-width: 760px; }
+    .muted { color: var(--ink-2); }
+    .note { color: var(--ink-2); font-size: 13px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pill { display: inline-block; font-family: var(--cond); font-size: 12.5px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
+    .pill.fern { color: var(--fern); border-color: var(--fern); }
+    .pill.bark { color: var(--bark); border-color: var(--bark); }
+    table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-family: var(--cond); color: var(--olive); font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .cell { display: grid; grid-template-columns: 1fr 38px; gap: 6px; align-items: center; min-width: 110px; }
+    .cell .track { height: 8px; background: var(--line); border-radius: 4px; }
+    .cell i { display: block; height: 8px; border-radius: 0 4px 4px 0; }
+    .cell b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; font-size: 12.5px; }
+    .pending { color: var(--ink-2); font-style: italic; }
+    #results td:first-child { min-width: 210px; }
+    svg text { font-family: var(--cond); }
+    .arch { width: 100%; height: auto; }
+    ul.tight { margin: 6px 0; padding-left: 18px; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+    pre { background: var(--surface-2); padding: 12px 14px; border-radius: 10px; overflow-x: auto; font-size: 12.5px; }
+    @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } h1 { font-size: 30px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">way2bay · Lab</div>
+    <h1>How well do models know the Bay?</h1>
+    <p class="lead">way2bay is a map, a data layer, a set of tools and an evaluation, built in the order a map service with AI on top is built.
+      This page is the evaluation side: it asks how much of the city a model carries in its head, and how much it needs the map for.</p>
+    <p><a href="../site/">Open the map</a> · <a href="../EVAL.md">EVAL.md</a> · <a href="../DECISIONS.md">DECISIONS.md</a></p>
+  </header>
+
+  <h2>Architecture</h2>
+  <p class="muted">Each layer has one job, and every layer below the model is deterministic and testable on its own.</p>
+  <svg class="arch" viewBox="0 0 1000 360" role="img" aria-label="Architecture: sources, pipeline, static data, query engine, interfaces, agents, evaluation">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--olive)"/></marker></defs>
+    <g font-size="15">
+      <rect x="10" y="20" width="170" height="320" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="95" y="46" text-anchor="middle" fill="var(--olive)" font-weight="600">SOURCES</text>
+      <text x="26" y="78" fill="var(--ink)" font-size="13">Census ACS · TIGER · LODES</text>
+      <text x="26" y="102" fill="var(--ink)" font-size="13">HUD Small Area FMR</text>
+      <text x="26" y="126" fill="var(--ink)" font-size="13">BART · Caltrain · Muni · VTA</text>
+      <text x="26" y="150" fill="var(--ink)" font-size="13">DataSF (SFPD, trees)</text>
+      <text x="26" y="174" fill="var(--ink)" font-size="13">OpenStreetMap (Geofabrik)</text>
+      <text x="26" y="198" fill="var(--ink)" font-size="13">Wikidata · Wikipedia</text>
+      <text x="26" y="222" fill="var(--ink)" font-size="13">USGS 3DEP elevation</text>
+      <text x="26" y="246" fill="var(--ink)" font-size="13">CPUC robotaxi trips</text>
+      <text x="26" y="270" fill="var(--ink)" font-size="13">Owner's notes</text>
+      <text x="26" y="312" fill="var(--ink-2)" font-size="12">MANIFEST: url · date · sha256</text>
+
+      <rect x="210" y="20" width="170" height="150" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="295" y="46" text-anchor="middle" fill="var(--olive)" font-weight="600">PIPELINE (Python)</text>
+      <text x="226" y="76" fill="var(--ink)" font-size="13">transit CSA · terrain</text>
+      <text x="226" y="98" fill="var(--ink)" font-size="13">k-means types · DBSCAN</text>
+      <text x="226" y="120" fill="var(--ink)" font-size="13">joins · fame · stories</text>
+      <text x="226" y="150" fill="var(--ink-2)" font-size="12">make data · make test</text>
+
+      <rect x="210" y="190" width="170" height="150" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="295" y="216" text-anchor="middle" fill="var(--olive)" font-weight="600">STATIC DATA</text>
+      <text x="226" y="246" fill="var(--ink)" font-size="13">GeoJSON + meta.json</text>
+      <text x="226" y="268" fill="var(--ink)" font-size="13">tools.json · llms.txt</text>
+      <text x="226" y="290" fill="var(--ink)" font-size="13">stories · mobility</text>
+      <text x="226" y="320" fill="var(--ink-2)" font-size="12">~1.6 MB gzipped</text>
+
+      <rect x="410" y="20" width="170" height="320" rx="12" fill="var(--surface)" stroke="var(--fern)" stroke-width="2"/>
+      <text x="495" y="46" text-anchor="middle" fill="var(--fern)" font-weight="600">QUERY ENGINE</text>
+      <text x="426" y="78" fill="var(--ink)" font-size="13">parse.js  text → query</text>
+      <text x="426" y="102" fill="var(--ink)" font-size="13">exec.js   query → result</text>
+      <text x="426" y="126" fill="var(--ink)" font-size="13">query.js  rank · plan</text>
+      <text x="426" y="150" fill="var(--ink)" font-size="13">             find · trip</text>
+      <text x="426" y="190" fill="var(--ink-2)" font-size="12">pure functions: the same</text>
+      <text x="426" y="208" fill="var(--ink-2)" font-size="12">code runs in the browser,</text>
+      <text x="426" y="226" fill="var(--ink-2)" font-size="12">in Node for the eval, and</text>
+      <text x="426" y="244" fill="var(--ink-2)" font-size="12">(as lab/geo.py) for agents</text>
+
+      <rect x="610" y="20" width="170" height="150" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="695" y="46" text-anchor="middle" fill="var(--olive)" font-weight="600">MAP UI</text>
+      <text x="626" y="76" fill="var(--ink)" font-size="13">13 lenses · ask box</text>
+      <text x="626" y="98" fill="var(--ink)" font-size="13">planner · compare</text>
+      <text x="626" y="120" fill="var(--ink)" font-size="13">profiles · stories</text>
+      <text x="626" y="150" fill="var(--ink-2)" font-size="12">GitHub Pages</text>
+
+      <rect x="610" y="190" width="170" height="150" rx="12" fill="var(--surface)" stroke="var(--bark)" stroke-width="2"/>
+      <text x="695" y="216" text-anchor="middle" fill="var(--bark)" font-weight="600">AGENTS</text>
+      <text x="626" y="246" fill="var(--ink)" font-size="13">3 harnesses · any model</text>
+      <text x="626" y="268" fill="var(--ink)" font-size="13">OpenRouter · Anthropic</text>
+      <text x="626" y="290" fill="var(--ink)" font-size="13">budget guard · meter</text>
+      <text x="626" y="320" fill="var(--ink-2)" font-size="12">lab/harness/run.py</text>
+
+      <rect x="810" y="20" width="180" height="320" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="900" y="46" text-anchor="middle" fill="var(--olive)" font-weight="600">EVALUATION</text>
+      <text x="826" y="78" fill="var(--ink)" font-size="13">v0: 24 frozen questions</text>
+      <text x="826" y="100" fill="var(--ink)" font-size="13">v1: 14 frozen questions</text>
+      <text x="826" y="122" fill="var(--ink)" font-size="13">BayGeoBench: 148 items</text>
+      <text x="826" y="150" fill="var(--ink-2)" font-size="12">references recomputed</text>
+      <text x="826" y="168" fill="var(--ink-2)" font-size="12">from raw sources, not</text>
+      <text x="826" y="186" fill="var(--ink-2)" font-size="12">from the pipeline</text>
+      <text x="826" y="230" fill="var(--ink)" font-size="13">data tests · browser test</text>
+      <text x="826" y="252" fill="var(--ink)" font-size="13">parser accuracy</text>
+      <text x="826" y="312" fill="var(--ink-2)" font-size="12">make eval</text>
+
+      <path d="M180 180 H210" stroke="var(--olive)" stroke-width="1.6" marker-end="url(#a)"/>
+      <path d="M295 170 V190" stroke="var(--olive)" stroke-width="1.6" marker-end="url(#a)"/>
+      <path d="M380 265 H410" stroke="var(--olive)" stroke-width="1.6" marker-end="url(#a)"/>
+      <path d="M580 95 H610" stroke="var(--olive)" stroke-width="1.6" marker-end="url(#a)"/>
+      <path d="M580 265 H610" stroke="var(--olive)" stroke-width="1.6" marker-end="url(#a)"/>
+      <path d="M780 95 H810" stroke="var(--olive)" stroke-width="1.6" marker-end="url(#a)"/>
+      <path d="M780 265 H810" stroke="var(--olive)" stroke-width="1.6" marker-end="url(#a)"/>
+    </g>
+  </svg>
+
+  <h2>The question</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>What we measure</h3>
+      <p>For one real metro, how much of everyday geographic, cultural and fresh knowledge does a model answer correctly from memory,
+        and how much do grounded map tools add, <b>per kind of question</b>? A relocation decision mixes all of them:
+        where a place is, how far, how long by transit, what an area is like, what changed this year.</p>
+      <h3>Why it isn't a toy</h3>
+      <p>The answers are the decision inputs a person moving here actually needs, with dated sources. Closed-book errors
+        on distances, transit times and fresh facts cost real time and rent. The same split (what the model knows
+        vs what it should look up) decides how a map-plus-AI product is built.</p>
+    </div>
+    <div class="card">
+      <h3>What the field knows, what's open, what's only new to us</h3>
+      <ul class="tight">
+        <li><b>Known:</b> models encode coarse geography (positions, directions) and are weak on precise metric
+          and fresh facts; tool use helps. Work to read: Gurnee &amp; Tegmark 2023, “Language Models Represent Space and Time”;
+          Manvi et al., GeoLLM (ICLR 2024); MapEval (Dihan et al.) on map-based reasoning. <span class="pill">unverified: cited from memory, not re-read</span></li>
+        <li><b>Open (as those papers frame it):</b> fine-grained, local, time-sensitive geography; when to trust memory vs call a tool.</li>
+        <li><b>New to us:</b> a single-metro benchmark tied to dated public sources, split by skill, with a freshness slice
+          (robotaxi status as of Dec 2026) that a model's training data cannot contain.</li>
+      </ul>
+      <h3>Honest limits</h3>
+      <ul class="tight">
+        <li>One metro, 148 templated items: a probe, not a general benchmark.</li>
+        <li>Gold answers come from way2bay's own data. The tools condition is partly a test of using our tools correctly.</li>
+        <li>Rule: no model-specific tuning of the items after the first run; changes get a new version number.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>The harness</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Three harnesses, one answer protocol</h3>
+      <ul class="tight">
+        <li><b>Closed-book</b>: no tools. What the model carries in its head.</li>
+        <li><b>Bespoke</b>: eight purpose-built map tools (find a place, distance and direction, nearest station, transit time, area profile, count nearby, fame, mobility status).</li>
+        <li><b>FreeHand-style</b>: one general tool, a descriptive prompt with no workflow, and a meter after every turn (turn, tokens, cost, time). Adapted from Microsoft Research's FreeHand, whose premise is that presets are "a crutch" for weaker models and "a cage" for frontier ones. FreeHand gives the model bash; here the one tool is <b>read-only SQL</b> over all of way2bay's data (DuckDB with file and network access switched off), because bash would run with your permissions.</li>
+      </ul>
+      <p class="note">Source: FreeHand's site and README, read 2026-12-03. Its paper (arXiv 2612.02442) has not been read here. Its own README says first-party harnesses still win with weaker models; this Lab can test that claim on a small geographic task.</p>
+    </div>
+    <div class="card">
+      <h3>Any model, a hard spending cap</h3>
+      <ul class="tight">
+        <li><b>Providers</b>: OpenRouter (any model with tool calling; cost reported per request) and Anthropic directly. A free mock provider checks the plumbing.</li>
+        <li><b>Budget guard</b>: <code>--max-usd</code> per results file (default $1). The run stops before the next question once spend reaches it, and resumes where it left off.</li>
+        <li><b>Fair comparison</b>: same questions, same final-answer JSON, same scoring, same turn caps per harness. Answers a fallback model gave are excluded from that model's score.</li>
+      </ul>
+      <h3>What would change our minds</h3>
+      <p class="note">If the FreeHand-style harness matches the bespoke one on frontier models at lower cost, building bespoke tools is the wrong investment for this product. If smaller models only do well with bespoke tools, the map's agent layer should keep them for cheap models.</p>
+    </div>
+  </div>
+
+  <h2>BayGeoBench <span class="pill fern" id="bench-version"></span></h2>
+  <p class="muted" id="bench-blurb"></p>
+  <table id="bench-table"><thead><tr><th>Skill</th><th class="num">Items</th><th>Example</th><th class="num">Rule parser can route</th></tr></thead><tbody></tbody></table>
+  <p class="note">The rule parser is the map's ask box. A question it can route becomes a structured query; the rest fall through to name search. That gap is the measured reason an LLM layer might be worth adding.</p>
+
+  <h2>Results</h2>
+  <p class="muted">Accuracy by skill (strict scoring; compass directions also report lenient scoring in the raw files). Bars: gray = deterministic baselines, blue = closed-book, orange = bespoke tools, teal = FreeHand-style.</p>
+  <div style="overflow-x:auto"><table id="results"></table></div>
+  <p class="note" id="results-note"></p>
+
+  <h2>The map's own evaluation</h2>
+  <div class="grid2">
+    <div class="card"><h3>v0 · 24 frozen planning questions</h3><p><b style="font-size:28px;color:var(--forest)">20 / 24</b><br>
+      First run 18; three bug fixes and two logged formula changes since. Failing: two definition choices waiting on the owner (Q12, Q14), the calm prior (Q15), one wrong expectation (Q21).</p></div>
+    <div class="card"><h3>v1 · 14 frozen questions for the new layers</h3><p><b style="font-size:28px;color:var(--forest)">12 / 14</b><br>
+      Failing: famous places in North Beach (the reference counts the neighborhood's own label), and culture corridors miss Valencia Street and Telegraph's Moe's Books (DBSCAN on linear streets).</p></div>
+  </div>
+
+  <h2>Run it</h2>
+<pre>make lab-bench        # regenerate BayGeoBench (same seed, same data → same items)
+make lab-baselines    # floor, oracle, parser routing (free)
+make lab-mock         # free plumbing check through all three harnesses
+
+export OPENROUTER_API_KEY=...          # any model with tool calling
+.venv/bin/python lab/harness/run.py --provider openrouter --model &lt;vendor/model&gt; --harness freehand --limit 10 --max-usd 0.25
+.venv/bin/python lab/harness/run.py --provider openrouter --model &lt;vendor/model&gt; --harness bespoke  --limit 10 --max-usd 0.25
+.venv/bin/python lab/harness/run.py --provider openrouter --model &lt;vendor/model&gt; --harness closed_book --limit 10 --max-usd 0.10
+
+make lab-summary lab-serve   # then open http://localhost:8001/lab/</pre>
+  <p class="note">Start with <code>--limit 10</code> per harness to see cost per question, then raise the limit. Direct Claude runs use <code>--provider anthropic</code> (sign in with <code>ant auth login</code> or set ANTHROPIC_API_KEY); they default to effort medium with server-side refusal fallbacks on, and answers a fallback model gave are excluded from the score.</p>
+</main>
+<script>
+const SKILL = { containment: "Which neighborhood is it in", walk_time: "Walking time", nearest_station: "Nearest station", transit_time: "Transit to campus",
+  rent_compare: "Rent comparison", hills_compare: "Hills comparison", count_nearby: "Counting nearby", fame_compare: "Which is more famous", direction: "Compass direction", freshness: "Fresh facts (Dec 2026)" };
+const h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (v) => v == null ? "—" : Math.round(v * 100) + "%";
+fetch("results/summary.json").then((r) => r.json()).then((S) => {
+  const b = S.bench;
+  document.getElementById("bench-version").textContent = `v${b.version} · frozen ${b.frozen}`;
+  document.getElementById("bench-blurb").textContent = `${b.n} questions in ${Object.keys(b.skills).length} skills, generated with a fixed seed from way2bay's data; every gold answer traces to a dated public source.`;
+  document.querySelector("#bench-table tbody").innerHTML = Object.entries(b.skills).map(([k, n]) =>
+    `<tr><td>${h(SKILL[k] || k)}</td><td class="num">${n}</td><td class="muted">${h(b.examples[k])}</td><td class="num">${pct(S.parser_routable[k])}</td></tr>`).join("");
+  const colors = { floor: "var(--other)", oracle: "var(--other)", closed_book: "var(--s1)", bespoke: "var(--s2)", freehand: "var(--s3)" };
+  const skills = Object.keys(b.skills);
+  const rows = S.rows;
+  const pending = ["closed_book", "bespoke", "freehand"].filter((k) => !rows.some((r) => r.kind === k));
+  const PEND = { closed_book: "Closed-book", bespoke: "Bespoke tools", freehand: "FreeHand-style (one SQL tool + meter)" };
+  const cell = (v, c) => v == null ? `<span class="pending">—</span>` : `<div class="cell"><div class="track"><i style="width:${Math.round(v * 100)}%;background:${c}"></i></div><b>${pct(v)}</b></div>`;
+  document.getElementById("results").innerHTML = `<thead><tr><th>Condition</th><th class="num">All</th>${skills.map((k) => `<th>${h(SKILL[k] || k)}</th>`).join("")}</tr></thead><tbody>${
+    rows.map((r) => `<tr><td><b>${h(r.condition)}</b><div class="note">${h(r.note || "")}${r.fallbacks_excluded ? ` ${r.fallbacks_excluded} fallback answers excluded.` : ""}${r.tool_calls_mean != null ? ` ${r.tool_calls_mean.toFixed(1)} tool calls per item.` : ""}${r.cost_per_correct != null ? ` $${r.cost_per_correct.toFixed(4)} per correct answer.` : ""}</div></td><td class="num"><b>${pct(r.all)}</b></td>${skills.map((k) => `<td>${cell(r.by_skill[k], colors[r.kind])}</td>`).join("")}</tr>`).join("")
+  }${pending.map((k) => `<tr><td><b>${PEND[k]}</b><div class="note">No model run yet. Runs need an API key and a budget.</div></td><td class="num pending">—</td>${skills.map(() => `<td class="pending">—</td>`).join("")}</tr>`).join("")}</tbody>`;
+  document.getElementById("results-note").textContent = pending.length ? "Model rows appear here after lab/harness/run.py and make lab-summary." : "";
+}).catch(() => { document.getElementById("results").outerHTML = `<p class="note">Serve the repository root (make lab-serve) and open /lab/ so the page can load results/summary.json.</p>`; });
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+ "source": "ESA WorldCover 2021 v200, 10 m (CC BY 4.0)",
+ "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W123_Map.tif",
+ "coordinates": [
+  [
+   -122.56,
+   37.98
+  ],
+  [
+   -121.749899,
+   37.98
+  ],
+  [
+   -121.749899,
+   37.199928
+  ],
+  [
+   -122.56,
+   37.199928
+  ]
+ ],
+ "classes": [
+  {
+   "code": 10,
+   "key": "tree",
+   "label": "Tree cover",
+   "color": "#3f7a3a"
+  },
+  {
+   "code": 20,
+   "key": "shrub",
+   "label": "Shrubland / chaparral",
+   "color": "#a08a4e"
+  },
+  {
+   "code": 30,
+   "key": "grass",
+   "label": "Grassland / meadow",
+   "color": "#d9cf7a"
+  },
+  {
+   "code": 40,
+   "key": "crop",
+   "label": "Cropland",
+   "color": "#e0a96d"
+  },
+  {
+   "code": 60,
+   "key": "bare",
+   "label": "Bare / sparse",
+   "color": "#cbbfae"
+  },
+  {
+   "code": 90,
+   "key": "wetland",
+   "label": "Wetland / marsh",
+   "color": "#5f9ea0"
+  }
+ ],
+ "hidden": {
+  "50": "Built-up",
+  "80": "Open water",
+  "0": "No data"
+ },
+ "bay_shares": {
+  "tree": 0.3119,
+  "shrub": 0.0028,
+  "grass": 0.212,
+  "crop": 0.0071,
+  "builtup": 0.2179,
+  "bare": 0.0068,
+  "open_water": 0.2342,
+  "wetland": 0.0072
+ },
+ "bbox": [
+  -122.56,
+  37.2,
+  -121.75,
+  37.98
+ ],
+ "note": "Tree cover marks trees of any density; it doesn't separate dense forest from open woodland."
+}

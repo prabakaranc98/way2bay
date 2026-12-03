@@ -1,0 +1,151 @@
+# way2bay — architecture
+
+way2bay is built the way a map service with AI on top is built, in five layers. Each layer has
+one job, and every layer below the model is deterministic and testable on its own.
+
+```mermaid
+flowchart LR
+  S[Public sources<br/>Census · HUD · LODES · GTFS · DataSF<br/>OSM · Wikidata · USGS · WorldCover · CPUC] --> P
+  P[Pipeline · Python<br/>pipeline/*.py] --> D[Static data contract<br/>site/data/*.json · llms.txt · tools.json]
+  D --> Q[Query engine · pure JS<br/>data · parse · exec · query]
+  Q --> UI[Map UI · site/js/app.js]
+  Q --> EV[Evaluation · eval/]
+  D --> G[Lab tools · lab/geo.py · SQL]
+  G --> H[Agent harness · lab/harness/]
+  H --> B[BayGeoBench · lab/]
+```
+
+## Principles
+
+1. **Every number has a source and a date.** Raw downloads are recorded in
+   `data/raw/MANIFEST.json` (URL, time, sha256). `meta.json → sources` carries them to the UI.
+   Curated rows carry a source URL or are left unplaced.
+2. **No server.** All computation that needs more than a browser (routing, clustering, raster
+   statistics) runs in the pipeline. The site is static files on GitHub Pages.
+3. **One query core, three callers.** `site/js/{data,parse,exec,query}.js` are pure functions with
+   no DOM. The browser, the Node evaluation, and (mirrored in `lab/geo.py`) the agent tools use
+   the same logic, so the eval scores what users see.
+4. **Freeze the questions before the code.** Each release has a question file written before its
+   features. References are recomputed from raw files by separate code. Post-hoc changes are
+   logged in `DECISIONS.md`.
+5. **Lazy where heavy.** First load is about 1.5 MB gzipped. The Nature layers (about 7 MB) load
+   only when a Nature layer is turned on.
+
+## 1. Pipeline (`pipeline/`)
+
+Run with `make data` (fetch, then build). Each script reads raw or interim files and writes
+interim files or the site contract.
+
+| Step | Script | Reads | Writes |
+|---|---|---|---|
+| Fetch | `fetch_sources.py` | Census, DataSF, GTFS, NYC, Geofabrik, HUD, LODES, ZCTA, GBFS | `data/raw/**` + MANIFEST |
+| OSM places | `extract_osm.py` | NorCal PBF (pyosmium, two passes) | `data/raw/osm/{theme}.json` |
+| Wiki | `fetch_wiki.py` | OSM Wikidata tags → Wikidata, Wikipedia REST | `data/raw/wiki/*.json` |
+| Tracts | `build_tracts.py` | ACS tables, TIGER tracts | `interim/tracts.gpkg` |
+| Transit | `build_transit.py` | 4 GTFS feeds | stations, lines, `interim/tract_transit.csv` |
+| Terrain | `build_terrain.py` | AWS terrarium tiles | slope and elevation per tract / neighborhood |
+| SF | `build_sf.py` | DataSF neighborhoods, SFPD, trees | `interim/sf_neighborhoods.gpkg` |
+| Scale | `build_scale.py` | NYC boroughs, TIGER | Manhattan overlay, land areas |
+| Jobs, rooms | `build_jobs_rooms.py` | LODES, HUD SAFMR, ZCTA | `interim/tract_jobs.csv`, `rooms.geojson` |
+| Robotaxi | `build_av.py` | CPUC AV pilot Q3 2026 | `interim/tract_av.csv`, `av_flows.geojson` |
+| Nature | `build_nature.py` | WorldCover tile, NorCal PBF | `landcover.png/json`, creeks, trails, shares |
+| Assemble | `build_site_data.py` (+ `segments.py`) | all of the above, curated CSVs | tracts, neighborhoods, places, corridors, meta |
+| Stories | `build_stories.py` | site data, wiki cache, mobility notes | `stories.json`, `mobility.json`, `tools.json`, `bikeshare.geojson` |
+
+Key methods:
+- **Transit:** reverse Connection Scan over BART, Caltrain, Muni and VTA timetables; arrival
+  deadlines 8–10 am; typical = median, fastest = best journey.
+- **Neighborhood types:** k-means on 9 standardized tract traits; names from rules over centroid
+  z-scores.
+- **Culture corridors:** DBSCAN plus concave hulls.
+- **Fame:** Wikipedia language editions per Wikidata item, with brand items excluded.
+
+## 2. Data contract (`site/data/`)
+
+Documented for machines in `site/llms.txt`, and for people in `meta.json → fields` (label,
+format, source, which direction is better, note).
+
+- **First-load files:** tracts, neighborhoods, stations, transit_lines, places, manhattan_on_sf,
+  meta, rooms, corridors, bikeshare, stories, mobility, tools, av_flows.
+- **Lazy files:** landcover.png/json, creeks, trails.
+
+## 3. Query engine (`site/js/`)
+
+| Module | Job |
+|---|---|
+| `data.js` | `prepare(raw)`: indexes, gazetteer (stations with aliases, neighborhoods), search entries |
+| `parse.js` | free text → structured query (rule-based baseline; shows its reading as chips) |
+| `exec.js` | structured query → result: `rank_areas`, `find_places`, `count_places`, `trip`, `plan`, `lookup`, `search`, `layer`, `tools` |
+| `query.js` | the primitives: filters, ranking, planner (p5–p95 scaling), place search, near-lines, AEQD projection |
+| `format.js` | number formats and source labels |
+
+## 4. Map UI (`site/js/app.js`, `site/css/app.css`)
+
+- **Lenses** are configuration. Each declares its geography (`tract`, `nb`, `zip`, `types`,
+  `none`), a default metric, the layers it turns on, and up to three category slots with
+  identity colours.
+- **Palette:** the owner's fern roles (forest titles, deep-fern links, fern = the one mark, olive
+  labels, lichen resting dots, bark = stories, charcoal = about, moss = curiosity). Data marks
+  use a separate set validated for colour-vision deficiency, at most three per lens.
+- **Basemaps:** OpenFreeMap vector, USGS satellite and topo rasters, AWS terrain for hillshade,
+  3D terrain and live contours (`maplibre-contour`).
+
+## 5. Evaluation (`eval/`, `tests/`)
+
+| Set | Questions | Reference | Command |
+|---|---|---|---|
+| v0 | 24 planning questions + 24 paraphrases | `reference.py` (raw ACS, GTFS, OSM, fresh DataSF queries) | `make eval` |
+| v1 | 14 questions for v1 layers | `reference_v1.py` (raw HUD, LODES, OSM, Wikidata; k-means refit) | `make eval-v1` |
+| v1.1 | 4 Nature questions | `reference_v1_1.py` (raw PBF pass, raster mask) | `make eval-v1-1` |
+| Data | 19 correctness tests | — | `make test` |
+| Browser | every lens, asks, contours, satellite, dark mode, mobile | Playwright | `make smoke` |
+
+## 6. Lab (`lab/`)
+
+- **BayGeoBench** (`bench.py`): 148 questions in 10 skills from the shipped data, fixed seed.
+  Gold answers come from `geo.py`.
+- **Baselines** (`run_baselines.py`): first-option floor, tools oracle (upper bound), and
+  rule-parser routing coverage.
+- **Harness** (`lab/harness/`):
+  - `providers.py`: a single `step()` interface over Anthropic (official SDK), OpenRouter
+    (OpenAI-compatible) and a free mock.
+  - `harnesses.py`: three harnesses.
+    - `closed_book`
+    - `bespoke`: the 8 tools in `geo.py`
+    - `freehand`: one read-only DuckDB SQL tool, a descriptive prompt and a per-turn meter.
+      It is adapted from Microsoft Research's FreeHand, with bash replaced by sandboxed SQL.
+  - `sqltool.py`: the SQL tool. External access is off and the configuration is locked.
+  - `run.py`: the loop. It has turn caps, the same final-answer JSON for every harness, resumable
+    results, and a `--max-usd` budget guard.
+- **Page** (`index.html`): architecture, framing, benchmark, results by skill × harness × model.
+
+## 7. Deployment
+
+`.github/workflows/pages.yml` publishes `/site/` (map), `/lab/` (Lab) and a root redirect, on
+push to `main`. Nothing secret is in the repository. API keys are read from the environment
+only.
+
+## Extending
+
+- **New source:**
+  1. Add a `fetch()` call (it records to MANIFEST).
+  2. Register it in `_commons/catalog/datasets.md`.
+  3. Add its fields to `FIELDS` and `SOURCE_INFO` in `build_site_data.py`.
+- **New lens:**
+  1. Add an entry to `LENSES` in `app.js` (set, metric, layers, slots).
+  2. Freeze its questions in a new `eval/questions_*.yaml` *before* writing it.
+- **New model:** `lab/harness/run.py --provider openrouter --model <vendor/model> --harness ...`.
+- **New harness:** add a constructor to `HARNESSES` in `harnesses.py`, keeping the answer
+  protocol.
+
+## Next directions (not built)
+
+- **Context optimization across harnesses.** The owner's interest is "multiple contextual
+  optimization": tuning what reaches the model (system prompt, schema description, meter, tool
+  descriptions) against BayGeoBench, with a train/test split. A reflective prompt-evolution
+  method (GEPA-style) is one candidate. It must be judged on held-out items, and against the
+  FreeHand claim that less scaffolding wins on frontier models.
+- **BayGeoBench redesign.** The owner wants it built differently. Candidates: real questions in
+  the owner's own words, multi-step planning tasks, and freshness items that update monthly.
+- **Coverage.** SamTrans and AC Transit need a 511.org key. Culture corridors need linear-street
+  clustering.
