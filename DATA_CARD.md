@@ -62,7 +62,13 @@ Reproduce: `make setup && make data` (then `make test`, `make eval`).
 | Robotaxi trips | CPUC AV pilot quarterly data Q3 2026 (Zoox driverless trip-level) | public record | zip | 60,841 trips, 30% fully redacted; tract to tract |
 | Land cover | ESA WorldCover 2021 v200 (10 m) | CC BY 4.0 | COG tile N36W123 | tree cover of any density; shrubland under-detected |
 | Creeks, trails | OpenStreetMap (Geofabrik NorCal) | ODbL 1.0 | local PBF | named waterways and paths only; coverage uneven |
-| AI companies | company sites, press releases, reputable news (Firecrawl search/scrape) | quoted with links | fetched 2026-12-03 | funding totals can include debt and differ by source |
+| AI companies | company sites, press releases, reputable news (Firecrawl search/scrape); research log in `data/curated/ai_companies_log.md` | quoted with links | fetched 2026-12-03 | 150 companies, 93 sourced totals, 20 with a street address; totals can include debt, differ by source, and 17 predate the last round |
+
+AI company list, known issues: 57 companies have no citable total. Several have their headquarters
+outside the Bay and only an office here (Mistral, Crusoe). Status changes the research found
+(xAI and Cursor sold to SpaceX, Rivos to Meta, Cerebras public) rest on news reports read on
+2026-12-03. Pending deals are noted per company. Stage comes from the last disclosed round
+(Series D or later = growth). The segment is a judgement from the company's own description.
 
 Known issues added in v1: HUD SAFMRs are voucher benchmarks, not listing medians. Zoox flows
 show where Zoox chose to operate in Q3 2026, not demand. Wikipedia fame favours old, global

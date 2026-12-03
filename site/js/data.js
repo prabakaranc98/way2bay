@@ -17,7 +17,7 @@ export function prepare(raw) {
   const pt = (f) => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] });
   const D = {
     geo: { tracts, nbs, stations, lines, places, manhattan, ...extra },
-    stories: raw.stories || null, mobility: raw.mobility || null, tools: raw.tools || null,
+    stories: raw.stories || null, mobility: raw.mobility || null, tools: raw.tools || null, ai: raw.ai || null,
     tracts: tracts.features.map((f) => f.properties),
     neighborhoods: nbs.features.map((f) => ({ ...f.properties, id: f.properties.neighborhood, name: f.properties.neighborhood })),
     stations: stations.features.map(pt),
@@ -25,6 +25,7 @@ export function prepare(raw) {
     meta,
   };
   D.stationsById = Object.fromEntries(D.stations.map((s) => [s.id, s]));
+  D.aiById = Object.fromEntries((D.ai?.companies || []).map((c) => [c.id, c]));
   D.neighborhoodsByName = Object.fromEntries(D.neighborhoods.map((n) => [n.neighborhood, n]));
   D.tractsById = Object.fromEntries(D.tracts.map((t) => [t.id, t]));
   D.nbGeom = Object.fromEntries(nbs.features.map((f) => [f.properties.neighborhood, f.geometry]));

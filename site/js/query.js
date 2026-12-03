@@ -148,8 +148,6 @@ export const CAT_LABEL = {
   observatory: "Observatory", landmark: "Landmark", ferry: "Ferry terminal", investor: "Investor (VC)", big_tech: "Big tech",
   startup_hub: "Startup hub", org_hq: "Organization HQ", ai_infra: "AI infrastructure", ai_startup: "AI-native company", accelerator: "Accelerator", bookshop_notable: "Notable bookshop", grocer_notable: "Notable grocer",
 };
-export const themeOf = (cat) => Object.keys(THEMES).find((k) => THEMES[k].cats.includes(cat)) || "everyday";
-
 // Composite categories the parser can emit.
 const CAT_EXPAND = { builders: ["hackerspace", "builders"], grocery: ["grocery", "grocer_notable"] };
 
@@ -238,16 +236,6 @@ export function search(entries, q, limit = 8) {
 export function tripTimes(row, target) {
   if (!row) return null;
   return { typical: row[`min_${target}`] ?? null, best: row[`best_${target}`] ?? null };
-}
-
-// ---------------------------------------------------------------- aggregates
-export function foreignBornShare(tracts, { county }) {
-  let fb = 0, tot = 0;
-  for (const t of tracts) if (t.county === county && t.pct_foreign_born != null && t.pop) {
-    // tract file carries shares; counts were summed in the pipeline for neighborhoods only.
-    fb += t.pct_foreign_born * t.pop; tot += t.pop;
-  }
-  return tot ? fb / tot : null;
 }
 
 // ---------------------------------------------------------------- Manhattan at true scale

@@ -28,7 +28,7 @@ server and no API key. The map follows the owner's fern palette, where each gree
 | Famous | Places sized by how many Wikipedia languages cover them; Wikipedia summaries on click |
 | Culture | Bookshops, libraries, galleries, stages, cafés, and 16 culture corridors found by DBSCAN |
 | Everyday | Groceries, bakeries, markets, notable grocers and independent bookshops |
-| Ecosystem | Tech jobs per km² (LODES 2023); investors, big tech, AI labs, hubs, hackerspaces |
+| Ecosystem | Tech jobs per km² (LODES 2023); investors, big tech, AI labs, hubs, hackerspaces; 150 AI companies filterable by stage and AI segment, with sourced, dated funding |
 | Kindness | Libraries, 700+ little free libraries, community gardens, food banks |
 | Curiosity | Murals and public art, historic sites, landmarks, observatories |
 | Outdoors | Slope, contour lines (feet), viewpoints, summits, trailheads; Topo, Satellite and 3D terrain |
@@ -56,7 +56,7 @@ Rebuild everything (Python 3.12 via `uv`; downloads about 1 GB once, cached in `
 
 ```bash
 make setup && make data     # fetch every source, build site/data/
-make test                   # 19 data-correctness tests
+make test                   # 21 data-correctness tests
 make eval && make eval-v1 && make eval-v1-1   # frozen questions, scored against raw-source references
 make smoke                  # headless browser walk of every lens (needs `make serve`)
 ```
@@ -117,7 +117,7 @@ redirect. First load is about 1.5 MB gzipped.
 | Land cover | ESA WorldCover 10 m (CC BY 4.0) | 2021 |
 | Creeks and trails | OpenStreetMap named waterways and paths (ODbL) | 2026-12-01 |
 | AI companies and funding | Public sources only (company sites, press releases, reputable news), each figure linked and dated | 2026-12-03 |
-| Curated places | Owner's notes + a sourced ecosystem list (122 of 157 placed) | 2026-12-03 |
+| Curated places | Owner's notes + a sourced ecosystem list + the AI company list; a point only with a sourced address | 2026-12-03 |
 
 Details, licenses and known issues: [DATA_CARD.md](DATA_CARD.md). Every raw download is recorded
 in `data/raw/MANIFEST.json` with URL, time and sha256.
@@ -130,7 +130,7 @@ in `data/raw/MANIFEST.json` with URL, time and sha256.
 | v1: 14 frozen questions for the new layers | **12 / 14** (first run 11 + browser check) | — |
 | v1.1: 4 frozen questions for the Nature lens | **4 / 4** (first run) | — |
 | Parser: v0 questions / v0 paraphrases / v1 questions | 23/24 · 22/24 · 14/14 | ≥ 18 to skip an LLM layer |
-| Data-correctness tests | 19 / 19 | all |
+| Data-correctness tests | 21 / 21 | all |
 | First-load data | 1.5 MB gzipped | ≤ 3 MB |
 | Slowest query (Node) | < 20 ms | < 200 ms |
 
@@ -147,6 +147,9 @@ The failures and what they mean are in [EVAL.md](EVAL.md); every post-hoc change
 - **Culture corridors:** DBSCAN misses linear strips such as Valencia Street.
 - **Neighborhood types:** clusters overlap (silhouette 0.19) but are stable (adjusted Rand index
   0.99 across seeds).
+- **AI companies:** 150 of the 200 aimed for. 130 are known only to the city, so they are in the
+  Ecosystem list but not on the map. 57 have no citable total. Some totals are months old; each
+  card says when.
 - **Wikipedia:** the summary API rate-limited the fetch, so some places have fame but no summary
   yet.
 - **Nature:** WorldCover marks tree cover, not forest density. Many park paths are unnamed or

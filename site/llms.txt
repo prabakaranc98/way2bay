@@ -46,8 +46,16 @@
 books, library, museum, gallery, stage, cinema, art_shop, cafe, market, community, climbing, bike_shop,
 viewpoint, peak, trailhead, park, hackerspace, coworking, research, university;
 grocery, bakery, public_bookcase, community_garden, food_bank, artwork, historic, attraction, observatory, landmark, org_hq, ferry;
-places may carry `fame` (Wikipedia languages), `wiki`, `wdesc`; AI companies carry `funding_usd`, `funding_as_of`, `funding_src`, `last_round*`;
+places may carry `fame` (Wikipedia languages), `wiki`, `wdesc`; curated places carry `curated_by` (`owner` = the owner's notes, `list` = sourced lists); AI companies carry `funding_usd`, `funding_as_of`, `funding_src`, `last_round*`, `stage`, `ai_segment`;
 curated-only: food_street, investor, big_tech, ai_infra, ai_startup, startup_hub, accelerator, bookshop_notable, grocer_notable, builders, ai_lab, company, campus, outdoors, culture, calm, busy, care.
+
+## AI companies (`ai_companies.json`)
+
+All 150 companies with a Bay Area office, placed or not (list of 2026-12-03). Per company: `name`, `category` (frontier_lab, neo_lab, ai_infra, ai_app), `city`,
+`precision` (street | city), `place_id` (the map feature, when it has a sourced street address), `stage` (pre_seed, seed, series_a, series_b,
+series_c_plus, growth = Series D or later, public, acquired, unknown), `ai_segment`, `funding_usd` + `funding_src` + `funding_as_of` (or `funding_undated`),
+`last_round`, `last_round_usd`, `last_round_date`, `last_round_src`, `investors`, `office_src`, `list_source`, `figures_verified`, `research_note`.
+A total dated before `last_round_date` is out of date. `funding_usd: 0` is a sourced figure (self-funded), not a missing one.
 
 ## Caveats
 

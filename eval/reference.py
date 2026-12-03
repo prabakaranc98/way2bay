@@ -37,7 +37,6 @@ DOW = "wednesday"
 A = json.loads((ROOT / "eval" / "results" / "answers.json").read_text())["questions"]
 P = json.loads((ROOT / "eval" / "results" / "answers.json").read_text())["paraphrases"]
 QS = yaml.safe_load((ROOT / "eval" / "questions.yaml").read_text())
-PARA = yaml.safe_load((ROOT / "eval" / "paraphrases.yaml").read_text())
 
 
 # ----------------------------------------------------------------- helpers

@@ -124,7 +124,7 @@ def test_v1_payload_budget_all_first_load_files():
     import gzip
     files = ["tracts.geojson", "neighborhoods.geojson", "stations.geojson", "transit_lines.geojson", "places.geojson",
              "manhattan_on_sf.geojson", "meta.json", "rooms.geojson", "corridors.geojson", "bikeshare.geojson",
-             "stories.json", "mobility.json", "tools.json", "av_flows.geojson"]
+             "stories.json", "mobility.json", "tools.json", "av_flows.geojson", "ai_companies.json"]
     gz = sum(len(gzip.compress((DATA / f).read_bytes(), 6)) for f in files)
     assert gz <= 3_000_000, gz
 
@@ -167,3 +167,36 @@ def test_nature_layers():
     assert all(f["geometry"]["type"] == "LineString" for f in cr[:200])
     nb = pd.DataFrame([f["properties"] for f in fc("neighborhoods.geojson")["features"]])
     assert nb["pct_tree"].between(0, 1).all()
+
+
+# ---------------------------------------------------------------- AI companies (numbers are sourced and dated)
+STAGES = {"pre_seed", "seed", "series_a", "series_b", "series_c_plus", "growth", "public", "acquired", "unknown"}
+SEGMENTS = {"frontier_models", "ai_infra_compute", "chips_hardware", "data_tooling", "devtools_coding", "agents_automation",
+            "robotics_embodied", "vertical_health_bio", "vertical_finance_legal", "vertical_other", "consumer_creative",
+            "safety_eval", "search_knowledge"}
+
+
+def test_ai_companies_sourced_and_linked():
+    import re
+    doc = json.loads((DATA / "ai_companies.json").read_text())
+    cs = doc["companies"]
+    assert len(cs) == doc["n"] and len({c["id"] for c in cs}) == len(cs)
+    places = {f["properties"]["id"]: f["properties"] for f in json.loads((DATA / "places.geojson").read_text())["features"]}
+    day = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")  # year, month or day precision
+    for c in cs:
+        assert c["stage"] in STAGES and c["ai_segment"] in SEGMENTS, c["name"]
+        assert c.get("city"), c["name"]
+        if "funding_usd" in c:  # a total always carries its source and its date
+            assert c["funding_usd"] >= 0 and c["funding_src"].startswith("http"), c["name"]  # 0 = self-funded, sourced
+            assert day.match(c.get("funding_as_of", "")) or c.get("funding_undated"), c["name"]
+        if "last_round_usd" in c:
+            assert c["last_round_src"].startswith("http"), c["name"]
+        if c.get("place_id"):  # a company on the map points at a real feature
+            assert c["place_id"] in places, c["name"]
+    assert sum(1 for c in cs if c.get("place_id")) == doc["n_on_map"]
+
+
+def test_curated_origin_labelled():
+    feats = json.loads((DATA / "places.geojson").read_text())["features"]
+    cur = [f["properties"] for f in feats if f["properties"].get("curated")]
+    assert cur and all(p.get("curated_by") in ("owner", "list") for p in cur)

@@ -2,6 +2,40 @@
 
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
+## 2026-12-03 — AI company list integrated; cleanup pass
+- **Firecrawl overrun (reported to the owner).** The research agent made 246 Firecrawl calls,
+  plus 18 searches that came back with a billed data-provider record attached (not used). The
+  cap was 120. Cause: it fanned out to four parallel workers, and the cap reached it only after
+  the calls were spent. Rule from now on: research briefs forbid parallel workers and state the
+  call cap as a hard stop before any search.
+- **What came back:** 150 companies (the goal was 200), each figure with a URL and a date.
+  - Stages: growth 39, Series B 27, Series A 25, stage not found 22, Series C+ 19, seed 10,
+    public 5, acquired 3.
+  - 93 sourced totals. 17 totals predate the company's last round (OpenAI, Anthropic,
+    Databricks, …). Their cards say so instead of mixing the two figures.
+  - Three totals come from undated pages and are shown as "undated source". Listen Labs is
+    dated by year only. Midjourney's $0 is a sourced figure (self-funded per Forbes), not a
+    missing one.
+- **Placement rule.** A company gets a map point only with a sourced street address: a company
+  page or a named OSM element. That gives 20 companies, 15 of them new points. The list's own
+  `verified` flag (office city and total both read from fetched pages) appears on the card as
+  "Figures checked". It does not decide placement. The other 130 companies are listed at city
+  level, with no point.
+- **`site/data/ai_companies.json`** (new, first load, ~25 KB gzipped) holds all 150 companies.
+  It drives the Ecosystem lens's stage and segment chips and the list. Map points link to it.
+- **Label fix (pre-existing bug).** Rows from the sourced ecosystem and AI lists were labelled
+  "owner's pick" or "Owner's note". Curated features now carry `curated_by` (`owner` | `list`),
+  and only the owner's own rows carry the owner's name.
+- **Cleanup:**
+  - Removed two unused exports (`themeOf`, and `foreignBornShare`, an older duplicate of the
+    foreign-born lookup in `exec.js`), three unused imports, and an unused constant in the v0
+    reference.
+  - The three name normalizers in `build_site_data.py` are now one, `name_key`. They disagreed
+    on accented names.
+  - Two new data tests (21 in total) guard the AI numbers: every total has a source and a date
+    (or an explicit undated flag), and every map link resolves.
+- Evals unchanged: v0 20/24, v1 11/13 + browser V14, v1.1 4/4.
+
 ## 2026-12-03 — Lab harness: provider-agnostic, FreeHand-style option, budget guard; Lab deployable
 - Context: the owner will supply an OpenRouter key and several models, and pointed to Microsoft
   Research's FreeHand (one bash tool, descriptive prompt, model-edited context, a meter; "presets

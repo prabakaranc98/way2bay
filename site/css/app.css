@@ -233,3 +233,6 @@ table.t { border-collapse: collapse; width: 100%; font-size: 12px; margin: 6px 0
 
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chip.on { background: var(--fern); color: var(--mark-ink); border-color: var(--fern); }
+
+.pin-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--fern); vertical-align: middle; margin-left: 3px; }
+details summary { cursor: pointer; color: var(--link); font-size: 12px; margin-top: 8px; }

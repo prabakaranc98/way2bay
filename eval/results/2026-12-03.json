@@ -118,8 +118,8 @@
   }
  },
  "payload": {
-  "raw_mb": 6.81,
-  "gzip_mb": 1.25
+  "raw_mb": 6.82,
+  "gzip_mb": 1.26
  },
- "max_exec_ms_node": 26.5
+ "max_exec_ms_node": 11.7
 }

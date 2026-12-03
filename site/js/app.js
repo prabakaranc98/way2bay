@@ -96,13 +96,13 @@ const BASE_LAYERS = { areas: false, neighborhoods: false, transit: false, places
 
 // ------------------------------------------------------------------ state
 const STAGES = { pre_seed: "Pre-seed", seed: "Seed", series_a: "Series A", series_b: "Series B", series_c_plus: "Series C+",
-                 growth: "Growth / late", public: "Public", acquired: "Acquired" };
+                 growth: "Growth / late", public: "Public", acquired: "Acquired", unknown: "Stage not found" };
 const SEGMENTS = { frontier_models: "Frontier models", ai_infra_compute: "Infra & compute", chips_hardware: "Chips & hardware",
                    data_tooling: "Data & tooling", devtools_coding: "Dev tools & coding", agents_automation: "Agents & automation",
                    robotics_embodied: "Robotics & embodied", vertical_health_bio: "Health & bio", vertical_finance_legal: "Finance & legal",
                    vertical_other: "Other verticals", consumer_creative: "Consumer & creative", safety_eval: "Safety & evals",
                    search_knowledge: "Search & knowledge" };
-const S = { theme: currentTheme(), lens: "live", target: "stanford", metric: "rent_median", base: "map", typeFocus: null, aiStage: null, aiSegment: null,
+const S = { theme: currentTheme(), lens: "live", target: "stanford", metric: "rent_median", base: "map", typeFocus: null, aiStage: null, aiSegment: null, aiAll: false,
             layers: { ...BASE_LAYERS }, cats: new Set(), planActive: false, planScores: null, selected: null, pins: [], manhattanCenter: null };
 let D = null, map = null, hoverPopup = null, breaks = null, eventsWired = false, contourUrl = null;
 
@@ -116,11 +116,12 @@ const lens = () => LENSES[S.lens];
 // ------------------------------------------------------------------ data
 async function loadData() {
   const get = (f, optional = false) => fetch(`data/${f}`).then((r) => { if (!r.ok) { if (optional) return null; throw new Error(f); } return r.json(); });
-  const [tracts, nbs, stations, lines, places, manhattan, meta, rooms, corridors, bikeshare, stories, mobility, tools, avflows] = await Promise.all([
+  const [tracts, nbs, stations, lines, places, manhattan, meta, rooms, corridors, bikeshare, stories, mobility, tools, avflows, ai] = await Promise.all([
     get("tracts.geojson"), get("neighborhoods.geojson"), get("stations.geojson"), get("transit_lines.geojson"),
     get("places.geojson"), get("manhattan_on_sf.geojson"), get("meta.json"), get("rooms.geojson", true), get("corridors.geojson", true),
-    get("bikeshare.geojson", true), get("stories.json", true), get("mobility.json", true), get("tools.json", true), get("av_flows.geojson", true)]);
-  const D0 = prepare({ tracts, nbs, stations, lines, places, manhattan, meta, rooms, corridors, bikeshare, stories, mobility, tools });
+    get("bikeshare.geojson", true), get("stories.json", true), get("mobility.json", true), get("tools.json", true), get("av_flows.geojson", true),
+    get("ai_companies.json", true)]);
+  const D0 = prepare({ tracts, nbs, stations, lines, places, manhattan, meta, rooms, corridors, bikeshare, stories, mobility, tools, ai });
   D0.geo.avflows = avflows;
   return D0;
 }
@@ -433,7 +434,8 @@ function applyAll() {
   for (const id of ["manhattan-fill", "manhattan-line", "manhattan-label"]) vis(id, Ly.manhattan);
   const catF = ["any", ["in", ["get", "cat"], ["literal", [...S.cats]]], ["in", ["coalesce", ["get", "curated_layer"], ""], ["literal", [...S.cats]]]];
   const aiF = S.lens === "ecosystem" && (S.aiStage || S.aiSegment)
-    ? ["all", catF, ...(S.aiStage ? [["==", ["get", "stage"], S.aiStage]] : []), ...(S.aiSegment ? [["==", ["get", "ai_segment"], S.aiSegment]] : [])] : catF;
+    ? ["all", catF, ["has", "ai_segment"], ...(S.aiStage ? [["==", ["coalesce", ["get", "stage"], "unknown"], S.aiStage]] : []),
+       ...(S.aiSegment ? [["==", ["get", "ai_segment"], S.aiSegment]] : [])] : catF;
   map.setFilter("places", aiF); map.setFilter("place-labels", aiF);
   map.setFilter("type-hl", ["==", ["get", "type"], S.typeFocus ?? -1]);
   // Ecosystem: companies sized by disclosed (sourced) funding; elsewhere the usual zoom-based size
@@ -489,19 +491,20 @@ function lensExtra() {
     return `<h2 class="h">Most written-about</h2><ol class="list">${top.map((p, i) => `<li data-open="place|${h(p.id)}"><span class="n">${i + 1}</span><span>${h(p.name)}</span><span class="v">${p.fame}</span><span class="sub">${h(p.wdesc || CAT_LABEL[p.cat] || "")}</span></li>`).join("")}</ol><p class="note">Number = Wikipedia languages with an article (Wikidata, CC0).</p>`;
   }
   if (S.lens === "ecosystem") {
-    const ai = D.places.filter((p) => p.stage || p.ai_segment || p.funding_usd);
+    const ai = D.ai?.companies || [];
+    if (!ai.length) return `<p class="note">The AI company list (data/ai_companies.json) did not load.</p>`;
     const counts = (k) => ai.reduce((m, p) => (p[k] ? (m[p[k]] = (m[p[k]] || 0) + 1, m) : m), {});
     const sc = counts("stage"), gc = counts("ai_segment");
     const chips = (dict, cnt, key) => Object.entries(dict).filter(([k]) => cnt[k]).map(([k, l]) =>
       `<button class="chip ${S[key] === k ? "on" : ""}" data-ai="${key}|${k}">${h(l)} <span class="muted">${cnt[k]}</span></button>`).join("");
-    const filters = ai.length ? `<h2 class="h">Stage</h2><div class="chips">${chips(STAGES, sc, "aiStage")}</div>
-      <h2 class="h">AI segment</h2><div class="chips">${chips(SEGMENTS, gc, "aiSegment")}</div>` : "";
-    const funded = D.places.filter((p) => p.funding_usd && (!S.aiStage || p.stage === S.aiStage) && (!S.aiSegment || p.ai_segment === S.aiSegment))
-      .sort((a, b) => b.funding_usd - a.funding_usd);
-    if (!funded.length) return filters + `<p class="note">${ai.length ? "No company with disclosed funding matches these filters." : "Funding for AI companies is being researched from public filings, press releases and news."}</p>`;
-    const usd = (v) => v >= 1e9 ? `$${(v / 1e9).toFixed(v >= 1e10 ? 0 : 1)}B` : `$${Math.round(v / 1e6)}M`;
-    return filters + `<h2 class="h">AI companies by disclosed funding</h2><ol class="list">${funded.slice(0, 40).map((p, i) => `<li data-open="place|${h(p.id)}"><span class="n">${i + 1}</span><span>${h(p.curated_name || p.name)}</span><span class="v">${usd(p.funding_usd)}</span><span class="sub">${h(STAGES[p.stage] || CAT_LABEL[p.curated_layer || p.cat] || "")}${p.ai_segment ? " · " + h(SEGMENTS[p.ai_segment] || p.ai_segment) : ""}${p.funding_as_of ? " · as of " + h(p.funding_as_of) : ""}${p.last_round ? " · last: " + h(p.last_round) : ""}</span></li>`).join("")}</ol>
-      <p class="note">${funded.length} companies with a sourced Bay Area office and a disclosed funding total. Each figure links to its source in the company's card. Totals can include debt and differ between sources.</p>`;
+    const filters = `<h2 class="h">AI companies · stage</h2><div class="chips">${chips(STAGES, sc, "aiStage")}</div>
+      <h2 class="h">AI segment</h2><div class="chips">${chips(SEGMENTS, gc, "aiSegment")}</div>`;
+    const rows = ai.filter((p) => (!S.aiStage || p.stage === S.aiStage) && (!S.aiSegment || p.ai_segment === S.aiSegment));
+    if (!rows.length) return filters + `<p class="note">No company matches these filters.</p>`;
+    const shown = S.aiAll ? rows : rows.slice(0, 40), nMap = rows.filter((p) => p.place_id).length;
+    return filters + `<ol class="list">${shown.map((p, i) => `<li data-open="company|${h(p.id)}"><span class="n">${i + 1}</span><span>${h(p.name)}${p.place_id ? ` <span class="pin-dot" title="On the map"></span>` : ""}</span><span class="v">${p.funding_usd != null ? usdShort(p.funding_usd) : "—"}</span><span class="sub">${h(STAGES[p.stage] || "")} · ${h(SEGMENTS[p.ai_segment] || p.ai_segment || "")} · ${h(p.city || "")}${p.funding_as_of ? " · total as of " + h(p.funding_as_of) : ""}</span></li>`).join("")}</ol>
+      ${rows.length > shown.length ? `<button class="linkish" data-act="ai-all">Show all ${rows.length}</button>` : ""}
+      <p class="note">${rows.length} of ${ai.length} companies with a Bay Area office (list of ${h(D.ai.as_of)}), ordered by disclosed total funding; "—" means no sourced total. ${nMap} have a sourced street address and a point on the map (●); the rest are known only to the city. Totals are as stated by each source, can include debt, and some are months old: open a company for its sources and dates.</p>`;
   }
   if (S.lens === "nature") {
     if (!D.lines) return `<p class="note">Loading creeks, trails and land cover…</p>`;
@@ -699,6 +702,20 @@ function openProfile(kind, id, { fly = false } = {}) {
     html = `<h2>${h(p.name)}</h2><div class="kicker">Culture corridor · ${fmt(p.area_km2, "num")} km²</div>
       <dl><dt>Places in cluster</dt><dd>${p.n}</dd><dt>Culture places</dt><dd>${p.n_culture}</dd><dt>Bookshops</dt><dd>${p.n_books}</dd><dt>Cafés</dt><dd>${p.n_cafes}</dd></dl>
       <p class="note">Includes ${h((p.examples || []).join(", "))}.</p>`;
+  } else if (kind === "company") {
+    const p = D.aiById[id]; if (!p) return;
+    const pl = p.place_id ? D.placesById[p.place_id] : null;
+    if (pl) center = [pl.lon, pl.lat];
+    const link = (u, t) => u ? `<a href="${h(u)}" target="_blank" rel="noopener">${h(t)}</a>` : "";
+    html = `<h2>${h(p.name)}</h2><div class="kicker">${h(AI_CATEGORY[p.category] || p.category || "")} · ${h(p.city || "")}</div>
+      <div class="kicker">${h(STAGES[p.stage] || "")} · ${h(SEGMENTS[p.ai_segment] || p.ai_segment || "")}</div>
+      ${fundingHtml(p) || `<p class="note">No total funding figure was found in a citable source${p.stage === "public" ? " (a public company)" : ""}.</p>`}
+      <h3>Office</h3><dl><dt>Location</dt><dd style="font-weight:400">${p.address ? h(p.address) : `${h(p.city || "")} (city only)`}<span class="src">${link(p.office_src, "source")}</span></dd></dl>
+      ${pl ? "" : `<p class="note">No street address was sourced, so this company has no point on the map.</p>`}
+      <dl><dt>Found in</dt><dd style="font-weight:400">${h(p.list_source || "")}</dd>
+      <dt>Figures checked</dt><dd style="font-weight:400">${p.figures_verified ? "Office city and total both read from the linked pages" : "Not fully: the office city or the total rests on a weak or missing source"}</dd></dl>
+      ${p.research_note ? `<details><summary>Research note</summary><p class="note">${h(p.research_note)}</p></details>` : ""}`;
+    extra = pl ? `<button data-open="place|${h(pl.id)}">Show on map</button>` : "";
   } else {
     const p = D.placesById[id]; if (!p) return;
     center = [p.lon, p.lat];
@@ -706,19 +723,18 @@ function openProfile(kind, id, { fly = false } = {}) {
     const osmUrl = oid ? `https://www.openstreetmap.org/${typ}/${oid}` : null;
     const st = nearestStation(p.lon, p.lat);
     html = `<h2>${h(p.curated_name || p.name)}</h2><div class="kicker">${h(CAT_LABEL[p.curated_layer || p.cat] || p.cat)}${p.addr ? " · " + h(p.addr) : ""}${p.wdesc ? " · " + h(p.wdesc) : ""}</div>
-      ${p.note ? `<div class="owner-note">${h(p.note)}<div class="src">${p.curated ? "Owner's note" : ""}</div></div>` : ""}
+      ${p.note ? `<div class="owner-note">${h(p.note)}<div class="src">${p.curated_by === "owner" ? "Owner's note" : p.curated ? "way2bay sourced list" : ""}</div></div>` : ""}
       ${storyHtml(D.stories?.places?.[p.id])}
       ${p.stage || p.ai_segment ? `<div class="kicker">${h(STAGES[p.stage] || "")}${p.stage && p.ai_segment ? " · " : ""}${h(SEGMENTS[p.ai_segment] || "")}</div>` : ""}
-      ${p.funding_usd ? `<h3>Funding</h3><dl><dt>Total disclosed</dt><dd>${fmt(p.funding_usd, "usd")}<span class="src">${p.funding_src ? `<a href="${h(p.funding_src)}" target="_blank" rel="noopener">source</a>` : ""}${p.funding_as_of ? " · " + h(p.funding_as_of) : ""}</span></dd>
-        ${p.last_round ? `<dt>Last round</dt><dd>${h(p.last_round)}${p.last_round_usd ? " · " + fmt(p.last_round_usd, "usd") : ""}<span class="src">${p.last_round_src ? `<a href="${h(p.last_round_src)}" target="_blank" rel="noopener">source</a>` : ""}${p.last_round_date ? " · " + h(p.last_round_date) : ""}</span></dd>` : ""}
-        ${p.investors ? `<dt>Notable investors</dt><dd style="font-weight:400">${h(p.investors)}</dd>` : ""}</dl>` : ""}
+      ${fundingHtml(p)}
+      ${aiCompanyFor(p) ? `<p class="note"><button class="linkish" data-open="company|${h(aiCompanyFor(p).id)}">Sources and research notes for ${h(aiCompanyFor(p).name)}</button></p>` : ""}
       <dl>${p.fame ? `<dt>Wikipedia languages</dt><dd>${p.fame}<span class="src">Wikidata</span></dd>` : ""}${p.hours ? `<dt>Hours (OSM)</dt><dd>${h(p.hours)}</dd>` : ""}
       ${st ? `<dt>Nearest rail</dt><dd>${h(st.s.name)} · ${fmt(walkMinutes(st.d), "min")} walk</dd><dt>From there to Stanford</dt><dd>${fmt(st.s.min_stanford, "min")}</dd><dt>To Berkeley</dt><dd>${fmt(st.s.min_berkeley, "min")}</dd>` : ""}</dl>
       ${nearbyHtml(p.lon, p.lat, p.id)}`;
     extra = `${p.web ? `<a href="${h(p.web)}" target="_blank" rel="noopener">Website</a>` : ""}${osmUrl ? `<a href="${osmUrl}" target="_blank" rel="noopener">OpenStreetMap</a>` : ""}`;
   }
   const pinnable = kind === "tract" || kind === "neighborhood";
-  el.innerHTML = `<button class="x close" aria-label="Close">×</button>${html}<div class="actions">${pinnable ? `<button data-pin="1">${S.pins.some((x) => x.id === id) ? "Pinned" : "Pin to compare"}</button>` : ""}<button data-zoom>Zoom here</button>${extra}</div>`;
+  el.innerHTML = `<button class="x close" aria-label="Close">×</button>${html}<div class="actions">${pinnable ? `<button data-pin="1">${S.pins.some((x) => x.id === id) ? "Pinned" : "Pin to compare"}</button>` : ""}${center ? "<button data-zoom>Zoom here</button>" : ""}${extra}</div>`;
   el.hidden = false;
   S.selected = { kind, id };
   setHighlight(hl);
@@ -732,6 +748,20 @@ function openProfile(kind, id, { fly = false } = {}) {
   };
   writeHash();
 }
+const AI_CATEGORY = { frontier_lab: "Frontier AI lab", neo_lab: "New AI research lab", ai_infra: "AI infrastructure", ai_app: "AI-native company" };
+function usdShort(v) { return v === 0 ? "$0" : v >= 1e9 ? `$${(v / 1e9).toFixed(v >= 1e10 ? 0 : 1)}B` : `$${Math.round(v / 1e6)}M`; }
+function fundingHtml(p) {
+  if (p.funding_usd == null && !p.last_round && !p.investors) return "";
+  const src = (u, d) => `<span class="src">${u ? `<a href="${h(u)}" target="_blank" rel="noopener">source</a>` : ""}${d ? " · " + h(d) : ""}</span>`;
+  // a total dated before the last round, or smaller than it, is out of date: say so rather than hide either number
+  const later = (a, b) => { const n = Math.min(a.length, b.length); return a.slice(0, n) > b.slice(0, n); };  // dates may be year/month/day
+  const stale = p.funding_usd && ((p.last_round_usd && p.last_round_usd > p.funding_usd) || (p.last_round_date && p.funding_as_of && later(p.last_round_date, p.funding_as_of)));
+  return `<h3>Funding</h3><dl>${p.funding_usd != null ? `<dt>Total disclosed</dt><dd>${fmt(p.funding_usd, "usd")}${src(p.funding_src, p.funding_as_of || (p.funding_undated ? "undated source" : ""))}</dd>` : ""}
+    ${p.last_round ? `<dt>Last round</dt><dd>${h(p.last_round)}${p.last_round_usd ? " · " + fmt(p.last_round_usd, "usd") : ""}${src(p.last_round_src, p.last_round_date)}</dd>` : ""}
+    ${p.investors ? `<dt>Notable investors</dt><dd style="font-weight:400">${h(p.investors.split(/\s*;\s*/).join(", "))}</dd>` : ""}</dl>
+    ${stale ? `<p class="note">The last round is newer than the total, so the total is out of date. No source states a newer total.</p>` : ""}`;
+}
+function aiCompanyFor(place) { return (D.ai?.companies || []).find((c) => c.place_id === place.id) || null; }
 function natureNearby(lon, lat) {
   if (!D.lines) return `<p class="note">Open the Nature lens to list nearby creeks and trails.</p>`;
   const c = nearLines(D.lines.creeks.features, lon, lat, 1500).slice(0, 6), t = nearLines(D.lines.trails.features, lon, lat, 1500).slice(0, 6);
@@ -750,7 +780,7 @@ function nearbyHtml(lon, lat, skipId) {
     .sort((a, b) => (b.p.curated ? 1 : 0) - (a.p.curated ? 1 : 0) || (b.p.fame || 0) - (a.p.fame || 0) || a.d - b.d).slice(0, 10);
   if (!near.length) return "";
   return `<h3>Within a 10-minute walk</h3><ul class="list">${near.map(({ p, d }) =>
-    `<li><span class="n">·</span><button class="linkish" data-open="place|${h(p.id)}">${h(p.curated_name || p.name)}</button><span class="v">${fmt(walkMinutes(d), "min")}</span><span class="sub">${h(CAT_LABEL[p.cat] || p.cat)}${p.curated ? " · owner's pick" : ""}</span></li>`).join("")}</ul>`;
+    `<li><span class="n">·</span><button class="linkish" data-open="place|${h(p.id)}">${h(p.curated_name || p.name)}</button><span class="v">${fmt(walkMinutes(d), "min")}</span><span class="sub">${h(CAT_LABEL[p.cat] || p.cat)}${p.curated_by === "owner" ? " · owner's pick" : ""}</span></li>`).join("")}</ul>`;
 }
 function setHighlight(hl) {
   map.setFilter("tracts-hl", ["in", ["get", "id"], ["literal", hl && hl[0] === "tract" ? hl[1] : []]]);
@@ -806,7 +836,7 @@ function renderResult(text, q, r) {
     const catLabel = [].concat(r.category).map((c) => c === "famous" ? "famous places" : (CAT_LABEL[c] || c).toLowerCase() + "s").join(" & ");
     title = r.kind === "count" ? `${rows.length.toLocaleString()} ${catLabel}${r.region === "sf" ? " in San Francisco" : r.region ? " in " + r.region : ""}` : `${rows.length} ${catLabel}`;
     body = (r.kind === "count" ? `<div class="big">${rows.length.toLocaleString()}</div><p class="note">OpenStreetMap features${r.region && r.region !== "sf" ? " inside the " + h(r.region) + " neighborhood" : " inside the SF boundary"}. OSM coverage is good but not complete.</p>` : "")
-      + `<ol class="list">${rows.slice(0, 40).map((p, i) => `<li data-open="place|${h(p.id)}"><span class="n">${i + 1}</span><span>${h(p.curated_name || p.name)}</span><span class="v">${p.dist_m != null ? fmt(walkMinutes(p.dist_m), "min") + " walk" : p.fame ? p.fame + " langs" : ""}</span><span class="sub">${h(CAT_LABEL[p.curated_layer || p.cat] || p.cat)}${p.addr ? " · " + h(p.addr) : ""}${p.curated ? " · owner's pick" : ""}</span></li>`).join("")}</ol>`
+      + `<ol class="list">${rows.slice(0, 40).map((p, i) => `<li data-open="place|${h(p.id)}"><span class="n">${i + 1}</span><span>${h(p.curated_name || p.name)}</span><span class="v">${p.dist_m != null ? fmt(walkMinutes(p.dist_m), "min") + " walk" : p.fame ? p.fame + " langs" : ""}</span><span class="sub">${h(CAT_LABEL[p.curated_layer || p.cat] || p.cat)}${p.addr ? " · " + h(p.addr) : ""}${p.curated_by === "owner" ? " · owner's pick" : ""}</span></li>`).join("")}</ol>`
       + (rows.length === 0 ? `<p class="empty">No matches.</p>` : "");
     map.getSource("results").setData(fc(rows.slice(0, 99).map((p, i) => ({ type: "Feature", properties: { n: i + 1 }, geometry: { type: "Point", coordinates: [p.lon, p.lat] } }))));
     if (r.near && r.walkMin != null) map.getSource("radius").setData(fc([circle(r.near.lon, r.near.lat, walkMetres(r.walkMin))]));
@@ -1094,7 +1124,8 @@ function wirePanel() {
     if (e.target.closest("#results .x")) { $("#results").hidden = true; map.getSource("results").setData(fc([])); map.getSource("radius").setData(fc([])); setHighlight(null); return; }
     if (e.target.closest("[data-act=manhattan]")) { runAsk("show Manhattan at the same scale"); return; }
     const aiB = e.target.closest("[data-ai]");
-    if (aiB) { const [k, v] = aiB.dataset.ai.split("|"); S[k] = S[k] === v ? null : v; renderExplore(); applyAll(); return; }
+    if (aiB) { const [k, v] = aiB.dataset.ai.split("|"); S[k] = S[k] === v ? null : v; S.aiAll = false; renderExplore(); applyAll(); return; }
+    if (e.target.closest("[data-act=ai-all]")) { S.aiAll = true; renderExplore(); return; }
     if (e.target.closest("[data-act=avflows]")) { S.layers.avflows = true; applyAll(); renderExplore(); map.flyTo({ center: [-122.42, 37.765], zoom: 12 }); return; }
     const fl = e.target.closest("[data-fly]"); if (fl) { const [lon, lat, z] = fl.dataset.fly.split(",").map(Number); map.flyTo({ center: [lon, lat], zoom: z || 15 }); return; }
     const city = e.target.closest("[data-city]"); if (city) { const c = D.searchEntries.find((x) => x.kind === "city" && x.name === city.dataset.city); if (c) map.flyTo({ center: [c.lon, c.lat], zoom: 12 }); }

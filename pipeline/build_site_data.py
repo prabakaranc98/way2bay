@@ -19,7 +19,7 @@ import geopandas as gpd
 import shapely
 from scipy.spatial import cKDTree
 
-from common import CORE_BBOX, CURATED, INTERIM, RAW, ROOT, SITE_DATA
+from common import CORE_BBOX, CURATED, INTERIM, RAW, SITE_DATA
 import segments
 
 UTM = 26910
@@ -127,23 +127,33 @@ def load_osm():
     return places, food
 
 
+def name_key(s) -> str:
+    """Lower-case alphanumeric words of a name: the one normalizer for matching names across sources."""
+    return " ".join("".join(ch.lower() if ch.isalnum() else " " for ch in str(s)).split())
+
+
 def load_curated():
     frames = []
-    for f in ("places.csv", "ecosystem.csv"):  # owner's notes + sourced ecosystem/notable list
+    # origin: "owner" = the owner's own notes; "list" = sourced lists built for way2bay (ecosystem, AI companies)
+    for f, origin in (("places.csv", "owner"), ("ecosystem.csv", "list")):
         p = CURATED / f
         if p.exists():
-            frames.append(pd.DataFrame(list(csv.DictReader(open(p)))))
+            frames.append(pd.DataFrame(list(csv.DictReader(open(p)))).assign(origin=origin))
     ai = CURATED / "ai_companies.csv"  # sourced AI company list with funding (Firecrawl research, 2026-12-03)
     if ai.exists():
         a = pd.DataFrame(list(csv.DictReader(open(ai))))
         a["layer"] = a["category"].map({"frontier_lab": "ai_lab", "neo_lab": "ai_lab", "ai_infra": "ai_infra",
                                         "ai_app": "ai_startup", "ai_research_org": "research"}).fillna("ai_startup")
-        a["note"] = a["category"].map({"frontier_lab": "Frontier AI lab", "neo_lab": "New AI research lab", "ai_infra": "AI infrastructure",
-                                       "ai_app": "AI-native company", "ai_research_org": "AI research organization"}).fillna("AI company")
+        a["note"] = ""  # the card shows category, stage and segment; sources live in ai_companies.json
+        a["origin"] = "list"
         a["kind"] = "point"
         a["source_id"] = a["coord_source"] if "coord_source" in a else ""
         a["verify_note"] = a["notes"] if "notes" in a else ""
         a["id"] = "ai-" + a["id"].astype(str)
+        # Map placement needs a sourced street address (company page or a named OSM element). The list's own
+        # `verified` flag (office city + funding total from fetched pages) is kept for the card, not for placement.
+        street = a["address_precision"].eq("street") & pd.to_numeric(a["lat"], errors="coerce").notna()
+        a["verified"] = np.where(street, "yes", "no")
         frames.append(a)
     if not frames:
         print("  ! no curated places yet"); return pd.DataFrame()
@@ -156,7 +166,7 @@ def load_curated():
     for c in FUND:
         if c not in df:
             df[c] = None
-    df["_key"] = df["name"].str.lower().str.replace(r"[^a-z0-9]+", " ", regex=True).str.strip()
+    df["_key"] = df["name"].map(name_key)
     keep = []
     for _, g in df.groupby("_key", sort=False):
         g = g.copy()
@@ -320,7 +330,7 @@ def main():
     by_id = {f["properties"]["id"]: f for f in feats}
     pxy = places[["lon", "lat"]].to_numpy()
     stop = {"the", "and", "street", "st", "coffee", "cafe", "books", "park", "san", "francisco"}
-    words = lambda s: {w for w in "".join(ch.lower() if ch.isalnum() else " " for ch in str(s)).split() if len(w) >= 4 and w not in stop}
+    words = lambda s: {w for w in name_key(s).split() if len(w) >= 4 and w not in stop}
     merged = 0
     for r in cur.itertuples() if len(cur) else []:
         d = np.hypot((pxy[:, 0] - r.lon) * 88000, (pxy[:, 1] - r.lat) * 111000)
@@ -330,18 +340,22 @@ def main():
                 hit = places.iloc[i]["id"]; break
         if hit and r.kind != "area":
             pr = by_id[hit]["properties"]
-            pr.update(curated=True, note=r.note, curated_layer=r.layer, curated_name=r.name, **funding(r))
+            pr.update(curated=True, curated_by=r.origin, note=r.note or None, curated_layer=r.layer, curated_name=r.name, **funding(r))
+            pr = {k: v for k, v in pr.items() if v is not None}; by_id[hit]["properties"] = pr
             merged += 1
             continue
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(r.lon, 6), round(r.lat, 6)]},
                       "properties": {"id": f"curated:{r.id}", "name": r.name, "cat": r.layer, "note": r.note,
                                      "addr": r.address if isinstance(r.address, str) and r.address else None,
                                      "src": "curated", "source_id": r.source_id, "kind": r.kind,
-                                     "in_sf": bool(shapely.contains_xy(sf_union, r.lon, r.lat)), "curated": True, **funding(r)}})
+                                     "in_sf": bool(shapely.contains_xy(sf_union, r.lon, r.lat)), "curated": True,
+                                     "curated_by": r.origin, **funding(r)}})
     print(f"  curated: {merged} merged into OSM places, {len(cur) - merged} added as own points")
     (SITE_DATA / "places.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":")))
+    write_ai_companies(feats)
     build_corridors(places, food, nb, sf_union, plc)
-    unplaced = curated[~curated["verified"] | curated["lat"].isna()][["name", "layer", "verify_note"]].to_dict("records") if len(curated) else []
+    # AI-list companies without a street address are listed in ai_companies.json, not here
+    unplaced = curated[(~curated["verified"] | curated["lat"].isna()) & ~curated["id"].str.startswith("ai-")][["name", "layer", "verify_note"]].to_dict("records") if len(curated) else []
 
     # ---------------- meta
     manifest = json.loads((RAW / "MANIFEST.json").read_text())
@@ -365,6 +379,40 @@ def main():
     print("  site/data sizes (MB):", sizes)
 
 
+def write_ai_companies(feats):
+    """Every company in the sourced AI list, placed or not, for the Ecosystem panel and for agents.
+    A company without a sourced street address keeps its office city and gets no map point."""
+    src = CURATED / "ai_companies.csv"
+    if not src.exists():
+        return
+    rows = pd.DataFrame(list(csv.DictReader(open(src))))
+    on_map = {}
+    for f in feats:
+        p = f["properties"]
+        if p.get("curated"):
+            on_map.setdefault(name_key(p.get("curated_name") or p["name"]), p["id"])
+    out = []
+    for r in rows.itertuples():
+        s = lambda v: v.strip() if isinstance(v, str) and v.strip() else None
+        c = {"id": r.id, "name": r.name, "category": r.category, "city": s(r.bay_office_city),
+             "precision": s(r.address_precision), "place_id": on_map.get(name_key(r.name)),
+             "address": s(r.address) if r.address_precision == "street" else None,
+             "office_src": s(r.address_source_url), "list_source": s(r.list_source),
+             "figures_verified": str(r.verified).lower() == "yes", "research_note": s(r.notes),
+             **funding(r)}
+        c["stage"] = s(r.stage) or "unknown"
+        out.append({k: v for k, v in c.items() if v is not None})
+    out.sort(key=lambda c: (-(c.get("funding_usd") or 0), c["name"].lower()))
+    doc = {"as_of": "2026-12-03", "n": len(out), "n_on_map": sum(1 for c in out if c.get("place_id")),
+           "method": "Public sources only (company pages, press releases, reputable news), each figure linked and dated. "
+                     "Totals are as stated by the source and can include debt. Stage comes from the last disclosed round "
+                     "(Series D or later = growth). Segment is a judgement from the company's own description. "
+                     "figures_verified = office city and funding total both read from fetched pages.",
+           "companies": out}
+    (SITE_DATA / "ai_companies.json").write_text(json.dumps(doc, separators=(",", ":")))
+    print(f"  ai_companies: {len(out)} companies, {doc['n_on_map']} on the map")
+
+
 def funding(r):
     """Sourced funding fields for AI companies (blank values are omitted)."""
     def num(v):
@@ -375,6 +423,8 @@ def funding(r):
         out["funding_usd"] = int(float(v))
         out["funding_as_of"] = getattr(r, "total_funding_as_of", None)
         out["funding_src"] = getattr(r, "total_funding_source_url", None)
+        if not (isinstance(out["funding_as_of"], str) and out["funding_as_of"].strip()):
+            out["funding_undated"] = 1  # the source page carries no date: shown as such, never guessed
     lr = getattr(r, "last_round", None)
     if isinstance(lr, str) and lr.strip():
         out["last_round"] = lr

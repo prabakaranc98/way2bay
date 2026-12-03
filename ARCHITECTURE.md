@@ -19,7 +19,8 @@ flowchart LR
 
 1. **Every number has a source and a date.** Raw downloads are recorded in
    `data/raw/MANIFEST.json` (URL, time, sha256). `meta.json → sources` carries them to the UI.
-   Curated rows carry a source URL or are left unplaced.
+   Curated rows carry a source URL or are left unplaced. A figure without a date is flagged as
+   undated, never given a guessed date.
 2. **No server.** All computation that needs more than a browser (routing, clustering, raster
    statistics) runs in the pipeline. The site is static files on GitHub Pages.
 3. **One query core, three callers.** `site/js/{data,parse,exec,query}.js` are pure functions with
@@ -66,7 +67,11 @@ Documented for machines in `site/llms.txt`, and for people in `meta.json → fie
 format, source, which direction is better, note).
 
 - **First-load files:** tracts, neighborhoods, stations, transit_lines, places, manhattan_on_sf,
-  meta, rooms, corridors, bikeshare, stories, mobility, tools, av_flows.
+  meta, rooms, corridors, bikeshare, stories, mobility, tools, av_flows, ai_companies.
+- **Curated rows** come from three files in `data/curated/`: the owner's `places.csv`, the sourced
+  `ecosystem.csv` and `ai_companies.csv`. They fold into one row per organization by `name_key`.
+  Each map feature records its origin in `curated_by` (`owner` | `list`).
+  `ai_companies.json` keeps every company, including those with no point on the map.
 - **Lazy files:** landcover.png/json, creeks, trails.
 
 ## 3. Query engine (`site/js/`)
@@ -97,7 +102,7 @@ format, source, which direction is better, note).
 | v0 | 24 planning questions + 24 paraphrases | `reference.py` (raw ACS, GTFS, OSM, fresh DataSF queries) | `make eval` |
 | v1 | 14 questions for v1 layers | `reference_v1.py` (raw HUD, LODES, OSM, Wikidata; k-means refit) | `make eval-v1` |
 | v1.1 | 4 Nature questions | `reference_v1_1.py` (raw PBF pass, raster mask) | `make eval-v1-1` |
-| Data | 19 correctness tests | — | `make test` |
+| Data | 21 correctness tests (incl. AI figures sourced and dated) | — | `make test` |
 | Browser | every lens, asks, contours, satellite, dark mode, mobile | Playwright | `make smoke` |
 
 ## 6. Lab (`lab/`)
