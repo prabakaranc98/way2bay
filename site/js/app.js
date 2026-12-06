@@ -4,13 +4,16 @@ import { execute } from "./exec.js";
 import { TARGETS, CRITERIA, THEMES, CAT_LABEL, walkMetres, walkMinutes, aeqdInverse, aeqdForward,
          plan, haversine, nearMisses, nearLines } from "./query.js";
 import { fmt, SOURCE_SHORT, escapeHtml as h } from "./format.js";
-import { prepare } from "./data.js";
+import { prepare, hydrate } from "./data.js";
 import { decodeState, encodeState } from "./state.js";
-import { homeSummary, ESSENTIALS, ESSENTIAL_LABEL } from "./living.js";
+import { homeSummary, ESSENTIALS, ESSENTIAL_LABEL, zipAt, tractAt } from "./living.js";
 import { loadJournal, saveJournal, mark as markPlace, exportJournal, importJournal, nextDiscovery } from "./journal.js";
 import { describeView, toLines } from "./viewtext.js";
 import { paletteResults } from "./palette.js";
 import { homeBar, homeCard, compareHomes, journalHtml, markControls } from "./mybay.js";
+import { compareRows, PRESETS, COMPARE_METRICS } from "./compare.js";
+import { tradeoffPoints, frontier, tradeoffSVG } from "./tradeoff.js";
+import { tourStops } from "./tour.js";
 
 const maplibregl = window.maplibregl;
 const $ = (s, el = document) => el.querySelector(s);
@@ -59,9 +62,9 @@ const LENSES = {
     layers: { neighborhoods: true, places: true, notes: true, corridors: true },
     slots: [["books", "bookshop_notable", "library"], ["museum", "gallery", "stage", "cinema", "art_shop", "culture"], ["cafe", "food_street"]],
     slotLabels: ["Books & libraries", "Galleries & stages", "Cafés"] },
-  everyday: { label: "Everyday", set: "none", title: "Groceries and daily life",
+  everyday: { label: "Everyday", set: "tract", metric: "walk15", title: "Groceries and daily life",
     blurb: "Supermarkets, greengrocers, bakeries, markets and cafés; notable grocers and independent bookshops from a sourced list. Small olive dots: the other essentials of living alone (pharmacies, laundries, gyms, hardware stores, post offices, shopping, and restaurants when you turn them on), all from OpenStreetMap.",
-    layers: { places: true, neighborhoods: true, living: true },
+    layers: { areas: true, places: true, neighborhoods: true, living: true },
     slots: [["grocery", "grocer_notable"], ["bakery", "market"], ["cafe", "bookshop_notable"]], slotLabels: ["Groceries", "Bakeries & markets", "Cafés & bookshops"] },
   ecosystem: { label: "Ecosystem", set: "tract", metric: "tech_per_km2", title: "Tech, capital, builders",
     blurb: "Shaded by tech jobs per km² where people work (LODES 2023: information + professional/technical services). Points: investors, big tech and AI labs, and where builders gather.",
@@ -90,6 +93,9 @@ const LENSES = {
   getaways: { label: "Getaways", set: "none", title: "Day trips and weekends",
     blurb: "Parks, beaches, lakes, peaks, reserves and towns 25–350 km from San Francisco, ranked by how many people read their English Wikipedia article in the last 60 days (a winter window: snow places rise, beaches fall). Distances are straight lines, not driving. Open one for a travel guide, and mark it as want-to-go.",
     layers: { getaways: true } },
+  ground: { label: "Ground", set: "tract", metric: "pct_liq_high", title: "Ground and earthquakes",
+    blurb: "Orange: ground the USGS maps as moderately, highly or very highly susceptible to liquefaction (darker = more), with artificial fill outlined. Dark lines: officially mapped active fault traces. Circles: historic earthquakes of magnitude 5.5 and up. Blue and teal dots: where the ground actually failed in 1906 and 1989. Susceptibility is not a prediction: the building matters more than the ground. Official maps: California's EQ Zapp.",
+    layers: { liquefaction: true, faults: true, quakes: true, effects: true, neighborhoods: true } },
   care: { label: "Care", set: "nb", metric: "incidents_per_km2", title: "Where to take care",
     blurb: "San Francisco only. Police incident reports per km² over 12 months (Dec 2025–Nov 2026). Per km², not per resident: downtown has many workers and visitors and few residents. Mixed neighborhoods, not no-go zones. Leave the car empty, including at trailhead lots.",
     layers: { neighborhoods: true, notes: true } },
@@ -97,7 +103,7 @@ const LENSES = {
     blurb: "San Francisco is about 47 square miles, roughly 7 by 7. Manhattan is about 23 but long and narrow. Its outline is drawn at true scale; drag it anywhere.",
     layers: { neighborhoods: true, manhattan: true } },
 };
-const LENS_GROUPS = [["live", "Live", ["live", "rooms", "types", "care"]], ["move", "Move", ["move", "waymo"]],
+const LENS_GROUPS = [["live", "Live", ["live", "rooms", "types", "ground", "care"]], ["move", "Move", ["move", "waymo"]],
   ["explore", "Explore", ["famous", "culture", "everyday", "kindness", "curiosity", "outdoors", "nature", "getaways"]],
   ["work", "Work", ["ecosystem"]], ["tools", "Tools", ["scale"]]];
 const NB_METRICS = ["incidents_per_km2", "property_per_km2", "violent_per_km2", "car_breakins_per_km2", "drug_per_km2",
@@ -106,10 +112,12 @@ const ZIP_METRICS = { hud_0br: "HUD fair market rent, studio (2027)", hud_1br: "
 const TOGGLES = [["areas", "Shaded areas"], ["neighborhoods", "SF neighborhoods"], ["transit", "Transit lines"], ["places", "Places"],
                  ["notes", "Owner's picks"], ["corridors", "Culture corridors"], ["famous", "Famous places"], ["bikeshare", "Bay Wheels"],
                  ["avflows", "Robotaxi flows"], ["landcover", "Land cover"], ["creeks", "Creeks"], ["trails", "Trails"], ["hillshade", "Hillshade"], ["contours", "Contours"], ["terrain3d", "3D terrain"], ["manhattan", "Manhattan overlay"],
-                 ["living", "Essentials (pharmacy, laundry, gym…)"], ["waymo", "Waymo"], ["getaways", "Getaways"], ["journal", "Your journal"]];
+                 ["living", "Essentials (pharmacy, laundry, gym…)"], ["waymo", "Waymo"], ["getaways", "Getaways"], ["journal", "Your journal"],
+                 ["liquefaction", "Liquefaction (USGS)"], ["faults", "Active faults"], ["quakes", "Historic quakes M5.5+"], ["effects", "Ground failure 1906 / 1989"], ["tsunami", "Tsunami zone"]];
 const BASE_LAYERS = { areas: false, neighborhoods: false, transit: false, places: false, notes: false, corridors: false, bikeshare: false,
                       famous: false, avflows: false, landcover: false, creeks: false, trails: false, hillshade: true, contours: false, terrain3d: false, manhattan: false,
-                      living: false, waymo: false, getaways: false, journal: true };
+                      living: false, waymo: false, getaways: false, journal: true,
+                      liquefaction: false, faults: false, quakes: false, effects: false, tsunami: false };
 const LIVING_DEFAULT = ["grocery", "pharmacy", "laundry", "gym", "hardware", "post", "shopping"];
 
 // ------------------------------------------------------------------ state
@@ -136,16 +144,53 @@ const lens = () => LENSES[S.lens];
 // ------------------------------------------------------------------ data
 async function loadData() {
   const get = (f, optional = false) => fetch(`data/${f}`).then((r) => { if (!r.ok) { if (optional) return null; throw new Error(f); } return r.json(); });
-  const [tracts, nbs, stations, lines, places, manhattan, meta, rooms, corridors, bikeshare, stories, mobility, tools, avflows, ai, waymo, getaways] = await Promise.all([
+  const [tracts, nbs, stations, lines, places, manhattan, meta, rooms, corridors, bikeshare, stories, mobility, tools, avflows, ai, waymo, getaways, cities, quakes, effects, faults] = await Promise.all([
     get("tracts.geojson"), get("neighborhoods.geojson"), get("stations.geojson"), get("transit_lines.geojson"),
-    get("places.geojson"), get("manhattan_on_sf.geojson"), get("meta.json"), get("rooms.geojson", true), get("corridors.geojson", true),
-    get("bikeshare.geojson", true), get("stories.json", true), get("mobility.json", true), get("tools.json", true), get("av_flows.geojson", true),
-    get("ai_companies.json", true), get("waymo.json", true), get("getaways.json", true)]);
+    // places, ZIP rents and stories (0.8 MB compressed) load right after the first map render (loadLate)
+    Promise.resolve({ type: "FeatureCollection", features: [] }), get("manhattan_on_sf.geojson"), get("meta.json"), Promise.resolve(null), get("corridors.geojson", true),
+    get("bikeshare.geojson", true), Promise.resolve(null), get("mobility.json", true), get("tools.json", true), get("av_flows.geojson", true),
+    get("ai_companies.json", true), get("waymo.json", true), get("getaways.json", true),
+    get("cities.json", true), get("quakes.json", true), get("ground_effects.geojson", true), get("faults.geojson", true)]);
   const D0 = prepare({ tracts, nbs, stations, lines, places, manhattan, meta, rooms, corridors, bikeshare, stories, mobility, tools, ai });
   D0.geo.avflows = avflows;
-  D0.waymo = waymo; D0.getaways = getaways;
+  D0.waymo = waymo; D0.getaways = getaways; D0.cities = cities; D0.quakes = quakes; D0.groundEffects = effects; D0.faults = faults;
   D0.getawaysById = Object.fromEntries((getaways?.getaways || []).map((g) => [g.id, g]));
   return D0;
+}
+
+let lateLoading = null;
+function loadLate() {
+  if (!lateLoading) lateLoading = Promise.all(["places.geojson", "rooms.geojson", "stories.json"].map((f) => fetch(`data/${f}`).then((r) => (r.ok ? r.json() : null))))
+    .then(([places, rooms, stories]) => {
+      hydrate(D, { places, rooms, stories });
+      if (map && map.getSource("places")) map.getSource("places").setData(D.geo.places);
+      if (map && map.getSource("rooms") && D.geo.rooms) map.getSource("rooms").setData(D.geo.rooms);
+      renderExplore(); renderStories(); refreshHome(); applyAll(); updateViewText();
+      window.way2bay.D = D;
+      document.documentElement.dataset.ready = "1";  // tests and agents: everything is loaded
+    });
+  return lateLoading;
+}
+
+// Liquefaction (1 MB compressed) and tsunami zones load only with the Ground lens or their toggles.
+let groundLoading = null;
+function ensureGround() {
+  if (!groundLoading) groundLoading = Promise.all(["liquefaction.geojson", "tsunami.geojson"].map((f) => fetch(`data/${f}`).then((r) => r.json())))
+    .then(([liq, tsu]) => { D.geo.liquefaction = liq; D.geo.tsunami = tsu; if (map && map.getStyle() && !map.getSource("liquefaction")) addGroundLayers(); applyAll(); });
+  return groundLoading;
+}
+const LIQ = { light: { M: "#f1d2b6", H: "#df9661", VH: "#b9561f" }, dark: { M: "#5c3c27", H: "#9d5c31", VH: "#e0843f" } };  // one warm hue, light to dark
+function addGroundLayers() {
+  const T = S.theme, ink = INK[T], L = LIQ[T];
+  map.addSource("liquefaction", { type: "geojson", data: D.geo.liquefaction, attribution: "USGS OFR 2006-1037 and 00-444" });
+  const below = map.getLayer("faults") ? "faults" : firstOf("symbol");
+  map.addLayer({ id: "liquefaction", type: "fill", source: "liquefaction", filter: ["has", "liq"], layout: { visibility: "none" },
+    paint: { "fill-color": ["match", ["get", "liq"], "VH", L.VH, "H", L.H, L.M], "fill-opacity": 0.62 } }, below);
+  map.addLayer({ id: "fill-outline", type: "line", source: "liquefaction", filter: ["has", "fill"], layout: { visibility: "none" },
+    paint: { "line-color": ink.ink, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 15, 1.6], "line-dasharray": [2, 1.5], "line-opacity": 0.7 } }, below);
+  map.addSource("tsunami", { type: "geojson", data: D.geo.tsunami, attribution: "California Geological Survey" });
+  map.addLayer({ id: "tsunami", type: "line", source: "tsunami", layout: { visibility: "none" },
+    paint: { "line-color": SLOTS[T][0], "line-width": 1.6, "line-dasharray": [1, 1.5] } }, below);
 }
 
 // Essentials (11k points, ~2.6 MB) load only when a home base is set or the Everyday lens needs them.
@@ -247,8 +292,8 @@ function addLayers() {
     paint: { "fill-color": "rgba(0,0,0,0)", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.66, 13, 0.48, 15, 0.32] } }, labels);
   map.addLayer({ id: "tracts-line", type: "line", source: "tracts", minzoom: 9,
     paint: { "line-color": ink.line, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.2, 13, 0.8] } }, labels);
-  if (D.geo.rooms) {
-    map.addSource("rooms", { type: "geojson", data: D.geo.rooms, promoteId: "zip", attribution: "HUD Small Area FMR FY2027 · Census ZCTA" });
+  {
+    map.addSource("rooms", { type: "geojson", data: D.geo.rooms || fc([]), promoteId: "zip", attribution: "HUD Small Area FMR FY2027 · Census ZCTA" });
     map.addLayer({ id: "rooms-fill", type: "fill", source: "rooms", layout: { visibility: "none" },
       paint: { "fill-color": "rgba(0,0,0,0)", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.7, 14, 0.4] } }, labels);
     map.addLayer({ id: "rooms-line", type: "line", source: "rooms", layout: { visibility: "none" }, paint: { "line-color": ink.ink, "line-opacity": 0.35, "line-width": 0.7 } }, labels);
@@ -387,6 +432,33 @@ function addV2Layers() {
              "circle-stroke-color": ink.bark, "circle-stroke-width": 2.2 } });
   map.addLayer({ id: "journal-labels", type: "symbol", source: "journal", minzoom: 12, layout: { "text-field": ["get", "name"], "text-font": FONT_B, "text-size": 11,
     "text-offset": [0, 1.2], "text-anchor": "top", "text-optional": true }, paint: { "text-color": ink.bark, "text-halo-color": ink.surface, "text-halo-width": 1.6 } });
+  if (D.faults) {
+    map.addSource("faults", { type: "geojson", data: D.faults, attribution: "California Geological Survey" });
+    map.addLayer({ id: "faults", type: "line", source: "faults", layout: { visibility: "none", "line-cap": "round" },
+      paint: { "line-color": ink.ink, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1, 14, 2.4] } });
+    map.addLayer({ id: "fault-labels", type: "symbol", source: "faults", minzoom: 11, layout: { visibility: "none", "symbol-placement": "line",
+      "text-field": ["get", "FAULT_NAME"], "text-font": FONT, "text-size": 10.5 }, paint: { "text-color": ink.ink, "text-halo-color": ink.surface, "text-halo-width": 1.4 } });
+  }
+  if (D.quakes) {
+    const qf = fc(D.quakes.quakes.map((q) => ({ type: "Feature", geometry: { type: "Point", coordinates: [q.lon, q.lat] },
+      properties: { mag: q.mag, label: `M${q.mag} · ${String(q.time).slice(0, 4)}`, place: q.place, url: q.url } })));
+    map.addSource("quakes", { type: "geojson", data: qf, attribution: "USGS ComCat via CGS" });
+    map.addLayer({ id: "quakes", type: "circle", source: "quakes", layout: { visibility: "none", "circle-sort-key": ["get", "mag"] },
+      paint: { "circle-radius": ["interpolate", ["exponential", 2], ["get", "mag"], 5.5, 6, 7.9, 30], "circle-color": "rgba(0,0,0,0)",
+               "circle-stroke-color": ink.ink, "circle-stroke-width": 1.6 } });
+    map.addLayer({ id: "quake-labels", type: "symbol", source: "quakes", filter: [">=", ["get", "mag"], 6.5], layout: { visibility: "none",
+      "text-field": ["get", "label"], "text-font": FONT_B, "text-size": 11, "text-offset": [0, 1.4], "text-anchor": "top", "text-optional": true },
+      paint: { "text-color": ink.ink, "text-halo-color": ink.surface, "text-halo-width": 1.6 } });
+  }
+  if (D.groundEffects) {
+    map.addSource("effects", { type: "geojson", data: D.groundEffects, attribution: "USGS OFR 00-444 (Youd & Hoose 1978; Tinsley et al. 1998)" });
+    const eqColor = ["match", ["get", "eqk"], "1906", SLOTS[T][0], "1989", SLOTS[T][2], ink.other];
+    map.addLayer({ id: "effects-area", type: "fill", source: "effects", filter: ["==", ["geometry-type"], "Polygon"], layout: { visibility: "none" }, paint: { "fill-color": eqColor, "fill-opacity": 0.35 } });
+    map.addLayer({ id: "effects-line", type: "line", source: "effects", filter: ["==", ["geometry-type"], "LineString"], layout: { visibility: "none" }, paint: { "line-color": eqColor, "line-width": 2.5 } });
+    map.addLayer({ id: "effects", type: "circle", source: "effects", filter: ["==", ["geometry-type"], "Point"], layout: { visibility: "none" },
+      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 2.5, 14, 6], "circle-color": eqColor, "circle-stroke-color": ink.surface, "circle-stroke-width": 1.2 } });
+  }
+  if (D.geo.liquefaction) addGroundLayers();
   map.addSource("home", { type: "geojson", data: homeGeo() });
   map.addLayer({ id: "home", type: "circle", source: "home", paint: { "circle-radius": 9, "circle-color": ink.surface, "circle-stroke-color": ink.forest, "circle-stroke-width": 4 } });
   map.addLayer({ id: "home-labels", type: "symbol", source: "home", layout: { "text-field": ["get", "label"], "text-font": FONT_B, "text-size": 12.5,
@@ -446,6 +518,7 @@ function applyChoropleth() {
     map.setPaintProperty("tracts-fill", "fill-color", ["case", ["!=", ["get", S.metric], null], stepExpr(["get", S.metric], breaks, ramp), clear]);
   }
   if (map.getLayer("rooms-fill") && L.set === "zip") {
+    if (!D.geo.rooms) return;  // ZIP rents arrive with the second load
     breaks = quantileBreaks(D.geo.rooms.features.map((f) => f.properties[S.metric]));
     map.setPaintProperty("rooms-fill", "fill-color", ["case", ["!=", ["get", S.metric], null], stepExpr(["get", S.metric], breaks, ramp), clear]);
     map.setLayoutProperty("rooms-label", "text-field", ["concat", ["get", "zip"], "\n$", ["to-string", ["coalesce", ["get", S.metric], ""]]]);
@@ -530,6 +603,10 @@ function applyAll() {
   if (Ly.living && !D.living) ensureLiving();
   for (const id of ["living", "living-labels"]) { vis(id, Ly.living); if (map.getLayer(id)) map.setFilter(id, ["in", ["get", "cat"], ["literal", [...S.livingCats]]]); }
   vis("journal", Ly.journal); vis("journal-labels", Ly.journal);
+  if ((Ly.liquefaction || Ly.tsunami) && !D.geo.liquefaction) ensureGround();
+  vis("liquefaction", Ly.liquefaction); vis("fill-outline", Ly.liquefaction); vis("tsunami", Ly.tsunami);
+  vis("faults", Ly.faults); vis("fault-labels", Ly.faults); vis("quakes", Ly.quakes); vis("quake-labels", Ly.quakes);
+  for (const id of ["effects", "effects-line", "effects-area"]) vis(id, Ly.effects);
   map.setPaintProperty("hillshade", "hillshade-exaggeration", S.lens === "outdoors" ? 0.6 : S.base === "satellite" ? 0.15 : 0.35);
   for (const id of ["manhattan-fill", "manhattan-line", "manhattan-label"]) vis(id, Ly.manhattan);
   const catF = ["any", ["in", ["get", "cat"], ["literal", [...S.cats]]], ["in", ["coalesce", ["get", "curated_layer"], ""], ["literal", [...S.cats]]]];
@@ -701,9 +778,9 @@ function wireMapEvents() {
   const tip = (e, html) => hoverPopup.setLngLat(e.lngLat).setHTML(`<div class="tip">${html}</div>`).addTo(map);
   let hovered = null;
   const clearHover = () => { if (hovered != null) map.setFeatureState({ source: "tracts", id: hovered }, { hover: false }); hovered = null; };
-  const interactive = ["home", "journal", "getaways", "waymo-hubs", "home-kit", "living", "results", "notes", "area-notes", "famous", "places", "bikeshare", "stations", "avflows", "creeks", "creeks-seasonal", "creeks-culvert", "trails", "corridors-fill", "rooms-fill", "nb-fill", "tracts-fill", "manhattan-fill"];
+  const interactive = ["quakes", "effects", "effects-line", "effects-area", "faults", "home", "journal", "getaways", "waymo-hubs", "home-kit", "living", "results", "notes", "area-notes", "famous", "places", "bikeshare", "stations", "avflows", "creeks", "creeks-seasonal", "creeks-culvert", "trails", "corridors-fill", "rooms-fill", "nb-fill", "tracts-fill", "manhattan-fill"];
   const visible = (id) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none";
-  map.on("mousemove", (e) => {
+  const hover = (e) => {
     const f = map.queryRenderedFeatures(e.point, { layers: interactive.filter(visible) })[0];
     map.getCanvas().style.cursor = f ? "pointer" : "";
     clearHover();
@@ -722,6 +799,9 @@ function wireMapEvents() {
     else if (id.startsWith("creeks")) tip(e, `<b>${h(p.name)}</b>${p.kind === "river" ? "River" : "Creek"}${p.seasonal ? " · seasonal" : ""}${p.culvert ? " · in a culvert here" : ""} · this segment ${fmt(p.length_m, "int")} m`);
     else if (id === "trails") tip(e, `<b>${h(p.name)}</b>Trail (${h(p.kind)})${p.surface ? " · " + h(p.surface) : ""}${p.sac_scale ? " · " + h(SAC[p.sac_scale] || p.sac_scale) : ""} · segment ${fmt(p.length_m, "int")} m`);
     else if (id === "avflows") tip(e, `<b>${h(p.from_name)} → ${h(p.to_name)}</b>${fmt(p.trips, "int")} Zoox trips, Jul–Sep 2026`);
+    else if (id === "quakes") tip(e, `<b>${h(p.label)}</b>${h(p.place || "")}<br><span class="v">click for the USGS event page</span>`);
+    else if (id.startsWith("effects")) tip(e, `<b>${p.eqk} earthquake: ground failure</b>${h((p.what || "").slice(0, 90))}<br><span class="v">${h(p.effects || "")} · ${h(p.src || "")}</span>`);
+    else if (id === "faults") tip(e, `<b>${h(p.FAULT_NAME || "Active fault trace")}</b>Alquist-Priolo fault trace (CGS)`);
     else if (id === "getaways") tip(e, `<b>${h(p.name)}</b>${h(p.kind)} · ${(+p.views).toLocaleString("en-US")} reads in 60 days`);
     else if (id === "waymo-hubs") tip(e, `<b>${h(p.name)}</b>Waymo pickup point`);
     else if (id === "living") tip(e, `<b>${h(p.name)}</b>${h(ESSENTIAL_LABEL[p.cat] || p.cat)}${p.sub ? " · " + h(p.sub) : ""}${p.hours ? `<br>${h(p.hours)}` : ""}`);
@@ -730,12 +810,17 @@ function wireMapEvents() {
     else if (id === "journal") tip(e, `<b>${h(p.name)}</b>${p.status === "been" ? "Been there" : "Want to go"} · your journal`);
     else if (id === "manhattan-fill") tip(e, `<b>Manhattan at true scale</b>${fmt(D.meta.scale.manhattan_km2_source / 2.589988, "num")} sq mi · drag to move`);
     else tip(e, `<b>${h(p.curated_name || p.name)}</b>${h(CAT_LABEL[p.curated_layer || p.cat] || p.cat)}${p.fame ? ` · ${p.fame} Wikipedia languages` : ""}${p.note ? `<br>${h(p.note)}` : ""}`);
-  });
+  };
+  map.on("mousemove", hover);
   map.on("mouseout", () => { hoverPopup.remove(); clearHover(); });
   map.on("click", (e) => {
     if (dragState) return;
-    const f = map.queryRenderedFeatures(e.point, { layers: interactive.filter((id) => id !== "manhattan-fill" && visible(id)) })[0];
-    if (!f) return;
+    // large ground-failure areas keep their hover tooltip but don't swallow taps: a tap there opens the area's card
+    const f = map.queryRenderedFeatures(e.point, { layers: interactive.filter((id) => id !== "manhattan-fill" && id !== "effects-area" && visible(id)) })[0];
+    if (!f) {  // nothing clickable here: in an area lens, open the census tract under the pointer ("what's here?")
+      if (["tract", "types"].includes(lens().set)) { const t = tractAt(D, e.lngLat.lng, e.lngLat.lat); if (t) openProfile("tract", t.id); }
+      return;
+    }
     const p = f.properties, id = f.layer.id;
     if (id === "tracts-fill") openProfile("tract", p.id);
     else if (id === "nb-fill") openProfile("neighborhood", p.neighborhood);
@@ -743,9 +828,11 @@ function wireMapEvents() {
     else if (id === "rooms-fill") openProfile("zip", p.zip);
     else if (id === "corridors-fill") openProfile("corridor", p.id);
     else if (id === "getaways") openProfile("getaway", p.id);
+    else if (id === "quakes") { if (p.url) window.open(p.url, "_blank", "noopener"); return; }
+    else if (id.startsWith("effects") || id === "faults") { hover(e); return; }  // no card: a tap shows the tooltip (phones have no hover)
     else if (id === "home") { showTab("mybay"); renderMyBay(); }
     else if (id === "journal") openProfile(D.getawaysById[p.id] ? "getaway" : D.placesById[p.id] ? "place" : "none", p.id);
-    else if (id === "bikeshare" || id === "avflows" || id.startsWith("creeks") || id === "trails" || id === "waymo-hubs" || id === "living" || id === "home-kit") return;
+    else if (id === "bikeshare" || id === "avflows" || id.startsWith("creeks") || id === "trails" || id === "waymo-hubs" || id === "living" || id === "home-kit") { hover(e); return; }
     else openProfile("place", p.id);
   });
   map.on("dblclick", "nb-line", (e) => { e.preventDefault(); openProfile("neighborhood", e.features[0].properties.neighborhood); });
@@ -814,6 +901,9 @@ function openProfile(kind, id, { fly = false } = {}) {
       ${section("Opportunity", ["jobs_tech", "tech_per_km2", "jobs_total"], p)}
       ${section("People", ["pop", "pop_density", "median_age", "pct_25_34", "pct_foreign_born", "diversity", "pct_bachelors_plus", "pct_grad_degree", "income_median"], p)}
       ${section("Getting around", ["pct_transit", "pct_bike", "pct_walk", "pct_wfh"], p)}
+      ${section("Everyday", ["walk15"], p)}${p.walk15_missing ? `<p class="note">Not within 15 minutes: ${h(p.walk15_missing.split(",").join(", "))}.</p>` : ""}
+      ${section("Homes", ["year_built_median", "pct_pre1940"], p)}
+      ${groundSection(p)}
       ${section("Terrain", ["elev_mean_m", "slope_mean_pct", "pct_steep"], p)}
       ${section("Nature", ["pct_tree", "pct_grass", "pct_shrub", "pct_wetland", "pct_green"], p)}
       ${natureNearby(p.lon, p.lat)}
@@ -829,15 +919,21 @@ function openProfile(kind, id, { fly = false } = {}) {
       ${section("Care · 12 months to Nov 2026", ["incidents_per_km2", "property_per_km2", "violent_per_km2", "car_breakins", "drug_per_km2", "night_share"], p)}
       <p class="note">Per km², not per resident. Mixed neighborhoods, not no-go zones.</p>
       ${section("People", ["pop", "pop_density", "median_age_wavg", "pct_25_34", "pct_foreign_born", "diversity", "pct_bachelors_plus"], p)}
+      ${groundSection(p)}
+      ${section("Everyday and homes", ["walk15", "pct_pre1940"], p)}
       ${section("Terrain", ["elev_mean_m", "elev_max_m", "slope_mean_pct", "pct_steep"], p)}
       ${section("Nature", ["pct_tree", "pct_grass", "pct_shrub", "pct_wetland", "pct_green"], p)}
       ${natureNearby(p.lon, p.lat)}`;
   } else if (kind === "station") {
     const p = D.stationsById[id]; if (!p) return;
     center = [p.lon, p.lat];
-    html = `<h2>${h(p.name)}</h2><div class="kicker">${p.system === "bart" ? "BART" : "Caltrain"} station</div>${commute(p)}${nearbyHtml(p.lon, p.lat)}`;
+    html = `<h2>${h(p.name)}</h2><div class="kicker">${p.system === "bart" ? "BART" : "Caltrain"} station</div>
+      ${p.tph_am != null ? `<div class="stat-row"><div class="stat"><span class="k">Trains per hour, 8–10 am</span><b>${fmt(p.tph_am, "num")}</b><span class="s">both directions, all lines</span></div>
+        <div class="stat"><span class="k">Last train</span><b>${h(p.last_dep)}</b><span class="s">first ${h(p.first_dep)} · weekday timetable</span></div></div>
+        <p class="note">Scheduled departures on Wednesday 2026-12-09 (${p.system === "bart" ? "BART" : "Caltrain"} GTFS). Times after midnight belong to the same service day.</p>` : ""}
+      ${commute(p)}${nearbyHtml(p.lon, p.lat)}`;
   } else if (kind === "zip") {
-    const f = D.geo.rooms.features.find((x) => x.properties.zip === id); if (!f) return;
+    const f = D.geo.rooms?.features.find((x) => x.properties.zip === id); if (!f) return;
     const p = f.properties; center = [p.lon, p.lat];
     html = `<h2>ZIP ${h(p.zip)}</h2><div class="kicker">${h(p.city || "")}${p.hud_area ? " · " + h(p.hud_area) : ""}</div>
       <dl><dt>Studio</dt><dd>${fmt(p.hud_0br, "usd")}<span class="src">HUD FY2027</span></dd><dt>1 bedroom</dt><dd>${fmt(p.hud_1br, "usd")}<span class="src">HUD FY2027</span></dd><dt>2 bedrooms</dt><dd>${fmt(p.hud_2br, "usd")}<span class="src">HUD FY2027</span></dd></dl>
@@ -926,6 +1022,12 @@ function fundingHtml(p) {
     ${stale ? `<p class="note">The last round is newer than the total, so the total is out of date. No source states a newer total.</p>` : ""}`;
 }
 function aiCompanyFor(place) { return (D.ai?.companies || []).find((c) => c.place_id === place.id) || null; }
+function groundSection(p) {
+  if (p.pct_liq_high == null && p.pct_fill == null && p.pct_tsunami == null) return "";
+  const F = D.meta.fields, r = (k, label) => p[k] == null ? "" : `<dt title="${h(F[k]?.note || "")}">${h(label)}</dt><dd>${h(val2(p, k))}<span class="src">${h(SOURCE_SHORT[F[k]?.src] || F[k]?.src || "")}</span></dd>`;
+  return `<h3>Ground</h3><dl>${r("pct_liq_high", "High liquefaction susceptibility")}${r("pct_fill", "On artificial fill")}${r("pct_tsunami", "In a tsunami hazard zone")}${r("fault_km", "Nearest mapped active fault (km)")}</dl>
+    <p class="note">Share of land area. Susceptibility is not a prediction: building type and retrofits matter more than the ground. <a href="https://maps.conservation.ca.gov/cgs/EQZApp/app/" target="_blank" rel="noopener">Official California hazard maps</a>.</p>`;
+}
 function natureNearby(lon, lat) {
   if (!D.lines) return `<p class="note">Open the Nature lens to list nearby creeks and trails.</p>`;
   const c = nearLines(D.lines.creeks.features, lon, lat, 1500).slice(0, 6), t = nearLines(D.lines.trails.features, lon, lat, 1500).slice(0, 6);
@@ -1155,8 +1257,48 @@ function commonClick(b) {
     return false;
   }
   if (b.dataset.lensGo) { showTab("explore"); setLens(b.dataset.lensGo); return false; }
+  if (act === "tour") { startTour(); return false; }
+  if (act === "about") { showIntro(); return false; }
   return false;
 }
+
+// ------------------------------------------------------------------ first visit: intro and tour
+function showIntro() {
+  const el = $("#intro"); if (!el) return;
+  el.hidden = false; el.querySelector("[data-door]")?.focus();
+  el.onclick = (e) => {
+    const b = e.target.closest("[data-door]"); if (!b) return;
+    localStorage.setItem("way2bay-intro-v1", "1"); el.hidden = true;
+    const d = b.dataset.door;
+    if (d === "tour") startTour();
+    else if (d === "plan") { showTab("plan"); document.body.classList.add("panel-open"); }
+    else if (d === "compare") { S.pins = PRESETS[0].items.map((x) => ({ ...x })); showTab("compare"); document.body.classList.add("panel-open"); writeHash(); }
+    else if (d !== "close") { showTab("explore"); setLens(d); }
+  };
+  el.onkeydown = (e) => { if (e.key === "Escape") { localStorage.setItem("way2bay-intro-v1", "1"); el.hidden = true; } };
+}
+let tour = null;
+function startTour() {
+  tour = { stops: tourStops(D), i: 0 }; showStop();
+}
+function showStop() {
+  const el = $("#tour"), s = tour?.stops[tour.i]; if (!el || !s) return;
+  showTab(s.plan && innerWidth > 820 ? "plan" : "explore");
+  applyState({ lens: s.lens, ...(s.target ? { t: s.target } : {}) });
+  map.flyTo({ center: s.view.center, zoom: s.view.zoom, duration: 1400 });
+  if (s.sel) setTimeout(() => { const [k, ...r] = s.sel.split("|"); openProfile(k, r.join("|")); }, 1500); else { $("#profile").hidden = true; S.selected = null; }
+  el.hidden = false;
+  el.innerHTML = `<div class="tour-k">Tour · ${tour.i + 1} of ${tour.stops.length}</div><h2>${h(s.title)}</h2><p>${h(s.text)}</p>
+    <p class="src">${s.sources.map(([l, u]) => `<a href="${h(u)}" target="_blank" rel="noopener">${h(l)}</a>`).join(" · ")}</p>
+    <div class="actions">${tour.i ? `<button data-tour="back">Back</button>` : ""}<button class="primary" data-tour="next">${tour.i + 1 < tour.stops.length ? "Next" : "Done"}</button><button data-tour="close">Close</button></div>`;
+  el.onclick = (e) => {
+    const b = e.target.closest("[data-tour]"); if (!b) return;
+    if (b.dataset.tour === "next") { if (tour.i + 1 < tour.stops.length) { tour.i++; showStop(); } else endTour(); }
+    else if (b.dataset.tour === "back") { tour.i--; showStop(); } else endTour();
+  };
+  el.querySelector("[data-tour=next]").focus({ preventScroll: true });
+}
+function endTour() { $("#tour").hidden = true; tour = null; }
 
 // ------------------------------------------------------------------ the text twin and the agent API
 let vtTimer = null;
@@ -1172,6 +1314,15 @@ function viewContext() {
     const rows = D.getaways.getaways.filter((g) => (!S.gk || g.kind === S.gk) && (!S.trip || g.trip === S.trip)).sort((a, b) => b.views - a.views);
     ctx.getaways = { n: rows.length, scope: S.trip ? `${S.trip} trips` : "day trips and weekends", top: rows.slice(0, 10).map((g) => ({ name: g.name, kind: g.kind,
       km: S.home ? Math.round(haversine(S.home[0], S.home[1], g.lon, g.lat) / 1000) : g.km, from_home: !!S.home, views: g.views, id: g.id })) };
+  }
+  if (S.tab === "compare" && S.pins.length) {
+    const { cols, rows } = compareRows(D, cmpItems());
+    ctx.compare = { places: cols.map((c) => c.name), rows: rows.map((r) => ({ metric: r.label, values: r.cells.map((c) => c.value), bay_percentile: r.cells.map((c) => c.pct == null ? null : Math.round(c.pct * 100)) })) };
+  }
+  if (S.tab === "plan") {
+    const t = S.tradeTarget || "stanford", rent = S.tradeRent || "rent_median";
+    const fr = frontier(tradeoffPoints(D.tracts, t, { rent, zipOf: (x) => D.zipOfTract?.[x.id] }));
+    ctx.frontier = { target: t, rent, tracts: fr.map((p) => ({ name: p.name, city: p.city, id: p.id, minutes: Math.round(p.x), rent: p.y })) };
   }
   if (S.lens === "waymo" && D.waymo) ctx.waymo = { cities: D.waymo.cities, evidence_tracts: Object.keys(D.waymo.evidence).length, hubs: D.waymo.hubs.map((x) => x.name) };
   if (S.lens === "ecosystem" && D.ai) {
@@ -1217,6 +1368,7 @@ function wireAsk() {
     else if (r.type === "company") { if (S.lens !== "ecosystem") setLens("ecosystem"); openProfile("company", r.id); }
     else if (r.type === "action") {
       if (r.id === "theme") $("#theme-btn").click(); else if (r.id === "text") $("#text-btn").click();
+      else if (r.id === "tour") startTour(); else if (r.id === "about") showIntro();
       else commonClick({ dataset: { act: r.id } });
     } else runAsk(r.text);
     input.blur();
@@ -1276,26 +1428,83 @@ function runPlan() {
   fitRows(res.ranked.map((s) => s.row));
 }
 
-// ------------------------------------------------------------------ compare
-function togglePin(kind, id) {
-  const i = S.pins.findIndex((x) => x.id === id);
-  if (i >= 0) S.pins.splice(i, 1); else { if (S.pins.length >= 4) S.pins.shift(); S.pins.push({ kind, id }); }
-  $("#cmp-count").hidden = !S.pins.length; $("#cmp-count").textContent = S.pins.length;
-  renderCompare(); toast(i >= 0 ? "Removed from compare" : "Pinned to compare");
-}
-function renderCompare() {
-  const out = $("#compare-out");
-  if (!S.pins.length) { out.innerHTML = `<p class="empty">Nothing pinned yet.</p>`; return; }
-  const rows = S.pins.map((p) => p.kind === "tract" ? { ...D.tractsById[p.id], _name: D.tractsById[p.id].neighborhood || D.tractsById[p.id].city }
-    : { ...D.neighborhoodsByName[p.id], _name: p.id, rent_median: D.neighborhoodsByName[p.id].rent_median_wavg });
-  const keys = ["type_name", "rent_median", "rent_studio", "min_stanford", "min_berkeley", "min_fidi", "walk_caltrain_min", "walk_bart_min", "calm", "lively",
-                "culture_1km", "tech_per_km2", "incidents_per_km2", "car_breakins", "diversity", "pct_25_34", "pct_foreign_born", "slope_mean_pct", "trees_per_km2"];
-  const F = D.meta.fields;
-  out.innerHTML = `<table class="t"><tr><th></th>${rows.map((r, i) => `<th class="num">${h(r._name)} <button class="x" data-unpin="${i}" aria-label="Unpin">×</button></th>`).join("")}</tr>${
-    keys.filter((k) => rows.some((r) => r[k] != null)).map((k) => `<tr><td>${h(F[k]?.label || k)}<div class="src">${h(SOURCE_SHORT[F[k]?.src] || "")}</div></td>${rows.map((r) => `<td class="num">${h(val2(r, k))}</td>`).join("")}</tr>`).join("")}</table>`;
-  out.onclick = (e) => { const b = e.target.closest("[data-unpin]"); if (b) { const p = S.pins[+b.dataset.unpin]; togglePin(p.kind, p.id); } };
+// ------------------------------------------------------------------ rent vs commute
+function renderTradeoff() {
+  const el = $("#tradeoff"); if (!el) return;
+  const target = S.tradeTarget || "stanford", rent = S.tradeRent || "rent_median", T = INK[S.theme];
+  if (rent === "hud_0br" && !D.zipOfTract) { D.zipOfTract = {}; for (const t of D.tracts) D.zipOfTract[t.id] = zipAt(D, t.lon, t.lat); }
+  const pts = tradeoffPoints(D.tracts, target, { rent, zipOf: (t) => D.zipOfTract?.[t.id] }), fr = frontier(pts);
+  const g = tradeoffSVG(pts, fr, { xLabel: `typical minutes to ${TARGETS[target].label} by transit, arriving 8–10 am`, colors: { other: T.other, mark: T.fern, surface: T.surface, grid: T.line, axis: T.ink2, ink: T.ink } });
+  el.innerHTML = `<h2 class="h">Rent vs commute</h2>
+    <div class="row"><label for="trade-target">Trip to</label><select id="trade-target">${Object.keys(TARGETS).map((k) => `<option value="${k}" ${k === target ? "selected" : ""}>${h(TARGETS[k].label)}</option>`).join("")}</select></div>
+    <div class="row"><label for="trade-rent">Rent</label><select id="trade-rent"><option value="rent_median" ${rent === "rent_median" ? "selected" : ""}>Census median, all renters</option><option value="hud_0br" ${rent === "hud_0br" ? "selected" : ""}>HUD studio, by ZIP (closer to a newcomer's)</option></select></div>
+    <div class="chart-wrap">${g.svg}<div class="chart-tip" hidden></div></div>
+    <div class="legend-inline"><span><i class="dot" style="background:${T.other}"></i>Lived-in tract</span><span><i class="dot" style="background:${T.fern}"></i>Frontier: no tract is both cheaper and closer</span></div>
+    <h3>The frontier (${fr.length} tracts)</h3><ol class="list">${fr.map((p, i) => `<li data-open="tract|${h(p.id)}"><span class="n">${i + 1}</span><span>${h(p.name)}${p.city !== p.name ? ` <span class="muted">${h(p.city)}</span>` : ""}</span><span class="v">${fmt(p.y, "usd")}</span><span class="sub">${fmt(p.x, "min")} · ${h(p.tract)}</span></li>`).join("")}</ol>
+    <p class="note">${pts.length} tracts with at least 500 people and a transit time. ${rent === "rent_median" ? "Census median rent covers all renters, so long rent-controlled and subsidized leases pull it down: a $550 median in the Tenderloin reflects single-room-occupancy hotels, not a newcomer's rent. Switch to HUD studio rent for that. Capped at $3,501." : "HUD fair-market studio rent of the tract's ZIP (40th percentile paid by recent movers, FY2027)."} Transit = BART, Caltrain, Muni and VTA timetables, walking included.</p>`;
+  $("#trade-target").onchange = (e) => { S.tradeTarget = e.target.value; renderTradeoff(); };
+  $("#trade-rent").onchange = (e) => { S.tradeRent = e.target.value; renderTradeoff(); };
+  const svg = el.querySelector("svg"), tip = el.querySelector(".chart-tip"), ring = svg.querySelector(".hover-ring");
+  const near = (ev) => {
+    const r = svg.getBoundingClientRect(), sx = g.w / r.width, mx = (ev.clientX - r.left) * sx, my = (ev.clientY - r.top) * sx;
+    let best = null, bd = 24 * sx;
+    for (const p of pts) { const d = Math.hypot(g.X(p.x) - mx, g.Y(p.y) - my); if (d < bd) { bd = d; best = p; } }
+    return best;
+  };
+  svg.onpointermove = (ev) => {
+    const p = near(ev);
+    if (!p) { tip.hidden = true; ring.setAttribute("visibility", "hidden"); return; }
+    ring.setAttribute("visibility", "visible"); ring.setAttribute("transform", `translate(${g.X(p.x)},${g.Y(p.y)})`);
+    tip.textContent = ""; const b = document.createElement("b"); b.textContent = `${fmt(p.y, "usd")} · ${fmt(p.x, "min")}`;
+    tip.append(b, document.createTextNode(` ${p.name}, ${p.city}${fr.includes(p) ? " · frontier" : ""}`));
+    tip.hidden = false; tip.style.left = `${Math.min(70, (g.X(p.x) / g.w) * 100)}%`; tip.style.top = `${(g.Y(p.y) / g.hgt) * 100}%`;
+  };
+  svg.onpointerleave = () => { tip.hidden = true; ring.setAttribute("visibility", "hidden"); };
+  svg.onclick = (ev) => { const p = near(ev); if (p) openProfile("tract", p.id, { fly: true }); };
 }
 
+// ------------------------------------------------------------------ compare
+function togglePin(kind, id) {
+  const i = S.pins.findIndex((x) => x.id === id && x.kind === kind);
+  if (i >= 0) S.pins.splice(i, 1); else { if (S.pins.length >= 4) S.pins.shift(); S.pins.push({ kind, id }); }
+  renderCompare(); writeHash(); toast(i >= 0 ? "Removed from compare" : "Added to compare");
+}
+function cmpItems() {
+  return S.pins.map((p) => p.kind === "home" ? { kind: "home", id: p.id, label: p.id === "home2" ? "Second home" : "Home", summary: p.id === "home2" ? S.home2Sum : S.homeSum } : p);
+}
+function renderCompare() {
+  $("#cmp-count").hidden = !S.pins.length; $("#cmp-count").textContent = S.pins.length;
+  const out = $("#compare-out");
+  const presets = `<div class="chips">${PRESETS.map((p, i) => `<button class="chip" data-preset="${i}">${h(p.label)}</button>`).join("")}${S.home ? `<button class="chip" data-cmp-add="home|home">+ My home</button>` : ""}${S.home2 ? `<button class="chip" data-cmp-add="home|home2">+ Second home</button>` : ""}</div>`;
+  const adder = `<div class="cmp-add"><label class="sr-only" for="cmp-input">Add a city or neighborhood</label><input id="cmp-input" list="cmp-list" placeholder="Add a city or SF neighborhood…"><datalist id="cmp-list">${
+    Object.keys(D.cities?.cities || {}).sort().map((c) => `<option value="${h(c)}">`).join("")}${D.neighborhoods.map((n) => `<option value="${h(n.neighborhood)}">`).join("")}</datalist></div>`;
+  if (!S.pins.length) { out.innerHTML = `${adder}<p class="note">Start with a preset, add cities or San Francisco neighborhoods, or use “Pin to compare” on any area card. Up to four.</p>${presets}`; wireCompare(); return; }
+  const { cols, rows } = compareRows(D, cmpItems());
+  const bar = (pct) => pct == null ? "" : `<span class="pbar" title="Higher than ${Math.round(pct * 100)}% of Bay tracts"><i style="width:${Math.max(2, Math.round(pct * 100))}%"></i></span>`;
+  const fmtv = (r, v) => v == null ? "—" : r.fmt === "num" ? fmt(v, "num") : fmt(v, r.fmt);
+  out.innerHTML = `${adder}<div class="cmp-scroll"><table class="t cmp"><tr><th></th>${cols.map((c, i) => `<th>${h(c.name)}<div class="src">${h(c.sub || "")}</div><button class="x" data-unpin="${i}" aria-label="Remove ${h(c.name)}">×</button></th>`).join("")}</tr>
+    ${rows.map((r) => `<tr><td>${h(r.label)}</td>${r.cells.map((c) => `<td class="num ${c.best ? "win" : ""}">${h(fmtv(r, c.value))}${bar(c.pct)}</td>`).join("")}</tr>`).join("")}</table></div>
+    <p class="note">Bars: where the value sits among the Bay's lived-in census tracts (left = lowest). Green marks the better value where better has a direction. City values are population-weighted over their tracts; rent is renter-weighted. Sources: Census ACS, HUD, GTFS timetables, OpenStreetMap, USGS, ESA WorldCover.</p>
+    <div class="actions"><button data-act="share">Copy link to this comparison</button><button data-act="cmp-clear">Clear</button></div>${presets}`;
+  wireCompare();
+}
+function wireCompare() {
+  const out = $("#compare-out"), inp = $("#cmp-input");
+  const add = (v) => {
+    const c = D.cities?.cities?.[v] ? { kind: "city", id: v } : D.neighborhoodsByName[v] ? { kind: "neighborhood", id: v } : null;
+    if (!c) { toast("Pick a city or neighborhood from the list"); return; }
+    if (!S.pins.some((p) => p.kind === c.kind && p.id === c.id)) { if (S.pins.length >= 4) S.pins.shift(); S.pins.push(c); }
+    renderCompare(); writeHash();
+  };
+  if (inp) { inp.onchange = () => add(inp.value.trim()); inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); add(inp.value.trim()); } }; }
+  out.onclick = (e) => {
+    const u = e.target.closest("[data-unpin]"); if (u) { S.pins.splice(+u.dataset.unpin, 1); renderCompare(); writeHash(); return; }
+    const pr = e.target.closest("[data-preset]"); if (pr) { S.pins = PRESETS[+pr.dataset.preset].items.map((x) => ({ ...x })); renderCompare(); writeHash(); return; }
+    const ad = e.target.closest("[data-cmp-add]"); if (ad) { const [k, id] = ad.dataset.cmpAdd.split("|"); if (!S.pins.some((p) => p.id === id)) S.pins.push({ kind: k, id }); renderCompare(); writeHash(); return; }
+    const b = e.target.closest("button"); if (b?.dataset.act === "cmp-clear") { S.pins = []; renderCompare(); writeHash(); return; }
+    if (b) commonClick(b);
+  };
+}
 // ------------------------------------------------------------------ stories
 function renderStories() {
   const st = D.stories, m = D.meta;
@@ -1360,7 +1569,7 @@ function renderSources() {
 // ------------------------------------------------------------------ tabs, theme, hash, misc
 function showTab(name) {
   if (!$(`.tab[data-tab="${name}"]`)) return;
-  S.tab = name; if (name === "mybay") renderMyBay(); writeHash();
+  S.tab = name; if (name === "mybay") renderMyBay(); if (name === "plan") renderTradeoff(); if (name === "compare") renderCompare(); writeHash();
   $$(".tabs [role=tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
   $$(".tab").forEach((s) => { s.hidden = s.dataset.tab !== name; });
 }
@@ -1380,6 +1589,7 @@ function currentState() {
   return { lens: S.lens, tab: S.tab !== "explore" ? S.tab : null, t: L.target ? S.target : null,
     m: S.metric && S.metric !== (L.target ? `min_${S.target}` : L.metric) ? S.metric : null, base: S.base !== "map" ? S.base : null,
     stage: S.aiStage, seg: S.aiSegment, gk: S.gk, trip: S.trip, cats: sameCats ? null : cats, on, off,
+    cmp: S.pins.length ? S.pins.map((p) => `${p.kind}:${p.id}`) : null,
     home: S.home, home2: S.home2, sel: S.selected ? `${S.selected.kind}|${S.selected.id}` : null,
     view: c ? { center: [c.lng, c.lat], zoom: map.getZoom() } : null };
 }
@@ -1401,6 +1611,7 @@ function applyState(st, { initial = false } = {}) {
   for (const k of st.off || []) if (k in S.layers) S.layers[k] = false;
   if ("home" in st || initial) S.home = st.home || null;
   if ("home2" in st || initial) S.home2 = st.home2 || null;
+  if (st.cmp) S.pins = st.cmp.map((x) => { const i = x.indexOf(":"); return { kind: x.slice(0, i), id: x.slice(i + 1) }; }).filter((p) => p.id).slice(0, 4);
   if (S.home) ensureLiving();
   refreshHome();
   if (st.tab) showTab(st.tab);
@@ -1477,17 +1688,22 @@ async function main() {
   // The page API for agents that can run JavaScript (documented in llms.txt). Read with describe()/state(), act with go().
   window.way2bay = { D, parse: (t) => parse(t, D.gaz), ask: runAsk, execute: (q) => execute(q, D), tools: D.tools,
     describe, state: () => encodeState(currentState()), go: (partial) => { applyState(partial); return describe(); },
-    setHome: (lon, lat) => { setHome([lon, lat]); return S.homeSum; }, home: () => S.homeSum, journal: () => S.journal, help: "see llms.txt" };
+    setHome: (lon, lat) => { setHome([lon, lat]); return S.homeSum; }, home: () => S.homeSum, journal: () => S.journal,
+    compare: (items) => compareRows(D, items), frontier: (target = "stanford") => frontier(tradeoffPoints(D.tracts, target)), tour: () => tourStops(D), help: "see llms.txt" };
   const v = readHash();
   renderWeights(); renderStories(); renderSources(); renderCompare(); wirePanel(); wireAsk();
   setLens(v.lens && LENSES[v.lens] ? v.lens : "live");
   initMap();
   window.__way2bayMap = map; // for the browser smoke test
   applyState({ ...v, sel: null }, { initial: true });
-  map.once("idle", () => {
+  map.once("idle", async () => {
+    window.__way2bayFirstIdle = performance.now();  // the map is interactive: measured by tests/ux_tasks_v3.py (H09)
+    await loadLate();
     if (v.sel) { const [k, ...rest] = v.sel.split("|"); openProfile(k, rest.join("|")); }
     if (v.q) { $("#ask-input").value = v.q; runAsk(v.q); }
     updateViewText();
+    // first visit with no shared view in the URL: say what this is
+    if (!localStorage.getItem("way2bay-intro-v1") && !location.hash.includes("sel=") && !v.home && !v.cmp && !v.lens) showIntro();
   });
 }
 main();

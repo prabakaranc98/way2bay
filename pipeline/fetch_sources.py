@@ -25,6 +25,8 @@ ACS_TABLES = {
     "b25003": "Tenure (owner / renter)",
     "b25031": "Median gross rent by bedrooms",
     "b25064": "Median gross rent",
+    "b25034": "Year structure built",          # v3: building age
+    "b25035": "Median year structure built",   # v3: building age
 }
 
 SF_SODA = "https://data.sfgov.org/resource"

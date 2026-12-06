@@ -15,6 +15,7 @@ export function fmt(v, kind, { capped = false } = {}) {
     case "m": return nf0.format(v) + " m (" + nf0.format(v * 3.28084) + " ft)";
     case "num": return nf1.format(v);
     case "text": return String(v);
+    case "year": return v <= 1938 ? "1939 or earlier" : String(v);  // ACS codes "1939 or earlier" as 1938
     default: return String(v);
   }
 }
@@ -27,6 +28,8 @@ export const SOURCE_SHORT = {
   terrain: "USGS 3DEP",
   trees: "DataSF trees",
   derived: "way2bay",
+  usgs_liq: "USGS 2006 / 2000",
+  cgs: "Calif. Geological Survey",
   zumper: "Zumper, hand-read",
   curated: "Owner's notes",
   hud: "HUD FY2027",

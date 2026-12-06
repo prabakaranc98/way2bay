@@ -31,7 +31,9 @@ flowchart LR
 4. **Freeze the questions before the code.** Each release has a question file written before its
    features. References are recomputed from raw files by separate code. Post-hoc changes are
    logged in `DECISIONS.md`.
-5. **Lazy where heavy.** First load is about 1.5 MB gzipped. The Nature layers (about 7 MB) load
+5. **Two-phase load.** The first render needs only tracts, neighborhoods, stations, lines and meta. Places,
+   ZIP rents and stories arrive right after (`hydrate()` in data.js), so the map is interactive at 1.27 MB.
+   Also **lazy where heavy.** First load is about 1.5 MB gzipped. The Nature layers (about 7 MB) load
    only when a Nature layer is turned on; the essentials (2.6 MB) only when a home is set or the
    Everyday lens needs them.
 6. **One interface for people and agents.** Every view is a URL; every map view also writes its
@@ -64,6 +66,8 @@ interim files or the site contract.
 | Essentials | `build_living.py` | `living.json`, DataSF boundary | `living.geojson` (lazy) |
 | Getaways | `build_getaways.py` | candidates, Wikidata (sitelinks, P625), Wikivoyage sitelinks, Wikipedia pageviews | `getaways.json` |
 | Waymo | `build_waymo.py` | curated Waymo notes, Census places, CPUC Q3 2026 collisions, OSM, BART GTFS | `waymo.json` |
+| Ground | `build_hazards.py` | USGS OFR 2006-1037 + 00-444 shapefiles (NAD27), CGS map services | `liquefaction`, `faults`, `tsunami`, `ground_effects`, `quakes`; per-area shares |
+| v3 enrich | `build_v3.py` | site files, ACS B25034/B25035, GTFS, hazard shares | adds ground, building age, 15-minute score to tracts and neighborhoods; trains per hour to stations; `cities.json` |
 | Parquet | `build_parquet.py` | site tables | `parquet/*.parquet` |
 
 Key methods:
@@ -103,6 +107,9 @@ format, source, which direction is better, note).
 | `palette.js` | the one box: places, lenses, actions (`home …`, `compare …`) and questions |
 | `viewtext.js` | `describeView` / `toLines`: the text twin of the current view |
 | `mybay.js` | HTML for the home bar, home card, home comparison and journal |
+| `compare.js` | values and Bay percentiles for any city, neighborhood, tract or home; presets |
+| `tradeoff.js` | rent-vs-commute points, the Pareto frontier, the chart's SVG |
+| `tour.js` | the guided tour's stops, every number computed from the loaded data |
 
 ## 4. Map UI (`site/js/app.js`, `site/css/app.css`)
 
@@ -138,7 +145,9 @@ No server and no key: everything above is static files on GitHub Pages.
 | v2 tasks | 9 tasks in the owner's words, steps counted, v1 vs v2 | scripted browser (`tests/ux_tasks.py`) | `make eval-v2`, `make eval-v2-baseline` |
 | v2 agent access | URL round-trip, answers in DOM text, state by URL, page API, SQL over HTTP, docs | `tests/ux_tasks.py`, `eval/reference_v2.py` | `make eval-v2` |
 | v2 data | essentials, getaways, Waymo, Parquet vs JSON | `reference_v2.py` (own OSM pass, raw CPUC CSV) | `make eval-v2` |
-| Pure modules | URL state, the one box, home summary, journal | Node (`tests/test_pure.mjs`, run by `make test`) | `make test` |
+| Pure modules | URL state, the one box, home summary, journal, compare, frontier, tour | Node (`tests/test_pure.mjs`, run by `make test`) | `make test` |
+| v3 tasks | 9 first-visitor tasks incl. phone and load bytes, v2 vs v3 | `tests/ux_tasks_v3.py` | see README |
+| v3 data | ground, CGS counts, GTFS frequency, ACS age, 15-minute score, cities | `eval/reference_v3.py` | see README |
 
 ## 6. Lab (`lab/`)
 

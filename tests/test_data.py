@@ -248,3 +248,27 @@ def test_llms_txt_documents_every_file():
     files = [p.name for p in DATA.glob("*") if p.is_file()] + [p.stem for p in (DATA / "parquet").glob("*.parquet")]
     missing = [f for f in files if f not in doc]
     assert not missing, missing
+
+
+# ---------------------------------------------------------------- v3: ground, frequency, building age, 15-minute score, cities
+def test_v3_tract_fields():
+    tr = [f["properties"] for f in json.loads((DATA / "tracts.geojson").read_text())["features"]]
+    assert sum(t.get("pct_liq_high") is not None for t in tr) > 1700
+    assert all(0 <= t["walk15"] <= 8 for t in tr)
+    assert all(t.get("pct_liq_high") is None or 0 <= t["pct_liq_high"] <= 1 for t in tr)
+    assert all(t.get("year_built_median") is None or 1938 <= t["year_built_median"] <= 2024 for t in tr)  # 1938 = Census code for 1939 or earlier
+
+
+def test_v3_stations_and_cities():
+    st = [f["properties"] for f in json.loads((DATA / "stations.geojson").read_text())["features"]]
+    assert all(s.get("tph_am") is not None and s.get("last_dep") for s in st)
+    c = json.loads((DATA / "cities.json").read_text())["cities"]
+    assert {"San Francisco", "Oakland", "Berkeley", "Palo Alto"} <= set(c)
+    assert all(0 <= v for city in c.values() for v in city["pct"].values() if v is not None)
+
+
+def test_v3_hazard_files():
+    liq = json.loads((DATA / "liquefaction.geojson").read_text())["features"]
+    assert {f["properties"].get("liq") for f in liq} >= {"M", "H", "VH"} and any(f["properties"].get("fill") for f in liq)
+    assert len(json.loads((DATA / "faults.geojson").read_text())["features"]) > 100
+    assert all(5.5 <= q["mag"] for q in json.loads((DATA / "quakes.json").read_text())["quakes"])

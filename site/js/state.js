@@ -10,7 +10,7 @@
 //   on, off = comma-separated layer overrides against the lens default
 //   gk   = getaway kind filter; trip = day|weekend
 
-const LIST_KEYS = ["cats", "on", "off"];
+const LIST_KEYS = ["cats", "on", "off", "cmp"];  // cmp = comparison items as kind:id (city:Oakland, neighborhood:Marina)
 const POINT_KEYS = ["home", "home2"];
 
 export function decodeState(hash) {
@@ -32,7 +32,7 @@ export function decodeState(hash) {
 
 export function encodeState(st) {
   const p = new URLSearchParams();
-  const order = ["lens", "tab", "t", "m", "base", "stage", "seg", "gk", "trip", "cats", "on", "off", "home", "home2", "sel", "q"];
+  const order = ["lens", "tab", "t", "m", "base", "stage", "seg", "gk", "trip", "cats", "on", "off", "cmp", "home", "home2", "sel", "q"];
   for (const k of order) {
     const v = st[k];
     if (v == null || v === "" || (Array.isArray(v) && !v.length)) continue;

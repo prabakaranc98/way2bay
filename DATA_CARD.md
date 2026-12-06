@@ -76,6 +76,18 @@ v2 sources:
 | Waymo evidence | CPUC AV deployment data Q3 2026, `Incidents_Location` (collisions by tract) | public record | zip | proof of operation only; trip locations are redacted |
 | Waymo pickup points | OSM elements by name near SFO/SJC; BART GTFS for Berryessa | ODbL / BART terms | local PBF pass | SFO International Terminal is mapped as a relation and has no point here |
 
+v3 sources:
+
+| Layer | Source | License | Caveats |
+|---|---|---|---|
+| Liquefaction, fill | USGS OFR 2006-1037 (Witter et al.); OFR 00-444 (Knudsen et al.) where 2006 has no coverage | Public domain | NAD27 → WGS84 without a grid (~10 m); susceptibility, not prediction; shares are of land area in EPSG:3310 |
+| Ground failure 1906/1989 and others | USGS OFR 00-444 part 5 (Youd & Hoose 1978; Tinsley et al. 1998) | Public domain | "no damage" records dropped; locations as mapped then |
+| Fault traces | CGS Alquist-Priolo (official) | Public (CA) | regulatory traces only; distances from tract centres |
+| Tsunami zones | CGS tsunami hazard areas (Evacuate = Yes) | Public (CA) | evacuation planning zones |
+| Historic quakes M5.5+ | CGS layer of USGS ComCat events | Public | epicentres; the 1906 epicentre is offshore |
+| Building age | ACS B25034, B25035 | Public domain | "1939 or earlier" coded 1938 |
+| Train frequency | BART, Caltrain GTFS, Wed 2026-12-09 | operators' terms | scheduled, both directions, all lines |
+
 AI company list, known issues: 57 companies have no citable total. Several have their headquarters
 outside the Bay and only an office here (Mistral, Crusoe). Status changes the research found
 (xAI and Cursor sold to SpaceX, Rivos to Meta, Cerebras public) rest on news reports read on

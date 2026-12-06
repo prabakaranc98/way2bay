@@ -31,7 +31,7 @@ export function importJournal(text) {
  *  most written-about, then the nearest. Deterministic, so it can be tested. */
 export function nextDiscovery(places, j, lon, lat, maxMin = 15) {
   const been = (id) => j.marks[id]?.status === "been";
-  const ok = (p) => (p.cat === "cafe" || p.cat === "books" || p.curated_layer === "bookshop_notable") && p.name && !been(p.id);
+  const ok = (p) => (p.cat === "cafe" || p.cat === "books" || p.curated_layer === "bookshop_notable") && p.name && !p.unnamed && !been(p.id);
   const c = [];
   for (const p of places) {
     if (!ok(p)) continue;

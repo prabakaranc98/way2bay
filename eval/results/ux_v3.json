@@ -1,0 +1,186 @@
+{
+ "version": "v3",
+ "base": "http://127.0.0.1:8799/",
+ "tasks": {
+  "H01": {
+   "steps": 1,
+   "ok": true,
+   "detail": "6 entry points; dismissed True; back after reload False",
+   "max_steps": 1,
+   "pass": true
+  },
+  "H02": {
+   "steps": 9,
+   "ok": true,
+   "detail": "8 stops; source links per stop [2, 2, 2, 2, 1, 2, 2, 1]; map moved between 7 of 7 pairs",
+   "max_steps": 9,
+   "pass": true
+  },
+  "H03": {
+   "steps": 1,
+   "ok": true,
+   "detail": "columns ['San Francisco', 'Oakland', 'Berkeley', 'Palo Alto']; percentile bars 44",
+   "values": {
+    "rent_median": [
+     2496.6,
+     1994.7,
+     2173.3,
+     3162
+    ],
+    "hud_0br": [
+     2470,
+     1930,
+     2060,
+     2650
+    ],
+    "min_stanford": [
+     84.6,
+     104.2,
+     118.6,
+     30.4
+    ],
+    "min_berkeley": [
+     60.9,
+     32.2,
+     17.1,
+     136.8
+    ],
+    "walk15": [
+     7.1,
+     5.5,
+     6.5,
+     6.3
+    ],
+    "pct_liq_high": [
+     0.151,
+     0.049,
+     0.016,
+     0.08
+    ],
+    "pct_fill": [
+     0.17,
+     0.048,
+     0.012,
+     0.019
+    ],
+    "pct_pre1940": [
+     0.445,
+     0.374,
+     0.461,
+     0.126
+    ],
+    "pop_density": [
+     12054.3,
+     5928,
+     7750.6,
+     3283.2
+    ],
+    "pct_foreign_born": [
+     0.34,
+     0.275,
+     0.211,
+     0.379
+    ],
+    "pct_tree": [
+     0.089,
+     0.167,
+     0.226,
+     0.428
+    ],
+    "slope_mean_pct": [
+     8.5,
+     7.4,
+     7.1,
+     0.9
+    ]
+   },
+   "url": "http://127.0.0.1:8799/#lens=live&tab=compare&cmp=city%3ASan+Francisco,city%3AOakland,city%3ABerkeley,city%3APalo+Alto&@=-122.3300,37.6600,9.40",
+   "max_steps": 6,
+   "pass": true
+  },
+  "H04": {
+   "steps": 2,
+   "ok": true,
+   "detail": "frontier 7 tracts; clicked 06085511302",
+   "frontier": [
+    "06085511302",
+    "06085513000",
+    "06085504808",
+    "06085511608",
+    "06075017801",
+    "06075012504",
+    "06075012502"
+   ],
+   "max_steps": 3,
+   "pass": true
+  },
+  "H05": {
+   "steps": 2,
+   "ok": true,
+   "detail": "fill 44%, high 44%",
+   "pct_fill": 0.442,
+   "pct_liq_high": 0.442,
+   "max_steps": 3,
+   "pass": true
+  },
+  "H06": {
+   "steps": 2,
+   "ok": true,
+   "detail": "30 per hour, last 01:22",
+   "tph_am": 30,
+   "last_dep": "01:22",
+   "max_steps": 3,
+   "pass": true
+  },
+  "H07": {
+   "steps": 1,
+   "ok": true,
+   "detail": "top values [8, 8, 8, 8, 8, 8, 8, 8, 8, 8]",
+   "top": [
+    "06001407200",
+    "06001403100",
+    "06013389100",
+    "06085503709",
+    "06085503113",
+    "06085509600",
+    "06075010800",
+    "06075030600",
+    "06041129000",
+    "06041121100"
+   ],
+   "top_values": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "max_steps": 3,
+   "pass": true
+  },
+  "H08": {
+   "steps": 5,
+   "ok": true,
+   "detail": "card opened True, fits True, close visible True, scrollWidth 390, closed True, errors []",
+   "max_steps": 5,
+   "pass": true
+  },
+  "H09": {
+   "steps": 0,
+   "ok": true,
+   "detail": "before interactive: data 0.89 MB + code 0.38 MB = 1.27 MB; basemap tiles 1.31 MB (third party); console errors 0",
+   "mb": {
+    "data": 0.89,
+    "code": 0.38,
+    "tiles": 1.31
+   },
+   "max_steps": 0,
+   "pass": true
+  }
+ }
+}

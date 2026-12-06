@@ -13,6 +13,8 @@ export const ACTIONS = [
   { id: "text", label: "Show this view as text", words: ["text", "table", "describe", "read"] },
   { id: "theme", label: "Switch light / dark", words: ["dark", "light", "theme"] },
   { id: "clear-home", label: "Clear home base", words: ["clear home", "remove home"] },
+  { id: "tour", label: "Take the 60-second tour", words: ["tour", "guide", "highlights"] },
+  { id: "about", label: "What is this?", words: ["about", "help", "what is this"] },
 ];
 
 const PREFIX = [["set home ", "home"], ["home ", "home"], ["compare with ", "compare"], ["compare ", "compare"]];

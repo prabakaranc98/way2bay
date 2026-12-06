@@ -6,6 +6,11 @@
   <title>way2bay · a field guide to San Francisco and the Bay</title>
   <meta name="description" content="A map for moving to San Francisco and the Bay Area: rent, transit to Stanford and Berkeley, hills, calm and busy streets, culture, builders. Every number sourced and dated.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="way2bay · a field guide to San Francisco and the Bay Area">
+  <meta property="og:description" content="Rent vs commute, earthquakes and landfill, robotaxis, the 15-minute city, getaways and the AI map, from open data. Every number sourced and dated.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pracha.me/way2bay/site/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="css/app.css">
   <script>
@@ -91,6 +96,8 @@
     </section>
 
     <section class="tab" data-tab="plan" hidden>
+      <div id="tradeoff"></div>
+      <h2 class="h">Rank home bases by your own weights</h2>
       <p class="blurb">Find a home base. Each criterion is scaled 0–1 across candidate tracts (1 = better), then averaged with your weights. Candidates are tracts with a transit time to Stanford: within a 20-minute walk of BART, Caltrain, Muni or VTA.</p>
       <div id="weights" class="weights"></div>
       <h2 class="h">Limits</h2>
@@ -112,7 +119,7 @@
     </section>
 
     <section class="tab" data-tab="compare" hidden>
-      <p class="blurb">Pin areas from their profile card (“Pin to compare”), up to four.</p>
+      <p class="blurb">Put up to four cities, San Francisco neighborhoods or your homes side by side, each value placed among the Bay's census tracts.</p>
       <div id="compare-out"></div>
     </section>
 
@@ -123,9 +130,31 @@
     <section class="tab" data-tab="sources" hidden>
       <div id="sources-out"></div>
     </section>
+    <footer class="about">
+      <p><b>way2bay</b> · open data, every number sourced · no accounts, no cookies, no analytics ·
+        <a href="llms.txt">for agents</a> · <a href="https://github.com/prabakaranc98/way2bay" target="_blank" rel="noopener">source</a> ·
+        <button class="linkish" data-act="tour">tour</button> · <button class="linkish" data-act="about">about</button></p>
+    </footer>
   </aside>
 
   <main id="map" aria-label="Map"></main>
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+    <div class="intro-card">
+      <h1 id="intro-title">way2bay</h1>
+      <p class="lede">A field guide to San Francisco and the Bay Area, built from open data: rent and commutes, earthquakes and landfill, robotaxis, everyday walkability, getaways and the AI map.</p>
+      <p class="fine">Every number links to a dated public source. No accounts, no cookies, no analytics. The map's text, links and data files are open to people and to AI agents alike.</p>
+      <div class="doors">
+        <button data-door="tour" class="door primary"><b>Take the 60-second tour</b><span>8 findings, each with its source</span></button>
+        <button data-door="plan" class="door"><b>Where could I live?</b><span>Rent vs commute for every tract</span></button>
+        <button data-door="compare" class="door"><b>Compare cities</b><span>SF, Oakland, Berkeley, Palo Alto</span></button>
+        <button data-door="ground" class="door"><b>Earthquakes and landfill</b><span>USGS liquefaction, 1906 and 1989</span></button>
+        <button data-door="getaways" class="door"><b>Weekend getaways</b><span>97 parks, lakes, beaches, towns</span></button>
+        <button data-door="ecosystem" class="door"><b>The Bay's AI map</b><span>150 companies, sourced funding</span></button>
+      </div>
+      <button data-door="close" class="linkish">Just show me the map</button>
+    </div>
+  </div>
+  <section id="tour" class="tour" role="dialog" aria-live="polite" aria-label="Guided tour" hidden></section>
   <div id="basemaps" class="basemaps" role="radiogroup" aria-label="Base map">
     <button role="radio" data-base="map" aria-checked="true">Map</button>
     <button role="radio" data-base="satellite" aria-checked="false">Satellite</button>

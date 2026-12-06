@@ -6,6 +6,9 @@ import { paletteResults } from "../site/js/palette.js";
 import { prepare } from "../site/js/data.js";
 import { homeSummary } from "../site/js/living.js";
 import { mark, nextDiscovery } from "../site/js/journal.js";
+import { compareRows, percentile } from "../site/js/compare.js";
+import { tradeoffPoints, frontier } from "../site/js/tradeoff.js";
+import { tourStops } from "../site/js/tour.js";
 
 const J = (f) => JSON.parse(readFileSync(new URL(`../site/data/${f}`, import.meta.url)));
 let fails = 0;
@@ -43,6 +46,18 @@ const d1 = nextDiscovery(D.places, j, s.lon, s.lat);
 mark(j, d1.id, { status: "been", name: d1.name, lon: d1.lon, lat: d1.lat });
 const d2 = nextDiscovery(D.places, j, s.lon, s.lat);
 check("discovery skips been-there places", d1 && d2 && d1.id !== d2.id && d2.walk_min <= 15, `${d1?.name} -> ${d2?.name}`);
+
+// v3: compare, frontier, tour
+D.cities = J("cities.json");
+const cmp = compareRows(D, ["San Francisco", "Oakland", "Berkeley", "Palo Alto"].map((id) => ({ kind: "city", id })));
+check("compare: 4 cities, rent row with percentiles", cmp.cols.length === 4 && cmp.rows.find((r) => r.key === "rent_median").cells.every((c) => c.pct >= 0 && c.pct <= 1));
+check("percentile is monotone", percentile(D, "rent_median", 1000) < percentile(D, "rent_median", 3000));
+const pts = tradeoffPoints(D.tracts, "stanford"), fr = frontier(pts);
+check("frontier: nobody dominates a frontier tract", fr.every((f) => !pts.some((p) => p.x <= f.x && p.y <= f.y && (p.x < f.x || p.y < f.y))), `${fr.length}`);
+check("frontier is sorted fast-to-slow and cheap-ward", fr.every((p, i) => !i || (p.x >= fr[i - 1].x && p.y < fr[i - 1].y)));
+D.waymo = J("waymo.json"); D.getaways = J("getaways.json"); D.ai = J("ai_companies.json"); D.groundEffects = J("ground_effects.geojson");
+const stops = tourStops(D);
+check("tour: >= 6 stops, each with a source and no undefined/NaN", stops.length >= 6 && stops.every((s) => s.sources.length && !/undefined|NaN/.test(s.text)), stops.map((s) => s.title).join(" | "));
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

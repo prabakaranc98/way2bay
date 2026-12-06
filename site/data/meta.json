@@ -366,6 +366,78 @@
    "src": "derived",
    "group": "Vibe",
    "note": "k-means over 9 tract features; see the Types lens for each type's profile."
+  },
+  "pct_liq_high": {
+   "label": "Ground with high liquefaction susceptibility",
+   "fmt": "pct",
+   "src": "usgs_liq",
+   "better": "low",
+   "group": "Ground",
+   "note": "Share of land mapped high or very high (USGS OFR 2006-1037; OFR 00-444 where the 2006 map has no coverage). Susceptibility, not a prediction: the building matters more than the ground."
+  },
+  "pct_fill": {
+   "label": "Built on artificial fill",
+   "fmt": "pct",
+   "src": "usgs_liq",
+   "better": "low",
+   "group": "Ground",
+   "note": "Share of land on artificial fill, including fill over Bay mud (units af, afem, afbm)."
+  },
+  "pct_tsunami": {
+   "label": "Area in a tsunami hazard zone",
+   "fmt": "pct",
+   "src": "cgs",
+   "better": "low",
+   "group": "Ground",
+   "note": "California Geological Survey tsunami hazard area (evacuation planning)."
+  },
+  "fault_km": {
+   "label": "Distance to nearest mapped active fault",
+   "fmt": "num",
+   "src": "cgs",
+   "group": "Ground",
+   "note": "Straight line from the area's centre to the nearest Alquist-Priolo fault trace, km."
+  },
+  "year_built_median": {
+   "label": "Median year built",
+   "fmt": "year",
+   "src": "acs",
+   "group": "Homes",
+   "note": "ACS B25035. The Census codes 'built 1939 or earlier' as 1938; shown as 1939 or earlier."
+  },
+  "pct_pre1940": {
+   "label": "Homes built before 1940",
+   "fmt": "pct",
+   "src": "acs",
+   "group": "Homes",
+   "note": "ACS B25034."
+  },
+  "walk15": {
+   "label": "Everyday life within 15 minutes (of 8)",
+   "fmt": "int",
+   "src": "derived",
+   "better": "high",
+   "group": "Everyday",
+   "note": "How many of grocery, pharmacy, laundry, gym, restaurant, caf\u00e9, library and park have a named place within a 15-minute walk (923 m straight line)."
+  },
+  "tph_am": {
+   "label": "Trains per hour, 8-10 am",
+   "fmt": "num",
+   "src": "gtfs",
+   "better": "high",
+   "group": "Transit"
+  },
+  "first_dep": {
+   "label": "First train",
+   "fmt": "text",
+   "src": "gtfs",
+   "group": "Transit"
+  },
+  "last_dep": {
+   "label": "Last train",
+   "fmt": "text",
+   "src": "gtfs",
+   "group": "Transit"
   }
  },
  "sources": {
@@ -494,6 +566,18 @@
    "license": "CC BY 4.0",
    "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W123_Map.tif",
    "retrieved": "2026-12-03"
+  },
+  "usgs_liq": {
+   "label": "USGS Open-File Reports 2006-1037 (Witter et al.) and 00-444 (Knudsen et al.): Quaternary deposits and liquefaction susceptibility; 2000 map used where the 2006 map has no coverage",
+   "url": "https://pubs.usgs.gov/of/2006/1037/",
+   "license": "Public domain",
+   "retrieved": "2026-12-06"
+  },
+  "cgs": {
+   "label": "California Geological Survey: Alquist-Priolo fault traces, tsunami hazard areas, historic earthquakes M5.5+ (USGS ComCat)",
+   "url": "https://gis.conservation.ca.gov/server/rest/services",
+   "license": "Public (State of California)",
+   "retrieved": "2026-12-06"
   }
  },
  "snapshot_rents": {

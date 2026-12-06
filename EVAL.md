@@ -209,3 +209,41 @@ to a browser agent; whether an LLM agent *uses* them well is B01, which needs a 
 
 **Post-hoc changes in v2** (DECISIONS 2026-12-06): getaway ranking (T05/D03 amended), town rule, the
 measurement waits for the map to settle, a reference-parse bug in D04.
+
+
+## v3: first visit, comparisons, ground and earthquakes (2026-12-06)
+
+Questions frozen in `eval/questions_v3.yaml` (commit e78ee58) before any v3 code. The tasks were drafted by
+Claude, not yet edited by the owner. Run: `tests/ux_tasks_v3.py` (v3 and the v2 baseline, commit 4762faa),
+`eval/reference_v3.py`.
+
+| Task | v2 | v3 steps (max) |
+|---|---|---|
+| H01 first visit: what is this, where do I start | no intro | **1** (1): 6 entry points, gone after reload |
+| H02 guided tour | no tour | **9** (9): 8 stops, each moves the map and links its sources |
+| H03 compare SF, Oakland, Berkeley, Palo Alto | no cities, no percentiles | **1** (6) via the intro, 44 percentile bars |
+| H04 rent vs commute frontier | no chart | **2** (3): 7 frontier tracts for Stanford |
+| H05 Marina on fill and liquefaction | no ground data | **2** (3): 44% fill, 44% high |
+| H06 Glen Park trains and last train | not shown | **2** (3): 30 per hour, last 01:22 |
+| H07 15-minute score | none | **1** (3) |
+| H08 phone: Ground lens, card, close | no lens; panel button off-screen | **5** (5) |
+| H09 data + code before interactive | 1.98 MB | **1.27 MB** (≤ 2.0); tiles 1.31 MB third party |
+| **Pass** | **1 / 9** | **9 / 9** (objective ≥ 8) |
+
+**Data (references recomputed from raw files): 5 / 5.**
+
+| Check | Result |
+|---|---|
+| E01 Marina and Mission Bay, independent geopandas overlay of the raw shapefiles | equal |
+| E02 CGS counts (fresh queries) | faults 951, tsunami 6, quakes 65: equal |
+| E03 own GTFS pass (Glen Park, 24th St Mission, Millbrae BART; Palo Alto, Millbrae Caltrain) | equal |
+| E04 ACS building age, 5 tracts | equal |
+| E05 15-minute score for 10 tracts (from raw OSM extracts) and the 4 cities | equal |
+
+The first E05 run disagreed on one tract, which exposed the unnamed-place bug.
+
+**Regressions:** v2 tasks 9/9 and data 5/5; v0 20/24; v1 11/13 + V14; v1.1 4/4; smoke OK; 30 tests.
+
+**What these numbers do and don't say.** Steps come from scripted best paths. The phone check is an emulator
+(Chromium at 390×844 with touch), not a real phone. Load bytes are measured on a local server re-compressed
+with gzip -6, as GitHub Pages would send them, not on the live site.

@@ -59,6 +59,9 @@ def main():
         "waymo_cities": [{"city": c} for c in w["cities"]],
         "waymo_evidence": [{"tract": k, "collisions": v} for k, v in w["evidence"].items()],
         "waymo_hubs": w["hubs"],
+        "cities": [{"city": k, **{kk: vv for kk, vv in v.items() if kk != "pct"}, **{f"pctile_{kk}": vv for kk, vv in v["pct"].items()}}
+                   for k, v in load("cities.json")["cities"].items()],
+        "quakes": load("quakes.json")["quakes"],
     }
     OUT.mkdir(exist_ok=True)
     for name, rows in tables.items():

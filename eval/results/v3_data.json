@@ -1,0 +1,264 @@
+{
+ "E01": {
+  "ok": true,
+  "reference": {
+   "Mission Bay": {
+    "pct_liq_high": 0.965,
+    "pct_fill": 0.965
+   },
+   "Marina": {
+    "pct_liq_high": 0.442,
+    "pct_fill": 0.442
+   }
+  },
+  "site": {
+   "Mission Bay": {
+    "pct_liq_high": 0.965,
+    "pct_fill": 0.965
+   },
+   "Marina": {
+    "pct_liq_high": 0.442,
+    "pct_fill": 0.442
+   }
+  }
+ },
+ "E02": {
+  "ok": true,
+  "reference": {
+   "faults": 951,
+   "tsunami": 6,
+   "quakes": 65
+  },
+  "site": {
+   "faults": 951,
+   "tsunami": 6,
+   "quakes": 65
+  }
+ },
+ "E03": {
+  "ok": true,
+  "stations": {
+   "bart:Glen Park": {
+    "reference": [
+     30.0,
+     "01:22"
+    ],
+    "site": [
+     30.0,
+     "01:22"
+    ],
+    "site_station": [
+     "bart",
+     "Glen Park"
+    ]
+   },
+   "bart:24th St Mission": {
+    "reference": [
+     30.0,
+     "01:19"
+    ],
+    "site": [
+     30.0,
+     "01:19"
+    ],
+    "site_station": [
+     "bart",
+     "24th Street / Mission"
+    ]
+   },
+   "bart:Millbrae": {
+    "reference": [
+     3.0,
+     "23:44"
+    ],
+    "site": [
+     3.0,
+     "23:44"
+    ],
+    "site_station": [
+     "bart",
+     "Millbrae"
+    ]
+   },
+   "caltrain:Palo Alto": {
+    "reference": [
+     7.0,
+     "00:54"
+    ],
+    "site": [
+     7.0,
+     "00:54"
+    ],
+    "site_station": [
+     "caltrain",
+     "Palo Alto"
+    ]
+   },
+   "caltrain:Millbrae": {
+    "reference": [
+     7.5,
+     "00:26"
+    ],
+    "site": [
+     7.5,
+     "00:26"
+    ],
+    "site_station": [
+     "caltrain",
+     "Millbrae"
+    ]
+   }
+  }
+ },
+ "E04": {
+  "ok": true,
+  "tracts": {
+   "06075012601": {
+    "reference": [
+     1938,
+     0.719
+    ],
+    "site": [
+     1938,
+     0.719
+    ]
+   },
+   "06001422800": {
+    "reference": [
+     1966,
+     0.367
+    ],
+    "site": [
+     1966,
+     0.367
+    ]
+   },
+   "06085511302": {
+    "reference": [
+     1965,
+     0.272
+    ],
+    "site": [
+     1965,
+     0.272
+    ]
+   },
+   "06081608001": {
+    "reference": [
+     1976,
+     0.012
+    ],
+    "site": [
+     1976,
+     0.012
+    ]
+   }
+  }
+ },
+ "E05": {
+  "ok": true,
+  "walk15_sample": {
+   "06001450200": [
+    1,
+    1
+   ],
+   "06001444200": [
+    5,
+    5
+   ],
+   "06097153804": [
+    0,
+    0
+   ],
+   "06001441926": [
+    5,
+    5
+   ],
+   "06085510802": [
+    6,
+    6
+   ],
+   "06085504505": [
+    6,
+    6
+   ],
+   "06075033100": [
+    4,
+    4
+   ],
+   "06097152401": [
+    0,
+    0
+   ],
+   "06081608600": [
+    6,
+    6
+   ],
+   "06085512019": [
+    7,
+    7
+   ]
+  },
+  "cities_reference": {
+   "San Francisco": {
+    "rent_median": 2496.558,
+    "min_stanford": 84.631,
+    "walk15": 7.057,
+    "pct_liq_high": 0.151,
+    "pct_pre1940": 0.445
+   },
+   "Oakland": {
+    "rent_median": 1994.717,
+    "min_stanford": 104.178,
+    "walk15": 5.478,
+    "pct_liq_high": 0.049,
+    "pct_pre1940": 0.374
+   },
+   "Berkeley": {
+    "rent_median": 2173.271,
+    "min_stanford": 118.588,
+    "walk15": 6.497,
+    "pct_liq_high": 0.016,
+    "pct_pre1940": 0.461
+   },
+   "Palo Alto": {
+    "rent_median": 3162.01,
+    "min_stanford": 30.354,
+    "walk15": 6.279,
+    "pct_liq_high": 0.08,
+    "pct_pre1940": 0.126
+   }
+  },
+  "cities_site": {
+   "San Francisco": {
+    "rent_median": 2496.6,
+    "min_stanford": 84.6,
+    "walk15": 7.1,
+    "pct_liq_high": 0.151,
+    "pct_pre1940": 0.445
+   },
+   "Oakland": {
+    "rent_median": 1994.7,
+    "min_stanford": 104.2,
+    "walk15": 5.5,
+    "pct_liq_high": 0.049,
+    "pct_pre1940": 0.374
+   },
+   "Berkeley": {
+    "rent_median": 2173.3,
+    "min_stanford": 118.6,
+    "walk15": 6.5,
+    "pct_liq_high": 0.016,
+    "pct_pre1940": 0.461
+   },
+   "Palo Alto": {
+    "rent_median": 3162.0,
+    "min_stanford": 30.4,
+    "walk15": 6.3,
+    "pct_liq_high": 0.08,
+    "pct_pre1940": 0.126
+   }
+  },
+  "shown_in_browser_match": true
+ }
+}

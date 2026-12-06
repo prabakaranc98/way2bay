@@ -1,0 +1,82 @@
+{
+ "version": "v2",
+ "base": "http://127.0.0.1:8804/",
+ "tasks": {
+  "H01": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v2 has no intro",
+   "max_steps": 1,
+   "pass": false
+  },
+  "H02": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v2 has no tour",
+   "max_steps": 9,
+   "pass": false
+  },
+  "H03": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v2 compares pinned tracts and SF neighborhoods only, no cities or percentiles",
+   "max_steps": 6,
+   "pass": false
+  },
+  "H04": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v2 has no rent-vs-commute chart",
+   "max_steps": 3,
+   "pass": false
+  },
+  "H05": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v2 has no ground or liquefaction data",
+   "max_steps": 3,
+   "pass": false
+  },
+  "H06": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v2 station cards show minutes to 4 targets only",
+   "max_steps": 3,
+   "pass": false
+  },
+  "H07": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v2 has no 15-minute score",
+   "max_steps": 3,
+   "pass": false
+  },
+  "H08": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v2 has no Ground lens; its panel button sits at x=431 of a 390 px screen",
+   "max_steps": 5,
+   "pass": false
+  },
+  "H09": {
+   "steps": 0,
+   "ok": true,
+   "detail": "before interactive: data 1.61 MB + code 0.37 MB = 1.98 MB; basemap tiles 1.31 MB (third party); console errors 0",
+   "mb": {
+    "data": 1.61,
+    "code": 0.37,
+    "tiles": 1.31
+   },
+   "max_steps": 0,
+   "pass": true
+  }
+ }
+}

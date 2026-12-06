@@ -43,6 +43,22 @@ export function prepare(raw) {
   return D;
 }
 
+/** Second-phase data (places, ZIP rents, stories) arrives after the first map render: add it and rebuild the indexes. */
+export function hydrate(D, { places = null, rooms = null, stories = null } = {}) {
+  const pt = (f) => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] });
+  if (places) {
+    D.geo.places = places;
+    D.places = places.features.map(pt);
+    D.placesById = Object.fromEntries(D.places.map((p) => [p.id, p]));
+    D.gaz.places = D.places.filter((p) => p.curated).map((p) => ({ name: p.curated_name || p.name }));
+  }
+  if (rooms) D.geo.rooms = rooms;
+  if (stories) D.stories = stories;
+  D.searchEntries = buildSearch(D);
+  D.late = true;
+  return D;
+}
+
 function buildSearch(D) {
   const e = [];
   for (const s of D.stations) e.push({ kind: "station", id: s.id, name: `${s.name} ${s.system === "bart" ? "BART" : "Caltrain"}`, aliases: stationAliases(s), lon: s.lon, lat: s.lat });

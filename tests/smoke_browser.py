@@ -30,6 +30,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
         pg = b.new_page(viewport={"width": 1440, "height": 900})
+        pg.add_init_script("localStorage.setItem('way2bay-intro-v1','1')")  # returning visitor: the first-visit intro (v3) is measured by H01
         pg.on("console", lambda m: errors.append(f"{m.type}: {m.text[:160]}") if m.type == "error" else None)
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         t0 = time.time()
@@ -75,6 +76,7 @@ def main():
         pg.click('[data-tab="explore"]'); pg.click('[data-lens="types"]'); pg.wait_for_timeout(2500)
         pg.screenshot(path=str(OUT / "08-dark-types.png"))
         mob = b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        mob.add_init_script("localStorage.setItem('way2bay-intro-v1','1')")  # returning visitor: the first-visit intro (v3) is measured by H01
         mob.on("pageerror", lambda e: errors.append(f"mobile pageerror: {e}"))
         mob.goto(BASE, wait_until="networkidle", timeout=90000)
         mob.wait_for_timeout(3500)

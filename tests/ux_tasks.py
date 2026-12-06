@@ -55,6 +55,7 @@ def view_text(page):
 
 def fresh(browser, url=BASE):
     ctx = browser.new_context(viewport={"width": 1400, "height": 900})
+    ctx.add_init_script("localStorage.setItem('way2bay-intro-v1','1')")  # returning visitor: the first-visit intro (v3) is measured by H01
     page = ctx.new_page()
     page.errors = []
     page.on("pageerror", lambda e: page.errors.append(str(e)))

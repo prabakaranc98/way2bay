@@ -79,6 +79,22 @@
     "sha256": "16ad9e13df88a80b69d09dd3ad42a93a08e54c4f6e43540ba0279f0dd8e5ef9b",
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat"
   },
+  "acs5y2024_b25034": {
+    "bytes": 168588,
+    "file": "data/raw/census/acs5y2024_b25034_bay_tracts.psv",
+    "note": "Year structure built; filtered to 1772 Bay Area tracts",
+    "retrieved_utc": "2026-12-06T21:09:25+00:00",
+    "sha256": "57ef5fa94896b31cd10e051d365f25383a7ba4a625c1098546a591ecb783ec2f",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat"
+  },
+  "acs5y2024_b25035": {
+    "bytes": 51841,
+    "file": "data/raw/census/acs5y2024_b25035_bay_tracts.psv",
+    "note": "Median year structure built; filtered to 1772 Bay Area tracts",
+    "retrieved_utc": "2026-12-06T21:09:25+00:00",
+    "sha256": "1da4edf2064892164c3e35283d15b02c81637ed820e126057cbe2171cef7d162",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat"
+  },
   "acs5y2024_b25064": {
     "bytes": 55847,
     "file": "data/raw/census/acs5y2024_b25064_bay_tracts.psv",
@@ -86,6 +102,30 @@
     "retrieved_utc": "2026-12-03T13:52:50+00:00",
     "sha256": "da175e2017b8714ad8143169d93cc529e06c757f003a3f82b7b30aeb33d6bf88",
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat"
+  },
+  "cgs_faults": {
+    "bytes": 633310,
+    "file": "data/raw/hazards/cgs_faults.geojson",
+    "note": "951 features in bbox (-122.56, 37.2, -121.75, 37.98) (GeoJSON, outSR 4326)",
+    "retrieved_utc": "2026-12-06T21:10:05+00:00",
+    "sha256": "97255d19fd8a38f0248b6d37537e31aa98a9bfc4d7935c2079ca2ca98c61adcb",
+    "url": "https://gis.conservation.ca.gov/server/rest/services/CGS_Earthquake_Hazard_Zones/SHP_Fault_Traces/MapServer/0/query"
+  },
+  "cgs_quakes": {
+    "bytes": 59569,
+    "file": "data/raw/hazards/cgs_quakes.geojson",
+    "note": "65 features in bbox (-123.6, 36.6, -120.9, 38.9) (GeoJSON, outSR 4326)",
+    "retrieved_utc": "2026-12-06T21:10:25+00:00",
+    "sha256": "0b5238d50049f3588ab9b6c370fe91ab56799d6c50ce4aa2fef9a396046f3dfb",
+    "url": "https://gis.conservation.ca.gov/server/rest/services/CGS/CA_HistEQs_M5_5Plus/MapServer/0/query"
+  },
+  "cgs_tsunami": {
+    "bytes": 112198197,
+    "file": "data/raw/hazards/cgs_tsunami.geojson",
+    "note": "13 features in bbox (-122.56, 37.2, -121.75, 37.98) (GeoJSON, outSR 4326)",
+    "retrieved_utc": "2026-12-06T21:10:25+00:00",
+    "sha256": "00c3849103b05791b71ee0f874d6e65d188aa9153eff8efb99f5173e2db665bf",
+    "url": "https://gis.conservation.ca.gov/server/rest/services/CGS/IW_Tsunami_Hazard_Area/MapServer/0/query"
   },
   "datasf_analysis_neighborhoods": {
     "bytes": 1713909,
@@ -1942,6 +1982,22 @@
     "retrieved_utc": "2026-12-03T15:06:39+00:00",
     "sha256": "c69a4ede8aebebfc7ed3a98a9075c6aaa1b75d514a129bc5c662fd806d2f3d17",
     "url": "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip"
+  },
+  "usgs_of00_444_ground_effects_shp": {
+    "bytes": 29592,
+    "file": "data/raw/hazards/of00-444_5b.tar.gz",
+    "note": "",
+    "retrieved_utc": "2026-12-06T21:12:46+00:00",
+    "sha256": "d003d09ace105a1e3d41376ca3df144a14d18f59f4a2698df5bb488d8d5cc295",
+    "url": "https://pubs.usgs.gov/of/2000/of00-444/of00-444_5b.tar.gz"
+  },
+  "usgs_of00_444_quaternary_liquefaction_shp": {
+    "bytes": 19738879,
+    "file": "data/raw/hazards/of00-444_4c.tar.gz",
+    "note": "",
+    "retrieved_utc": "2026-12-06T21:12:45+00:00",
+    "sha256": "7016c8b490882dc6604151bc06dfb90ac86795207a4cacefa58ffeaec535bd6e",
+    "url": "https://pubs.usgs.gov/of/2000/of00-444/of00-444_4c.tar.gz"
   },
   "usgs_of06_1037_description": {
     "bytes": 126083,

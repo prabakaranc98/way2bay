@@ -29,7 +29,11 @@
 - [data/living.geojson](data/living.geojson): 11,155 named essentials from OSM in the core Bay: `cat` = grocery (supermarket, greengrocer), pharmacy, laundry, gym, hardware, post, restaurant, shopping (mall, department store, electronics, outdoor); `sub` (cuisine or shop type), `addr`, `hours` (OSM opening_hours), `in_sf`. Loaded lazily by the page.
 - [data/getaways.json](data/getaways.json): ~100 day trips and weekends 25-350 km from SF City Hall: parks, protected areas, nature reserves, beaches, peaks, lakes, towns. Fields: `id` (Wikidata), `name`, `kind`, `lon`/`lat`, `coord_src` (OSM or Wikidata P625), `km` (straight line from City Hall), `trip` (day = within 100 km, weekend), `views` (English Wikipedia reads, last 60 days, the ranking), `fame` (Wikipedia languages), `desc` (Wikidata), `wiki`, `voyage` (English Wikivoyage guide), `osm`, `near_station`.
 - [data/waymo.json](data/waymo.json): `cities` = the 20 cities Waymo's own service-area map labels (`city_geo` = their Census place polygons; not a street-level boundary), `evidence` = Bay tracts with Waymo collisions reported to the CPUC for Jul-Sep 2026 (tract -> count; proof Waymo drove there, trip locations are redacted), `hubs` = named pickup points (SFO, SJC, Berryessa BART) located from OSM/GTFS.
-- `data/parquet/`: the same tables as Parquet for SQL: `places`, `tracts`, `neighborhoods`, `stations`, `rooms`, `living`, `getaways`, `ai_companies`, `waymo_cities`, `waymo_evidence`, `waymo_hubs`. Attributes plus `lon`/`lat`; polygons stay in GeoJSON.
+- [data/cities.json](data/cities.json): 121 Bay cities (5,000+ people) with comparable values and Bay percentiles (`pct`): rent (renter-weighted mean of tract medians), HUD studio (median of the city's ZIPs), minutes to Stanford/Berkeley, 15-minute score, liquefaction and fill shares, homes before 1940, density, foreign-born, tree cover, slope, tech jobs, Waymo, AI companies. Rules in `rules`.
+- [data/faults.geojson](data/faults.geojson): Alquist-Priolo active fault traces (California Geological Survey), `FAULT_NAME`. [data/quakes.json](data/quakes.json): historic earthquakes M5.5+ (USGS ComCat via CGS): `mag`, `place`, `time`, `url`.
+- [data/ground_effects.geojson](data/ground_effects.geojson): observed ground failure in historic earthquakes (USGS OFR 00-444 part 5): `eqk` (1906, 1989, ...), `effects` (BOIL sand boils, LATSP lateral spread, SETL settlement, CRK cracks, PIPE pipe breaks), `what`, `src`.
+- [data/liquefaction.geojson](data/liquefaction.geojson) (lazy, 1 MB compressed): liquefaction susceptibility `liq` = M, H, VH (USGS OFR 2006-1037; OFR 00-444 where the 2006 map has no coverage, e.g. northern San Francisco), plus features with `fill: true` = artificial fill (units af, afem, afbm). NAD27 converted to WGS84 (~10 m). [data/tsunami.geojson](data/tsunami.geojson): CGS tsunami hazard areas.
+- `data/parquet/`: the same tables as Parquet for SQL: `places`, `tracts`, `neighborhoods`, `stations`, `rooms`, `living`, `getaways`, `ai_companies`, `waymo_cities`, `waymo_evidence`, `waymo_hubs`, `cities` (percentiles as `pctile_*`), `quakes`. Attributes plus `lon`/`lat`; polygons stay in GeoJSON.
 - [data/meta.json](data/meta.json): field dictionary (`fields`: label, fmt, src, better, note), sources with retrieval dates, owner's hand-read Zumper studio rents, and published-vs-computed trip times.
 
 ## Key tract fields
@@ -67,6 +71,13 @@ series_c_plus, growth = Series D or later, public, acquired, unknown), `ai_segme
 `last_round`, `last_round_usd`, `last_round_date`, `last_round_src`, `investors`, `office_src`, `list_source`, `figures_verified`, `research_note`.
 A total dated before `last_round_date` is out of date. `funding_usd: 0` is a sourced figure (self-funded), not a missing one.
 
+## v3 fields
+
+- Tracts: `pct_liq_high` (share of land mapped high/very high liquefaction susceptibility), `pct_fill` (artificial fill), `pct_tsunami`, `fault_km` (to the nearest Alquist-Priolo trace), `year_built_median` (ACS B25035; 1939 = 1939 or earlier), `pct_pre1940` (B25034), `walk15` (0-8: grocery, pharmacy, laundry, gym, restaurant, café, library, park with a named place within 923 m), `walk15_missing`.
+- SF neighborhoods: `pct_liq_high`, `pct_fill`, `pct_tsunami` (direct overlay), `walk15` and `pct_pre1940` (population-weighted from tracts).
+- Stations: `tph_am` (scheduled departures 08:00-10:00 on Wed 2026-12-09, both directions, / 2), `first_dep`, `last_dep` (HH:MM; after midnight = same service day).
+- Susceptibility is not a prediction; building type and retrofits matter more than the ground.
+
 ## SQL over HTTP (DuckDB)
 
 ```sql
@@ -88,9 +99,10 @@ FROM 'https://pracha.me/way2bay/site/data/parquet/living.parquet' WHERE cat = 'p
 - `home`, `home2` = `lon,lat` of a home base and of a second home to compare (the home card: rent, weekly commute, nearest essentials, Waymo)
 - `sel` = `kind|id` of an open card (tract, neighborhood, station, zip, corridor, place, company, getaway)
 - `stage`, `seg`: AI company filters (Ecosystem); `gk` (getaway kind), `trip` (day | weekend)
+- `cmp` = up to 4 comparison items, `kind:id` comma-separated (`city:Oakland`, `neighborhood:Marina`, `tract:06075020700`, `home:home`); opens with the Compare tab
 - `t` (trip target: stanford, berkeley, fidi, mtv), `m` (metric), `base` (map, satellite, topo), `cats`, `on`, `off` (comma lists), `q` (a question), `@` = `lon,lat,zoom`
 
-Examples: `#lens=getaways&trip=day` · `#lens=ecosystem&stage=seed` · `#home=-122.41847,37.75242&tab=mybay` · `#lens=waymo&home=-122.41847,37.75242`
+Examples: `#tab=compare&cmp=city:San Francisco,city:Oakland,city:Berkeley,city:Palo Alto` · `#lens=ground` · `#lens=getaways&trip=day` · `#lens=ecosystem&stage=seed` · `#home=-122.41847,37.75242&tab=mybay` · `#lens=waymo&home=-122.41847,37.75242`
 
 ## Reading the page without seeing the map
 
@@ -102,6 +114,7 @@ the accessibility tree get the same facts the map shows.
 
 - `way2bay.describe()`: the current view as JSON (same content as `#view-text`).
 - `way2bay.go({lens: "getaways", trip: "day"})`: apply any URL keys; returns `describe()`.
+- `way2bay.compare([{kind: "city", id: "Oakland"}, ...])`: values and Bay percentiles; `way2bay.frontier("stanford")`: the rent-vs-commute frontier; `way2bay.tour()`: the tour's findings.
 - `way2bay.state()`: the current URL hash. `way2bay.setHome(lon, lat)`, `way2bay.home()`: the home summary.
 - `way2bay.ask(text)`, `way2bay.execute(query)`, `way2bay.parse(text)`, `way2bay.tools`: the rule-based query layer (see tools.json).
 - Your journal (`way2bay.journal()`) lives only in this browser's localStorage; nothing is sent anywhere.

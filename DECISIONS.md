@@ -2,6 +2,53 @@
 
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
+## 2026-12-06 — v3: first visit, comparisons, ground and earthquakes, train frequency, building age, 15-minute score
+- **Scope (owner's request):** a round of interface and data work before posting on Hacker News, with comparisons.
+  The reader in mind is a first-time visitor who is not moving to SF.
+- **Frozen first:** `eval/questions_v3.yaml` (commit e78ee58) before any v3 code. It has 9 tasks drafted by Claude
+  (not yet edited by the owner) and 5 data checks.
+- **Built:**
+  - First visit: an intro with 6 entry points, an 8-stop guided tour (every number computed from the data,
+    every stop linked to sources), an About footer and link-preview tags.
+  - Compare: any 4 cities, SF neighborhoods, tracts or homes, each value with a Bay percentile, as a link
+    (`cmp=`). `cities.json` holds 121 cities.
+  - A rent-vs-commute chart in Plan, with the frontier and a switch between Census and HUD rent.
+  - A Ground lens: USGS liquefaction and fill, Alquist-Priolo faults, M5.5+ quakes, ground failures in
+    1906/1989, tsunami zones; Ground sections on tract and neighborhood cards.
+  - Trains per hour and the last train on station cards.
+  - Building age, and the 15-minute score (Everyday lens).
+- **Data findings:**
+  - The 2006 USGS liquefaction map (OFR 2006-1037) does not cover northern San Francisco (Marina, Mission Bay,
+    SoMa: 0% coverage). Amended post-hoc: the 2000 nine-county map it supersedes (OFR 00-444) fills areas with
+    no 2006 coverage. Both are NAD27 (their water polygons overlap with IoU 0.91 unshifted). Fill units now
+    include `afbm`, the 2000 map's name for fill over Bay mud.
+  - The CGS tsunami layer holds both "Yes" and "No" polygons; only "Yes" counts.
+  - The Census codes "built 1939 or earlier" as 1938 (181 tracts); shown as "1939 or earlier".
+  - City values for year built are a mean of tract medians, not a city median, so comparisons show "homes
+    built before 1940" instead.
+- **Interface findings and fixes:**
+  - On phones (390 px) the v2 top bar pushed the panel button off-screen (x=431); fixed.
+  - Tapping the map in an area lens opened nothing where no layer was clickable; a tap now opens the tract
+    underneath.
+  - Large 1906/1989 ground-failure polygons swallowed taps, so the Marina's card could not be opened on a
+    phone; they keep their hover tooltip but no longer capture taps.
+  - Taps on dots and lines without cards now show their tooltip (phones have no hover).
+- **Performance:** places, ZIP rents and stories (0.8 MB compressed) now load right after the first map render
+  (`hydrate()` in data.js). Data plus code before the map is interactive: v2 1.98 MB, v3 1.27 MB.
+- **Bugs the references caught:**
+  - The 15-minute score counted unnamed OSM places that carry a generic label ("Library"); it now checks the
+    `unnamed` flag. "Next discovery" had the same flaw.
+  - The enrich step was not idempotent.
+- **Measurement notes:**
+  - The v2 task script and the smoke test now start as returning visitors (the intro is measured by H01).
+  - H09 counts our data and code; third-party basemap tiles (1.31 MB) are reported, not budgeted.
+  - The Census-median chart's frontier is led by Tenderloin and SoMa tracts at about $550 (SROs and
+    rent-controlled leases). The chart says so and offers HUD studio rent.
+- **Results:**
+  - Tasks: v3 9/9, v2 baseline 1/9.
+  - Data: 5/5.
+  - Regressions: v2 tasks 9/9 and data 5/5, v0 20/24, v1 11/13 + V14, v1.1 4/4, smoke OK, 30 tests.
+
 ## 2026-12-06 — v2: everyday living, getaways, Waymo, My Bay, access for agents
 - **Scope (owner's request):**
   - an experience for an engineer living alone: groceries, books, cafés, restaurants, getaways, shopping

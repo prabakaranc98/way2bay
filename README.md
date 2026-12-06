@@ -17,7 +17,7 @@ server and no API key. The map follows the owner's fern palette, where each gree
 
 ## What it does
 
-**Sixteen lenses in five groups** (Live, Move, Explore, Work, Tools), each a different reading of the same map:
+**Seventeen lenses in five groups** (Live, Move, Explore, Work, Tools), each a different reading of the same map:
 
 | Lens | What it shows |
 |---|---|
@@ -34,6 +34,7 @@ server and no API key. The map follows the owner's fern palette, where each gree
 | Outdoors | Slope, contour lines (feet), viewpoints, summits, trailheads; Topo, Satellite and 3D terrain |
 | Nature | Land cover from ESA WorldCover (tree cover, chaparral, grassland/meadow, wetland/marsh), 574 named creeks (seasonal and culverted shown differently), 1,932 named trails; % tree cover per area |
 | Care | SF police incident density, carefully framed |
+| Ground | USGS liquefaction susceptibility and artificial fill, active fault traces, historic M5.5+ earthquakes, where the ground failed in 1906 and 1989, tsunami zones |
 | Waymo | The 20 cities on Waymo's own service-area map, tracts where a Waymo drove (CPUC collision reports, Q3 2026), and pickup points at SFO, SJC and Berryessa BART |
 | Getaways | Parks, beaches, lakes, peaks, reserves and towns 25–350 km away, ranked by how many people read about them, with travel-guide links |
 | Scale | Manhattan dragged over SF at true scale |
@@ -49,6 +50,19 @@ server and no API key. The map follows the owner's fern palette, where each gree
 - **Journal.** Mark any place or getaway as "Want to go" or "Been there", with a note and a date.
   The marks form your own map layer and suggest a next discovery nearby. They stay in this browser;
   Export and Import move them.
+
+**First visit:** a short intro with six ways in, and a 60-second tour of eight findings computed from the
+data, each with its sources.
+
+**Compare** any four cities, San Francisco neighborhoods or homes side by side. Each value shows where it sits
+among the Bay's census tracts, and the comparison is a shareable link.
+
+**Plan** opens with a rent-vs-commute chart for every tract, with the frontier marked: the tracts where nothing
+is both cheaper and closer.
+
+**Cards:**
+- Station cards show trains per hour and the last train.
+- Area cards show ground, building age and the 15-minute score.
 
 **One box for everything (⌘K or /):** places, lenses, actions (`home Glen Park`, `compare Downtown
 Berkeley`, `share`) and questions, which still go to the rule-based parser.
@@ -82,6 +96,7 @@ make eval && make eval-v1 && make eval-v1-1   # frozen questions, scored against
 make smoke                  # headless browser walk of every lens (needs `make serve`)
 make eval-v2                # the 9 v2 tasks in a browser, agent-access checks, data references (needs `make serve`)
 make eval-v2-baseline       # the same tasks on v1 (commit c0b49d8)
+python3 tests/ux_tasks_v3.py http://127.0.0.1:8000/ v3 eval/results/ux_v3.json && .venv/bin/python eval/reference_v3.py eval/results/ux_v3.json
 ```
 
 ## The Lab: map + AI + agents
@@ -144,6 +159,10 @@ redirect. First load is about 1.5 MB gzipped.
 | Essentials (pharmacy, laundry, gym, hardware, post, restaurants, shopping) | OpenStreetMap via Geofabrik (ODbL) | 2026-12-01 |
 | Getaways | OpenStreetMap + Wikidata (CC0: coordinates, descriptions, Wikivoyage links) + English Wikipedia pageviews | 60 days to 2026-12-06 |
 | Waymo | Waymo's service-area map (cities named), CPUC AV deployment data Q3 2026 (collisions by tract), OSM | 2026-12-03 |
+| Liquefaction, artificial fill, ground failure 1906/1989 | USGS Open-File Reports 2006-1037 and 00-444 (public domain) | 2006 / 2000 |
+| Active faults, tsunami zones, historic quakes | California Geological Survey (Alquist-Priolo traces; USGS ComCat events) | fetched 2026-12-06 |
+| Building age | Census ACS B25034, B25035 | 2020–2024 |
+| Trains per hour, last train | BART and Caltrain GTFS | service day 2026-12-09 |
 
 Details, licenses and known issues: [DATA_CARD.md](DATA_CARD.md). Every raw download is recorded
 in `data/raw/MANIFEST.json` with URL, time and sha256.
@@ -158,9 +177,11 @@ in `data/raw/MANIFEST.json` with URL, time and sha256.
 | v2: 9 tasks in the owner's words, scripted browser | **9 / 9** in 1–5 steps (v1: 1 / 9) | ≥ 8 |
 | v2: agent access (URL round-trip, answers in DOM text, state by URL, page API, docs) | **all pass**; SQL over HTTP waits for the deploy | all |
 | v2: data vs raw-source references | **5 / 5** | all |
+| v3: 9 first-visitor tasks (intro, tour, compare, chart, ground, trains, 15-min, phone, load) | **9 / 9** (v2: 1 / 9) | ≥ 8 |
+| v3: data vs raw-source references | **5 / 5** | all |
 | Parser: v0 questions / v0 paraphrases / v1 questions | 23/24 · 22/24 · 14/14 | ≥ 18 to skip an LLM layer |
-| Data-correctness tests (incl. Node checks of the pure modules) | 27 / 27 | all |
-| First-load data | 1.5 MB gzipped | ≤ 3 MB |
+| Data-correctness tests (incl. Node checks of the pure modules) | 30 / 30 | all |
+| Data + code before the map is interactive | 1.27 MB compressed (v2: 1.98) | ≤ 2 MB |
 | Slowest query (Node) | < 20 ms | < 200 ms |
 
 The failures and what they mean are in [EVAL.md](EVAL.md); every post-hoc change is in
@@ -186,6 +207,10 @@ The failures and what they mean are in [EVAL.md](EVAL.md); every post-hoc change
 - **Getaways:** ranked by English Wikipedia reads over 60 days (a winter window). News can lift a
   town (Firebaugh), and "Bliss Hill" ranks high because OSM links it to the Windows XP photograph.
   Distances are straight lines, not driving.
+- **Ground:** liquefaction maps show susceptibility, not prediction. The 2006 USGS map leaves out northern San
+  Francisco, where the 2000 map is used. NAD27 coordinates are converted without a grid (accurate to ~10 m).
+- **Rent vs commute:** with Census medians, the frontier's cheapest tracts are the Tenderloin and SoMa, whose
+  low medians come from SROs and rent-controlled leases. The chart offers HUD studio rent instead.
 - **Waymo:** cities named on Waymo's map are not served street by street; the CPUC evidence shows
   where Waymo drove, not where it picks up.
 - **"Sacramento"** in the target list is outside the nine Bay counties, so it isn't in Rooms.

@@ -31,6 +31,8 @@ export function describeView(ctx) {
   if (ctx.getaways) out.getaways = ctx.getaways;
   if (ctx.waymo) out.waymo = ctx.waymo;
   if (ctx.ai) out.ai_companies = ctx.ai;
+  if (ctx.compare) out.compare = ctx.compare;
+  if (ctx.frontier) out.frontier = ctx.frontier;
   return out;
 }
 
@@ -77,6 +79,14 @@ export function toLines(d) {
   }
   if (d.ai_companies) {
     L.push(`AI companies matching: ${d.ai_companies.n}. Top by disclosed funding: ` + d.ai_companies.top.map((c) => `${c.name} (${c.funding || "no total"})`).join(", ") + ".");
+  }
+  if (d.compare) {
+    L.push(`Comparing ${d.compare.places.join(", ")}:`);
+    d.compare.rows.forEach((r) => L.push(`${r.metric}: ${r.values.map((v, i) => `${d.compare.places[i]} ${v == null ? "n/a" : Math.round(v * 100) / 100}${r.bay_percentile[i] != null ? ` (Bay percentile ${r.bay_percentile[i]})` : ""}`).join("; ")}.`));
+  }
+  if (d.frontier) {
+    L.push(`Rent vs commute frontier to ${d.frontier.target} (${d.frontier.tracts.length} tracts, no other tract is both cheaper and closer):`);
+    d.frontier.tracts.forEach((t, i) => L.push(`${i + 1}. ${t.name}, ${t.city}: ${t.minutes} min, $${t.rent.toLocaleString("en-US")}`));
   }
   L.push(`Link to this view: ${d.url}`);
   return L;

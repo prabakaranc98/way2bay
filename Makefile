@@ -28,6 +28,8 @@ build:            ## raw -> interim -> site/data
 	cd pipeline && ../$(PY) build_living.py
 	cd pipeline && ../$(PY) build_getaways.py
 	cd pipeline && ../$(PY) build_waymo.py
+	cd pipeline && ../$(PY) build_hazards.py
+	cd pipeline && ../$(PY) build_v3.py
 	cd pipeline && ../$(PY) build_parquet.py
 
 data: fetch build ## full refresh
