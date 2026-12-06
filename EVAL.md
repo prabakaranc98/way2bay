@@ -161,3 +161,51 @@ OSM, Wikidata cache, the WorldCover raster). V14 is the browser test (`tests/smo
 tools oracle 100% (upper bound by construction), rule-parser routing 29% of items (3 of 10
 skills). Claude closed-book vs with tools: harness ready (`lab/run_llm.py`), **not run** (needs
 credentials and the owner's go-ahead; costs money).
+
+
+## v2: everyday living, getaways, Waymo, My Bay, access for agents (2026-12-06)
+
+Questions frozen in `eval/questions_v2.yaml` (commit 3297fae) before any v2 code. Tasks T01–T09 were
+drafted by Claude in the owner's voice; the owner has not edited them yet.
+
+**Interface tasks: the same scripted tasks on v1 (commit c0b49d8) and v2** (`tests/ux_tasks.py`; steps =
+clicks, typed strings and key shortcuts)
+
+| Task | v1 | v2 steps (max) |
+|---|---|---|
+| T01 home near 24th St Mission, weekly commute | no path | **2** (4) |
+| T02 nearest grocery, pharmacy, laundry, gym | no path (no pharmacies, laundries, gyms) | **2** (5) |
+| T03 a café or bookshop not visited yet | no path | **2** (5) |
+| T04 mark City Lights "been there" with a note, find it after reload | no path | **5** (5) |
+| T05 day trips within 100 km, most read first | no path | **1** (3) |
+| T06 can I take a Waymo from home; where it runs | no path (notes only) | **1** (3) |
+| T07 seed-stage AI companies, send the exact view | 3 steps, **fails**: the link drops the filter (10 rows become 40) | **3** (3) |
+| T08 jump to Glen Park, rent and Stanford time | **3** | **2** (3) |
+| T09 compare Glen Park and Downtown Berkeley homes | no path | **4** (8) |
+| **Pass** | **1 / 9** | **9 / 9** (objective ≥ 8) |
+
+**Agent access (deterministic, no LLM)**
+
+| Check | Result |
+|---|---|
+| A01 every task end state reopens from its URL with the same view text | 9 / 9 |
+| A02 every answer is in the page's DOM text (v1: 2 of the 2 tasks it can do) | 9 / 9 |
+| A03 state set by URL alone (`#lens=ecosystem&stage=seed`, `#home=lon,lat`) | pass |
+| A04 `way2bay.describe()` / `way2bay.go()` | pass |
+| A05 SQL over HTTP on the deployed site | **not run yet**: needs the v2 deploy and DuckDB's httpfs extension |
+| A06 `llms.txt` documents every data file and Parquet table | pass (a test) |
+
+**Data (references recomputed from raw files by `eval/reference_v2.py`)**: 5 / 5.
+D01 SF pharmacies 46, laundries 272, gyms 173 (equal). D02 nearest to 24th St Mission BART: Mi Pueblito
+Market 1 min, Walgreens 3, Mister Lee's Laundry 3, Lotusland 4 (equal). D03 every getaway sourced,
+distances within 1%, top 5 equal. D04 20 Waymo cities, 81 evidence tracts (equal). D05 Parquet = JSON.
+
+**Earlier sets unchanged**: v0 20/24, v1 11/13 + V14, v1.1 4/4, parser 23/24 · 22/24 · 14/14; the v1
+smoke test passes on v2 (every Ask question still reaches the parser through the new box).
+
+**What these numbers do and don't say.** Steps come from a scripted best path, not from people; a
+person also has to discover the path (⌘K, `home …`). The agent checks show the facts are *available*
+to a browser agent; whether an LLM agent *uses* them well is B01, which needs a paid run.
+
+**Post-hoc changes in v2** (DECISIONS 2026-12-06): getaway ranking (T05/D03 amended), town rule, the
+measurement waits for the map to settle, a reference-parse bug in D04.

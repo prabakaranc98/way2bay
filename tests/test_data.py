@@ -200,3 +200,51 @@ def test_curated_origin_labelled():
     feats = json.loads((DATA / "places.geojson").read_text())["features"]
     cur = [f["properties"] for f in feats if f["properties"].get("curated")]
     assert cur and all(p.get("curated_by") in ("owner", "list") for p in cur)
+
+
+# ---------------------------------------------------------------- v2: living, getaways, Waymo, Parquet, docs
+def test_v2_pure_modules_in_node():
+    import subprocess
+    r = subprocess.run(["node", str(ROOT / "tests" / "test_pure.mjs")], capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_living_essentials():
+    feats = json.loads((DATA / "living.geojson").read_text())["features"]
+    cats = {f["properties"]["cat"] for f in feats}
+    assert cats == {"grocery", "pharmacy", "laundry", "gym", "hardware", "post", "restaurant", "shopping"}
+    assert all(f["properties"].get("name") for f in feats)
+    assert all(-122.56 <= f["geometry"]["coordinates"][0] <= -121.75 and 37.20 <= f["geometry"]["coordinates"][1] <= 37.98 for f in feats)
+
+
+def test_getaways_sourced():
+    d = json.loads((DATA / "getaways.json").read_text())
+    G = d["getaways"]
+    assert len(G) >= 40 and len({g["id"] for g in G}) == len(G)
+    for g in G:
+        assert g["id"].startswith("Q") and (g["coord_src"] == "Wikidata P625" or g["coord_src"].startswith("OSM")), g["name"]
+        assert 25 <= g["km"] <= 350 and g["views"] > 0 and g["trip"] == ("day" if g["km"] <= 100 else "weekend"), g["name"]
+
+
+def test_waymo_layers():
+    w = json.loads((DATA / "waymo.json").read_text())
+    assert len(w["cities"]) == 20 and not w["cities_missing_in_census"]
+    assert len(w["city_geo"]["features"]) == 20
+    assert all(len(k) == 11 and k[:5] in ("06075", "06081", "06085", "06001", "06013", "06041", "06055", "06095", "06097") for k in w["evidence"])
+    assert all(37.2 <= x["lat"] <= 37.98 for x in w["hubs"])
+
+
+def test_parquet_matches_json():
+    import duckdb
+    con = duckdb.connect()
+    for name, n in [("places", len(json.loads((DATA / "places.geojson").read_text())["features"])),
+                    ("getaways", len(json.loads((DATA / "getaways.json").read_text())["getaways"])),
+                    ("ai_companies", len(json.loads((DATA / "ai_companies.json").read_text())["companies"]))]:
+        assert con.execute(f"SELECT count(*) FROM '{DATA / 'parquet' / (name + '.parquet')}'").fetchone()[0] == n, name
+
+
+def test_llms_txt_documents_every_file():
+    doc = (ROOT / "site" / "llms.txt").read_text()
+    files = [p.name for p in DATA.glob("*") if p.is_file()] + [p.stem for p in (DATA / "parquet").glob("*.parquet")]
+    missing = [f for f in files if f not in doc]
+    assert not missing, missing

@@ -1,6 +1,6 @@
 # way2bay — Problem definition
 
-Phase: 4 Productize: v0 built, objective met 20/24 (2026-12-03). Open: owner sign-off on Phase 1 objects; Phase 5 deploy
+Phase: 4 Productize: v0 20/24 (2026-12-03); v2 tasks 9/9 vs v1 1/9 (2026-12-06). Deployed v1 at pracha.me/way2bay. Open: owner sign-off on Phase 1 objects and on the v2 tasks' wording; v2 deploy
 Archetype: A decision support on open data (with C: small static software)
 Sector: housing, transportation, public good (relocation decisions on open city data)
 Last updated: 2026-12-03

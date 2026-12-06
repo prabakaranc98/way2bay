@@ -1,0 +1,135 @@
+{
+ "D01": {
+  "ok": true,
+  "reference": {
+   "pharmacy": 46,
+   "laundry": 272,
+   "gym": 173
+  },
+  "site": {
+   "pharmacy": 46,
+   "laundry": 272,
+   "gym": 173
+  }
+ },
+ "D02": {
+  "ok": true,
+  "reference": {
+   "grocery": [
+    "Mi Pueblito Market",
+    1
+   ],
+   "pharmacy": [
+    "Walgreens",
+    3
+   ],
+   "laundry": [
+    "Mister Lee\u2019s San Francisco Style Laundry",
+    3
+   ],
+   "gym": [
+    "Lotusland",
+    4
+   ]
+  },
+  "site": {
+   "grocery": [
+    "Mi Pueblito Market",
+    1
+   ],
+   "pharmacy": [
+    "Walgreens",
+    3
+   ],
+   "laundry": [
+    "Mister Lee\u2019s San Francisco Style Laundry",
+    3
+   ],
+   "gym": [
+    "Lotusland",
+    4
+   ]
+  },
+  "station": [
+   -122.418468,
+   37.752419
+  ],
+  "site_home": [
+   -122.41847,
+   37.75242
+  ]
+ },
+ "D03": {
+  "ok": true,
+  "bad_source": [],
+  "bad_distance": [],
+  "reference_top5": [
+   "Lake Tahoe",
+   "Yosemite National Park",
+   "Bliss Hill",
+   "Carmel-by-the-Sea",
+   "El Capitan"
+  ],
+  "site_top5": [
+   "Lake Tahoe",
+   "Yosemite National Park",
+   "Bliss Hill",
+   "Carmel-by-the-Sea",
+   "El Capitan"
+  ]
+ },
+ "D04": {
+  "ok": true,
+  "reference": {
+   "cities": 20,
+   "evidence": 81
+  },
+  "site": {
+   "cities": 20,
+   "evidence": 81
+  }
+ },
+ "D05": {
+  "ok": true,
+  "queries": {
+   "seed AI companies": [
+    10,
+    10
+   ],
+   "pharmacies in SF": [
+    46,
+    46
+   ],
+   "day-trip getaways": [
+    32,
+    32
+   ],
+   "median HUD studio, Berkeley ZIPs": [
+    2060.0,
+    2060.0
+   ],
+   "Waymo cities": [
+    20,
+    20
+   ]
+  },
+  "row_counts": {
+   "places": [
+    13569,
+    13569
+   ],
+   "living": [
+    11155,
+    11155
+   ],
+   "getaways": [
+    97,
+    97
+   ],
+   "ai_companies": [
+    150,
+    150
+   ]
+  }
+ }
+}

@@ -10,6 +10,8 @@ flowchart LR
   D --> Q[Query engine · pure JS<br/>data · parse · exec · query]
   Q --> UI[Map UI · site/js/app.js]
   Q --> EV[Evaluation · eval/]
+  D --> PQ[Parquet · SQL over HTTP]
+  UI --> TX[URL state · text twin · page API]
   D --> G[Lab tools · lab/geo.py · SQL]
   G --> H[Agent harness · lab/harness/]
   H --> B[BayGeoBench · lab/]
@@ -30,7 +32,13 @@ flowchart LR
    features. References are recomputed from raw files by separate code. Post-hoc changes are
    logged in `DECISIONS.md`.
 5. **Lazy where heavy.** First load is about 1.5 MB gzipped. The Nature layers (about 7 MB) load
-   only when a Nature layer is turned on.
+   only when a Nature layer is turned on; the essentials (2.6 MB) only when a home is set or the
+   Everyday lens needs them.
+6. **One interface for people and agents.** Every view is a URL; every map view also writes its
+   content as text into the page (`#view-text`); every table is also Parquet. A screen reader, a
+   browser agent, a script with DuckDB and a person see the same facts.
+7. **Personal data stays in the browser.** The home base lives in the URL only if you share it;
+   the journal lives in localStorage and leaves only through Export.
 
 ## 1. Pipeline (`pipeline/`)
 
@@ -52,6 +60,11 @@ interim files or the site contract.
 | Nature | `build_nature.py` | WorldCover tile, NorCal PBF | `landcover.png/json`, creeks, trails, shares |
 | Assemble | `build_site_data.py` (+ `segments.py`) | all of the above, curated CSVs | tracts, neighborhoods, places, corridors, meta |
 | Stories | `build_stories.py` | site data, wiki cache, mobility notes | `stories.json`, `mobility.json`, `tools.json`, `bikeshare.geojson` |
+| v2 extract | `extract_v2.py` | NorCal PBF (two passes) | `raw/osm/living.json` (essentials + SF City Hall), `raw/osm/getaway_candidates.json` |
+| Essentials | `build_living.py` | `living.json`, DataSF boundary | `living.geojson` (lazy) |
+| Getaways | `build_getaways.py` | candidates, Wikidata (sitelinks, P625), Wikivoyage sitelinks, Wikipedia pageviews | `getaways.json` |
+| Waymo | `build_waymo.py` | curated Waymo notes, Census places, CPUC Q3 2026 collisions, OSM, BART GTFS | `waymo.json` |
+| Parquet | `build_parquet.py` | site tables | `parquet/*.parquet` |
 
 Key methods:
 - **Transit:** reverse Connection Scan over BART, Caltrain, Muni and VTA timetables; arrival
@@ -72,7 +85,8 @@ format, source, which direction is better, note).
   `ecosystem.csv` and `ai_companies.csv`. They fold into one row per organization by `name_key`.
   Each map feature records its origin in `curated_by` (`owner` | `list`).
   `ai_companies.json` keeps every company, including those with no point on the map.
-- **Lazy files:** landcover.png/json, creeks, trails.
+- **Lazy files:** landcover.png/json, creeks, trails, living.
+- **v2 first-load files:** waymo, getaways (small). **Parquet:** `parquet/*.parquet`, attributes plus lon/lat.
 
 ## 3. Query engine (`site/js/`)
 
@@ -83,6 +97,12 @@ format, source, which direction is better, note).
 | `exec.js` | structured query → result: `rank_areas`, `find_places`, `count_places`, `trip`, `plan`, `lookup`, `search`, `layer`, `tools` |
 | `query.js` | the primitives: filters, ranking, planner (p5–p95 scaling), place search, near-lines, AEQD projection |
 | `format.js` | number formats and source labels |
+| `state.js` | the URL grammar: `decodeState` / `encodeState` (every view is a link) |
+| `living.js` | `homeSummary`: rent, weekly commute, nearest essentials, Waymo, for any point |
+| `journal.js` | want-to-go / been-there marks with notes, in localStorage; `nextDiscovery` |
+| `palette.js` | the one box: places, lenses, actions (`home …`, `compare …`) and questions |
+| `viewtext.js` | `describeView` / `toLines`: the text twin of the current view |
+| `mybay.js` | HTML for the home bar, home card, home comparison and journal |
 
 ## 4. Map UI (`site/js/app.js`, `site/css/app.css`)
 
@@ -95,6 +115,17 @@ format, source, which direction is better, note).
 - **Basemaps:** OpenFreeMap vector, USGS satellite and topo rasters, AWS terrain for hillshade,
   3D terrain and live contours (`maplibre-contour`).
 
+### Access for agents (v2)
+
+| Agent can… | Use | Cost |
+|---|---|---|
+| run SQL | DuckDB on `site/data/parquet/*.parquet` over HTTPS (range requests, CORS open) | a few kB per query |
+| fetch files | the JSON/GeoJSON files and `llms.txt` | whole files |
+| drive a browser | the URL grammar (`state.js`), then read `#view-text` | one page load |
+| run JavaScript in the page | `way2bay.describe()`, `way2bay.go({...})`, `way2bay.setHome()` | none |
+
+No server and no key: everything above is static files on GitHub Pages.
+
 ## 5. Evaluation (`eval/`, `tests/`)
 
 | Set | Questions | Reference | Command |
@@ -104,6 +135,10 @@ format, source, which direction is better, note).
 | v1.1 | 4 Nature questions | `reference_v1_1.py` (raw PBF pass, raster mask) | `make eval-v1-1` |
 | Data | 21 correctness tests (incl. AI figures sourced and dated) | — | `make test` |
 | Browser | every lens, asks, contours, satellite, dark mode, mobile | Playwright | `make smoke` |
+| v2 tasks | 9 tasks in the owner's words, steps counted, v1 vs v2 | scripted browser (`tests/ux_tasks.py`) | `make eval-v2`, `make eval-v2-baseline` |
+| v2 agent access | URL round-trip, answers in DOM text, state by URL, page API, SQL over HTTP, docs | `tests/ux_tasks.py`, `eval/reference_v2.py` | `make eval-v2` |
+| v2 data | essentials, getaways, Waymo, Parquet vs JSON | `reference_v2.py` (own OSM pass, raw CPUC CSV) | `make eval-v2` |
+| Pure modules | URL state, the one box, home summary, journal | Node (`tests/test_pure.mjs`, run by `make test`) | `make test` |
 
 ## 6. Lab (`lab/`)
 
@@ -144,6 +179,13 @@ only.
   protocol.
 
 ## Next directions (not built)
+
+- **A real browser agent on the v2 tasks (B01).** Designed in `eval/questions_v2.yaml`; needs a model
+  key and a budget. It would measure whether the text twin and URL grammar make an LLM browser agent
+  succeed in fewer steps than on v1.
+- **A local MCP server** exposing the 7 tools and SQL over the public Parquet, for MCP clients.
+- **GPU brushing** (deck.gl over MapLibre): drag rent and commute sliders and watch tracts and places
+  filter live. Sun, shade and fog only if a fog-frequency source checks out.
 
 - **Context optimization across harnesses.** The owner's interest is "multiple contextual
   optimization": tuning what reaches the model (system prompt, schema description, meter, tool

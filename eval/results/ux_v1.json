@@ -1,0 +1,100 @@
+{
+ "version": "v1",
+ "base": "http://127.0.0.1:8803/",
+ "tasks": {
+  "T01": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v1 has no home base or weekly commute; the tract card shows one-way minutes only",
+   "max_steps": 4,
+   "pass": false
+  },
+  "T02": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v1 maps groceries but not pharmacies, laundries or gyms",
+   "max_steps": 5,
+   "pass": false
+  },
+  "T03": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v1 has no journal or visited state",
+   "max_steps": 5,
+   "pass": false
+  },
+  "T04": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v1 has no journal",
+   "max_steps": 5,
+   "pass": false
+  },
+  "T05": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v1 has no getaways beyond the core Bay",
+   "max_steps": 3,
+   "pass": false
+  },
+  "T06": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v1 has Waymo notes in the Move lens but no Waymo layer and no home",
+   "max_steps": 3,
+   "pass": false
+  },
+  "T07": {
+   "steps": 3,
+   "ok": false,
+   "possible": true,
+   "detail": "url keeps stage: False; rows 10 vs reopened 40",
+   "url": "http://127.0.0.1:8803/#lens=ecosystem&m=tech_per_km2&%40=-122.3300,37.6600,9.40",
+   "answer": [
+    "Thinking Machines Lab"
+   ],
+   "max_steps": 3,
+   "pass": false
+  },
+  "T08": {
+   "steps": 3,
+   "ok": true,
+   "possible": true,
+   "detail": "\u00d7 | Glen Park | San Francisco \u00b7 1.7 km\u00b2 \u00b7 2 census tracts | Hillside & green edge |  | Gle",
+   "url": "http://127.0.0.1:8803/#lens=live&m=rent_median&sel=neighborhood|Glen+Park&%40=-122.4046,37.7174,10.27",
+   "answer": [
+    "Glen Park",
+    "Stanford"
+   ],
+   "max_steps": 3,
+   "pass": true
+  },
+  "T09": {
+   "steps": null,
+   "ok": false,
+   "possible": false,
+   "detail": "v1 compares pinned areas but shows no weekly commute or essentials",
+   "max_steps": 8,
+   "pass": false
+  }
+ },
+ "agent_access": {
+  "A02": {
+   "T01": null,
+   "T02": null,
+   "T03": null,
+   "T04": null,
+   "T05": null,
+   "T06": null,
+   "T07": true,
+   "T08": true,
+   "T09": null
+  }
+ }
+}

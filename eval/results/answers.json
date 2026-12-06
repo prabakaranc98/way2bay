@@ -69,7 +69,7 @@
      "name_dist_m": 129
     }
    },
-   "ms": 0.6,
+   "ms": 0.9,
    "parsed": {
     "intent": "lookup",
     "topic": "highest_point",
@@ -480,7 +480,7 @@
      }
     ]
    },
-   "ms": 0.1,
+   "ms": 0.3,
    "parsed": {
     "intent": "rank_areas",
     "level": "neighborhood",
@@ -18822,7 +18822,7 @@
     "typical": 50,
     "best": 39
    },
-   "ms": 0.1,
+   "ms": 0,
    "parsed": {
     "intent": "trip",
     "from": "caltrain:san_francisco",
@@ -20435,7 +20435,7 @@
      }
     ]
    },
-   "ms": 11.7,
+   "ms": 11,
    "parsed": {
     "intent": "rank_areas",
     "level": "neighborhood",
@@ -21523,7 +21523,7 @@
      }
     ]
    },
-   "ms": 10.3,
+   "ms": 10.1,
    "parsed": {
     "intent": "search",
     "q": "City Lights"
@@ -22502,7 +22502,7 @@
      }
     ]
    },
-   "ms": 0.6,
+   "ms": 0.4,
    "parsed": {
     "intent": "lookup",
     "topic": "foreign_born",
@@ -26736,7 +26736,7 @@
      }
     ]
    },
-   "ms": 0.8,
+   "ms": 0.9,
    "parsed": {
     "intent": "find_places",
     "category": "cafe",
@@ -27047,7 +27047,7 @@
      }
     ]
    },
-   "ms": 2.4,
+   "ms": 2.7,
    "parsed": {
     "intent": "plan",
     "weights": {

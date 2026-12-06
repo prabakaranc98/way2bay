@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 PORT ?= 8000
 
-.PHONY: setup data fetch build eval eval-v1 eval-v1-1 test serve smoke lab-bench lab-baselines lab-mock lab-summary lab-serve
+.PHONY: setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline test serve smoke lab-bench lab-baselines lab-mock lab-summary lab-serve
 
 setup:            ## create the Python environment
 	uv venv .venv --python 3.12
@@ -24,6 +24,11 @@ build:            ## raw -> interim -> site/data
 	cd pipeline && ../$(PY) build_nature.py
 	cd pipeline && ../$(PY) build_site_data.py
 	cd pipeline && ../$(PY) build_stories.py
+	cd pipeline && ../$(PY) extract_v2.py
+	cd pipeline && ../$(PY) build_living.py
+	cd pipeline && ../$(PY) build_getaways.py
+	cd pipeline && ../$(PY) build_waymo.py
+	cd pipeline && ../$(PY) build_parquet.py
 
 data: fetch build ## full refresh
 
@@ -40,6 +45,15 @@ eval-v1:          ## v1 frozen questions (V14 needs `make smoke`)
 	$(PY) -c "import yaml, json; json.dump(yaml.safe_load(open('eval/questions_v1.yaml')), open('eval/questions_v1.json', 'w'), indent=1)"
 	node eval/answers_v1.mjs
 	$(PY) eval/reference_v1.py
+
+eval-v2:          ## v2 tasks in a browser (needs `make serve`), agent access, data references
+	python3 tests/ux_tasks.py http://127.0.0.1:$(PORT)/ v2 eval/results/ux_v2.json
+	$(PY) eval/reference_v2.py eval/results/ux_v2.json
+
+eval-v2-baseline: ## the same tasks on v1 (commit c0b49d8), served from a temporary copy on port 8803
+	rm -rf /tmp/way2bay-v1 && mkdir -p /tmp/way2bay-v1 && git archive c0b49d8 site | tar -x -C /tmp/way2bay-v1
+	(python3 -m http.server 8803 --directory /tmp/way2bay-v1/site --bind 127.0.0.1 & echo $$! > /tmp/way2bay-v1/pid; sleep 1; \
+	 python3 tests/ux_tasks.py http://127.0.0.1:8803/ v1 eval/results/ux_v1.json; kill `cat /tmp/way2bay-v1/pid`)
 
 test:             ## data-correctness tests
 	$(PY) -m pytest -q tests/test_data.py

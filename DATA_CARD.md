@@ -64,6 +64,18 @@ Reproduce: `make setup && make data` (then `make test`, `make eval`).
 | Creeks, trails | OpenStreetMap (Geofabrik NorCal) | ODbL 1.0 | local PBF | named waterways and paths only; coverage uneven |
 | AI companies | company sites, press releases, reputable news (Firecrawl search/scrape); research log in `data/curated/ai_companies_log.md` | quoted with links | fetched 2026-12-03 | 150 companies, 93 sourced totals, 20 with a street address; totals can include debt, differ by source, and 17 predate the last round |
 
+v2 sources:
+
+| Layer | Source | License | Access | Caveats |
+|---|---|---|---|---|
+| Essentials | OSM (Geofabrik NorCal), named elements in the core bbox | ODbL 1.0 | local PBF pass (`extract_v2.py`) | OSM coverage of laundries and gyms is uneven; restaurants are only named ones |
+| Getaway candidates | OSM elements with a wikidata tag (parks, protected areas, reserves, beaches, peaks, lakes, towns) | ODbL 1.0 | local PBF pass | relations carry no location here; their coordinates come from Wikidata P625 |
+| Getaway coordinates, descriptions, guide links | Wikidata (P625, en description, enwikivoyage sitelink) | CC0 | wbgetentities, query service | one coordinate per item (the first P625) |
+| Getaway ranking | English Wikipedia pageviews, last 60 days (action API, no redirects followed) | CC0 (pageview data) | 50 titles per request, Retry-After honoured | a winter window; an item's own article only |
+| Waymo cities | Waymo help-centre service-area map (cities labelled; sourced text in `mobility_notes.json`) + Census places 2024 | facts quoted with link | — | a city on the list is not served street by street |
+| Waymo evidence | CPUC AV deployment data Q3 2026, `Incidents_Location` (collisions by tract) | public record | zip | proof of operation only; trip locations are redacted |
+| Waymo pickup points | OSM elements by name near SFO/SJC; BART GTFS for Berryessa | ODbL / BART terms | local PBF pass | SFO International Terminal is mapped as a relation and has no point here |
+
 AI company list, known issues: 57 companies have no citable total. Several have their headquarters
 outside the Bay and only an office here (Mistral, Crusoe). Status changes the research found
 (xAI and Cursor sold to SpaceX, Rivos to Meta, Cerebras public) rest on news reports read on

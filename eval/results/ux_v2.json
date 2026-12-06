@@ -1,0 +1,172 @@
+{
+ "version": "v2",
+ "base": "http://127.0.0.1:8799/",
+ "tasks": {
+  "T01": {
+   "steps": 2,
+   "ok": true,
+   "detail": "weekly 232 vs rule 232",
+   "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50",
+   "answer": [
+    "3 h 52 min"
+   ],
+   "max_steps": 4,
+   "pass": true,
+   "reopened_same": true
+  },
+  "T02": {
+   "steps": 2,
+   "ok": true,
+   "shown": {
+    "grocery": [
+     "Mi Pueblito Market",
+     1
+    ],
+    "pharmacy": [
+     "Walgreens",
+     3
+    ],
+    "laundry": [
+     "Mister Lee\u2019s San Francisco Style Laundry",
+     3
+    ],
+    "gym": [
+     "Lotusland",
+     4
+    ]
+   },
+   "home": [
+    -122.41847,
+    37.75242
+   ],
+   "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50",
+   "answer": [
+    "Mi Pueblito Market",
+    "Walgreens",
+    "Mister Lee\u2019s San Francisco Style Laundry",
+    "Lotusland"
+   ],
+   "max_steps": 5,
+   "pass": true,
+   "reopened_same": true
+  },
+  "T03": {
+   "steps": 2,
+   "ok": true,
+   "detail": "Ritual Coffee Roasters (Valencia St) 8 min",
+   "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50",
+   "answer": [
+    "Ritual Coffee Roasters (Valencia St)"
+   ],
+   "max_steps": 5,
+   "pass": true,
+   "reopened_same": true
+  },
+  "T04": {
+   "steps": 5,
+   "ok": true,
+   "detail": "City Lights",
+   "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&sel=place|osm%3Away%2F32858754&@=-122.4066,37.7976,15.00",
+   "answer": [
+    "City Lights",
+    "Poetry room upstairs"
+   ],
+   "max_steps": 5,
+   "pass": true,
+   "reopened_same": true
+  },
+  "T05": {
+   "steps": 1,
+   "ok": true,
+   "detail": "15 day trips shown; 32 within 100 km",
+   "url": "http://127.0.0.1:8799/#lens=getaways&@=-121.3224,38.3823,6.44",
+   "answer": [
+    "Bliss Hill",
+    "Farallon Islands National Wildlife Refuge",
+    "Novato"
+   ],
+   "max_steps": 3,
+   "pass": true,
+   "reopened_same": true
+  },
+  "T06": {
+   "steps": 1,
+   "ok": true,
+   "detail": "layer visible",
+   "url": "http://127.0.0.1:8799/#lens=waymo&home=-122.41847,37.75242&@=-122.1650,37.5206,9.51",
+   "answer": [
+    "is on Waymo's service-area map"
+   ],
+   "max_steps": 3,
+   "pass": true,
+   "reopened_same": true
+  },
+  "T07": {
+   "steps": 3,
+   "ok": true,
+   "detail": "10 rows; reopened 10",
+   "url": "http://127.0.0.1:8799/#lens=ecosystem&stage=seed&@=-122.3300,37.6600,9.40",
+   "answer": [
+    "Thinking Machines Lab"
+   ],
+   "max_steps": 3,
+   "pass": true,
+   "reopened_same": true
+  },
+  "T08": {
+   "steps": 2,
+   "ok": true,
+   "detail": "\u00d7 | Glen Park | San Francisco \u00b7 1.7 km\u00b2 \u00b7 2 census tracts | Hillside & green edge |  | Gle",
+   "url": "http://127.0.0.1:8799/#lens=live&sel=neighborhood|Glen+Park&@=-122.4338,37.7399,13.00",
+   "answer": [
+    "Glen Park",
+    "Stanford"
+   ],
+   "max_steps": 3,
+   "pass": true,
+   "reopened_same": true
+  },
+  "T09": {
+   "steps": 4,
+   "ok": true,
+   "detail": "\tGlen Park\tBerkeley \u00d7 | Studio (HUD 2027)\t$2,800\t$1,950 | 1 bedroom (HUD 2027)\t$3,270\t$2,150 | Week on transit\t4 h 36 min\t3 h ",
+   "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.43447,37.73428&home2=-122.26811,37.87011&@=-122.4345,37.7343,13.50",
+   "answer": [
+    "Week on transit",
+    "Pharmacy (walk)"
+   ],
+   "max_steps": 8,
+   "pass": true,
+   "reopened_same": true
+  }
+ },
+ "agent_access": {
+  "A01": {
+   "ok": true,
+   "detail": "9 of 9 end states give the same view text from their URL"
+  },
+  "A02": {
+   "ok": true,
+   "detail": "9 of 9 answers in DOM text",
+   "per_task": {
+    "T01": true,
+    "T02": true,
+    "T03": true,
+    "T04": true,
+    "T05": true,
+    "T06": true,
+    "T07": true,
+    "T08": true,
+    "T09": true
+   }
+  },
+  "A03": {
+   "ok": true,
+   "detail": "stage by URL True; home by URL True"
+  },
+  "A04": {
+   "ok": true,
+   "detail": "describe keys ['areas', 'filters', 'lens', 'selected', 'title', 'url']; after go: lens getaways"
+  }
+ }
+}

@@ -3,7 +3,12 @@
 > Open-data map of San Francisco and the Bay Area for people moving there: rent, transit time to
 > Stanford / Berkeley / FiDi / Mountain View, hills, calm vs busy, culture, builder venues, and
 > SF police incident density. Every value has a named, dated source (see data/meta.json).
-> All files are static JSON/GeoJSON (WGS84). No API key, no server.
+> All files are static JSON/GeoJSON (WGS84) and Parquet. No API key, no server.
+>
+> Three ways in for agents, cheapest first:
+> 1. SQL over HTTP: query `data/parquet/*.parquet` in place with DuckDB (range requests and CORS are on).
+> 2. The URL: every view is a link (grammar below); set it and read the page's text, no clicks needed.
+> 3. The page API, for agents that run JavaScript: `way2bay.describe()`, `way2bay.go({...})`.
 
 ## Files
 
@@ -20,6 +25,11 @@
 - [data/stories.json](data/stories.json): sourced facts; Wikipedia summaries for areas and places (CC BY-SA).
 - [data/creeks.geojson](data/creeks.geojson), [data/trails.geojson](data/trails.geojson): named creeks (`seasonal`, `culvert`) and trails (`sac_scale`, `surface`). [data/landcover.png](data/landcover.png) + [data/landcover.json](data/landcover.json): ESA WorldCover overlay, classes and Bay-wide shares.
 - [data/tools.json](data/tools.json): 7 query tools with JSON Schemas and runnable examples.
+- [data/ai_companies.json](data/ai_companies.json): 150 Bay Area AI companies with sourced, dated funding, `stage` and `ai_segment` (see the section below).
+- [data/living.geojson](data/living.geojson): 11,155 named essentials from OSM in the core Bay: `cat` = grocery (supermarket, greengrocer), pharmacy, laundry, gym, hardware, post, restaurant, shopping (mall, department store, electronics, outdoor); `sub` (cuisine or shop type), `addr`, `hours` (OSM opening_hours), `in_sf`. Loaded lazily by the page.
+- [data/getaways.json](data/getaways.json): ~100 day trips and weekends 25-350 km from SF City Hall: parks, protected areas, nature reserves, beaches, peaks, lakes, towns. Fields: `id` (Wikidata), `name`, `kind`, `lon`/`lat`, `coord_src` (OSM or Wikidata P625), `km` (straight line from City Hall), `trip` (day = within 100 km, weekend), `views` (English Wikipedia reads, last 60 days, the ranking), `fame` (Wikipedia languages), `desc` (Wikidata), `wiki`, `voyage` (English Wikivoyage guide), `osm`, `near_station`.
+- [data/waymo.json](data/waymo.json): `cities` = the 20 cities Waymo's own service-area map labels (`city_geo` = their Census place polygons; not a street-level boundary), `evidence` = Bay tracts with Waymo collisions reported to the CPUC for Jul-Sep 2026 (tract -> count; proof Waymo drove there, trip locations are redacted), `hubs` = named pickup points (SFO, SJC, Berryessa BART) located from OSM/GTFS.
+- `data/parquet/`: the same tables as Parquet for SQL: `places`, `tracts`, `neighborhoods`, `stations`, `rooms`, `living`, `getaways`, `ai_companies`, `waymo_cities`, `waymo_evidence`, `waymo_hubs`. Attributes plus `lon`/`lat`; polygons stay in GeoJSON.
 - [data/meta.json](data/meta.json): field dictionary (`fields`: label, fmt, src, better, note), sources with retrieval dates, owner's hand-read Zumper studio rents, and published-vs-computed trip times.
 
 ## Key tract fields
@@ -56,6 +66,52 @@ All 150 companies with a Bay Area office, placed or not (list of 2026-12-03). Pe
 series_c_plus, growth = Series D or later, public, acquired, unknown), `ai_segment`, `funding_usd` + `funding_src` + `funding_as_of` (or `funding_undated`),
 `last_round`, `last_round_usd`, `last_round_date`, `last_round_src`, `investors`, `office_src`, `list_source`, `figures_verified`, `research_note`.
 A total dated before `last_round_date` is out of date. `funding_usd: 0` is a sourced figure (self-funded), not a missing one.
+
+## SQL over HTTP (DuckDB)
+
+```sql
+-- day trips, most read about first
+SELECT name, kind, km, views FROM 'https://pracha.me/way2bay/site/data/parquet/getaways.parquet' WHERE trip = 'day' ORDER BY views DESC LIMIT 10;
+-- seed-stage AI companies with a sourced total
+SELECT name, city, funding_usd, funding_as_of, funding_src FROM 'https://pracha.me/way2bay/site/data/parquet/ai_companies.parquet' WHERE stage = 'seed';
+-- nearest pharmacy to a point (walk minutes = metres x 1.3 / 80)
+SELECT name, addr, round(6371008.8*2*asin(sqrt(pow(sin(radians(lat-37.7524)/2),2)+cos(radians(37.7524))*cos(radians(lat))*pow(sin(radians(lon+122.4185)/2),2)))*1.3/80) AS walk_min
+FROM 'https://pracha.me/way2bay/site/data/parquet/living.parquet' WHERE cat = 'pharmacy' ORDER BY walk_min LIMIT 3;
+```
+
+## The URL is the state
+
+`https://pracha.me/way2bay/site/#key=value&...`; every key is optional. Opening a link reproduces the view; changing the hash drives the page.
+
+- `lens`: live, rooms, types, care, move, waymo, famous, culture, everyday, kindness, curiosity, outdoors, nature, getaways, ecosystem, scale
+- `tab`: explore, mybay, plan, compare, stories, sources
+- `home`, `home2` = `lon,lat` of a home base and of a second home to compare (the home card: rent, weekly commute, nearest essentials, Waymo)
+- `sel` = `kind|id` of an open card (tract, neighborhood, station, zip, corridor, place, company, getaway)
+- `stage`, `seg`: AI company filters (Ecosystem); `gk` (getaway kind), `trip` (day | weekend)
+- `t` (trip target: stanford, berkeley, fidi, mtv), `m` (metric), `base` (map, satellite, topo), `cats`, `on`, `off` (comma lists), `q` (a question), `@` = `lon,lat,zoom`
+
+Examples: `#lens=getaways&trip=day` · `#lens=ecosystem&stage=seed` · `#home=-122.41847,37.75242&tab=mybay` · `#lens=waymo&home=-122.41847,37.75242`
+
+## Reading the page without seeing the map
+
+The page writes the current view as plain text into `#view-text` (also the "¶" button): lens, filters, home summary, the top areas
+in view with values, places in view, getaways or Waymo summaries, and the view's link. Screen readers and browser agents that read
+the accessibility tree get the same facts the map shows.
+
+## Page API (JavaScript)
+
+- `way2bay.describe()`: the current view as JSON (same content as `#view-text`).
+- `way2bay.go({lens: "getaways", trip: "day"})`: apply any URL keys; returns `describe()`.
+- `way2bay.state()`: the current URL hash. `way2bay.setHome(lon, lat)`, `way2bay.home()`: the home summary.
+- `way2bay.ask(text)`, `way2bay.execute(query)`, `way2bay.parse(text)`, `way2bay.tools`: the rule-based query layer (see tools.json).
+- Your journal (`way2bay.journal()`) lives only in this browser's localStorage; nothing is sent anywhere.
+
+## Home summary fields
+
+`area`, `city`, `zip`, `rent_median` (ACS), `hud_0br`/`hud_1br` (HUD 2027), `min_stanford`, `min_berkeley`, `weekly_commute_min`
+= (min_stanford + min_berkeley) x 2 (one trip to each campus a week, there and back), `station` (nearest rail, walk minutes),
+`essentials.{grocery,pharmacy,laundry,gym,hardware,post,shopping}` (nearest, walk minutes), `within_10_min.{cafes,bookshops,restaurants}`,
+`waymo.{city,on_map,evidence_in_tract}`, `discovery` (a café or bookshop within 15 minutes not yet marked "been there").
 
 ## Caveats
 

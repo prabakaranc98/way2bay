@@ -17,7 +17,7 @@ server and no API key. The map follows the owner's fern palette, where each gree
 
 ## What it does
 
-**Fourteen lenses**, each a different reading of the same map:
+**Sixteen lenses in five groups** (Live, Move, Explore, Work, Tools), each a different reading of the same map:
 
 | Lens | What it shows |
 |---|---|
@@ -34,7 +34,24 @@ server and no API key. The map follows the owner's fern palette, where each gree
 | Outdoors | Slope, contour lines (feet), viewpoints, summits, trailheads; Topo, Satellite and 3D terrain |
 | Nature | Land cover from ESA WorldCover (tree cover, chaparral, grassland/meadow, wetland/marsh), 574 named creeks (seasonal and culverted shown differently), 1,932 named trails; % tree cover per area |
 | Care | SF police incident density, carefully framed |
+| Waymo | The 20 cities on Waymo's own service-area map, tracts where a Waymo drove (CPUC collision reports, Q3 2026), and pickup points at SFO, SJC and Berryessa BART |
+| Getaways | Parks, beaches, lakes, peaks, reserves and towns 25–350 km away, ranked by how many people read about them, with travel-guide links |
 | Scale | Manhattan dragged over SF at true scale |
+
+**My Bay** is the personal layer:
+- **Home base.** Type `home` and a place, or use "Set as home" on any card. The card shows:
+  - HUD studio and 1-bedroom rent
+  - your week on transit (one Stanford and one Berkeley trip, there and back)
+  - the nearest grocery, pharmacy, laundry, gym, hardware store, post office and shopping, in walking minutes
+  - cafés, bookshops and restaurants within 10 minutes
+  - whether Waymo serves your city
+- **Compare.** A second home can be compared side by side.
+- **Journal.** Mark any place or getaway as "Want to go" or "Been there", with a note and a date.
+  The marks form your own map layer and suggest a next discovery nearby. They stay in this browser;
+  Export and Import move them.
+
+**One box for everything (⌘K or /):** places, lenses, actions (`home Glen Park`, `compare Downtown
+Berkeley`, `share`) and questions, which still go to the rule-based parser.
 
 **The other tabs:**
 - **Ask the map** in plain English. A rule-based parser shows how it read your question, and
@@ -42,8 +59,12 @@ server and no API key. The map follows the owner's fern palette, where each gree
 - **Plan** ranks home bases with transparent weights. **Compare** sets areas side by side.
 - **Stories** holds 25 sourced facts, Wikipedia summaries for neighborhoods and cities, and your
   own notes.
-- **For agents:** `site/llms.txt` documents the data, and `site/data/tools.json` gives 7 tools with
-  JSON Schemas. The query code is pure ES modules that run in Node.
+- **For agents:**
+  - Every view is a URL (`#lens=getaways&trip=day`, `#home=lon,lat`).
+  - The page writes each view as text (the ¶ button, `#view-text`).
+  - Agents that run JavaScript can use `way2bay.describe()` and `way2bay.go({...})`.
+  - Every table is also Parquet, which DuckDB can query over HTTPS without downloading whole files.
+  - `site/llms.txt` documents all of it, and `site/data/tools.json` gives 7 tools with JSON Schemas.
 
 ## Run it
 
@@ -56,9 +77,11 @@ Rebuild everything (Python 3.12 via `uv`; downloads about 1 GB once, cached in `
 
 ```bash
 make setup && make data     # fetch every source, build site/data/
-make test                   # 21 data-correctness tests
+make test                   # data-correctness tests + Node checks of the pure modules
 make eval && make eval-v1 && make eval-v1-1   # frozen questions, scored against raw-source references
 make smoke                  # headless browser walk of every lens (needs `make serve`)
+make eval-v2                # the 9 v2 tasks in a browser, agent-access checks, data references (needs `make serve`)
+make eval-v2-baseline       # the same tasks on v1 (commit c0b49d8)
 ```
 
 ## The Lab: map + AI + agents
@@ -118,6 +141,9 @@ redirect. First load is about 1.5 MB gzipped.
 | Creeks and trails | OpenStreetMap named waterways and paths (ODbL) | 2026-12-01 |
 | AI companies and funding | Public sources only (company sites, press releases, reputable news), each figure linked and dated | 2026-12-03 |
 | Curated places | Owner's notes + a sourced ecosystem list + the AI company list; a point only with a sourced address | 2026-12-03 |
+| Essentials (pharmacy, laundry, gym, hardware, post, restaurants, shopping) | OpenStreetMap via Geofabrik (ODbL) | 2026-12-01 |
+| Getaways | OpenStreetMap + Wikidata (CC0: coordinates, descriptions, Wikivoyage links) + English Wikipedia pageviews | 60 days to 2026-12-06 |
+| Waymo | Waymo's service-area map (cities named), CPUC AV deployment data Q3 2026 (collisions by tract), OSM | 2026-12-03 |
 
 Details, licenses and known issues: [DATA_CARD.md](DATA_CARD.md). Every raw download is recorded
 in `data/raw/MANIFEST.json` with URL, time and sha256.
@@ -129,8 +155,11 @@ in `data/raw/MANIFEST.json` with URL, time and sha256.
 | v0: 24 frozen planning questions | **20 / 24** (first run 18) | ≥ 20 |
 | v1: 14 frozen questions for the new layers | **12 / 14** (first run 11 + browser check) | — |
 | v1.1: 4 frozen questions for the Nature lens | **4 / 4** (first run) | — |
+| v2: 9 tasks in the owner's words, scripted browser | **9 / 9** in 1–5 steps (v1: 1 / 9) | ≥ 8 |
+| v2: agent access (URL round-trip, answers in DOM text, state by URL, page API, docs) | **all pass**; SQL over HTTP waits for the deploy | all |
+| v2: data vs raw-source references | **5 / 5** | all |
 | Parser: v0 questions / v0 paraphrases / v1 questions | 23/24 · 22/24 · 14/14 | ≥ 18 to skip an LLM layer |
-| Data-correctness tests | 21 / 21 | all |
+| Data-correctness tests (incl. Node checks of the pure modules) | 27 / 27 | all |
 | First-load data | 1.5 MB gzipped | ≤ 3 MB |
 | Slowest query (Node) | < 20 ms | < 200 ms |
 
@@ -154,6 +183,11 @@ The failures and what they mean are in [EVAL.md](EVAL.md); every post-hoc change
   yet.
 - **Nature:** WorldCover marks tree cover, not forest density. Many park paths are unnamed or
   mapped as footways in OSM, so the named-trail layer is thinner than the real network.
+- **Getaways:** ranked by English Wikipedia reads over 60 days (a winter window). News can lift a
+  town (Firebaugh), and "Bliss Hill" ranks high because OSM links it to the Windows XP photograph.
+  Distances are straight lines, not driving.
+- **Waymo:** cities named on Waymo's map are not served street by street; the CPUC evidence shows
+  where Waymo drove, not where it picks up.
 - **"Sacramento"** in the target list is outside the nine Bay counties, so it isn't in Rooms.
 
 ## Layout

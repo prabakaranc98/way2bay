@@ -24,11 +24,13 @@
     </a>
     <form class="ask" id="ask" autocomplete="off" role="search">
       <label class="sr-only" for="ask-input">Ask or search</label>
-      <input id="ask-input" type="search" placeholder="Ask the map: “studio rent in Berkeley vs San Mateo”, “murals in the Mission”, “famous places in North Beach”" aria-describedby="ask-hint">
+      <input id="ask-input" type="search" placeholder="Search, ask or act (⌘K): “Glen Park”, “home 24th St Mission”, “getaways”, “murals in the Mission”" aria-describedby="ask-hint" aria-keyshortcuts="Meta+K Control+K /">
       <button type="submit" aria-label="Run">Go</button>
       <ul id="suggest" class="suggest" role="listbox" hidden></ul>
     </form>
     <div class="top-actions">
+      <button id="share-btn" class="icon-btn" title="Copy a link to this exact view" aria-label="Copy link to this view">⤴</button>
+      <button id="text-btn" class="icon-btn" title="Show this view as text" aria-label="Show this view as text" aria-pressed="false">¶</button>
       <button id="theme-btn" class="icon-btn" title="Light / dark" aria-label="Toggle light or dark">◐</button>
       <button id="panel-btn" class="icon-btn only-mobile" aria-label="Show panel">☰</button>
     </div>
@@ -37,12 +39,14 @@
   <aside id="panel" class="panel" aria-label="Controls">
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="explore" aria-selected="true">Explore</button>
+      <button role="tab" data-tab="mybay">My Bay</button>
       <button role="tab" data-tab="plan">Plan</button>
       <button role="tab" data-tab="compare">Compare <span id="cmp-count" class="badge" hidden></span></button>
       <button role="tab" data-tab="stories">Stories</button>
       <button role="tab" data-tab="sources">Sources</button>
     </nav>
 
+    <div id="homebar"></div>
     <section id="results" class="results" hidden aria-live="polite"></section>
 
     <section class="tab" data-tab="explore">
@@ -80,6 +84,10 @@
 
       <h2 class="h">Places <span class="muted" id="place-count"></span></h2>
       <div id="cats" class="cats"></div>
+    </section>
+
+    <section class="tab" data-tab="mybay" hidden>
+      <div id="mybay-out"></div>
     </section>
 
     <section class="tab" data-tab="plan" hidden>
@@ -125,6 +133,7 @@
   </div>
 
   <div id="legend" class="legend" aria-live="polite"></div>
+  <section id="view-text" class="view-text sr-only" aria-label="This view as text" aria-live="polite"></section>
   <section id="profile" class="profile" hidden aria-live="polite"></section>
   <div id="toast" class="toast" role="status" hidden></div>
 

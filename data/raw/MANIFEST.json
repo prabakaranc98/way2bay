@@ -247,12 +247,28 @@
     "sha256": "50f68a749271fe8351478779b82fd1aaa0126812b1b9db45a55bf05efd6e9a20",
     "url": "https://download.geofabrik.de/north-america/us/california/norcal/norcal-261201.osm.pbf"
   },
+  "osm_getaway_candidates": {
+    "bytes": 1321471,
+    "file": "data/raw/osm/getaway_candidates.json",
+    "note": "extract_v2.py pass 2: 4925 wikidata-tagged parks, beaches, peaks, lakes, towns",
+    "retrieved_utc": "2026-12-06T19:47:16+00:00",
+    "sha256": "dc4060d51c458fe2eedd21d107dd7fff1548cd1b486f670e9442fcd9df6b9425",
+    "url": "https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf"
+  },
   "osm_kindness": {
     "bytes": 165345,
     "file": "data/raw/osm/kindness.json",
     "note": "extracted by pipeline/extract_osm.py, bbox (-122.56, 37.2, -121.75, 37.98), 732 elements",
     "retrieved_utc": "2026-12-03T15:07:34+00:00",
     "sha256": "dde7c36eaaae21ce65d0c9b3664e8e31547d610c2ec8f45527e97851bc993508",
+    "url": "https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf"
+  },
+  "osm_living": {
+    "bytes": 4388996,
+    "file": "data/raw/osm/living.json",
+    "note": "extract_v2.py pass 1: 11155 named essentials in bbox (-122.56, 37.2, -121.75, 37.98) + SF City Hall",
+    "retrieved_utc": "2026-12-06T19:47:16+00:00",
+    "sha256": "5403343f3dc5d22ff7758bece44f4a4d21f4d4722adf42cc9f519ad9747ea6ad",
     "url": "https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf"
   },
   "osm_mobility": {
@@ -1934,6 +1950,38 @@
     "retrieved_utc": "2026-12-03T15:19:26+00:00",
     "sha256": "a2bd93950342677d965c5d33da8f7fd4f2d252936c9d7f3b98ae5276fcc302e0",
     "url": "https://www.wikidata.org/w/api.php?action=wbgetentities"
+  },
+  "wikidata_getaways": {
+    "bytes": 652302,
+    "file": "data/raw/wiki/getaway_entities.json",
+    "note": "4888 entities for getaway candidates; sitelinks, en label/description (CC0)",
+    "retrieved_utc": "2026-12-06T20:20:36+00:00",
+    "sha256": "92ba4f173acae68853292628fea760659eee74d5c1e2d97f5c2b03ec77ef1299",
+    "url": "https://www.wikidata.org/w/api.php?action=wbgetentities"
+  },
+  "wikidata_p625_getaways": {
+    "bytes": 19395,
+    "file": "data/raw/wiki/getaway_p625.json",
+    "note": "P625 coordinates for 547 items (CC0)",
+    "retrieved_utc": "2026-12-06T20:20:36+00:00",
+    "sha256": "efd37a54806800bc5849f6392005e80820d388e696fcf83f0b9885ee28eb60c8",
+    "url": "https://query.wikidata.org/sparql"
+  },
+  "wikidata_wikivoyage_getaways": {
+    "bytes": 12144,
+    "file": "data/raw/wiki/getaway_wikivoyage.json",
+    "note": "English Wikivoyage guide titles for 558 items (CC0 sitelinks)",
+    "retrieved_utc": "2026-12-06T20:33:23+00:00",
+    "sha256": "67f3d09676f326d34240ecb0e43ba4e1517d18b502e3f35dbfcf62846633d61a",
+    "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&sitefilter=enwikivoyage"
+  },
+  "wikipedia_pageviews_getaways": {
+    "bytes": 29650,
+    "file": "data/raw/wiki/getaway_pageviews.json",
+    "note": "English Wikipedia pageviews, last 60 days before 2026-12-06, for 965 titles",
+    "retrieved_utc": "2026-12-06T20:33:23+00:00",
+    "sha256": "bd9993177ad28739705234d6b16ed61d87b50e800cd906eedcbb228d156c7fb4",
+    "url": "https://en.wikipedia.org/w/api.php?action=query&prop=pageviews"
   },
   "wikipedia_summaries": {
     "bytes": 302150,

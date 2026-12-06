@@ -2,6 +2,61 @@
 
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
+## 2026-12-06 — v2: everyday living, getaways, Waymo, My Bay, access for agents
+- **Scope (owner's request):**
+  - an experience for an engineer living alone: groceries, books, cafés, restaurants, getaways, shopping
+  - Waymo
+  - memories
+  - browser agents, and a way to measure all of this
+- **Frozen first:** `eval/questions_v2.yaml` (commit 3297fae) before any v2 code. It has:
+  - 9 tasks in the owner's voice (drafted by Claude; the owner has not edited them)
+  - agent-access checks and data checks
+  - a paid browser-agent run, designed but not run
+- **Design:** one interface for people and agents.
+  - Every view is a URL (`state.js`), and every map view also writes itself as text (`#view-text`).
+  - The page API (`way2bay.describe/go`) and the Parquet copies of every table serve agents.
+  - Personal data (the home base, the journal) stays in the browser. The journal lives in
+    localStorage and leaves only through Export.
+- **Waymo:** no operator publishes a service area as data, and CPUC trip locations are redacted.
+  The tract list in the CPUC file covers every tract in the counties Waymo reports on, so it says
+  nothing about the service area. We draw only what sources support:
+  - the 20 cities Waymo's own map labels
+  - 81 Bay tracts with a reported collision (proof of operation)
+  - 5 pickup points located from OSM and GTFS
+- **Getaways, post-hoc (after seeing results):**
+  1. The frozen rule ranked by Wikipedia language editions. That count measures bot-created stubs
+     for US places: Menlo Park scored 63, an obscure hill 36, Point Reyes 10. The ranking changed
+     to English Wikipedia reads over the last 60 days. T05 and D03 are amended to match.
+  2. The REST pageviews API (12 months) returned 429 to a User-Agent without contact details, and
+     we send none, since that would put personal details in requests to an outside service. We use
+     the action API's 60-day window instead, which is a winter window.
+  3. The first run ignored the API's `continue` and scored Yosemite and Tahoe at 0. Fixed.
+  4. Redirects are no longer followed (an item's own article only).
+  5. A town counts only with an English Wikivoyage guide and outside the core Bay. Otherwise
+     suburbs such as Pittsburg and Oakley ranked as getaways.
+  6. Each kind keeps its top 15, so beaches are not crowded out.
+  - Known leftovers:
+    - "Bliss Hill" ranks third because its OSM node links to the Wikidata item for the Windows XP
+      photograph; the card says so.
+    - Towns rank on news-driven reads (Firebaugh, King City).
+    - The Farallon Islands are reachable only by boat.
+- **Measurement fixes, post-hoc:**
+  - The task script now captures end states after the map stops moving. T08's link was read
+    mid-flight once (A01 8/9, then 9/9).
+  - The D04 reference parsed "San Jose and Campbell" as one city (a reference bug; the site was
+    right).
+- **Results:**
+  - Tasks: v1 1/9, v2 9/9.
+  - Agent access: A01–A04 and A06 pass; A05 waits for the deploy.
+  - Data: 5/5.
+  - Earlier evals unchanged.
+  - Details in EVAL.md.
+- **Not done:**
+  - the paid browser-agent run (B01)
+  - an MCP server
+  - GPU brushing
+  - sun, shade and fog
+
 ## 2026-12-03 — AI company list integrated; cleanup pass
 - **Firecrawl overrun (reported to the owner).** The research agent made 246 Firecrawl calls,
   plus 18 searches that came back with a billed data-provider record attached (not used). The
