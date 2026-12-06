@@ -1,0 +1,137 @@
+# way2bay v2 frozen questions: everyday living, getaways, Waymo, a home base and journal, and access
+# for people and agents. Frozen 2026-12-06, before any v2 code was written.
+#
+# Tasks T01–T09 were drafted by Claude in the owner's voice after the owner said "go ahead";
+# the owner has not edited them yet. Any later edit is logged in DECISIONS.md as post-hoc.
+#
+# How each kind is measured
+#   T (interface tasks)  tests/ux_tasks.py performs each task with a scripted browser, on v1
+#                        (commit c0b49d8, the baseline) and on v2. Steps = user actions: a click,
+#                        a typed string (with its Enter) or a key shortcut each count 1; scrolling
+#                        and waiting count 0. A task passes when its end state shows the answer
+#                        and steps <= max_steps. On v1 a task is "not possible" when no path exists.
+#   A (agent access)     deterministic checks in tests/ux_tasks.py and eval/agent_access.py,
+#                        no LLM involved. They test what a browser agent or a script could read
+#                        or set, not how well a model reasons.
+#   D (data)             site output vs references recomputed from raw files by separate code
+#                        (eval/reference_v2.py).
+#   B (browser agent)    a paid LLM run; designed here, run only with the owner's go-ahead.
+#
+# Fixed definitions
+#   walk minutes  = straight-line metres x 1.3 / 80 m per minute (same as v0/v1)
+#   home base     = any point the user picks; its tract gives Census rent and transit minutes,
+#                   its ZIP gives HUD studio/1BR rent
+#   weekly commute = (typical minutes to Stanford + typical minutes to Berkeley) x 2 (there and back),
+#                   one trip to each campus per week, using the tract's 8–10 am arrival model
+#   essentials    = OSM: grocery (shop=supermarket|greengrocer), pharmacy (amenity=pharmacy),
+#                   laundry (shop=laundry|dry_cleaning), gym (leisure=fitness_centre),
+#                   hardware (shop=hardware|doityourself), post (amenity=post_office),
+#                   restaurant (amenity=restaurant), shopping (shop=mall|department_store|electronics|outdoor);
+#                   named elements only, inside the core Bay bbox
+#   getaways      = OSM elements with a wikidata tag that are national/state parks, protected areas,
+#                   nature reserves, beaches, peaks, lakes or towns, 25–350 km from SF City Hall
+#                   (straight line); coordinates from Wikidata P625 or OSM, never typed in by hand;
+#                   ranked by Wikipedia language editions
+#   Waymo cities  = the 20 cities Waymo's service-area map image labels (sourced in mobility notes);
+#                   drawn as Census place polygons, which overstate coverage inside a city
+#   Waymo evidence = Bay tracts with >= 1 Waymo collision in CPUC Q3 2026 deployment data
+#                   (proof Waymo drove there; trip locations are redacted)
+
+tasks:
+- id: T01
+  text: Set my home base near 24th St Mission BART and see what a week of commuting costs (one Stanford and one Berkeley trip, there and back).
+  pass: The home card shows weekly commute minutes equal to (min_stanford + min_berkeley) x 2 for the home tract.
+  max_steps: 4
+
+- id: T02
+  text: From that home, how far is the nearest grocery store, pharmacy, laundromat and gym, in walking minutes?
+  pass: Starting from a fresh load, the four nearest essentials and their walk minutes are on screen and match D02.
+  max_steps: 5
+
+- id: T03
+  text: Suggest a café or bookshop within a 15-minute walk of home that I haven't been to yet.
+  pass: A suggestion is shown that is within 15 walk minutes and not marked "been there" in my journal.
+  max_steps: 5
+
+- id: T04
+  text: Mark City Lights Booksellers as "been there" with a note, and find it again after closing the page.
+  pass: After a reload, the journal lists City Lights with the note and the date.
+  max_steps: 5
+
+- id: T05
+  text: Day trips for this weekend, nature within about 100 km, best known first.
+  pass: A list of at least 10 getaways within 100 km is shown, each with distance, ordered by Wikipedia languages.
+  max_steps: 3
+
+- id: T06
+  text: Can I take a Waymo from where I'd live? Show where Waymo runs.
+  pass: Starting from a home set near 24th St Mission BART, the Waymo layer is visible and the home card says whether the home city is on Waymo's service map.
+  max_steps: 3
+
+- id: T07
+  text: Show seed-stage AI companies and send the exact view to a friend.
+  pass: The view's URL, opened in a fresh browser, shows the same stage filter and the same list.
+  max_steps: 3
+
+- id: T08
+  text: Jump straight to Glen Park and see its rent and time to Stanford.
+  pass: The Glen Park card with rent and Stanford minutes is open.
+  max_steps: 3
+
+- id: T09
+  text: Compare two candidate homes, Glen Park and Downtown Berkeley, on rent, weekly commute and essentials.
+  pass: A side-by-side view shows both homes with rent, weekly commute minutes and nearest essentials.
+  max_steps: 8
+
+  # objective: >= 8 of 9 tasks pass on v2. Baseline: how many are possible on v1, and at how many steps.
+
+agent_access:
+- id: A01
+  text: Every task end state round-trips through the URL.
+  pass: Opening each end state's URL in a fresh browser gives the same view text (the #view-text region) for >= 8 of 9 tasks.
+
+- id: A02
+  text: Answers are readable without seeing the map canvas.
+  pass: For 9 of 9 tasks, the answer appears in the page's DOM text, so a screen reader or a browser agent reading the accessibility tree gets it. Baseline v1 measured the same way.
+
+- id: A03
+  text: State can be set through the URL alone.
+  pass: "#lens=ecosystem&stage=seed" with no clicks shows the seed list; "#home=<lon>,<lat>" with no clicks shows the home card.
+
+- id: A04
+  text: A scripted page API for agents that can run JavaScript.
+  pass: window.way2bay.describe() returns the lens, filters, home and visible counts as JSON; window.way2bay.go({...}) changes the view and describe() reflects it.
+
+- id: A05
+  text: SQL over HTTP for agents with DuckDB.
+  pass: On the deployed site, DuckDB queries against the published Parquet files answer 5 fixed questions identically to the JSON files (D05), and a filtered query fetches fewer bytes than the whole file (HTTP range requests).
+
+- id: A06
+  text: The machine-readable docs cover everything.
+  pass: Every file in site/data and every v2 field is described in site/llms.txt.
+
+data:
+- id: D01
+  text: How many pharmacies, laundromats and gyms are in San Francisco?
+  check: Counts inside the SF boundary equal the reference from an independent raw PBF pass.
+
+- id: D02
+  text: Nearest grocery, pharmacy, laundromat and gym to 24th St Mission BART.
+  check: Names and walk minutes equal the reference (walk minutes within 1).
+
+- id: D03
+  text: Getaways are sourced and measured.
+  check: Every getaway has a Wikidata id and coordinates from Wikidata or OSM; distances to SF City Hall within 1% of the reference; the top 5 by Wikipedia languages equal the reference.
+
+- id: D04
+  text: Waymo layers match their sources.
+  check: The city list equals the 20 cities in the sourced notes; evidence tracts equal the reference count from the raw CPUC CSV.
+
+- id: D05
+  text: Parquet tables match the JSON.
+  check: Row counts and 5 fixed query answers are equal between Parquet (DuckDB) and JSON.
+
+browser_agent:
+- id: B01
+  text: A real LLM browser agent, given only the site URL, does T01–T09.
+  measure: Success rate, steps and cost per task, v1 vs v2. Needs a model key and the owner's go-ahead (costs money). Not run in v2.
