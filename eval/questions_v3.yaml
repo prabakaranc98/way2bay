@@ -1,0 +1,99 @@
+# way2bay v3 frozen questions: a first-time visitor (a Hacker News reader who is not moving to SF),
+# comparisons, and new data layers. Frozen 2026-12-06, before any v3 code was written.
+# Tasks H01-H09 were drafted by Claude; the owner has not edited them. Later edits are logged in DECISIONS.md.
+#
+# Measured as in v2: tests/ux_tasks_v3.py performs each task in a scripted browser from a fresh context;
+# steps = clicks, typed strings (with Enter) and key shortcuts; baseline = the same task on v2 (commit 4762faa)
+# where any path exists. References for numbers are recomputed from raw files by eval/reference_v3.py.
+#
+# Fixed definitions
+#   liquefaction  = USGS Open-File Report 2006-1037 (Witter et al.), polygon attribute LIQ (VH, H, M, L, VL),
+#                   NAD27 geographic, transformed to WGS84 with PROJ's NAD27-to-WGS84 operation (no grid; ~10 m).
+#                   high = VH or H. Shares are of land area (H2O polygons excluded), computed in California
+#                   Albers (EPSG:3310). Areas outside the report's coverage are n/a, never 0.
+#   fill          = units af (artificial fill) and afem (artificial fill over estuarine mud), per the report's legend.
+#   faults        = CGS Alquist-Priolo fault traces (official regulatory traces), core Bay bbox.
+#   tsunami       = CGS tsunami hazard area polygons.
+#   historic quakes = CGS CA_HistEQs_M5_5Plus points (USGS ComCat events, M5.5+).
+#   trains per hour = scheduled departures from a BART or Caltrain station between 08:00 and 10:00 on the
+#                   weekday service day used since v0 (2026-12-09), all directions and routes, divided by 2.
+#   last departure  = the latest scheduled departure from that station on that service day (after midnight = 24:xx).
+#   building age  = ACS 2020-2024 B25035 median year structure built; pre-1940 share = B25034 "built 1939 or
+#                   earlier" / total housing units.
+#   15-minute score = how many of 8 categories have at least one named place within 923 m straight-line of a
+#                   tract's representative point (15 walk minutes at the v0 walk model): grocery (supermarket or
+#                   greengrocer), pharmacy, laundry, gym, café, restaurant, library, park. 0-8.
+#   city values   = over tracts whose representative point falls in the Census place: population-weighted mean
+#                   for shares, minutes and the 15-minute score; renter-weighted mean of tract medians for rent;
+#                   median of the city's ZIPs for HUD studio rent. Percentile = share of Bay tracts with
+#                   population >= 500 that have a lower value.
+#   rent vs commute frontier = tracts with population >= 500 (special-use tracts excluded) for which no other
+#                   such tract has both rent_median <= and typical minutes to the target <=, with one strictly lower.
+
+tasks:
+- id: H01
+  text: I just landed here from Hacker News. What is this, and where do I start?
+  pass: On a first visit, an intro states what the map is, that every number is sourced, and offers at least 3 entry points; one step dismisses it; it does not come back on reload.
+  max_steps: 1
+
+- id: H02
+  text: Show me the most surprising things in this data, quickly.
+  pass: A guided tour of at least 6 stops; each stop moves the map, shows one finding computed from the data, and links its source. Steps = stops + 1.
+  max_steps: 9
+
+- id: H03
+  text: Compare San Francisco, Oakland, Berkeley and Palo Alto on rent, commute to Stanford, everyday walkability, liquefaction and building age.
+  pass: One side-by-side view shows the 4 cities with those 5 values, each with a Bay percentile; values equal the reference within rounding.
+  max_steps: 6
+
+- id: H04
+  text: Where is rent lowest for a given commute to Stanford?
+  pass: A rent-vs-commute chart of tracts with the frontier marked; clicking a frontier point opens its tract; the frontier equals the reference.
+  max_steps: 3
+
+- id: H05
+  text: Is the Marina built on landfill, and how prone is the ground to liquefaction?
+  pass: The Marina card shows its share on fill and its share of high or very high liquefaction susceptibility, equal to the reference within 1 point, with the source and a caveat.
+  max_steps: 3
+
+- id: H06
+  text: How often do trains run at Glen Park in the morning, and when is the last train?
+  pass: The Glen Park station card shows trains per hour (8-10 am) and the last departure, equal to the reference.
+  max_steps: 3
+
+- id: H07
+  text: Which areas have the most of everyday life within a 15-minute walk?
+  pass: Areas can be coloured by the 15-minute score; the top-scoring tracts listed in the text view equal the reference.
+  max_steps: 3
+
+- id: H08
+  text: On my phone, open the map, switch to the Hazards lens, open an area's card, read it and close it.
+  pass: At 390x844, every step works, nothing needs horizontal scrolling, and the card fits on screen with its close button visible.
+  max_steps: 5
+
+- id: H09
+  text: Does it load fast?
+  pass: Data and code transferred before the map is interactive <= 2.0 MB (compressed), no console errors.
+  max_steps: 0
+
+  # objective: >= 8 of 9 pass on v3. Baseline: how many are possible on v2 (4762faa), and at how many steps.
+
+data:
+- id: E01
+  text: Marina and Mission Bay ground.
+  check: Fill share and high-liquefaction share for the SF neighborhoods Marina and Mission Bay equal an independent overlay of the raw shapefile within 1 percentage point.
+- id: E02
+  text: Faults, tsunami zones and historic quakes.
+  check: Feature counts in the core Bay bbox equal a fresh query of the CGS services.
+- id: E03
+  text: Train frequency and last departures.
+  check: For Glen Park, 24th St Mission, Palo Alto and Millbrae, trains per hour and last departure equal an independent pass over the raw GTFS zips.
+- id: E04
+  text: Building age.
+  check: Median year built and pre-1940 share for 5 tracts equal the raw ACS files.
+- id: E05
+  text: 15-minute score and city comparisons.
+  check: Scores for 10 tracts and the 4 cities' values in H03 equal an independent recomputation.
+
+regression:
+- v0, v1, v1.1 and v2 results stay as they are (v0 20/24, v1 11/13 + V14, v1.1 4/4, v2 9/9 and 5/5).

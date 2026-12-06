@@ -1943,6 +1943,22 @@
     "sha256": "c69a4ede8aebebfc7ed3a98a9075c6aaa1b75d514a129bc5c662fd806d2f3d17",
     "url": "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip"
   },
+  "usgs_of06_1037_description": {
+    "bytes": 126083,
+    "file": "data/raw/hazards/of06-1037_3a.txt",
+    "note": "",
+    "retrieved_utc": "2026-12-06T21:08:48+00:00",
+    "sha256": "97053e4b02e0ca0c157059fd72342cc675d0a36092d9d94b1a150c0c05482311",
+    "url": "https://pubs.usgs.gov/of/2006/1037/of06-1037_3a.txt"
+  },
+  "usgs_of06_1037_quaternary_liquefaction": {
+    "bytes": 17319387,
+    "file": "data/raw/hazards/of06-1037_4b.shp.zip",
+    "note": "",
+    "retrieved_utc": "2026-12-06T21:07:10+00:00",
+    "sha256": "4f96c00ecffb819528276acf09f0abfb45d38907ce01cc72e541aa3bf6885cd8",
+    "url": "https://pubs.usgs.gov/of/2006/1037/of06-1037_4b.shp.zip"
+  },
   "wikidata_entities": {
     "bytes": 569764,
     "file": "data/raw/wiki/wikidata_entities.json",
