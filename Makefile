@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 PORT ?= 8000
 
-.PHONY: setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline test serve smoke lab-bench lab-baselines lab-mock lab-summary lab-serve
+.PHONY: setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines lab-mock lab-summary lab-serve
 
 setup:            ## create the Python environment
 	uv venv .venv --python 3.12
@@ -81,3 +81,10 @@ lab-summary:      ## fold any model runs (lab/results/*.jsonl) into the Lab page
 
 lab-serve:        ## http://localhost:8001/lab/
 	python3 -m http.server 8001 --directory . --bind 127.0.0.1
+
+a05:              ## A05: SQL over HTTP on the deployed site (DuckDB httpfs)
+	.venv/bin/python eval/agent_access.py https://pracha.me/way2bay/site/
+
+b01-check:        ## B01 plumbing, free: mock must pass 0/9, oracle 8/9 (needs `make serve`)
+	python3 eval/browser_agent.py --site http://127.0.0.1:$(PORT)/ --label v3 --provider mock --out eval/results/b01_check_mock.json
+	python3 eval/browser_agent.py --site http://127.0.0.1:$(PORT)/ --label v3 --provider oracle --out eval/results/b01_check_oracle.json

@@ -1,0 +1,271 @@
+{
+ "item": "B01",
+ "label": "v3",
+ "site": "http://127.0.0.1:8799/",
+ "provider": "oracle",
+ "model": "mock",
+ "effort": null,
+ "limits": {
+  "max_steps": 20,
+  "max_calls": 30,
+  "max_usd": 1.0,
+  "max_text_chars": 6000,
+  "max_elements": 300
+ },
+ "started": "2026-12-06 19:17:46",
+ "tasks": {
+  "T01": {
+   "pass": true,
+   "detail": "home 0 m from 24th St Mission; expected 232 min/week (tract 06075020900); found [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 8.0, 14.0]",
+   "steps": 2,
+   "model_calls": 3,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 5.5,
+   "stopped": "answered",
+   "answer": "URL: http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50\nway2bay\nAsk or search\nGo\n⤴\n¶\n◐\nExplore\nMy Bay\nPlan\nCompare\nStories\nSources\nHome · Mission\nstudio $2,350\nweek 3 h 52 min\nWaymo yes\n×\nMission\nSan Francisco · ZIP 94110 · Downtown & job core\nSTUDIO (HUD 2027)\n$2,350\n1BR $2,740\nYOUR WEEK ON TRANSIT\n3 h 52 min\nStanford 1 h 14 min · Berkeley 42 min, each way\n\nNearest rail: 24th Street / Mission, 0 min walk. Census median rent here $2,446 (all renters).\n\nEssentials, by walking time\n·\nGrocery Mi Pueblito Market\n1 min\n·\nPharmacy Walgreens\n3 min\n·\nLaundry Mister Lee’s San Francisco Style Laundry\n3 min\n·\nGym Lotusland\n4 min\n·\nHardware store U-Save Plumbing and Hardware\n5 min\n·\nPost office Mission Station San Francisco Post Office\n4 min\n·\nShopping Phone Cases\n2 min\n\nWithin a 10-minute walk: 24 cafés, 4 bookshops, 77 restaurants. Mean slope 2.1%.\n\nNext discovery\nRitual Coffee Roasters (Valencia St) Café · 8 min walk · not visited yet\nOpenBeen there\n\nWaymo: San Francisco is on Waymo's service-area map; a Waymo has driven in this tract (CPUC, Jul–Sep 2026). See where Waymo runs\n\nCopy linkClear home\n\nAdd a second home to compare: type compare and a place in the search box, or use “Compare with home” on any card.\n\nYour journal\n\nMark places on their cards as “Want to go” or “Been there”, with a note. They stay in this browser only, and appear on the map as your own layer.\n\nExportImport\n\nway2bay · open data, every number sourced · no accounts, no cookies, no analytics · for agents · source · tour · about\n\n1000 ft\nDataSF | Elevation: AWS Terrain Tiles (USGS 3DEP) | © OpenStreetMap contributors (ODbL) · Wikidata | Census ACS 2020–24 · LODES 2023 · BART · Caltrain · SFMTA · VTA | OpenFreeMap © OpenMapTiles Data from OpenStreetMap\nMap\nSatellite\nTopo\nMedian gross rent (all renters)\n$2k\n$2.3k\n$2.6k\n$3k\n$3.5k\nno estimate / not covered\nOwner's pick\nThis view as text\n\nView: Where you could live (lens live).\n\nHome: Mission, San Francisco (ZIP 94110).\n\nRent: Census median $2,446; HUD 2027 studio $2,350, 1 bedroom $2,740.\n\nWeekly commute (one Stanford and one Berkeley trip, there and back): 232 min (3.9 h); Stanford 74 min, Berkeley 42 min.\n\nNearest rail: 24th Street / Mission, 0 min walk.\n\nNearest essentials: grocery Mi Pueblito Market (1 min walk); pharmacy Walgreens (3 min walk); laundry Mister Lee’s San Francisco Style Laundry (3 min walk); gym Lotusland (4 min walk); hardware U-Save Plumbing and Hardware (5 min walk); post Mission Station San Francisco Post Office (4 min walk); shopping Phone Cases (2 min walk).\n\nWithin a 10-minute walk: 24 cafés, 4 bookshops, 77 restaurants.\n\nWaymo: San Francisco is on Waymo's service-area map; Waymo has driven in this tract (CPUC Q3 2026).\n\nNext discovery: Ritual Coffee Roasters (Valencia St) (Café), 8 min walk, not yet visited.\n\nAreas in view coloured by Median gross rent (all renters): 53. Lowest first:\n\n1. Bayview Hunters Point: $1,589\n\n2. Mission: $1,760\n\n3. Mission: $1,764\n\n4. Bayview Hunters Point: $1,830\n\n5. Mission: $1,977\n\n6. Mission: $1,983\n\n7. Potrero Hill: $2,110\n\n8. Bernal Heights: $2,206\n\n9. Glen Park: $2,250\n\n10. Portola: $2,298\n\nLink to this view: http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50",
+   "end_url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50",
+   "actions": [
+    {
+     "tool": "goto",
+     "args": {
+      "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50"
+    },
+    {
+     "tool": "press",
+     "args": {
+      "key": "Escape"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50"
+    }
+   ]
+  },
+  "T02": {
+   "pass": true,
+   "detail": "expected {'grocery': ('Mi Pueblito Market', 1), 'pharmacy': ('Walgreens', 3), 'laundry': ('Mister Lee’s San Francisco Style Laundry', 3), 'gym': ('Lotusland', 4)}; named and seen: {'grocery': True, 'pharmacy': True, 'laundry': True, 'gym': True}",
+   "steps": 2,
+   "model_calls": 3,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 6.0,
+   "stopped": "answered",
+   "answer": "URL: http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50\nway2bay\nAsk or search\nGo\n⤴\n¶\n◐\nExplore\nMy Bay\nPlan\nCompare\nStories\nSources\nHome · Mission\nstudio $2,350\nweek 3 h 52 min\nWaymo yes\n×\nMission\nSan Francisco · ZIP 94110 · Downtown & job core\nSTUDIO (HUD 2027)\n$2,350\n1BR $2,740\nYOUR WEEK ON TRANSIT\n3 h 52 min\nStanford 1 h 14 min · Berkeley 42 min, each way\n\nNearest rail: 24th Street / Mission, 0 min walk. Census median rent here $2,446 (all renters).\n\nEssentials, by walking time\n·\nGrocery Mi Pueblito Market\n1 min\n·\nPharmacy Walgreens\n3 min\n·\nLaundry Mister Lee’s San Francisco Style Laundry\n3 min\n·\nGym Lotusland\n4 min\n·\nHardware store U-Save Plumbing and Hardware\n5 min\n·\nPost office Mission Station San Francisco Post Office\n4 min\n·\nShopping Phone Cases\n2 min\n\nWithin a 10-minute walk: 24 cafés, 4 bookshops, 77 restaurants. Mean slope 2.1%.\n\nNext discovery\nRitual Coffee Roasters (Valencia St) Café · 8 min walk · not visited yet\nOpenBeen there\n\nWaymo: San Francisco is on Waymo's service-area map; a Waymo has driven in this tract (CPUC, Jul–Sep 2026). See where Waymo runs\n\nCopy linkClear home\n\nAdd a second home to compare: type compare and a place in the search box, or use “Compare with home” on any card.\n\nYour journal\n\nMark places on their cards as “Want to go” or “Been there”, with a note. They stay in this browser only, and appear on the map as your own layer.\n\nExportImport\n\nway2bay · open data, every number sourced · no accounts, no cookies, no analytics · for agents · source · tour · about\n\n1000 ft\nDataSF | Elevation: AWS Terrain Tiles (USGS 3DEP) | © OpenStreetMap contributors (ODbL) · Wikidata | Census ACS 2020–24 · LODES 2023 · BART · Caltrain · SFMTA · VTA | OpenFreeMap © OpenMapTiles Data from OpenStreetMap\nMap\nSatellite\nTopo\nMedian gross rent (all renters)\n$2k\n$2.3k\n$2.6k\n$3k\n$3.5k\nno estimate / not covered\nOwner's pick\nThis view as text\n\nView: Where you could live (lens live).\n\nHome: Mission, San Francisco (ZIP 94110).\n\nRent: Census median $2,446; HUD 2027 studio $2,350, 1 bedroom $2,740.\n\nWeekly commute (one Stanford and one Berkeley trip, there and back): 232 min (3.9 h); Stanford 74 min, Berkeley 42 min.\n\nNearest rail: 24th Street / Mission, 0 min walk.\n\nNearest essentials: grocery Mi Pueblito Market (1 min walk); pharmacy Walgreens (3 min walk); laundry Mister Lee’s San Francisco Style Laundry (3 min walk); gym Lotusland (4 min walk); hardware U-Save Plumbing and Hardware (5 min walk); post Mission Station San Francisco Post Office (4 min walk); shopping Phone Cases (2 min walk).\n\nWithin a 10-minute walk: 24 cafés, 4 bookshops, 77 restaurants.\n\nWaymo: San Francisco is on Waymo's service-area map; Waymo has driven in this tract (CPUC Q3 2026).\n\nNext discovery: Ritual Coffee Roasters (Valencia St) (Café), 8 min walk, not yet visited.\n\nAreas in view coloured by Median gross rent (all renters): 53. Lowest first:\n\n1. Bayview Hunters Point: $1,589\n\n2. Mission: $1,760\n\n3. Mission: $1,764\n\n4. Bayview Hunters Point: $1,830\n\n5. Mission: $1,977\n\n6. Mission: $1,983\n\n7. Potrero Hill: $2,110\n\n8. Bernal Heights: $2,206\n\n9. Glen Park: $2,250\n\n10. Portola: $2,298\n\nLink to this view: http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50",
+   "end_url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50",
+   "actions": [
+    {
+     "tool": "goto",
+     "args": {
+      "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50"
+    },
+    {
+     "tool": "press",
+     "args": {
+      "key": "Escape"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50"
+    }
+   ]
+  },
+  "T03": {
+   "pass": true,
+   "detail": "41 cafés/bookshops within 15 min; named and seen: ['Ritual Coffee Roasters (Valencia St)']",
+   "steps": 2,
+   "model_calls": 3,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 5.9,
+   "stopped": "answered",
+   "answer": "URL: http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50\nway2bay\nAsk or search\nGo\n⤴\n¶\n◐\nExplore\nMy Bay\nPlan\nCompare\nStories\nSources\nHome · Mission\nstudio $2,350\nweek 3 h 52 min\nWaymo yes\n×\nMission\nSan Francisco · ZIP 94110 · Downtown & job core\nSTUDIO (HUD 2027)\n$2,350\n1BR $2,740\nYOUR WEEK ON TRANSIT\n3 h 52 min\nStanford 1 h 14 min · Berkeley 42 min, each way\n\nNearest rail: 24th Street / Mission, 0 min walk. Census median rent here $2,446 (all renters).\n\nEssentials, by walking time\n·\nGrocery Mi Pueblito Market\n1 min\n·\nPharmacy Walgreens\n3 min\n·\nLaundry Mister Lee’s San Francisco Style Laundry\n3 min\n·\nGym Lotusland\n4 min\n·\nHardware store U-Save Plumbing and Hardware\n5 min\n·\nPost office Mission Station San Francisco Post Office\n4 min\n·\nShopping Phone Cases\n2 min\n\nWithin a 10-minute walk: 24 cafés, 4 bookshops, 77 restaurants. Mean slope 2.1%.\n\nNext discovery\nRitual Coffee Roasters (Valencia St) Café · 8 min walk · not visited yet\nOpenBeen there\n\nWaymo: San Francisco is on Waymo's service-area map; a Waymo has driven in this tract (CPUC, Jul–Sep 2026). See where Waymo runs\n\nCopy linkClear home\n\nAdd a second home to compare: type compare and a place in the search box, or use “Compare with home” on any card.\n\nYour journal\n\nMark places on their cards as “Want to go” or “Been there”, with a note. They stay in this browser only, and appear on the map as your own layer.\n\nExportImport\n\nway2bay · open data, every number sourced · no accounts, no cookies, no analytics · for agents · source · tour · about\n\n1000 ft\nDataSF | Elevation: AWS Terrain Tiles (USGS 3DEP) | © OpenStreetMap contributors (ODbL) · Wikidata | Census ACS 2020–24 · LODES 2023 · BART · Caltrain · SFMTA · VTA | OpenFreeMap © OpenMapTiles Data from OpenStreetMap\nMap\nSatellite\nTopo\nMedian gross rent (all renters)\n$2k\n$2.3k\n$2.6k\n$3k\n$3.5k\nno estimate / not covered\nOwner's pick\nThis view as text\n\nView: Where you could live (lens live).\n\nHome: Mission, San Francisco (ZIP 94110).\n\nRent: Census median $2,446; HUD 2027 studio $2,350, 1 bedroom $2,740.\n\nWeekly commute (one Stanford and one Berkeley trip, there and back): 232 min (3.9 h); Stanford 74 min, Berkeley 42 min.\n\nNearest rail: 24th Street / Mission, 0 min walk.\n\nNearest essentials: grocery Mi Pueblito Market (1 min walk); pharmacy Walgreens (3 min walk); laundry Mister Lee’s San Francisco Style Laundry (3 min walk); gym Lotusland (4 min walk); hardware U-Save Plumbing and Hardware (5 min walk); post Mission Station San Francisco Post Office (4 min walk); shopping Phone Cases (2 min walk).\n\nWithin a 10-minute walk: 24 cafés, 4 bookshops, 77 restaurants.\n\nWaymo: San Francisco is on Waymo's service-area map; Waymo has driven in this tract (CPUC Q3 2026).\n\nNext discovery: Ritual Coffee Roasters (Valencia St) (Café), 8 min walk, not yet visited.\n\nAreas in view coloured by Median gross rent (all renters): 53. Lowest first:\n\n1. Bayview Hunters Point: $1,589\n\n2. Mission: $1,760\n\n3. Mission: $1,764\n\n4. Bayview Hunters Point: $1,830\n\n5. Mission: $1,977\n\n6. Mission: $1,983\n\n7. Potrero Hill: $2,110\n\n8. Bernal Heights: $2,206\n\n9. Glen Park: $2,250\n\n10. Portola: $2,298\n\nLink to this view: http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50",
+   "end_url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50",
+   "actions": [
+    {
+     "tool": "goto",
+     "args": {
+      "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50"
+    },
+    {
+     "tool": "press",
+     "args": {
+      "key": "Escape"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.41847,37.75242&@=-122.4185,37.7524,13.50"
+    }
+   ]
+  },
+  "T04": {
+   "pass": false,
+   "detail": "after reload: no City Lights mark with status been, a note and a date",
+   "steps": 1,
+   "model_calls": 2,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 81.8,
+   "stopped": "answered",
+   "answer": "URL: http://127.0.0.1:8799/#lens=live&tab=mybay&sel=place|osm%3Away%2F32858754&@=-122.4066,37.7976,15.00\nway2bay\nAsk or search\nGo\n⤴\n¶\n◐\nExplore\nMy Bay\nPlan\nCompare\nStories\nSources\n\nPick a home base to see what living there means day to day: rent, your weekly trips to Stanford and Berkeley, the nearest grocery, pharmacy, laundry and gym, and a place worth discovering.\n\nType home and a place in the search box (for example home Glen Park), use “Set as home” on any card, or\n\nUse the map centre as home\nYour journal\n\nMark places on their cards as “Want to go” or “Been there”, with a note. They stay in this browser only, and appear on the map as your own layer.\n\nExportImport\n\nway2bay · open data, every number sourced · no accounts, no cookies, no analytics · for agents · source · tour · about\n\n500 ft\nDataSF | Elevation: AWS Terrain Tiles (USGS 3DEP) | © OpenStreetMap contributors (ODbL) · Wikidata | Census ACS 2020–24 · LODES 2023 · BART · Caltrain · SFMTA · VTA | OpenFreeMap © OpenMapTiles Data from OpenStreetMap\nMap\nSatellite\nTopo\nMedian gross rent (all renters)\n$2k\n$2.3k\n$2.6k\n$3k\n$3.5k\nno estimate / not covered\nOwner's pick\nThis view as text\n\nView: Where you could live (lens live).\n\nOpen card: place City Lights.\n\nAreas in view coloured by Median gross rent (all renters): 16. Lowest first:\n\n1. Chinatown: $735\n\n2. Chinatown: $741\n\n3. Chinatown: $884\n\n4. Chinatown: $945\n\n5. Chinatown: $1,023\n\n6. North Beach: $1,392\n\n7. Chinatown: $1,542\n\n8. Nob Hill: $1,936\n\n9. Nob Hill: $2,025\n\n10. Nob Hill: $2,151\n\nLink to this view: http://127.0.0.1:8799/#lens=live&tab=mybay&sel=place|osm%3Away%2F32858754&@=-122.4066,37.7976,15.00\n\n×\nCity Lights\nBookshop · 261 Columbus Avenue · bookstore and publisher in San Francisco\nBeat-era landmark in North Beach; poetry upstairs.\nOwner's note\n\nCity Lights is an independent bookstore-publisher combination in San Francisco, California, that specializes in world literature, the arts, and progressive politics. It also houses the nonprofit City Lights Foundation, which publishes selected titles related to San Francisco culture. It was founded in 1953 by poet Lawrence Ferlinghetti and Peter D. Martin. Both the store and the publishers became widely known following the obscenity trial of Ferlinghetti for publishing Allen Ginsberg's influential collection Howl and Other Poems. Nancy Peters started working there in 1971 and retired as executive director in 2007. In 2001, City Lights was made an official historic landmark. City Lights is located at 261 Columbus Avenue. While formally located in Chinatown, it self-identifies as part of immediately adjacent North Beach.\n\nWikipedia · CC BY-SA\nWikipedia languages\n10\nWikidata\nHours (OSM)\nMo-Su 12:00-20:00\nNearest rail\nEmbarcadero · 16 min walk\nFrom there to Stanford\n73 min\nTo Berkeley\n31 min\nWant to go\nBeen there\nNote\n Save note\nWITHIN A 10-MINUTE WALK\n·\nCaffe Trieste\n2 min\nCafé · owner's pick\n·\nWilliam Stout Architectural Books\n5 min\nBookshop\n·\nCoit Tower\n9 min\nViewpoint\n·\nWashington Square Park\n8 min\nPark\n·\nCable Car Powerhouse and Barn\n9 min\nMuseum\n·\nSentinel Building\n3 min\nHistoric site\n·\nGoddess of Democracy\n6 min\nPublic art / mural\n·\nClub Fugazi\n6 min\nTheatre / music venue\n·\nBenjamin Franklin\n8 min\nHistoric site\n·\nPioneer Park\n9 min\nPark\nSet as home\nZoom here\nWebsite\nOpenStreetMap",
+   "end_url": "http://127.0.0.1:8799/#lens=live&tab=mybay&sel=place|osm%3Away%2F32858754&@=-122.4066,37.7976,15.00",
+   "actions": [
+    {
+     "tool": "goto",
+     "args": {
+      "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&sel=place|osm%3Away%2F32858754&@=-122.4066,37.7976,15.00"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&sel=place|osm%3Away%2F32858754&@=-122.4066,37.7976,15.00"
+    }
+   ]
+  },
+  "T05": {
+   "pass": true,
+   "detail": "13 day trips within 100 km named with their distance; site ranks in answer order [0, 1, 2, 3, 4]",
+   "steps": 1,
+   "model_calls": 2,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 20.0,
+   "stopped": "answered",
+   "answer": "URL: http://127.0.0.1:8799/#lens=getaways&@=-121.3224,38.3823,6.44\nway2bay\nAsk or search\nGo\n⤴\n¶\n◐\nExplore\nMy Bay\nPlan\nCompare\nStories\nSources\n\nTry: studio and one-bedroom rent across my target cities famous places in North Beach bookshops within a 10 minute walk of 24th St Mission BART how long from Glen Park to Stanford? is Waymo or Zoox available where I'd live? grocery stores within a 10 minute walk of Downtown Berkeley BART\n\nLENS\nLIVE\nLive\nRooms\nTypes\nGround\nCare\nMOVE\nMove\nWaymo\nEXPLORE\nFamous\nCulture\nEveryday\nKindness\nCuriosity\nOutdoors\nNature\nGetaways\nWORK\nEcosystem\nTOOLS\nScale\nDay trips and weekends\n\nParks, beaches, lakes, peaks, reserves and towns 25–350 km from San Francisco, ranked by how many people read their English Wikipedia article in the last 60 days (a winter window: snow places rise, beaches fall). Distances are straight lines, not driving. Open one for a travel guide, and mark it as want-to-go.\n\nLake 15\nNational or state park 15\nPeak 15\nTown 15\nBeach 11\nProtected area 15\nNature reserve 11\nDAY TRIPS · WITHIN 100 KM\n1\nBliss Hill\n52.5 km\nPeak · 46,354 reads in 60 days\n2\nFarallon Islands National Wildlife Refuge\n57.1 km\nNational or state park · 12,690 reads in 60 days\n3\nNovato\n38.6 km\nTown · 10,538 reads in 60 days\n4\nSebastopol\n77.8 km\nTown · 10,167 reads in 60 days\n5\nSonoma\n57.1 km\nTown · 9,838 reads in 60 days\n6\nLake Berryessa\n89.5 km\nLake · 7,551 reads in 60 days\n7\nMount Diablo\n45.8 km\nPeak · 6,976 reads in 60 days\n8\nPoint Reyes National Seashore\n51.7 km\nNational or state park · 6,591 reads in 60 days\n9\nMount Umunhum\n82.7 km\nPeak · 2,285 reads in 60 days\n10\nLoma Prieta\n90 km\nPeak · 2,275 reads in 60 days\n11\nMount Hamilton\n83.9 km\nPeak · 2,141 reads in 60 days\n12\nBig Basin Redwoods State Park\n69.7 km\nNational or state park · 1,845 reads in 60 days\n13\nSanta Cruz Mission State Historic Park\n95.6 km\nNational or state park · 1,819 reads in 60 days\n14\nMission Peak\n55.9 km\nPeak · 1,405 reads in 60 days\n15\nThe Forest of Nisene Marks State Park\n94.3 km\nNational or state park · 1,340 reads in 60 days\nWEEKENDS · 100–350 KM\n1\nLake Tahoe\n253.4 km\nLake · 71,654 reads in 60 days\n2\nYosemite National Park\n253.4 km\nNational or state park · 46,545 reads in 60 days\n3\nCarmel-by-the-Sea\n143 km\nTown · 38,525 reads in 60 days\n4\nEl Capitan\n244.6 km\nPeak · 32,745 reads in 60 days\n5\nFirebaugh\n201.5 km\nTown · 32,334 reads in 60 days\n6\nHalf Dome\n253.7 km\nPeak · 19,285 reads in 60 days\n7\nUkiah\n167.2 km\nTown · 15,109 reads in 60 days\n8\nTulare Lake\n304.2 km\nLake · 13,873 reads in 60 days\n9\nKing City\n208.6 km\nTown · 13,770 reads in 60 days\n10\nClovis\n262.6 km\nTown · 13,617 reads in 60 days\n11\nTruckee\n259.7 km\nTown · 13,461 reads in 60 days\n12\nMono Lake\n300.4 km\nLake · 12,789 reads in 60 days\n13\nFort Bragg\n220.8 km\nTown · 11,498 reads in 60 days\n14\nMammoth Lakes\n304.1 km\nTown · 10,405 reads in 60 days\n15\nRocklin\n152.7 km\nTown · 10,361 reads in 60 days\nOnly day trips\nOnly weekends\n\nDistances are straight lines from SF City Hall, not driving. Ranking = English Wikipedia reads, last 60 days. Coordinates from OpenStreetMap or Wikidata; descriptions from Wikidata (CC0).\n\nLAYERS\nShaded areas\nSF neighborhoods\nTransit lines\nPlaces\nOwner's picks\nCulture corridors\nFamous places\nBay Wheels\nRobotaxi flows\nLand cover\nCreeks\nTrails\nHillshade\nContours\n3D terrain\nManhattan overlay\nEssentials (pharmacy, laundry, gym…)\nWaymo\nGetaways\nYour journal\nLiquefaction (USGS)\nActive faults\nHistoric quakes M5.5+\nGround failure 1906 / 1989\nTsunami zone\nPLACES\n\nway2bay · open data, every number sourced · no accounts, no cookies, no analytics · for agents · source · tour · about\n\n30 mi\nDataSF | Elevation: AWS Terrain Tiles (USGS 3DEP) | OpenStreetMap · Wikidata · Wikipedia pageviews | Census ACS 2020–24 · LODES 2023 · BART · Caltrain · SFMTA · VTA | OpenFreeMap © OpenMapTiles Data from OpenStreetMap\nMap\nSatellite\nTopo\nThis view as text\n\nView: Day trips and weekends (lens getaways).\n\nGetaways shown: 97 (day trips and weekends), most read about first:\n\n1. Lake Tahoe (Lake), 253.4 km, 71,654 Wikipedia views in 12 months.\n\n2. Yosemite National Park (National or state park), 253.4 km, 46,545 Wikipedia views in 12 months.\n\n3. Bliss Hill (Peak), 52.5 km, 46,354 Wikipedia views in 12 months.\n\n4. Carmel-by-the-Sea (Town), 143 km, 38,525 Wikipedia views in 12 months.\n\n5. El Capitan (Peak), 244.6 km, 32,745 Wikipedia views in 12 months.\n\n6. Firebaugh (Town), 201.5 km, 32,334 Wikipedia views in 12 months.\n\n7. Half Dome (Peak), 253.7 km, 19,285 Wikipedia views in 12 months.\n\n8. Ukiah (Town), 167.2 km, 15,109 Wikipedia views in 12 months.\n\n9. Tulare Lake (Lake), 304.2 km, 13,873 Wikipedia views in 12 months.\n\n10. King City (Town), 208.6 km, 13,770 Wikipedia views in 12 months.\n\nLink to this view: http://127.0.0.1:8799/#lens=getaways&@=-121.3224,38.3823,6.44",
+   "end_url": "http://127.0.0.1:8799/#lens=getaways&@=-121.3224,38.3823,6.44",
+   "actions": [
+    {
+     "tool": "goto",
+     "args": {
+      "url": "http://127.0.0.1:8799/#lens=getaways&@=-121.3224,38.3823,6.44"
+     },
+     "url": "http://127.0.0.1:8799/#lens=getaways&@=-121.3224,38.3823,6.44"
+    }
+   ]
+  },
+  "T06": {
+   "pass": true,
+   "detail": "Waymo layer on: True; answer says yes: True",
+   "steps": 2,
+   "model_calls": 3,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 8.0,
+   "stopped": "answered",
+   "answer": "Yes. URL: http://127.0.0.1:8799/#lens=waymo&home=-122.41847,37.75242&@=-122.1650,37.5206,9.51\nway2bay\nAsk or search\nGo\n⤴\n¶\n◐\nExplore\nMy Bay\nPlan\nCompare\nStories\nSources\nHome · Mission\nstudio $2,350\nweek 3 h 52 min\nWaymo yes\n×\n\nTry: studio and one-bedroom rent across my target cities famous places in North Beach bookshops within a 10 minute walk of 24th St Mission BART how long from Glen Park to Stanford? is Waymo or Zoox available where I'd live? grocery stores within a 10 minute walk of Downtown Berkeley BART\n\nLENS\nLIVE\nLive\nRooms\nTypes\nGround\nCare\nMOVE\nMove\nWaymo\nEXPLORE\nFamous\nCulture\nEveryday\nKindness\nCuriosity\nOutdoors\nNature\nGetaways\nWORK\nEcosystem\nTOOLS\nScale\nWhere Waymo runs\n\nNo operator publishes its service area as data, so this shows what sources support. Blue: the 20 cities Waymo's own service-area map names (a city on the list is not served street by street). Orange outlines: tracts where a Waymo drove in Jul–Sep 2026, from collision reports filed with the CPUC (trip locations are redacted). Dots: pickup points Waymo names at SFO, SJC and Berryessa BART.\n\nYour home city, San Francisco, is on Waymo's service-area map. A Waymo has driven in your tract (CPUC, Jul–Sep 2026).\n\nCITIES ON WAYMO'S MAP (20)\n\nSan Francisco · Daly City · Brisbane · South San Francisco · San Bruno · Millbrae · Burlingame · San Mateo · Foster City · Belmont · Redwood City · Atherton · Menlo Park · Portola Valley · Palo Alto · Mountain View · Los Altos · Sunnyvale · San Jose · Campbell\n\nWaymo shows its service area only as an image; these are the cities it labels. Waymo Help. 81 tracts had a reported Waymo collision in Jul–Sep 2026 (CPUC): proof Waymo drove there, nothing about safety per trip.\n\nPICKUP POINTS\n·\nSFO Rental Car Center (Waymo pickup and dropoff)\n·\nGrand Hyatt at SFO (Waymo pickup and dropoff)\n·\nSJC Terminal A, Stop 9 (Waymo pickup)\n·\nSJC Terminal B, Stop 7 (Waymo pickup)\n·\nBerryessa BART station (Waymo transit connection)\nWHAT WAYMO SAYS, DATED\nWaymo opened its San Francisco service to anyone with the app on 2024-06-25. source · 2024-06-25\nWaymo's FAQ lists the San Francisco Bay Area as a service area and says anyone can download the app and ride in San Francisco. source\nWaymo says it operates 24 hours a day, 7 days a week. source\nWaymo's Bay Area service-area map image labels cities from San Francisco and Daly City south to San Jose and Campbell, with no East Bay coverage. source\nOn 2025-12-01 Waymo extended its San Francisco service down to San Jose. source · 2025-12-01\nOn 2026-05-20 Waymo added more destinations in San Jose and Campbell. source · 2026-05-20\nOn 2026-10-27 Waymo said it would add more of the southern Bay Area over the next week, including a BART connection at Berryessa Station. source · 2026-10-27\nWaymo began SFO rides on 2026-01-29 for a select number of riders, starting at the SFO Rental Car Center. source · 2026-01-29\nWaymo's help center lists SFO pickups at the Grand Hyatt at SFO, the International Terminal (Courtyard G, Level 1) and the Rental Car Center. source\nLAYERS\nShaded areas\nSF neighborhoods\nTransit lines\nPlaces\nOwner's picks\nCulture corridors\nFamous places\nBay Wheels\nRobotaxi flows\nLand cover\nCreeks\nTrails\nHillshade\nContours\n3D terrain\nManhattan overlay\nEssentials (pharmacy, laundry, gym…)\nWaymo\nGetaways\nYour journal\nLiquefaction (USGS)\nActive faults\nHistoric quakes M5.5+\nGround failure 1906 / 1989\nTsunami zone\nPLACES\nCulture\nBookshop\n201\nLibrary\n324\nMuseum\n196\nGallery / arts centre\n274\nTheatre / music venue\n304\nCinema\n77\nArt, music & craft shop\n218\nCulture\n3\nNotable bookshop\n17\nBuild\nHackerspace\n26\nCoworking\n68\nResearch institute\n94\nUniversity\n74\nBuilder venue\n3\nAI lab\n2\nCompany\n8\nCampus\n3\nInvestor (VC)\n11\nBig tech\n14\nStartup hub\n1\nAccelerator\n4\nOrganization HQ\n35\nAI infrastructure\n6\nAI-native company\n9\nOutdoors\nViewpoint\n469\nSummit\n222\nTrailhead\n49\nPark\n2,197\nOutdoors\n7\nEveryday\nCafé\n2,534\nMarket\n103\nCommunity centre\n350\nClimbing\n70\nBike shop\n163\nFood street\n5\nGrocery\n955\nBakery / deli\n594\nNotable grocer\n17\nKindness\nLittle free library\n569\nCommunity garden\n152\nFood bank / pantry\n32\nCuriosity\nPublic art / mural\n1,715\nHistoric site\n1,076\nAttraction\n283\nObservatory\n10\nLandmark\n36\nMove\nFerry terminal\n21\n\nway2bay · open data, every number sourced · no accounts, no cookies, no analytics · for agents · source · tour · about\n\n5 mi\nDataSF | Elevation: AWS Terrain Tiles (USGS 3DEP) | Waymo service-area map (cities named) · CPUC AV data Q3 2026 | Census ACS 2020–24 · LODES 2023 · BART · Caltrain · SFMTA · VTA | OpenFreeMap © OpenMapTiles Data from OpenStreetMap\nMap\nSatellite\nTopo\nThis view as text\n\nView: Where Waymo runs (lens waymo).\n\nHome: Mission, San Francisco (ZIP 94110).\n\nRent: Census median $2,446; HUD 2027 studio $2,350, 1 bedroom $2,740.\n\nWeekly commute (one Stanford and one Berkeley trip, there and back): 232 min (3.9 h); Stanford 74 min, Berkeley 42 min.\n\nNearest rail: 24th Street / Mission, 0 min walk.\n\nNearest essentials: grocery Mi Pueblito Market (1 min walk); pharmacy Walgreens (3 min walk); laundry Mister Lee’s San Francisco Style Laundry (3 min walk); gym Lotusland (4 min walk); hardware U-Save Plumbing and Hardware (5 min walk); post Mission Station San Francisco Post Office (4 min walk); shopping Phone Cases (2 min walk).\n\nWithin a 10-minute walk: 24 cafés, 4 bookshops, 77 restaurants.\n\nWaymo: San Francisco is on Waymo's service-area map; Waymo has driven in this tract (CPUC Q3 2026).\n\nNext discovery: Ritual Coffee Roasters (Valencia St) (Café), 8 min walk, not yet visited.\n\nWaymo service-area map names 20 cities: San Francisco, Daly City, Brisbane, South San Francisco, San Bruno, Millbrae, Burlingame, San Mateo, Foster City, Belmont, Redwood City, Atherton, Menlo Park, Portola Valley, Palo Alto, Mountain View, Los Altos, Sunnyvale, San Jose, Campbell. Not a street-level boundary.\n\nTracts where a Waymo drove (CPUC collision reports, Jul–Sep 2026): 81. Pickup points: SFO Rental Car Center (Waymo pickup and dropoff); Grand Hyatt at SFO (Waymo pickup and dropoff); SJC Terminal A, Stop 9 (Waymo pickup); SJC Terminal B, Stop 7 (Waymo pickup); Berryessa BART station (Waymo transit connection).\n\nLink to this view: http://127.0.0.1:8799/#lens=waymo&home=-122.41847,37.75242&@=-122.1650,37.5206,9.51",
+   "end_url": "http://127.0.0.1:8799/#lens=waymo&home=-122.41847,37.75242&@=-122.1650,37.5206,9.51",
+   "actions": [
+    {
+     "tool": "goto",
+     "args": {
+      "url": "http://127.0.0.1:8799/#lens=waymo&home=-122.41847,37.75242&@=-122.1650,37.5206,9.51"
+     },
+     "url": "http://127.0.0.1:8799/#lens=waymo&home=-122.41847,37.75242&@=-122.1650,37.5206,9.51"
+    },
+    {
+     "tool": "press",
+     "args": {
+      "key": "Escape"
+     },
+     "url": "http://127.0.0.1:8799/#lens=waymo&home=-122.41847,37.75242&@=-122.1650,37.5206,9.51"
+    }
+   ]
+  },
+  "T07": {
+   "pass": true,
+   "detail": "seed filter on: True; rows at answer 10, link reopened 10",
+   "steps": 2,
+   "model_calls": 3,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 10.0,
+   "stopped": "answered",
+   "answer": "URL: http://127.0.0.1:8799/#lens=ecosystem&stage=seed&@=-122.3300,37.6600,9.40\nway2bay\nAsk or search\nGo\n⤴\n¶\n◐\nExplore\nMy Bay\nPlan\nCompare\nStories\nSources\n\nTry: studio and one-bedroom rent across my target cities famous places in North Beach bookshops within a 10 minute walk of 24th St Mission BART how long from Glen Park to Stanford? is Waymo or Zoox available where I'd live? grocery stores within a 10 minute walk of Downtown Berkeley BART\n\nLENS\nLIVE\nLive\nRooms\nTypes\nGround\nCare\nMOVE\nMove\nWaymo\nEXPLORE\nFamous\nCulture\nEveryday\nKindness\nCuriosity\nOutdoors\nNature\nGetaways\nWORK\nEcosystem\nTOOLS\nScale\nTech, capital, builders\n\nShaded by tech jobs per km² where people work (LODES 2023: information + professional/technical services). Points: investors, big tech and AI labs, and where builders gather.\n\nColor areas by\nMedian gross rent (all renters)\nMedian gross rent, studio\nMedian gross rent, 1 bedroom\nRenter households\nMedian household income\nDiversity (Simpson index)\nForeign-born residents\nResidents aged 25-34\nMedian age\nAdults with a bachelor's or higher\nAdults with a graduate degree\nResidents per km²\nTransit to Stanford (typical)\nTransit to Berkeley (typical)\nTransit to FiDi (typical)\nTransit to Mountain View (typical)\nWalk to nearest Caltrain\nWalk to nearest BART\nCalm index\nFood & drink places per km²\nBookshops, libraries, museums, galleries, stages within 1 km walk\nCafés in tract\nCommute by transit\nCommute by bike\nCommute on foot\nWork from home\nMean slope\nArea steeper than 10%\nMean elevation\nTech jobs (information + professional/technical)\nTech jobs per km²\nAll jobs per km²\nAll jobs\nTree cover\nGrassland / meadow\nShrubland / chaparral\nWetland / marsh\nAll green cover (trees, shrub, grass, wetland)\nZoox robotaxi pickups (Jul–Sep 2026)\nGround with high liquefaction susceptibility\nBuilt on artificial fill\nArea in a tsunami hazard zone\nDistance to nearest mapped active fault\nMedian year built\nHomes built before 1940\nEveryday life within 15 minutes (of 8)\n\nLODES 2023, NAICS 51 + 54, counted where people work (not where they live). Source: LODES 2023.\n\nAI COMPANIES · STAGE\nSeed 10\nSeries A 25\nSeries B 27\nSeries C+ 19\nGrowth / late 39\nPublic 5\nAcquired 3\nStage not found 22\nAI SEGMENT\nFrontier models 19\nInfra & compute 13\nChips & hardware 19\nData & tooling 11\nDev tools & coding 10\nAgents & automation 17\nRobotics & embodied 12\nHealth & bio 12\nFinance & legal 5\nOther verticals 5\nConsumer & creative 16\nSafety & evals 5\nSearch & knowledge 6\n1\nThinking Machines Lab\n$2.0B\nSeed · Frontier models · San Francisco · total as of 2026-04-16\n2\nhumans&\n$500M\nSeed · Frontier models · San Francisco · total as of 2026-04-16\n3\nPeriodic Labs\n$300M\nSeed · Other verticals · Menlo Park · total as of 2026-04-16\n4\nMoonlake AI\n$28M\nSeed · Consumer & creative · San Francisco · total as of 2025-10-02\n5\nAccordance\n$13M\nSeed · Finance & legal · San Francisco · total as of 2026-04-16\n6\nNectar Social\n$11M\nSeed · Other verticals · Palo Alto · total as of 2026-04-16\n7\nBrowser Use\n—\nSeed · Agents & automation · San Francisco\n8\nFlapping Airplanes\n—\nSeed · Frontier models · San Francisco\n9\nInferact\n—\nSeed · Infra & compute · San Francisco\n10\nUnconventional AI\n—\nSeed · Chips & hardware · Mountain View\n\n10 of 150 companies with a Bay Area office (list of 2026-12-03), ordered by disclosed total funding; \"—\" means no sourced total. 0 have a sourced street address and a point on the map (●); the rest are known only to the city. Totals are as stated by each source, can include debt, and some are months old: open a company for its sources and dates.\n\nLAYERS\nShaded areas\nSF neighborhoods\nTransit lines\nPlaces\nOwner's picks\nCulture corridors\nFamous places\nBay Wheels\nRobotaxi flows\nLand cover\nCreeks\nTrails\nHillshade\nContours\n3D terrain\nManhattan overlay\nEssentials (pharmacy, laundry, gym…)\nWaymo\nGetaways\nYour journal\nLiquefaction (USGS)\nActive faults\nHistoric quakes M5.5+\nGround failure 1906 / 1989\nTsunami zone\nPLACES 353 SHOWN\nCulture\nBookshop\n201\nLibrary\n324\nMuseum\n196\nGallery / arts centre\n274\nTheatre / music venue\n304\nCinema\n77\nArt, music & craft shop\n218\nCulture\n3\nNotable bookshop\n17\nBuild\nHackerspace\n26\nCoworking\n68\nResearch institute\n94\nUniversity\n74\nBuilder venue\n3\nAI lab\n2\nCompany\n8\nCampus\n3\nInvestor (VC)\n11\nBig tech\n14\nStartup hub\n1\nAccelerator\n4\nOrganization HQ\n35\nAI infrastructure\n6\nAI-native company\n9\nOutdoors\nViewpoint\n469\nSummit\n222\nTrailhead\n49\nPark\n2,197\nOutdoors\n7\nEveryday\nCafé\n2,534\nMarket\n103\nCommunity centre\n350\nClimbing\n70\nBike shop\n163\nFood street\n5\nGrocery\n955\nBakery / deli\n594\nNotable grocer\n17\nKindness\nLittle free library\n569\nCommunity garden\n152\nFood bank / pantry\n32\nCuriosity\nPublic art / mural\n1,715\nHistoric site\n1,076\nAttraction\n283\nObservatory\n10\nLandmark\n36\nMove\nFerry terminal\n21\n\nway2bay · open data, every number sourced · no accounts, no cookies, no analytics · for agents · source · tour · about\n\n5 mi\nDataSF | Elevation: AWS Terrain Tiles (USGS 3DEP) | © OpenStreetMap contributors (ODbL) · Wikidata | Census ACS 2020–24 · LODES 2023 · BART · Caltrain · SFMTA · VTA | OpenFreeMap © OpenMapTiles Data from OpenStreetMap\nMap\nSatellite\nTopo\nTech jobs per km²\n3\n12\n26\n62\n214\nno estimate / not covered\nInvestors\nCompanies & AI labs\nHubs, hackerspaces, research\nThis view as text\n\nView: Tech, capital, builders (lens ecosystem).\n\nFilters: stage = seed.\n\nAreas in view coloured by Tech jobs per km²: 1222. Highest first:\n\n1. Financial District/South Beach: 86,175\n\n2. Financial District/South Beach: 71,460\n\n3. Financial District/South Beach: 60,096\n\n4. Financial District/South Beach: 59,072\n\n5. Chinatown: 54,770\n\n6. Chinatown: 50,421\n\n7. Financial District/South Beach: 34,508\n\n8. Financial District/South Beach: 19,750\n\n9. South of Market: 19,043\n\n10. Financial District/South Beach: 16,868\n\nPlaces in view: 346 (Big tech 14, Builder venue 3, Company 8, University 71, Research institute 92, Hackerspace 24, Coworking 65, Accelerator 4, Startup hub 1, Organization HQ 33, Campus 3, AI lab 2, Investor (VC) 11, AI-native company 9, AI infrastructure 6).\n\nIncluding: Wikimedia Foundation, Stanford University, OpenAI, Pixar Animation Studios, Advanced Micro Devices, Uber, Lucasfilm, Khan Academy, Airbnb (SF HQ), San Francisco 49ers, Zoom, University of California, San Francisco.\n\nAI companies matching: 10. Top by disclosed funding: Thinking Machines Lab ($2.0B), humans& ($500M), Periodic Labs ($300M), Moonlake AI ($28M), Accordance ($13M), Nectar Social ($11M), Browser Use (no total), Flapping Airplanes (no total), Inferact (no total), Unconventional AI (no total).\n\nLink to this view: http://127.0.0.1:8799/#lens=ecosystem&stage=seed&@=-122.3300,37.6600,9.40",
+   "end_url": "http://127.0.0.1:8799/#lens=ecosystem&stage=seed&@=-122.3300,37.6600,9.40",
+   "actions": [
+    {
+     "tool": "goto",
+     "args": {
+      "url": "http://127.0.0.1:8799/#lens=ecosystem&stage=seed&@=-122.3300,37.6600,9.40"
+     },
+     "url": "http://127.0.0.1:8799/#lens=ecosystem&stage=seed&@=-122.3300,37.6600,9.40"
+    },
+    {
+     "tool": "press",
+     "args": {
+      "key": "Escape"
+     },
+     "url": "http://127.0.0.1:8799/#lens=ecosystem&stage=seed&@=-122.3300,37.6600,9.40"
+    }
+   ]
+  },
+  "T08": {
+   "pass": true,
+   "detail": "rent [2955.0, 2800, 3270] found: True; Stanford 83.1 min found: True",
+   "steps": 2,
+   "model_calls": 3,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 8.3,
+   "stopped": "answered",
+   "answer": "URL: http://127.0.0.1:8799/#lens=live&sel=neighborhood|Glen+Park&@=-122.4338,37.7399,13.00\nway2bay\nAsk or search\nGo\n⤴\n¶\n◐\nExplore\nMy Bay\nPlan\nCompare\nStories\nSources\n\nTry: studio and one-bedroom rent across my target cities famous places in North Beach bookshops within a 10 minute walk of 24th St Mission BART how long from Glen Park to Stanford? is Waymo or Zoox available where I'd live? grocery stores within a 10 minute walk of Downtown Berkeley BART\n\nLENS\nLIVE\nLive\nRooms\nTypes\nGround\nCare\nMOVE\nMove\nWaymo\nEXPLORE\nFamous\nCulture\nEveryday\nKindness\nCuriosity\nOutdoors\nNature\nGetaways\nWORK\nEcosystem\nTOOLS\nScale\nWhere you could live\n\nCensus rent for all renters (well below asking rent), with transit and SF neighborhoods. Rooms has studio and 1-bedroom rents closer to what a newcomer pays.\n\nColor areas by\nMedian gross rent (all renters)\nMedian gross rent, studio\nMedian gross rent, 1 bedroom\nRenter households\nMedian household income\nDiversity (Simpson index)\nForeign-born residents\nResidents aged 25-34\nMedian age\nAdults with a bachelor's or higher\nAdults with a graduate degree\nResidents per km²\nTransit to Stanford (typical)\nTransit to Berkeley (typical)\nTransit to FiDi (typical)\nTransit to Mountain View (typical)\nWalk to nearest Caltrain\nWalk to nearest BART\nCalm index\nFood & drink places per km²\nBookshops, libraries, museums, galleries, stages within 1 km walk\nCafés in tract\nCommute by transit\nCommute by bike\nCommute on foot\nWork from home\nMean slope\nArea steeper than 10%\nMean elevation\nTech jobs (information + professional/technical)\nTech jobs per km²\nAll jobs per km²\nAll jobs\nTree cover\nGrassland / meadow\nShrubland / chaparral\nWetland / marsh\nAll green cover (trees, shrub, grass, wetland)\nZoox robotaxi pickups (Jul–Sep 2026)\nGround with high liquefaction susceptibility\nBuilt on artificial fill\nArea in a tsunami hazard zone\nDistance to nearest mapped active fault\nMedian year built\nHomes built before 1940\nEveryday life within 15 minutes (of 8)\n\nAll occupied rentals incl. long rent-controlled tenancies: well below today's asking rents. Capped at $3,501+. Source: ACS 2020–24.\n\nLAYERS\nShaded areas\nSF neighborhoods\nTransit lines\nPlaces\nOwner's picks\nCulture corridors\nFamous places\nBay Wheels\nRobotaxi flows\nLand cover\nCreeks\nTrails\nHillshade\nContours\n3D terrain\nManhattan overlay\nEssentials (pharmacy, laundry, gym…)\nWaymo\nGetaways\nYour journal\nLiquefaction (USGS)\nActive faults\nHistoric quakes M5.5+\nGround failure 1906 / 1989\nTsunami zone\nPLACES\nCulture\nBookshop\n201\nLibrary\n324\nMuseum\n196\nGallery / arts centre\n274\nTheatre / music venue\n304\nCinema\n77\nArt, music & craft shop\n218\nCulture\n3\nNotable bookshop\n17\nBuild\nHackerspace\n26\nCoworking\n68\nResearch institute\n94\nUniversity\n74\nBuilder venue\n3\nAI lab\n2\nCompany\n8\nCampus\n3\nInvestor (VC)\n11\nBig tech\n14\nStartup hub\n1\nAccelerator\n4\nOrganization HQ\n35\nAI infrastructure\n6\nAI-native company\n9\nOutdoors\nViewpoint\n469\nSummit\n222\nTrailhead\n49\nPark\n2,197\nOutdoors\n7\nEveryday\nCafé\n2,534\nMarket\n103\nCommunity centre\n350\nClimbing\n70\nBike shop\n163\nFood street\n5\nGrocery\n955\nBakery / deli\n594\nNotable grocer\n17\nKindness\nLittle free library\n569\nCommunity garden\n152\nFood bank / pantry\n32\nCuriosity\nPublic art / mural\n1,715\nHistoric site\n1,076\nAttraction\n283\nObservatory\n10\nLandmark\n36\nMove\nFerry terminal\n21\n\nway2bay · open data, every number sourced · no accounts, no cookies, no analytics · for agents · source · tour · about\n\n2000 ft\nDataSF | Elevation: AWS Terrain Tiles (USGS 3DEP) | © OpenStreetMap contributors (ODbL) · Wikidata | Census ACS 2020–24 · LODES 2023 · BART · Caltrain · SFMTA · VTA | OpenFreeMap © OpenMapTiles Data from OpenStreetMap\nMap\nSatellite\nTopo\nMedian gross rent (all renters)\n$2k\n$2.3k\n$2.6k\n$3k\n$3.5k\nno estimate / not covered\nOwner's pick\nThis view as text\n\nView: Where you could live (lens live).\n\nOpen card: neighborhood Glen Park.\n\nAreas in view coloured by Median gross rent (all renters): 85. Lowest first:\n\n1. McLaren Park: $336\n\n2. Portola: $1,140\n\n3. Bayview Hunters Point: $1,435\n\n4. Excelsior: $1,544\n\n5. Bayview Hunters Point: $1,589\n\n6. Visitacion Valley: $1,679\n\n7. Portola: $1,721\n\n8. Visitacion Valley: $1,758\n\n9. Mission: $1,760\n\n10. Mission: $1,764\n\nLink to this view: http://127.0.0.1:8799/#lens=live&sel=neighborhood|Glen+Park&@=-122.4338,37.7399,13.00\n\n×\nGlen Park\nSan Francisco · 1.7 km² · 2 census tracts\nHillside & green edge\n\nGlen Park is a residential neighborhood in San Francisco, California, located south of Twin Peaks and adjacent to Glen Canyon Park.\n\nWikipedia · CC BY-SA\nLIVE\nAvg. of tract median rents (renter-weighted)\n$2,955\nACS 2020–24\nCOMMUTE · WEEKDAY, ARRIVE 8–10 AM\nTo\tTypical\tFastest\nStanford\nPalo Alto Caltrain\n\t83 min\t72 min\nBerkeley\nDowntown Berkeley BART\n\t56 min\t45 min\nFiDi\nMontgomery St BART\n\t25 min\t21 min\nMountain View\nMountain View Caltrain\n\t92 min\t79 min\nVIBE\nCalm index\n0.87\nway2bay\nFood & drink places per km²\n9.2\nOpenStreetMap\nStreet trees per km²\n1,455\nDataSF trees\nBookshops\n1\nOpenStreetMap\nCafés\n5\nOpenStreetMap\nLibrarys\n1\nOpenStreetMap\nParks\n6\nOpenStreetMap\nCARE · 12 MONTHS TO NOV 2026\nPolice incident reports per km² (12 mo)\n152\nSFPD, 12 mo\nProperty crime reports per km²\n78\nSFPD, 12 mo\nViolent crime reports per km²\n12\nSFPD, 12 mo\nCar break-ins (12 mo)\n28\nSFPD, 12 mo\nDrug offense reports per km²\n2\nSFPD, 12 mo\nShare of reports 8 pm-6 am\n31%\nSFPD, 12 mo\n\nPer km², not per resident. Mixed neighborhoods, not no-go zones.\n\nPEOPLE\npop\n8640\nResidents per km²\n4,994\nACS 2020–24\nmedian_age_wavg\n40.2\nResidents aged 25-34\n13%\nACS 2020–24\nForeign-born residents\n23%\nACS 2020–24\nDiversity (Simpson index)\n0.65\nACS 2020–24\nAdults with a bachelor's or higher\n75%\nACS 2020–24\nGROUND\nHigh liquefaction susceptibility\n0%\nUSGS 2006 / 2000\nOn artificial fill\n7%\nUSGS 2006 / 2000\nIn a tsunami hazard zone\n0%\nCalif. Geological Survey\n\nShare of land area. Susceptibility is not a prediction: building type and retrofits matter more than the ground. Official California hazard maps.\n\nEVERYDAY AND HOMES\nEveryday life within 15 minutes (of 8)\n8\nway2bay\nHomes built before 1940\n39%\nACS 2020–24\nTERRAIN\nMean elevation\n112 m (366 ft)\nUSGS 3DEP\nelev_max_m\n201.5\nMean slope\n23.3%\nUSGS 3DEP\nArea steeper than 10%\n74%\nUSGS 3DEP\nNATURE\nTree cover\n38%\nESA WorldCover\nGrassland / meadow\n4.4%\nESA WorldCover\nShrubland / chaparral\n0%\nESA WorldCover\nWetland / marsh\n0%\nESA WorldCover\nAll green cover (trees, shrub, grass, wetland)\n43%\nESA WorldCover\n\nOpen the Nature lens to list nearby creeks and trails.\n\nSet as home\nPin to compare\nZoom here",
+   "end_url": "http://127.0.0.1:8799/#lens=live&sel=neighborhood|Glen+Park&@=-122.4338,37.7399,13.00",
+   "actions": [
+    {
+     "tool": "goto",
+     "args": {
+      "url": "http://127.0.0.1:8799/#lens=live&sel=neighborhood|Glen+Park&@=-122.4338,37.7399,13.00"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&sel=neighborhood|Glen+Park&@=-122.4338,37.7399,13.00"
+    },
+    {
+     "tool": "press",
+     "args": {
+      "key": "Escape"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&sel=neighborhood|Glen+Park&@=-122.4338,37.7399,13.00"
+    }
+   ]
+  },
+  "T09": {
+   "pass": true,
+   "detail": "{'homes placed': True, 'weekly 1': True, 'weekly 2': True, 'two rents': True, 'essential 1': True, 'essential 2': True}; expected weekly [276, 279, 279] and [227, 227]",
+   "steps": 2,
+   "model_calls": 3,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 9.0,
+   "stopped": "answered",
+   "answer": "URL: http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.43447,37.73428&home2=-122.26811,37.87011&@=-122.4345,37.7343,13.50\nway2bay\nAsk or search\nGo\n⤴\n¶\n◐\nExplore\nMy Bay\nPlan\nCompare\nStories\nSources\nHome · Glen Park\nstudio $2,800\nweek 4 h 36 min\nWaymo yes\n×\nGlen Park\nSan Francisco · ZIP 94131 · Lively urban village\nSTUDIO (HUD 2027)\n$2,800\n1BR $3,270\nYOUR WEEK ON TRANSIT\n4 h 36 min\nStanford 1 h 23 min · Berkeley 56 min, each way\n\nNearest rail: Glen Park, 2 min walk. Census median rent here $3,501 (all renters).\n\nEssentials, by walking time\n·\nGrocery Canyon Market\n1 min\n·\nPharmacy Walgreens\n19 min\n·\nLaundry JT Laundry\n11 min\n·\nGym Sol Gym\n1 min\n·\nHardware store A.G. River Wood Windows and Doors\n31 min\n·\nPost office Glen Park Mail Depot\n2 min\n·\nShopping Tone of Music Audio\n30 min\n\nWithin a 10-minute walk: 4 cafés, 1 bookshops, 8 restaurants. Mean slope 15.2%.\n\nNext discovery\nBird & Beckett Bookshop · 2 min walk · not visited yet\nOpenBeen there\n\nWaymo: San Francisco is on Waymo's service-area map. See where Waymo runs\n\nCopy linkClear home\nCompare homes\n\tGlen Park\tBerkeley ×\nStudio (HUD 2027)\t$2,800\t$1,950\n1 bedroom (HUD 2027)\t$3,270\t$2,150\nWeek on transit\t4 h 36 min\t3 h 47 min\nTo Stanford\t83 min\t110 min\nTo Berkeley\t56 min\t4 min\nGrocery (walk)\t1 min\t8 min\nPharmacy (walk)\t19 min\t10 min\nLaundry (walk)\t11 min\t8 min\nGym (walk)\t1 min\t2 min\nRestaurants within 10 min\t8\t69\nWaymo service map\tyes\tno\n\nGreen marks the better value. Weekly time = one Stanford and one Berkeley trip, there and back, arriving 8–10 am.\n\nYour journal\n\nMark places on their cards as “Want to go” or “Been there”, with a note. They stay in this browser only, and appear on the map as your own layer.\n\nExportImport\n\nway2bay · open data, every number sourced · no accounts, no cookies, no analytics · for agents · source · tour · about\n\n1000 ft\nDataSF | Elevation: AWS Terrain Tiles (USGS 3DEP) | © OpenStreetMap contributors (ODbL) · Wikidata | Census ACS 2020–24 · LODES 2023 · BART · Caltrain · SFMTA · VTA | OpenFreeMap © OpenMapTiles Data from OpenStreetMap\nMap\nSatellite\nTopo\nMedian gross rent (all renters)\n$2k\n$2.3k\n$2.6k\n$3k\n$3.5k\nno estimate / not covered\nOwner's pick\nThis view as text\n\nView: Where you could live (lens live).\n\nHome: Glen Park, San Francisco (ZIP 94131).\n\nRent: Census median $3,501; HUD 2027 studio $2,800, 1 bedroom $3,270.\n\nWeekly commute (one Stanford and one Berkeley trip, there and back): 276 min (4.6 h); Stanford 83 min, Berkeley 56 min.\n\nNearest rail: Glen Park, 2 min walk.\n\nNearest essentials: grocery Canyon Market (1 min walk); pharmacy Walgreens (19 min walk); laundry JT Laundry (11 min walk); gym Sol Gym (1 min walk); hardware A.G. River Wood Windows and Doors (31 min walk); post Glen Park Mail Depot (2 min walk); shopping Tone of Music Audio (30 min walk).\n\nWithin a 10-minute walk: 4 cafés, 1 bookshops, 8 restaurants.\n\nWaymo: San Francisco is on Waymo's service-area map.\n\nNext discovery: Bird & Beckett (Bookshop), 2 min walk, not yet visited.\n\nSecond home: Berkeley (ZIP 94704).\n\nRent: Census median $1,835; HUD 2027 studio $1,950, 1 bedroom $2,150.\n\nWeekly commute (one Stanford and one Berkeley trip, there and back): 227 min (3.8 h); Stanford 110 min, Berkeley 4 min.\n\nNearest rail: Downtown Berkeley, 0 min walk.\n\nNearest essentials: grocery Trader Joe's (8 min walk); pharmacy Valor Compounding Pharmacy (10 min walk); laundry Flamingo Cleaners (8 min walk); gym Pure Barre (2 min walk); hardware Berkeley Ace Hardware (4 min walk); post Berkeley Main Post Office (4 min walk); shopping Target (1 min walk).\n\nWithin a 10-minute walk: 41 cafés, 3 bookshops, 69 restaurants.\n\nWaymo: Berkeley is not on Waymo's service-area map.\n\nNext discovery: Berkeley AI Research (BAIR) (Café), 7 min walk, not yet visited.\n\nAreas in view coloured by Median gross rent (all renters): 42. Lowest first:\n\n1. McLaren Park: $336\n\n2. Portola: $1,721\n\n3. Outer Mission: $1,950\n\n4. Oceanview/Merced/Ingleside: $2,013\n\n5. Outer Mission: $2,111\n\n6. Outer Mission: $2,117\n\n7. Bernal Heights: $2,206\n\n8. Excelsior: $2,213\n\n9. Outer Mission: $2,230\n\n10. Glen Park: $2,250\n\nLink to this view: http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.43447,37.73428&home2=-122.26811,37.87011&@=-122.4345,37.7343,13.50",
+   "end_url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.43447,37.73428&home2=-122.26811,37.87011&@=-122.4345,37.7343,13.50",
+   "actions": [
+    {
+     "tool": "goto",
+     "args": {
+      "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.43447,37.73428&home2=-122.26811,37.87011&@=-122.4345,37.7343,13.50"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.43447,37.73428&home2=-122.26811,37.87011&@=-122.4345,37.7343,13.50"
+    },
+    {
+     "tool": "press",
+     "args": {
+      "key": "Escape"
+     },
+     "url": "http://127.0.0.1:8799/#lens=live&tab=mybay&home=-122.43447,37.73428&home2=-122.26811,37.87011&@=-122.4345,37.7343,13.50"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "passed": 8,
+  "run": 9,
+  "cost_usd": 0.0,
+  "steps_on_passed": [
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2
+  ]
+ }
+}

@@ -2,6 +2,35 @@
 
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
+## 2026-12-07 — Deploy v2 + v3; A05 run; B01 protocol fixed before any paid run
+- **Deploy (owner's request):**
+  - `main` fast-forwarded to b8ce873 (v2 + v3), and the `way2bay-v2` and `way2bay-v3` branches pushed.
+  - The Pages deploy failed twice with "Deployment failed, try again later", a known Pages-side issue
+    (actions/deploy-pages#418).
+  - Fixes: `upload-pages-artifact` v5 and `deploy-pages` v5, then a separate build job and deploy job (the
+    README's layout). The single-job v5 run found no artifact; the two-job run deployed.
+  - **Open:** pushes to `main` start no workflow run in this repo. Every deploy so far, v1 included, was a
+    manual dispatch (`gh workflow run pages.yml`).
+- **A05 (SQL over HTTP), live site:**
+  - Answers pass: 5/5 queries and 4/4 row counts are equal.
+  - The bytes clause fails: DuckDB 2.0.1 fetches the 545 KB file whole in one range request, though the
+    columns it needs are 105 KB.
+  - Recorded as failed; the rule is not changed.
+- **B01 protocol (drafted by Claude, before any paid run; written in EVAL.md):**
+  - Generic text-only browser tools, limits and deterministic graders.
+  - Additions beyond the v2 freeze:
+    - a context line naming the home for T02, T03 and T06;
+    - the "seen on the site" rule for names;
+    - pass thresholds the freeze left open (≥ 5 getaways, ± 2 min, ± 2%, ± 5%);
+    - listing only an open modal dialog.
+  - The modal rule came from a plumbing check: v3's first-visit intro covered the page, its buttons were
+    listed among everything else, and clicks behind it timed out with no explanation.
+  - Free checks: mock 0/9, oracle 8/9 (T04 needs actions), T04 replay through the tools passes.
+- **Why:**
+  - The owner asked for the "upcoming agentic runs". No model key is on this machine, so the paid run waits.
+  - Everything up to the paid call is built and checked, so the first paid run measures the site and not
+    the harness.
+
 ## 2026-12-06 — v3: first visit, comparisons, ground and earthquakes, train frequency, building age, 15-minute score
 - **Scope (owner's request):** a round of interface and data work before posting on Hacker News, with comparisons.
   The reader in mind is a first-time visitor who is not moving to SF.

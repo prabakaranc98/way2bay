@@ -189,9 +189,9 @@ only.
 
 ## Next directions (not built)
 
-- **A real browser agent on the v2 tasks (B01).** Designed in `eval/questions_v2.yaml`; needs a model
-  key and a budget. It would measure whether the text twin and URL grammar make an LLM browser agent
-  succeed in fewer steps than on v1.
+- **A real browser agent on the v2 tasks (B01).** Built and checked for free (`eval/browser_agent.py`,
+  protocol in EVAL.md); the paid run needs a model key and a budget. It measures whether the text twin and
+  URL grammar make an LLM browser agent succeed in fewer steps than on v1.
 - **A local MCP server** exposing the 7 tools and SQL over the public Parquet, for MCP clients.
 - **GPU brushing** (deck.gl over MapLibre): drag rent and commute sliders and watch tracts and places
   filter live. Sun, shade and fog only if a fog-frequency source checks out.

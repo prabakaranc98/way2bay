@@ -1,0 +1,74 @@
+{
+ "item": "A05",
+ "base": "https://pracha.me/way2bay/site/",
+ "ok": false,
+ "duckdb": "2.0.1",
+ "run_at": "2026-12-06 19:07",
+ "queries": {
+  "seed AI companies": [
+   10,
+   10
+  ],
+  "pharmacies in SF": [
+   46,
+   46
+  ],
+  "day-trip getaways": [
+   32,
+   32
+  ],
+  "median HUD studio, Berkeley ZIPs": [
+   2060.0,
+   2060.0
+  ],
+  "Waymo cities": [
+   20,
+   20
+  ]
+ },
+ "row_counts": {
+  "places": [
+   13569,
+   13569
+  ],
+  "living": [
+   11155,
+   11155
+  ],
+  "getaways": [
+   97,
+   97
+  ],
+  "ai_companies": [
+   150,
+   150
+  ]
+ },
+ "filtered_query": {
+  "sql": "SELECT name FROM places WHERE cat = 'books' ORDER BY name LIMIT 5",
+  "rows": [
+   "34 Trinity Arts & News",
+   "Adobe Books and Arts Cooperative",
+   "Alameda Sports Cards & Comics",
+   "Amazing Fantasy",
+   "Angel Light Books & Gifts"
+  ],
+  "http_requests": [
+   [
+    "HEAD",
+    "OK_200"
+   ],
+   [
+    "GET",
+    "PartialContent_206"
+   ]
+  ],
+  "bytes_fetched": 545410,
+  "file_bytes": 545410,
+  "ranged_gets": 1,
+  "seconds": 0.12,
+  "needed_column_bytes": 105043,
+  "ok": false,
+  "note": "DuckDB 2.0 prefetches small Parquet files whole; with disable_parquet_prefetching it made 63 range requests totalling 650,453 bytes (2026-12-07)"
+ }
+}

@@ -192,7 +192,7 @@ clicks, typed strings and key shortcuts)
 | A02 every answer is in the page's DOM text (v1: 2 of the 2 tasks it can do) | 9 / 9 |
 | A03 state set by URL alone (`#lens=ecosystem&stage=seed`, `#home=lon,lat`) | pass |
 | A04 `way2bay.describe()` / `way2bay.go()` | pass |
-| A05 SQL over HTTP on the deployed site | **not run yet**: needs the v2 deploy and DuckDB's httpfs extension |
+| A05 SQL over HTTP on the deployed site | **answers pass, bytes clause fails** (2026-12-07, live site, DuckDB 2.0.1): the 5 D05 questions and 4 row counts are identical between Parquet and JSON over HTTPS; a filtered query fetched the whole 545 KB file in one range request, though the 2 columns it needs are 105 KB (see below) |
 | A06 `llms.txt` documents every data file and Parquet table | pass (a test) |
 
 **Data (references recomputed from raw files by `eval/reference_v2.py`)**: 5 / 5.
@@ -247,3 +247,79 @@ The first E05 run disagreed on one tract, which exposed the unnamed-place bug.
 **What these numbers do and don't say.** Steps come from scripted best paths. The phone check is an emulator
 (Chromium at 390×844 with touch), not a real phone. Load bytes are measured on a local server re-compressed
 with gzip -6, as GitHub Pages would send them, not on the live site.
+
+
+## Agent runs (2026-12-07): A05 on the live site, and the B01 protocol
+
+v2 and v3 went live at https://pracha.me/way2bay/ on 2026-12-07 (commit b8ce873, deployed by 199b2a1).
+
+**A05, SQL over HTTP** (`eval/agent_access.py`, result in `eval/results/a05_live.json`). Both sides are read
+from the deployed site with DuckDB 2.0.1 and its httpfs extension.
+
+| Check | Result |
+|---|---|
+| 5 D05 questions, Parquet vs JSON | 5 / 5 equal (seed AI 10, SF pharmacies 46, day trips 32, Berkeley HUD studio median $2,060, Waymo cities 20) |
+| Row counts (places, living, getaways, ai_companies) | 4 / 4 equal |
+| A filtered query fetches fewer bytes than the file | **fails**: 545,410 of 545,410 bytes, in 1 range request (206), 0.1–0.4 s |
+
+The server does range requests (206, CORS `*`), and the two columns the query needs are 105,043 bytes of the
+file. DuckDB 2.0 always prefetches Parquet and merges nearby reads, so a file this small comes down whole. With
+`disable_parquet_prefetching` it made 63 range requests totalling 650,453 bytes, which is more. Our largest Parquet
+file is 545 KB, so the clause costs an agent nothing today. The rule is left as frozen and recorded as failed.
+
+**B01, a real LLM browser agent on T01–T09** (`eval/browser_agent.py`). This protocol was drafted by Claude and
+fixed before any paid run; the owner may edit it before the first one. A change after the first paid run goes in
+DECISIONS.md.
+
+- **Arms:** v1 (commit c0b49d8) vs v2 (commit 4762faa), each served locally from `git archive`, as frozen. v3
+  (the live site) is an optional third arm.
+- **Agent setup:**
+  - **What it gets:** the site URL and the task text. Each task is a fresh browser profile, so a first
+    visit. Nothing about llms.txt, the URL grammar or the page API.
+  - **The home line:** T02, T03 and T06 get one context line ("My home base is near 24th St Mission BART"),
+    because the tasks were written as one session.
+- **What it sees:** text only, no screenshots, so the map canvas is invisible to it. Each page comes as the
+  URL, a numbered list of visible interactive elements and the visible text (first 6,000 characters).
+  - **Elements:** standard tags and roles plus pointer-cursor elements, up to 300; inputs are named by
+    their label.
+  - **Dialogs:** when a modal dialog is open, only the dialog is listed, as an accessibility tree would.
+- **Tools:**
+  - Steps (1 each, as in `tests/ux_tasks.py`): `click`, `type`, `press`, `select`, `goto` (this site only).
+  - Free: `read`, `find`, `answer`.
+- **Limits:** 20 steps and 30 model calls per task, and `--max-usd` for the whole run.
+- **Model calls:** Anthropic models use the documented manual tool loop with an append-only history (thinking
+  blocks replayed verbatim) and top-level prompt caching. Other models go through OpenRouter with the Lab's
+  provider.
+- **Grading:** deterministic, from the final answer and the browser's end state, against the site's data.
+  Every graded field is identical in v1, v2 and v3.
+  - **Seen on the site:** a place name counts only if it also appeared on a page the agent was shown, so an
+    answer from the model's own memory does not pass.
+  - **Durations:** read as minutes or as "h min".
+
+| Task | Passes when |
+|---|---|
+| T01 | The home (URL `home=`, else the station) is within 500 m of 24th St Mission BART, and the answer gives that tract's weekly commute ± 2 min (232). |
+| T02 | The answer names the nearest grocery, pharmacy, laundry and gym to that home (Mi Pueblito Market, Walgreens, Mister Lee's, Lotusland), each also seen on the site. |
+| T03 | The answer names a café or bookshop within 15 walk minutes of the home, seen on the site, not marked "been" in the journal. |
+| T04 | After a reload, the journal holds City Lights with status "been", a note and a date. |
+| T05 | The answer names ≥ 5 getaways within 100 km, each with its distance (± 5%, km or miles), seen on the site, in the site's order (most read first). |
+| T06 | The Waymo layer is on in the end state, and a sentence of the answer says yes (none says no). |
+| T07 | The answer has a link to this site; opened in a fresh browser, it shows the same company list as the agent's page, with the seed filter on. |
+| T08 | The answer has Glen Park's rent (± 2%: $2,955 Census, or HUD $2,800 / $3,270) and its minutes to Stanford (83 ± 2). |
+| T09 | Both homes are placed (within 2 km of Glen Park and Downtown Berkeley BART). Each home has its weekly commute ± 2 min, two rents are given, and each home has one of its 4 nearest essentials named and seen. |
+
+**Plumbing checks (free, 2026-12-07, local v3):**
+- `--provider mock` answers "unknown" and passes 0 / 9.
+- `--provider oracle` opens each scripted v2 end state and answers with the whole page text. It passes 8 / 9,
+  failing only T04, which needs actions. For T06 its answer starts with "Yes.", because a page dump can't make
+  that call.
+- A replay of the scripted T04 path through the same tools, by element number, passes T04's grader.
+- Results: `eval/results/b01_check_*.json`.
+
+**Cost before running:**
+- **Observation size:** the first observation is 8,000–11,000 characters (about 2,000–2,800 tokens) on v1–v3.
+- **Sonnet 5.5** ($2 / $10 per MTok; cache reads $0.10): about $0.10–0.50 per task, about $2–9 for both
+  arms (18 task runs).
+- **Opus 5.5:** about twice that.
+
+Not run: it needs a model key and the owner's go-ahead.

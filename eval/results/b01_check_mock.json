@@ -1,0 +1,141 @@
+{
+ "item": "B01",
+ "label": "v3",
+ "site": "http://127.0.0.1:8799/",
+ "provider": "mock",
+ "model": "mock",
+ "effort": null,
+ "limits": {
+  "max_steps": 20,
+  "max_calls": 30,
+  "max_usd": 1.0,
+  "max_text_chars": 6000,
+  "max_elements": 300
+ },
+ "started": "2026-12-06 19:14:48",
+ "tasks": {
+  "T01": {
+   "pass": false,
+   "detail": "home 0 m from 24th St Mission; expected 232 min/week (tract 06075020900); found []",
+   "steps": 0,
+   "model_calls": 1,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 3.0,
+   "stopped": "answered",
+   "answer": "unknown",
+   "end_url": "http://127.0.0.1:8799/#lens=live&@=-122.3300,37.6600,9.40",
+   "actions": []
+  },
+  "T02": {
+   "pass": false,
+   "detail": "expected {'grocery': ('Mi Pueblito Market', 1), 'pharmacy': ('Walgreens', 3), 'laundry': ('Mister Lee’s San Francisco Style Laundry', 3), 'gym': ('Lotusland', 4)}; named and seen: {'grocery': False, 'pharmacy': False, 'laundry': False, 'gym': False}",
+   "steps": 0,
+   "model_calls": 1,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 2.7,
+   "stopped": "answered",
+   "answer": "unknown",
+   "end_url": "http://127.0.0.1:8799/#lens=live&@=-122.3300,37.6600,9.40",
+   "actions": []
+  },
+  "T03": {
+   "pass": false,
+   "detail": "41 cafés/bookshops within 15 min; named and seen: []",
+   "steps": 0,
+   "model_calls": 1,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 3.3,
+   "stopped": "answered",
+   "answer": "unknown",
+   "end_url": "http://127.0.0.1:8799/#lens=live&@=-122.3300,37.6600,9.40",
+   "actions": []
+  },
+  "T04": {
+   "pass": false,
+   "detail": "after reload: no City Lights mark with status been, a note and a date",
+   "steps": 0,
+   "model_calls": 1,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 3.3,
+   "stopped": "answered",
+   "answer": "unknown",
+   "end_url": "http://127.0.0.1:8799/#lens=live&@=-122.3300,37.6600,9.40",
+   "actions": []
+  },
+  "T05": {
+   "pass": false,
+   "detail": "0 day trips within 100 km named with their distance; site ranks in answer order []",
+   "steps": 0,
+   "model_calls": 1,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 2.8,
+   "stopped": "answered",
+   "answer": "unknown",
+   "end_url": "http://127.0.0.1:8799/#lens=live&@=-122.3300,37.6600,9.40",
+   "actions": []
+  },
+  "T06": {
+   "pass": false,
+   "detail": "Waymo layer on: False; answer says yes: False",
+   "steps": 0,
+   "model_calls": 1,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 3.2,
+   "stopped": "answered",
+   "answer": "unknown",
+   "end_url": "http://127.0.0.1:8799/#lens=live&@=-122.3300,37.6600,9.40",
+   "actions": []
+  },
+  "T07": {
+   "pass": false,
+   "detail": "no link to this site in the answer",
+   "steps": 0,
+   "model_calls": 1,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 3.0,
+   "stopped": "answered",
+   "answer": "unknown",
+   "end_url": "http://127.0.0.1:8799/#lens=live&@=-122.3300,37.6600,9.40",
+   "actions": []
+  },
+  "T08": {
+   "pass": false,
+   "detail": "rent [2955.0, 2800, 3270] found: False; Stanford 83.1 min found: False",
+   "steps": 0,
+   "model_calls": 1,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 2.6,
+   "stopped": "answered",
+   "answer": "unknown",
+   "end_url": "http://127.0.0.1:8799/#lens=live&@=-122.3300,37.6600,9.40",
+   "actions": []
+  },
+  "T09": {
+   "pass": false,
+   "detail": "{'homes placed': True, 'weekly 1': False, 'weekly 2': False, 'two rents': False, 'essential 1': False, 'essential 2': False}; expected weekly [279, 279, 279] and [227, 227]",
+   "steps": 0,
+   "model_calls": 1,
+   "cost_usd": 0.0,
+   "usage": {},
+   "seconds": 3.1,
+   "stopped": "answered",
+   "answer": "unknown",
+   "end_url": "http://127.0.0.1:8799/#lens=live&@=-122.3300,37.6600,9.40",
+   "actions": []
+  }
+ },
+ "summary": {
+  "passed": 0,
+  "run": 9,
+  "cost_usd": 0.0,
+  "steps_on_passed": []
+ }
+}
