@@ -12,9 +12,11 @@ flowchart LR
   Q --> EV[Evaluation · eval/]
   D --> PQ[Parquet · SQL over HTTP]
   UI --> TX[URL state · text twin · page API]
-  D --> G[Lab tools · lab/geo.py · SQL]
-  G --> H[Agent harness · lab/harness/]
-  H --> B[BayGeoBench · lab/]
+  D --> G[Lab tools · geo.py · sqltool.py · solver.py · graph.py]
+  G --> M[MCP server · lab/mcp/ → site/mcp/way2bay_mcp.py]
+  M --> H[Agents · lab/agents/ · baygeo + evaluator]
+  H --> B[Eval harness · lab/evals/ · BayGeoBench v0.1 + life tasks]
+  B --> ST[gis-steward loop · .claude/]
 ```
 
 ## Principles
@@ -151,22 +153,39 @@ No server and no key: everything above is static files on GitHub Pages.
 
 ## 6. Lab (`lab/`)
 
-- **BayGeoBench** (`bench.py`): 148 questions in 10 skills from the shipped data, fixed seed.
-  Gold answers come from `geo.py`.
-- **Baselines** (`run_baselines.py`): first-option floor, tools oracle (upper bound), and
-  rule-parser routing coverage.
-- **Harness** (`lab/harness/`):
-  - `providers.py`: a single `step()` interface over Anthropic (official SDK), OpenRouter
-    (OpenAI-compatible) and a free mock.
-  - `harnesses.py`: three harnesses.
-    - `closed_book`
-    - `bespoke`: the 8 tools in `geo.py`
-    - `freehand`: one read-only DuckDB SQL tool, a descriptive prompt and a per-turn meter.
-      It is adapted from Microsoft Research's FreeHand, with bash replaced by sandboxed SQL.
-  - `sqltool.py`: the SQL tool. External access is off and the configuration is locked.
-  - `run.py`: the loop. It has turn caps, the same final-answer JSON for every harness, resumable
-    results, and a `--max-usd` budget guard.
-- **Page** (`index.html`): architecture, framing, benchmark, results by skill × harness × model.
+The method, layer by layer with its references, is in [lab/METHOD.md](lab/METHOD.md). The results are in
+[lab/RESULTS.md](lab/RESULTS.md).
+
+- **Tools** (deterministic, read-only, one resolver `solver.matches`):
+  - `geo.py`: 8 map tools.
+  - `sqltool.py`: `SqlTool` (v0.1 schema) and `AtlasTool` (all 13 Parquet tables plus `rail_edges`), with external
+    access off and configuration locked.
+  - `solver.py`: `solve(spec)`, constraint plans for walk, nearby, weekend, companies and home_city.
+  - `graph.py`: the Bay graph (rides, transfers, walks, in, similar) with node, neighbors, route and reach tools.
+    Rail edges come from `pipeline/build_graph.py`; checks are in `tests/test_graph.py`.
+- **MCP** (`lab/mcp/`):
+  - `server.py`: mcp 2.x low-level server over stdio. Toolsets: bespoke, sql, atlas, solver, graph.
+  - `build.py` (stdlib only): embeds the tool modules into `site/mcp/way2bay_mcp.py`, with a PEP 723 header, the
+    `server.json` card and the `site/mcp/` page. The Pages workflow runs it on every deploy.
+- **Agents** (`lab/agents/`):
+  - `baygeo`: LangChain `create_agent`, with tools through `langchain.mcp.MCPAdapter`. Middleware:
+    `TraceMiddleware` records every call (reasoning, tokens, cost, seconds); `ModelCallLimitMiddleware` caps them.
+    Seven arms, each a prompt plus a tool set, in `agent.py` and `prompts.py`.
+  - `evaluator`: writes tasks with structured output, never golds. `curate.py` runs each gold query.
+  - Shared: `models.py` (OpenRouter, cost), `middleware.py`, `mcp_client.py`.
+- **Evals** (`lab/evals/`):
+  - `run.py`: models × arms × bench, resumable, with traces, a manifest and the ledger.
+  - `life_tasks.py` + `verify.py`: life tasks from templates, graded by checks.
+  - `reference.py` and `scripted.py`: the oracle and mock.
+  - `analyze.py`: outcome, the C05 process scorecard, calibration, trajectory, taxonomy.
+  - `export.py`: Parquet.
+  - `gaps.py`: the backlog.
+  - `data_quality.py`.
+  - `ledger.py`: the $2 cap.
+- **Data procurement** (`lab/procure/`): `rounds.py` (extract → verify with a page fetch → propose → apply) and `ledger.py`
+  (Firecrawl calls and credits).
+- **Baselines** (`run_baselines.py`): first-option floor, tools oracle, rule-parser routing. **Page** (`index.html`):
+  architecture, benchmark, v0.1 results, life tasks and their results.
 
 ## 7. Deployment
 
@@ -183,16 +202,21 @@ only.
 - **New lens:**
   1. Add an entry to `LENSES` in `app.js` (set, metric, layers, slots).
   2. Freeze its questions in a new `eval/questions_*.yaml` *before* writing it.
-- **New model:** `lab/harness/run.py --provider openrouter --model <vendor/model> --harness ...`.
-- **New harness:** add a constructor to `HARNESSES` in `harnesses.py`, keeping the answer
-  protocol.
+- **New model:** `make lab-run MODEL=<vendor/model> ARGS="--arms closed,analyst,solver"` (OpenRouter; the ledger caps spend).
+- **New arm:** add a prompt in `lab/agents/baygeo/prompts.py` and an entry in `ARMS` (`agent.py`): a prompt plus a tool set.
+- **New tool:** a function and schema in a `lab/*.py` tool module, registered in `lab/mcp/server.py` and `build.py`;
+  then `make mcp mcp-check lab-check`.
+- **New task family:** a template in `lab/evals/life_tasks.py` (it must build a reference plan) plus its checks in
+  `verify.py`; the free oracle must pass it before any paid run.
 
 ## Next directions (not built)
+
+- **Done since this list was written:** the MCP server (live), the solver, the Bay graph, life tasks, and the
+  process and data-quality evals. See lab/RESULTS.md.
 
 - **A real browser agent on the v2 tasks (B01).** Built and checked for free (`eval/browser_agent.py`,
   protocol in EVAL.md); the paid run needs a model key and a budget. It measures whether the text twin and
   URL grammar make an LLM browser agent succeed in fewer steps than on v1.
-- **A local MCP server** exposing the 7 tools and SQL over the public Parquet, for MCP clients.
 - **GPU brushing** (deck.gl over MapLibre): drag rent and commute sliders and watch tracts and places
   filter live. Sun, shade and fog only if a fog-frequency source checks out.
 

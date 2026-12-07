@@ -151,6 +151,10 @@ python3 tests/ux_tasks_v3.py http://127.0.0.1:8000/ v3 eval/results/ux_v3.json &
 
 ## The Lab: how well does an agent reason about a real place?
 
+> **Results report:** [lab/RESULTS.md](lab/RESULTS.md) covers how well models retrieve, plan, decide, remember and
+> traverse, the neurosymbolic hypotheses with verdicts, the setup and the limits. Method and references:
+> [lab/METHOD.md](lab/METHOD.md).
+
 `lab/` measures an agent's geospatial reasoning on one metro, the Bay Area, with deterministic grading.
 
 **The question.** For one real metro:

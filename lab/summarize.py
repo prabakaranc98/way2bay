@@ -23,11 +23,11 @@ def main():
              "analyst": "analyst: map tools + atlas SQL"}
     for f in sorted((ROOT / "lab" / "results").glob("*__*__*.jsonl")):
         provider, model, harness = f.stem.split("__")
-        if provider in ("mock", "oracle"):
+        if provider in ("mock", "oracle") or "@" in harness:  # life-task runs are summarised separately below
             continue
         recs = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
-        clean = [r for r in recs if not r.get("fallback")]
-        if not clean:
+        clean = [r for r in recs if not r.get("fallback") and r.get("stop") != "error"]
+        if len(clean) < 20:  # smoke runs (a few items) are not results
             continue
         by = defaultdict(list)
         for r in clean:
@@ -47,6 +47,14 @@ def main():
                      "skills": {k: sum(1 for i in bench["items"] if i["skill"] == k) for k in skills},
                      "examples": {k: next(i["text"] for i in bench["items"] if i["skill"] == k) for k in skills}},
            "rows": rows, "parser_routable": routable, "parser_routing": routing}
+    life_path = ROOT / "lab" / "results" / "analysis_life.json"
+    if life_path.exists():  # life tasks (C03-C06): pass rate, families, process and efficiency per model and arm
+        keep = ("model_calls", "reasoning_tokens", "progress", "invented_places", "grounded", "spec_exact")
+        out["life"] = [{"model": r["model"].split(":")[-1], "arm": r["arm"], "n": r["n"], "rate": r["rate"], "ci95": r["ci95"],
+                        "by_family": r["by_family"], "cost_per_pass": r["cost_per_pass"], "false_declines": r["false_declines"],
+                        "solvable": r["solvable"], "seconds": r.get("mean_seconds"),
+                        "process": {k: v for k, v in (r.get("process") or {}).items() if k in keep}}
+                       for r in json.loads(life_path.read_text()) if not r["model"].startswith(("mock", "oracle"))]
     (ROOT / "lab" / "results" / "summary.json").write_text(json.dumps(out, indent=1))
     print(f"summary: {len(rows)} conditions")
 

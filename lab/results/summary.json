@@ -67,6 +67,306 @@
    "all": 1.0,
    "n": 148,
    "note": "Gold uses the same functions: an upper bound that checks the tools, not intelligence."
+  },
+  {
+   "condition": "openrouter:nvidia/nemotron-3.5-lightning \u00b7 8 map tools (MCP)",
+   "kind": "bespoke",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 1.0,
+    "freshness": 0.5384615384615384,
+    "hills_compare": 1.0,
+    "nearest_station": 0.9333333333333333,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 0.9527027027027027,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 1.662162162162162,
+   "cost_usd": 0.0221,
+   "cost_per_correct": 0.00016,
+   "format_errors": 1,
+   "note": "148 items \u00b7 $0.022"
+  },
+  {
+   "condition": "openrouter:nvidia/nemotron-3.5-lightning \u00b7 closed-book",
+   "kind": "closed",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 0.4666666666666667,
+    "count_nearby": 0.6,
+    "direction": 0.7333333333333333,
+    "fame_compare": 0.8,
+    "freshness": 0.6153846153846154,
+    "hills_compare": 0.7333333333333333,
+    "nearest_station": 0.3333333333333333,
+    "rent_compare": 0.7333333333333333,
+    "transit_time": 0.6666666666666666,
+    "walk_time": 0.2
+   },
+   "all": 0.5878378378378378,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 0.0,
+   "cost_usd": 0.0419,
+   "cost_per_correct": 0.00048,
+   "format_errors": 1,
+   "note": "148 items \u00b7 $0.042"
+  },
+  {
+   "condition": "openrouter:nvidia/nemotron-3.5-lightning \u00b7 guided: map tools + SQL",
+   "kind": "guided",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 0.9333333333333333,
+    "freshness": 0.6153846153846154,
+    "hills_compare": 1.0,
+    "nearest_station": 0.9333333333333333,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 0.9527027027027027,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 1.912162162162162,
+   "cost_usd": 0.0351,
+   "cost_per_correct": 0.00025,
+   "format_errors": 2,
+   "note": "148 items \u00b7 $0.035"
+  },
+  {
+   "condition": "openrouter:nvidia/nemotron-3.5-lightning \u00b7 SQL, FreeHand-style (MCP)",
+   "kind": "sql",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 1.0,
+    "freshness": 0.6153846153846154,
+    "hills_compare": 1.0,
+    "nearest_station": 0.9333333333333333,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 0.9594594594594594,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 1.885135135135135,
+   "cost_usd": 0.034,
+   "cost_per_correct": 0.00024,
+   "format_errors": 1,
+   "note": "148 items \u00b7 $0.034"
+  },
+  {
+   "condition": "openrouter:qwen/qwen4-35b-a3b \u00b7 8 map tools (MCP)",
+   "kind": "bespoke",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 1.0,
+    "freshness": 0.6153846153846154,
+    "hills_compare": 1.0,
+    "nearest_station": 0.9333333333333333,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 0.9594594594594594,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 2.0135135135135136,
+   "cost_usd": 0.0307,
+   "cost_per_correct": 0.00022,
+   "format_errors": 1,
+   "note": "148 items \u00b7 $0.031"
+  },
+  {
+   "condition": "openrouter:qwen/qwen4-35b-a3b \u00b7 closed-book",
+   "kind": "closed",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 0.3333333333333333,
+    "count_nearby": 0.8,
+    "direction": 0.6666666666666666,
+    "fame_compare": 0.8,
+    "freshness": 0.46153846153846156,
+    "hills_compare": 0.8666666666666667,
+    "nearest_station": 0.4666666666666667,
+    "rent_compare": 0.9333333333333333,
+    "transit_time": 0.4666666666666667,
+    "walk_time": 0.26666666666666666
+   },
+   "all": 0.6081081081081081,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 0.0,
+   "cost_usd": 0.0637,
+   "cost_per_correct": 0.00071,
+   "format_errors": 6,
+   "note": "148 items \u00b7 $0.064"
+  },
+  {
+   "condition": "openrouter:qwen/qwen4-35b-a3b \u00b7 guided: map tools + SQL",
+   "kind": "guided",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 1.0,
+    "freshness": 0.6153846153846154,
+    "hills_compare": 1.0,
+    "nearest_station": 1.0,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 0.9662162162162162,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 2.108108108108108,
+   "cost_usd": 0.0366,
+   "cost_per_correct": 0.00026,
+   "format_errors": 0,
+   "note": "148 items \u00b7 $0.037"
+  },
+  {
+   "condition": "openrouter:qwen/qwen4-35b-a3b \u00b7 SQL, FreeHand-style (MCP)",
+   "kind": "sql",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 1.0,
+    "freshness": 0.6153846153846154,
+    "hills_compare": 1.0,
+    "nearest_station": 1.0,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 0.9662162162162162,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 2.027027027027027,
+   "cost_usd": 0.0425,
+   "cost_per_correct": 0.0003,
+   "format_errors": 0,
+   "note": "148 items \u00b7 $0.042"
+  },
+  {
+   "condition": "openrouter:thinkingmachines/inkling-2-mini \u00b7 8 map tools (MCP)",
+   "kind": "bespoke",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 1.0,
+    "freshness": 0.6153846153846154,
+    "hills_compare": 1.0,
+    "nearest_station": 1.0,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 0.9662162162162162,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 2.675675675675676,
+   "cost_usd": 0.043,
+   "cost_per_correct": 0.0003,
+   "format_errors": 1,
+   "note": "148 items \u00b7 $0.043"
+  },
+  {
+   "condition": "openrouter:thinkingmachines/inkling-2-mini \u00b7 closed-book",
+   "kind": "closed",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 0.3333333333333333,
+    "count_nearby": 0.4666666666666667,
+    "direction": 0.4666666666666667,
+    "fame_compare": 0.8,
+    "freshness": 0.3076923076923077,
+    "hills_compare": 0.5333333333333333,
+    "nearest_station": 0.06666666666666667,
+    "rent_compare": 0.6666666666666666,
+    "transit_time": 0.06666666666666667,
+    "walk_time": 0.06666666666666667
+   },
+   "all": 0.3783783783783784,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 0.0,
+   "cost_usd": 0.0904,
+   "cost_per_correct": 0.00161,
+   "format_errors": 41,
+   "note": "148 items \u00b7 $0.090"
+  },
+  {
+   "condition": "openrouter:thinkingmachines/inkling-2-mini \u00b7 guided: map tools + SQL",
+   "kind": "guided",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 1.0,
+    "freshness": 0.5384615384615384,
+    "hills_compare": 1.0,
+    "nearest_station": 1.0,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 0.9594594594594594,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 2.925675675675676,
+   "cost_usd": 0.0475,
+   "cost_per_correct": 0.00033,
+   "format_errors": 0,
+   "note": "148 items \u00b7 $0.048"
+  },
+  {
+   "condition": "openrouter:thinkingmachines/inkling-2-mini \u00b7 SQL, FreeHand-style (MCP)",
+   "kind": "sql",
+   "provider": "openrouter",
+   "by_skill": {
+    "containment": 1.0,
+    "count_nearby": 1.0,
+    "direction": 1.0,
+    "fame_compare": 1.0,
+    "freshness": 0.5384615384615384,
+    "hills_compare": 1.0,
+    "nearest_station": 1.0,
+    "rent_compare": 1.0,
+    "transit_time": 1.0,
+    "walk_time": 1.0
+   },
+   "all": 0.9594594594594594,
+   "n": 148,
+   "fallbacks_excluded": 0,
+   "tool_calls_mean": 2.5067567567567566,
+   "cost_usd": 0.0445,
+   "cost_per_correct": 0.00031,
+   "format_errors": 0,
+   "note": "148 items \u00b7 $0.044"
   }
  ],
  "parser_routable": {
@@ -118,5 +418,480 @@
   "freshness": {
    "lookup": 13
   }
- }
+ },
+ "life": [
+  {
+   "model": "liquid/lfm-3-1.7b",
+   "arm": "analyst",
+   "n": 47,
+   "rate": 0.34,
+   "ci95": [
+    0.222,
+    0.483
+   ],
+   "by_family": {
+    "explore": 0.125,
+    "routine": 0.571,
+    "living": 0.0,
+    "opportunities": 0.0,
+    "experience": 0.125,
+    "memory": 0.75,
+    "abstain": 0.5
+   },
+   "cost_per_pass": 0.00749,
+   "false_declines": 25,
+   "solvable": 39,
+   "seconds": 59.0,
+   "process": {
+    "progress": 0.362,
+    "model_calls": 10.766,
+    "reasoning_tokens": 4020.213,
+    "grounded": 1.0,
+    "invented_places": 0.0
+   }
+  },
+  {
+   "model": "liquid/lfm-3-1.7b",
+   "arm": "closed",
+   "n": 51,
+   "rate": 0.098,
+   "ci95": [
+    0.043,
+    0.21
+   ],
+   "by_family": {
+    "explore": 0.0,
+    "routine": 0.0,
+    "living": 0.0,
+    "opportunities": 0.0,
+    "experience": 0.0,
+    "memory": 0.0,
+    "abstain": 0.625
+   },
+   "cost_per_pass": 0.00466,
+   "false_declines": 35,
+   "solvable": 43,
+   "seconds": 6.9,
+   "process": {
+    "progress": 0.106,
+    "model_calls": 1.0,
+    "reasoning_tokens": 2143.373,
+    "invented_places": 1.0
+   }
+  },
+  {
+   "model": "liquid/lfm-3-1.7b",
+   "arm": "solver",
+   "n": 51,
+   "rate": 0.451,
+   "ci95": [
+    0.323,
+    0.586
+   ],
+   "by_family": {
+    "explore": 0.375,
+    "routine": 0.875,
+    "living": 0.333,
+    "opportunities": 0.0,
+    "experience": 0.25,
+    "memory": 1.0,
+    "abstain": 0.125
+   },
+   "cost_per_pass": 0.00428,
+   "false_declines": 20,
+   "solvable": 43,
+   "seconds": 14.3,
+   "process": {
+    "grounded": 1.0,
+    "progress": 0.466,
+    "invented_places": 0.0,
+    "spec_exact": 0.655,
+    "model_calls": 7.549,
+    "reasoning_tokens": 3847.275
+   }
+  },
+  {
+   "model": "mistralai/ministral-3b-2512",
+   "arm": "analyst",
+   "n": 45,
+   "rate": 0.133,
+   "ci95": [
+    0.063,
+    0.262
+   ],
+   "by_family": {
+    "explore": 0.143,
+    "routine": 0.0,
+    "living": 0.0,
+    "opportunities": 0.0,
+    "experience": 0.0,
+    "memory": 0.571,
+    "abstain": 0.125
+   },
+   "cost_per_pass": 0.00936,
+   "false_declines": 13,
+   "solvable": 37,
+   "seconds": 24.8,
+   "process": {
+    "grounded": 0.93,
+    "progress": 0.303,
+    "invented_places": 0.123,
+    "model_calls": 8.022,
+    "reasoning_tokens": 0.0
+   }
+  },
+  {
+   "model": "mistralai/ministral-3b-2512",
+   "arm": "closed",
+   "n": 51,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.07
+   ],
+   "by_family": {
+    "explore": 0.0,
+    "routine": 0.0,
+    "living": 0.0,
+    "opportunities": 0.0,
+    "experience": 0.0,
+    "memory": 0.0,
+    "abstain": 0.0
+   },
+   "cost_per_pass": null,
+   "false_declines": 8,
+   "solvable": 43,
+   "seconds": 1.7,
+   "process": {
+    "progress": 0.237,
+    "invented_places": 0.785,
+    "model_calls": 1.0,
+    "reasoning_tokens": 0.0
+   }
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning",
+   "arm": "analyst",
+   "n": 74,
+   "rate": 0.622,
+   "ci95": [
+    0.508,
+    0.724
+   ],
+   "by_family": {
+    "explore": 0.5,
+    "routine": 1.0,
+    "living": 0.833,
+    "opportunities": 0.2,
+    "experience": 0.25,
+    "memory": 1.0,
+    "abstain": 0.625,
+    "personal": 1.0,
+    "culture": 0.25,
+    "graph": 0.5
+   },
+   "cost_per_pass": 0.00257,
+   "false_declines": 20,
+   "solvable": 66,
+   "seconds": 12.5,
+   "process": {
+    "progress": 0.654,
+    "model_calls": 7.878,
+    "reasoning_tokens": 2087.892,
+    "grounded": 0.985,
+    "invented_places": 0.021
+   }
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning",
+   "arm": "closed",
+   "n": 51,
+   "rate": 0.078,
+   "ci95": [
+    0.031,
+    0.185
+   ],
+   "by_family": {
+    "explore": 0.0,
+    "routine": 0.0,
+    "living": 0.0,
+    "opportunities": 0.0,
+    "experience": 0.0,
+    "memory": 0.0,
+    "abstain": 0.5
+   },
+   "cost_per_pass": 0.00672,
+   "false_declines": 26,
+   "solvable": 43,
+   "seconds": 9.7,
+   "process": {
+    "progress": 0.153,
+    "model_calls": 1.0,
+    "reasoning_tokens": 2591.059,
+    "invented_places": 0.375
+   }
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning",
+   "arm": "graph",
+   "n": 23,
+   "rate": 0.652,
+   "ci95": [
+    0.449,
+    0.812
+   ],
+   "by_family": {
+    "personal": 1.0,
+    "culture": 0.125,
+    "graph": 0.875
+   },
+   "cost_per_pass": 0.00211,
+   "false_declines": 6,
+   "solvable": 23,
+   "seconds": 10.5,
+   "process": {
+    "progress": 0.709,
+    "model_calls": 6.957,
+    "reasoning_tokens": 1319.913,
+    "grounded": 1.0,
+    "invented_places": 0.0
+   }
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning",
+   "arm": "solver",
+   "n": 51,
+   "rate": 0.667,
+   "ci95": [
+    0.53,
+    0.78
+   ],
+   "by_family": {
+    "explore": 0.625,
+    "routine": 1.0,
+    "living": 0.167,
+    "opportunities": 0.6,
+    "experience": 0.625,
+    "memory": 1.0,
+    "abstain": 0.5
+   },
+   "cost_per_pass": 0.00165,
+   "false_declines": 8,
+   "solvable": 43,
+   "seconds": 7.6,
+   "process": {
+    "grounded": 1.0,
+    "progress": 0.697,
+    "invented_places": 0.016,
+    "spec_exact": 0.75,
+    "model_calls": 4.647,
+    "reasoning_tokens": 1402.275
+   }
+  },
+  {
+   "model": "qwen/qwen3.5-9b",
+   "arm": "analyst",
+   "n": 31,
+   "rate": 0.484,
+   "ci95": [
+    0.32,
+    0.652
+   ],
+   "by_family": {
+    "explore": 0.625,
+    "routine": 0.75,
+    "living": 0.5,
+    "opportunities": 0.0,
+    "experience": 0.25
+   },
+   "cost_per_pass": 0.01265,
+   "false_declines": 12,
+   "solvable": 31,
+   "seconds": 39.6,
+   "process": {
+    "grounded": 1.0,
+    "progress": 0.542,
+    "invented_places": 0.033,
+    "model_calls": 9.774,
+    "reasoning_tokens": 753.71
+   }
+  },
+  {
+   "model": "qwen/qwen3.5-9b",
+   "arm": "closed",
+   "n": 51,
+   "rate": 0.078,
+   "ci95": [
+    0.031,
+    0.185
+   ],
+   "by_family": {
+    "explore": 0.0,
+    "routine": 0.0,
+    "living": 0.0,
+    "opportunities": 0.0,
+    "experience": 0.0,
+    "memory": 0.125,
+    "abstain": 0.375
+   },
+   "cost_per_pass": 0.01183,
+   "false_declines": 19,
+   "solvable": 43,
+   "seconds": 33.5,
+   "process": {
+    "progress": 0.248,
+    "invented_places": 0.402,
+    "model_calls": 1.0,
+    "reasoning_tokens": 2738.373
+   }
+  },
+  {
+   "model": "qwen/qwen3.5-9b",
+   "arm": "solver",
+   "n": 35,
+   "rate": 0.629,
+   "ci95": [
+    0.463,
+    0.768
+   ],
+   "by_family": {
+    "explore": 1.0,
+    "routine": 0.625,
+    "living": 0.5,
+    "opportunities": 0.2,
+    "experience": 0.625
+   },
+   "cost_per_pass": 0.00537,
+   "false_declines": 11,
+   "solvable": 35,
+   "seconds": 20.9,
+   "process": {
+    "grounded": 1.0,
+    "progress": 0.669,
+    "invented_places": 0.0,
+    "spec_exact": 0.944,
+    "model_calls": 5.943,
+    "reasoning_tokens": 440.029
+   }
+  },
+  {
+   "model": "qwen/qwen4-35b-a3b",
+   "arm": "analyst",
+   "n": 74,
+   "rate": 0.851,
+   "ci95": [
+    0.753,
+    0.915
+   ],
+   "by_family": {
+    "explore": 1.0,
+    "routine": 0.75,
+    "living": 1.0,
+    "opportunities": 0.8,
+    "experience": 0.875,
+    "memory": 1.0,
+    "abstain": 0.75,
+    "personal": 1.0,
+    "culture": 0.75,
+    "graph": 0.625
+   },
+   "cost_per_pass": 0.00119,
+   "false_declines": 2,
+   "solvable": 66,
+   "seconds": 13.1,
+   "process": {
+    "grounded": 1.0,
+    "progress": 0.902,
+    "invented_places": 0.0,
+    "model_calls": 4.662,
+    "reasoning_tokens": 640.095
+   }
+  },
+  {
+   "model": "qwen/qwen4-35b-a3b",
+   "arm": "closed",
+   "n": 51,
+   "rate": 0.157,
+   "ci95": [
+    0.082,
+    0.28
+   ],
+   "by_family": {
+    "explore": 0.0,
+    "routine": 0.0,
+    "living": 0.0,
+    "opportunities": 0.0,
+    "experience": 0.0,
+    "memory": 0.0,
+    "abstain": 1.0
+   },
+   "cost_per_pass": 0.00734,
+   "false_declines": 27,
+   "solvable": 43,
+   "seconds": 17.4,
+   "process": {
+    "progress": 0.291,
+    "model_calls": 1.0,
+    "reasoning_tokens": 2859.333,
+    "invented_places": 0.538
+   }
+  },
+  {
+   "model": "qwen/qwen4-35b-a3b",
+   "arm": "graph",
+   "n": 23,
+   "rate": 0.957,
+   "ci95": [
+    0.79,
+    0.992
+   ],
+   "by_family": {
+    "personal": 1.0,
+    "culture": 1.0,
+    "graph": 0.875
+   },
+   "cost_per_pass": 0.00097,
+   "false_declines": 0,
+   "solvable": 23,
+   "seconds": 6.4,
+   "process": {
+    "progress": 0.978,
+    "model_calls": 4.13,
+    "reasoning_tokens": 491.304,
+    "grounded": 1.0,
+    "invented_places": 0.0
+   }
+  },
+  {
+   "model": "qwen/qwen4-35b-a3b",
+   "arm": "solver",
+   "n": 51,
+   "rate": 0.98,
+   "ci95": [
+    0.897,
+    0.997
+   ],
+   "by_family": {
+    "explore": 1.0,
+    "routine": 0.875,
+    "living": 1.0,
+    "opportunities": 1.0,
+    "experience": 1.0,
+    "memory": 1.0,
+    "abstain": 1.0
+   },
+   "cost_per_pass": 0.00043,
+   "false_declines": 0,
+   "solvable": 43,
+   "seconds": 4.0,
+   "process": {
+    "grounded": 1.0,
+    "progress": 0.995,
+    "invented_places": 0.0,
+    "spec_exact": 0.844,
+    "model_calls": 2.471,
+    "reasoning_tokens": 182.176
+   }
+  }
+ ]
 }

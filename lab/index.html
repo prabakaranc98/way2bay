@@ -207,6 +207,10 @@
   <div id="life-filter" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px"></div>
   <div style="overflow-x:auto"><table id="life-table"><thead><tr><th>Task</th><th class="num">Tier</th><th>Question</th><th>Checks</th><th>A passing plan</th></tr></thead><tbody></tbody></table></div>
 
+  <h2>Life-task results <span class="pill fern">pilot</span></h2>
+  <p class="muted">Each run: one model, one arm (system prompt + tool set over MCP). A task passes only if every check passes. Process measures come from the traces: model calls, reasoning tokens, invented places (named places not in the data), spec exact (the solver arm wrote the right constraint spec). Candidates, owner review pending; n differs where a run stopped at its budget cap.</p>
+  <div style="overflow-x:auto"><table id="life-results"><thead><tr><th>Model</th><th>Arm</th><th class="num">n</th><th class="num">Pass (95% CI)</th><th class="num">Cost per pass</th><th class="num">Model calls</th><th class="num">Reasoning tokens</th><th class="num">Invented places</th><th class="num">Spec exact</th><th class="num">Declined solvable</th></tr></thead><tbody></tbody></table></div>
+
   <h2>The map's own evaluation</h2>
   <div class="grid2">
     <div class="card"><h3>v0 · 24 frozen planning questions</h3><p><b style="font-size:28px;color:var(--forest)">20 / 24</b><br>
@@ -263,6 +267,16 @@ fetch("data/baygeobench_life_candidates.json").then((r) => r.json()).then((B) =>
   };
   draw();
 }).catch(() => { document.getElementById("life-table").outerHTML = `<p class="note">Serve the repository root (make lab-serve) to load the life tasks.</p>`; });
+fetch("results/summary.json").then((r) => r.json()).then((S) => {
+  const L = S.life || [];
+  const order = { closed: 0, analyst: 1, solver: 2, graph: 3 };
+  const pc = (v) => v == null ? "—" : Math.round(v * 100) + "%";
+  document.querySelector("#life-results tbody").innerHTML = L.sort((a, b) => a.model.localeCompare(b.model) || (order[a.arm] ?? 9) - (order[b.arm] ?? 9)).map((r) =>
+    `<tr><td>${h(r.model.split("/").pop())}</td><td>${h(r.arm)}</td><td class="num">${r.n}</td><td class="num"><b>${pc(r.rate)}</b> <span class="muted">(${pc(r.ci95[0])}–${pc(r.ci95[1])})</span></td>` +
+    `<td class="num">${r.cost_per_pass == null ? "—" : "$" + r.cost_per_pass.toFixed(4)}</td><td class="num">${(r.process.model_calls ?? 0).toFixed(1)}</td>` +
+    `<td class="num">${Math.round(r.process.reasoning_tokens ?? 0).toLocaleString()}</td><td class="num">${pc(r.process.invented_places)}</td>` +
+    `<td class="num">${pc(r.process.spec_exact)}</td><td class="num">${r.false_declines}/${r.solvable}</td></tr>`).join("") || `<tr><td colspan="10" class="muted">No runs yet.</td></tr>`;
+}).catch(() => {});
 </script>
 </body>
 </html>

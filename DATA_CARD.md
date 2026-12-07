@@ -97,3 +97,21 @@ outside the Bay and only an office here (Mistral, Crusoe). Status changes the re
 Known issues added in v1: HUD SAFMRs are voucher benchmarks, not listing medians. Zoox flows
 show where Zoox chose to operate in Q3 2026, not demand. Wikipedia fame favours old, global
 landmarks and organizations headquartered here.
+
+
+## 2026-12-07 additions
+- **Rail graph** (`site/data/rail_edges.json`, `parquet/rail_edges.parquet`, built by `pipeline/build_graph.py`):
+  - 169 BART and Caltrain ride edges: median timetable minutes between consecutive stops on weekday trips leaving
+    07:00-10:00, service day 2026-12-09, from the same GTFS as the transit model.
+  - The Millbrae BART↔Caltrain transfer (walking + 2 min).
+  - **Known limits:** no VTA, Muni or buses, and transfers only within 500 m. It is directed, so the Gilroy branch is
+    one-way in the morning. `tests/test_graph.py` checks connectivity, symmetry, plausibility, and agreement with the
+    transit model within each system.
+- **AI company valuations** (`valuation_usd`, `valuation_date`, `valuation_src`, `valuation_basis`):
+  - Recorded only when a fetched source states the valuation and its basis is post-money. Six companies as of
+    2026-12-07.
+  - 16 more stated without a basis are held for the owner's decision.
+  - Sources: gis-steward web refresh (48 web calls) and a capped Firecrawl provider pull (20 credits), each change
+    logged in `data/curated/ai_companies_log.md`.
+- **Data quality is now measured** (`lab/evals/data_quality.py` → `lab/results/DATA_QUALITY.md`): freshness,
+  completeness, provenance and consistency per record.
