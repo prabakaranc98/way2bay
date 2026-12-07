@@ -1332,6 +1332,21 @@ function viewContext() {
   return ctx;
 }
 function describe() { return describeView(viewContext()); }
+
+// WebMCP: where the browser offers a model context (Chrome's origin trial; the API name is still moving), the page
+// registers its query tools and two view tools, so an in-browser agent can use the map without a server.
+function registerWebMCP() {
+  const mc = navigator.modelContext || document.modelContext;
+  if (!mc || typeof mc.registerTool !== "function") return;
+  const text = (v) => ({ content: [{ type: "text", text: (typeof v === "string" ? v : JSON.stringify(v)).slice(0, 20000) }] });
+  const tools = (D.tools?.tools || []).map((t) => ({ name: `way2bay_${t.name}`, description: t.description, inputSchema: t.input_schema,
+    execute: async (input) => text(execute({ intent: t.name, ...(input || {}) }, D)) }));
+  tools.push({ name: "way2bay_describe_view", description: "The current map view as text: lens, selection, home base and what is visible.",
+               inputSchema: { type: "object", properties: {} }, execute: async () => text(describe()) });
+  tools.push({ name: "way2bay_show_view", description: "Change the map view (same keys as the URL hash: lens, sel, home, cmp, stage, trip, ...) and return it as text.",
+               inputSchema: { type: "object", additionalProperties: true }, execute: async (input) => { applyState(input || {}); return text(describe()); } });
+  for (const t of tools) { try { mc.registerTool(t); } catch (e) { console.warn("WebMCP", t.name, e); } }
+}
 function updateViewText() {
   clearTimeout(vtTimer);
   vtTimer = setTimeout(() => {
@@ -1690,6 +1705,7 @@ async function main() {
     describe, state: () => encodeState(currentState()), go: (partial) => { applyState(partial); return describe(); },
     setHome: (lon, lat) => { setHome([lon, lat]); return S.homeSum; }, home: () => S.homeSum, journal: () => S.journal,
     compare: (items) => compareRows(D, items), frontier: (target = "stanford") => frontier(tradeoffPoints(D.tracts, target)), tour: () => tourStops(D), help: "see llms.txt" };
+  registerWebMCP();
   const v = readHash();
   renderWeights(); renderStories(); renderSources(); renderCompare(); wirePanel(); wireAsk();
   setLens(v.lens && LENSES[v.lens] ? v.lens : "live");

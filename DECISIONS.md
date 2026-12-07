@@ -2,6 +2,123 @@
 
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
+## 2026-12-07 — Steward cycle: AI company funding and valuation refresh (drafted by the gis-steward)
+- **Gap (data quality, owner: "companies and valuation, and fundings are not up to date").** From
+  `lab/results/DATA_QUALITY.md` (2026-12-07, `lab/evals/data_quality.py` over `site/data/ai_companies.json`):
+  - fresh total within 90 days 3% (5/150), dated total 60%, sourced total 62%, verified 59% (88/150);
+  - has valuation 0%, because the CSV has no valuation column;
+  - 16 rows have a total dated before their last round: OpenAI, Anthropic, Databricks, Crusoe, Cognition,
+    Uniphore, Sierra, Baseten, Mercor, Fal, Fireworks AI, Dexterity, Viz.ai, SambaNova, Ayar Labs, Hedra.
+    Three of them (Uniphore, Dexterity, Hedra) only because the total's date is month-only.
+- **Change.** Edit only `data/curated/ai_companies.csv` (plus its log and a report). At most 25 rows: the 16
+  above, then the 9 largest other totals (Mistral AI, Safe Superintelligence, Nuro, Reflection AI, Skild AI,
+  Thinking Machines Lab, Cyera, Perplexity, Cohere; Cursor is skipped because it is acquired).
+  - For each: latest priced round (name, amount, date) and the current stated total with its as-of date.
+  - Three new columns at the end: `valuation_usd`, `valuation_date`, `valuation_source_url`. Filled only
+    when a fetched page states a post-money valuation for that round.
+  - Rules from the log stand: no summing of rounds, no estimates, no licensed or aggregator figures,
+    "more than X" recorded as X with a note, `verified=yes` only under the existing rule.
+  - Not done here: no pipeline or site rebuild (a paid eval run reads `site/data`). `funding()` in
+    `pipeline/build_site_data.py` does not pass `valuation_*` through yet, so the published score will not
+    move until the owner changes that and rebuilds.
+- **Predicted, re-scored from the CSV with a scratch copy of the scorer (valuation passed through):**
+  - total dated before the last round: 16 → 10 or fewer (expect about 8; many announcements state no total);
+  - fresh total within 90 days: 3% → 6–10%;
+  - has valuation: 0% → 10–15% (15 to 22 of the 25 rows);
+  - dated total 60%, sourced total 62%, verified 59%: unchanged within ±1 row (no blank total is in scope).
+- **Held-out check.** The 125 rows outside the 25 must be byte-identical to before, and the CSV must parse
+  with `csv` into 150 rows with the original 23 columns first and in order. No BayGeoBench item references
+  funding (grep of `lab/data/*.json`), so the 148/148 oracle cannot move through these columns.
+- **Budget.** 60 web calls (WebSearch plus WebFetch), no Firecrawl, $0 model spend, company names only in
+  queries.
+- **Failure if:** any new figure lacks a URL fetched in this cycle; the CSV breaks or loses a row; more than
+  60 web calls; or the stale count stays above 12 (fewer than 4 of the 16 fixed).
+- **Outcome (same day): failed on the main prediction; change kept.**
+  - Rows: 25 touched. 13 have changed figures, dates, sources or a valuation; 12 got notes only.
+  - Held-out check passed: 150 rows, the original 23 columns first and in order, and the 125 other rows
+    identical in those columns.
+  - Re-scored from the CSV with a scratch copy of the scorer, before → after:
+    - total dated before the last round: 16 → 15 (predicted 10 or fewer). Uniphore, Dexterity and Hedra are
+      fixed: each month-only date became a full date from its source. Mistral AI and Cohere are newly stale:
+      they now carry their 2026 rounds, which their Forbes totals predate. For 13 of the 16, no fetched page
+      states a cumulative total after the round.
+    - fresh total within 90 days: 3.3% → 3.3% (predicted 6–10%);
+    - has valuation: 0% → 3.3% (5 rows; predicted 10–15%). Only 5 sources say "post-money". 16 more
+      valuations with no stated basis are kept in notes.
+    - has last round: 86.7% → 88.0%. Dated, sourced and verified: unchanged, as predicted.
+    - funding total undated: 10 → 6. All listed problems: 569 → 563.
+  - Published data unchanged: there was no rebuild, and the pipeline does not yet pass `valuation_*` through.
+  - Spend: 48 web calls (21 searches, 27 fetches, 1 failed on Reuters), no Firecrawl, $0.
+  - **Why it is kept:** every edit is a sourced correction or addition, and no measure got worse for a wrong
+    reason. "Funding total N days old" rose 71 → 74 only because fixed dates now pass the age check.
+  - **What changed in my model:** I assumed round announcements state a running total and a post-money basis.
+    Most state neither, so the stale-total measure cannot be moved by search under the no-summing rule.
+  - **Owner's calls:**
+    - pass `valuation_*` through the pipeline and `meta.json`;
+    - whether a valuation with no stated basis may be recorded;
+    - derived totals, or "total as of" plus later rounds on the card;
+    - `stage` for Mistral AI, Cohere and Perplexity, and `notable_investors` for SSI and Cohere.
+  - Report: `lab/results/steward/ai_funding_refresh.md`.
+
+## 2026-12-07 — Reasoning in traces; five bad v0.1 golds flagged; v0.2 by an evaluator agent (C02)
+- **Reasoning recorded (owner: "record the reasoning and traces").**
+  - Model events keep the reasoning text, and items keep the full transcript.
+  - `lab/evals/export.py` flattens the traces to Parquet (one row per item, one per call). The schema is in
+    `lab/traces/README.md`.
+  - Runs from before the change are archived as a pilot, and every model is rerun one at a time.
+- **Bad golds found by reading traces:** `freshness-09` to `-13` (a template bug).
+  - The frozen v0.1 is not edited; the items are flagged in `lab/data/baygeobench_flags.json`.
+  - The analysis reports results with and without them.
+- **Pages and MCP.**
+  - Pages cannot run a server (POST returns 405). So the Pages workflow now runs `lab/mcp/build.py` (stdlib
+    only) on every deploy.
+  - Each deploy serves a fresh server file, a `server.json` card and a `site/mcp/` connect page.
+  - The map registers its tools for WebMCP browsers (feature-detected).
+- **`atlas_sql`:** a second read-only SQL tool over all 13 published Parquet tables, for v0.2.
+  - The v0.1 `sql` tool and its schema text are unchanged.
+  - The new `analyst` arm uses the guided prompt with the atlas description.
+- **The evaluator agent writes v0.2; it never grades.** Gold = the output of each task's query.
+  - Deterministic curation drops ties, leaks, empty or non-deterministic results and duplicates.
+  - Protocol C02 is in EVAL.md, written before any v0.2 item existed.
+- **B01:** the browser agent's OpenRouter path now uses the shared LangChain model layer (`agents.models`),
+  since `lab/harness/providers.py` is gone. One paid step was checked ($0.00014, in the ledger).
+
+## 2026-12-07 — The site as an MCP server; a LangGraph agent for BayGeoBench (C01 frozen before code)
+- **Owner's request:** make the site available over MCP, add an agent built with LangChain and LangGraph, and
+  evaluate BayGeoBench with traces recorded. Protocol C01 was written in EVAL.md before any code.
+- **How the site serves MCP.** Options:
+  - (a) A remote MCP server (HTTP). GitHub Pages serves only static files, so it needs a host. That breaks
+    "no server, $0".
+  - (b) One Python file served by Pages and run on the user's machine with `uv run <url>` (PEP 723 inline
+    dependencies). It reads the public data over HTTPS.
+  - (c) A `.mcpb` bundle for Claude Desktop. It needs a Python runtime on the user's machine.
+  - (d) WebMCP (`navigator.modelContext`). Chrome origin trial only (149–156; blink-dev, May 2026).
+  - **Decision: (b).** (c) and (d) stay open as later options.
+- **One source for the tools.** The served file is generated from `lab/geo.py` and `lab/harness/sqltool.py`,
+  so the MCP tools cannot drift from the harness tools or the gold. Both modules take their data folder from
+  `WAY2BAY_DATA`; the default is unchanged.
+- **Pinned `mcp>=1.24,<2`.** `langchain-mcp-adapters` 0.3.2 (the latest) requires it; with mcp 2.3 it fails on
+  import.
+- **A hand-written LangGraph graph, not `create_agent`.** The turn cap, meter, per-call cost and trace must be
+  visible and equal to `run.py`'s.
+- **Checked before writing code:** the tools oracle still scores 148/148 on the current (v3) data, so the
+  bench's gold holds after the v2 and v3 rebuilds.
+- **Then, same day, before any paid run (owner: "very structured LangChain-based agent, harness and eval
+  harness"):**
+  - One agent stack. `create_agent` with middleware for tracing and limits replaces the hand-written loop
+    (`lab/harness/`, removed).
+  - MCP through `langchain.mcp.MCPAdapter`. It is the current LangChain docs' path (beta) and needs
+    fastmcp 4 / mcp 2.3, so `langchain-mcp-adapters` and the mcp<2 pin are gone. The server is written for
+    mcp 2.x.
+  - Layout:
+    - `lab/agents/baygeo` (the agent under test)
+    - `lab/agents/evaluator` (the agent that writes and curates evals)
+    - `lab/agents/{models,middleware,mcp_client}.py` (shared)
+    - `lab/evals/` (runner, reference calls, scripted models, ledger, analysis)
+    - `lab/mcp/` (server and build)
+  - `SqlTool` serializes queries with a lock, since one DuckDB connection now serves concurrent MCP calls.
+  - The owner's budget for all paid calls is $2.00, enforced by the ledger.
+
 ## 2026-12-07 — Deploy v2 + v3; A05 run; B01 protocol fixed before any paid run
 - **Deploy (owner's request):**
   - `main` fast-forwarded to b8ce873 (v2 + v3), and the `way2bay-v2` and `way2bay-v3` branches pushed.

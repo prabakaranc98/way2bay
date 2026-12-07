@@ -1,0 +1,2393 @@
+{
+ "name": "BayGeoBench-life",
+ "version": "life-0.3-candidates",
+ "frozen": null,
+ "seed": 20261207,
+ "curation": "templates filled from the data (seed above); kept only if a reference passes every check; duplicates by anchor or answer set dropped; generic or tag-like place names excluded; read by Claude 2026-12-07; owner review pending",
+ "skills": {
+  "explore": 8,
+  "routine": 8,
+  "living": 6,
+  "opportunities": 5,
+  "experience": 8,
+  "memory": 8,
+  "abstain": 8
+ },
+ "n": 51,
+ "items": [
+  {
+   "id": "life-explore-01",
+   "skill": "explore",
+   "tier": 1,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_leg",
+    "walk_total",
+    "distinct"
+   ],
+   "text": "Starting from 16th Street / Mission BART, plan a walk that visits a park and a library (in any order you choose; the walk ends at the last stop). No leg may be longer than 15 walking minutes, and the whole walk at most 26. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Kid Power Park\", \"id\": \"osm:way/25004325\"}, {\"name\": \"Far West Library for Educational Research and Development\", \"id\": \"osm:node/368168766\"}]}",
+   "verify": {
+    "family": "explore",
+    "anchor": {
+     "id": "bart:16TH",
+     "name": "16th Street / Mission BART",
+     "alias": "16th Street / Mission",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.419704,
+     "lat": 37.765173
+    },
+    "categories": [
+     "park",
+     "library"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "total_max": 26
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Kid Power Park",
+      "id": "osm:way/25004325"
+     },
+     {
+      "name": "Far West Library for Educational Research and Development",
+      "id": "osm:node/368168766"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-explore-02",
+   "skill": "explore",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_leg",
+    "walk_total",
+    "distinct"
+   ],
+   "text": "Starting from Civic Center / UN Plaza BART, plan a walk that visits a museum, a historic site and a bakery (in any order you choose; the walk ends at the last stop). No leg may be longer than 15 walking minutes, and the whole walk at most 38. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Asian Art Museum of San Francisco\", \"id\": \"osm:way/24588037\"}, {\"name\": \"Ashurbanipal\", \"id\": \"osm:node/6465902729\"}, {\"name\": \"Arsicault Bakery\", \"id\": \"osm:node/8869142329\"}]}",
+   "verify": {
+    "family": "explore",
+    "anchor": {
+     "id": "bart:CIVC",
+     "name": "Civic Center / UN Plaza BART",
+     "alias": "Civic Center / UN Plaza",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.413826,
+     "lat": 37.779408
+    },
+    "categories": [
+     "museum",
+     "historic",
+     "bakery"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "total_max": 38
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Asian Art Museum of San Francisco",
+      "id": "osm:way/24588037"
+     },
+     {
+      "name": "Ashurbanipal",
+      "id": "osm:node/6465902729"
+     },
+     {
+      "name": "Arsicault Bakery",
+      "id": "osm:node/8869142329"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-explore-03",
+   "skill": "explore",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_leg",
+    "walk_total",
+    "distinct"
+   ],
+   "text": "Starting from Powell Street BART, plan a walk that visits a bookshop, a library and a bakery (in any order you choose; the walk ends at the last stop). No leg may be longer than 15 walking minutes, and the whole walk at most 38. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"The Best Bookstore\", \"id\": \"osm:node/13621532285\"}, {\"name\": \"Mechanics' Institute Library and Chess Room\", \"id\": \"osm:node/392199341\"}, {\"name\": \"K. Minamoto\", \"id\": \"osm:node/1629213218\"}]}",
+   "verify": {
+    "family": "explore",
+    "anchor": {
+     "id": "bart:POWL",
+     "name": "Powell Street BART",
+     "alias": "Powell Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.407331,
+     "lat": 37.784606
+    },
+    "categories": [
+     "books",
+     "library",
+     "bakery"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "total_max": 38
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "The Best Bookstore",
+      "id": "osm:node/13621532285"
+     },
+     {
+      "name": "Mechanics' Institute Library and Chess Room",
+      "id": "osm:node/392199341"
+     },
+     {
+      "name": "K. Minamoto",
+      "id": "osm:node/1629213218"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-explore-04",
+   "skill": "explore",
+   "tier": 1,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_leg",
+    "walk_total",
+    "distinct"
+   ],
+   "text": "Starting from Glen Park BART, plan a walk that visits a caf\u00e9 and a bakery (in any order you choose; the walk ends at the last stop). No leg may be longer than 15 walking minutes, and the whole walk at most 26. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Bello Coffee & Tea\", \"id\": \"osm:node/974352510\"}, {\"name\": \"Lelenita's Cakes\", \"id\": \"osm:node/13941683520\"}]}",
+   "verify": {
+    "family": "explore",
+    "anchor": {
+     "id": "bart:GLEN",
+     "name": "Glen Park BART",
+     "alias": "Glen Park",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.433515,
+     "lat": 37.733235
+    },
+    "categories": [
+     "cafe",
+     "bakery"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "total_max": 26
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Bello Coffee & Tea",
+      "id": "osm:node/974352510"
+     },
+     {
+      "name": "Lelenita's Cakes",
+      "id": "osm:node/13941683520"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-explore-05",
+   "skill": "explore",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_leg",
+    "walk_total",
+    "distinct"
+   ],
+   "text": "Starting from 22nd Street Caltrain, plan a walk that visits a historic site, a bakery and a park (in any order you choose; the walk ends at the last stop). No leg may be longer than 15 walking minutes, and the whole walk at most 38. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Bethlehem Steel Administrative Building\", \"id\": \"osm:way/257338315\"}, {\"name\": \"Neighbor Bakehouse\", \"id\": \"osm:node/13322191826\"}, {\"name\": \"Esprit Park\", \"id\": \"osm:way/27239372\"}]}",
+   "verify": {
+    "family": "explore",
+    "anchor": {
+     "id": "caltrain:22nd_street",
+     "name": "22nd Street Caltrain",
+     "alias": "22nd Street",
+     "kind": "station",
+     "cat": "caltrain",
+     "fame": 0,
+     "lon": -122.392492,
+     "lat": 37.756972
+    },
+    "categories": [
+     "historic",
+     "bakery",
+     "park"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "total_max": 38
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Bethlehem Steel Administrative Building",
+      "id": "osm:way/257338315"
+     },
+     {
+      "name": "Neighbor Bakehouse",
+      "id": "osm:node/13322191826"
+     },
+     {
+      "name": "Esprit Park",
+      "id": "osm:way/27239372"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-explore-06",
+   "skill": "explore",
+   "tier": 3,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_leg",
+    "walk_total",
+    "distinct"
+   ],
+   "text": "Starting from Civic Center / UN Plaza BART, plan a walk that visits a library, a caf\u00e9 and a piece of public art (in any order you choose; the walk ends at the last stop). No leg may be longer than 10 walking minutes, and the whole walk at most 26. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"San Francisco Public Library - Main Library\", \"id\": \"osm:way/24446086\"}, {\"name\": \"Gratified\", \"id\": \"osm:node/6604085453\"}, {\"name\": \"Functional and Fantasy Stair\", \"id\": \"osm:way/1426302646\"}]}",
+   "verify": {
+    "family": "explore",
+    "anchor": {
+     "id": "bart:CIVC",
+     "name": "Civic Center / UN Plaza BART",
+     "alias": "Civic Center / UN Plaza",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.413826,
+     "lat": 37.779408
+    },
+    "categories": [
+     "library",
+     "cafe",
+     "artwork"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 10,
+    "total_max": 26
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "San Francisco Public Library - Main Library",
+      "id": "osm:way/24446086"
+     },
+     {
+      "name": "Gratified",
+      "id": "osm:node/6604085453"
+     },
+     {
+      "name": "Functional and Fantasy Stair",
+      "id": "osm:way/1426302646"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-explore-07",
+   "skill": "explore",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_leg",
+    "walk_total",
+    "distinct"
+   ],
+   "text": "Starting from Montgomery Street BART, plan a walk that visits a viewpoint, an art gallery and a historic site (in any order you choose; the walk ends at the last stop). No leg may be longer than 15 walking minutes, and the whole walk at most 38. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Top of the Mark\", \"id\": \"osm:node/1417639584\"}, {\"name\": \"Montague Gallery\", \"id\": \"osm:node/9339899671\"}, {\"name\": \"Dewey Monument\", \"id\": \"osm:way/616479962\"}]}",
+   "verify": {
+    "family": "explore",
+    "anchor": {
+     "id": "bart:MONT",
+     "name": "Montgomery Street BART",
+     "alias": "Montgomery Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.401587,
+     "lat": 37.789173
+    },
+    "categories": [
+     "viewpoint",
+     "gallery",
+     "historic"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "total_max": 38
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Top of the Mark",
+      "id": "osm:node/1417639584"
+     },
+     {
+      "name": "Montague Gallery",
+      "id": "osm:node/9339899671"
+     },
+     {
+      "name": "Dewey Monument",
+      "id": "osm:way/616479962"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-explore-08",
+   "skill": "explore",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_leg",
+    "walk_total",
+    "distinct"
+   ],
+   "text": "Starting from 24th Street / Mission BART, plan a walk that visits an art gallery, a historic site and a bookshop (in any order you choose; the walk ends at the last stop). No leg may be longer than 15 walking minutes, and the whole walk at most 38. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Et al. Gallery and Bookshop\", \"id\": \"osm:node/13154200801\"}, {\"name\": \"Liberty Street Historic District\", \"id\": \"osm:node/358805389\"}, {\"name\": \"Dog Eared Books\", \"id\": \"osm:node/6780338385\"}]}",
+   "verify": {
+    "family": "explore",
+    "anchor": {
+     "id": "bart:24TH",
+     "name": "24th Street / Mission BART",
+     "alias": "24th Street / Mission",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.418468,
+     "lat": 37.752419
+    },
+    "categories": [
+     "gallery",
+     "historic",
+     "books"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "total_max": 38
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Et al. Gallery and Bookshop",
+      "id": "osm:node/13154200801"
+     },
+     {
+      "name": "Liberty Street Historic District",
+      "id": "osm:node/358805389"
+     },
+     {
+      "name": "Dog Eared Books",
+      "id": "osm:node/6780338385"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-routine-01",
+   "skill": "routine",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "budget",
+    "optimal",
+    "weekly_minutes"
+   ],
+   "text": "My week: 1 round trip to Stanford and 3 to Berkeley by transit. Which Bay city (5,000+ people; not Stanford itself, which is mostly university housing) gives the shortest weekly transit commute with a HUD studio fair-market rent of at most $2,680? Use each city's typical weekday-morning transit minutes to Stanford and Berkeley in way2bay's city table; a round trip counts the one-way minutes twice. Answer with {\"answer\": {\"city\": \"...\", \"weekly_minutes\": <number>}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"city\": \"Berkeley\", \"weekly_minutes\": 340}",
+   "verify": {
+    "family": "routine",
+    "stanford_days": 1,
+    "berkeley_days": 3,
+    "budget": 2680,
+    "best_weekly": 339.8,
+    "exclude": [
+     "Stanford"
+    ]
+   },
+   "reference": {
+    "city": "Berkeley",
+    "weekly_minutes": 340
+   }
+  },
+  {
+   "id": "life-routine-02",
+   "skill": "routine",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "budget",
+    "optimal",
+    "weekly_minutes"
+   ],
+   "text": "My week: 3 round trips to Stanford and 1 to Berkeley by transit. Which Bay city (5,000+ people; not Stanford itself, which is mostly university housing) gives the shortest weekly transit commute with a HUD studio fair-market rent of at most $2,650? Use each city's typical weekday-morning transit minutes to Stanford and Berkeley in way2bay's city table; a round trip counts the one-way minutes twice. Answer with {\"answer\": {\"city\": \"...\", \"weekly_minutes\": <number>}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"city\": \"Palo Alto\", \"weekly_minutes\": 456}",
+   "verify": {
+    "family": "routine",
+    "stanford_days": 3,
+    "berkeley_days": 1,
+    "budget": 2650,
+    "best_weekly": 456.0,
+    "exclude": [
+     "Stanford"
+    ]
+   },
+   "reference": {
+    "city": "Palo Alto",
+    "weekly_minutes": 456
+   }
+  },
+  {
+   "id": "life-routine-03",
+   "skill": "routine",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "budget",
+    "optimal",
+    "weekly_minutes"
+   ],
+   "text": "My week: 2 round trips to Stanford and 1 to Berkeley by transit. Which Bay city (5,000+ people; not Stanford itself, which is mostly university housing) gives the shortest weekly transit commute with a HUD studio fair-market rent of at most $2,600? Use each city's typical weekday-morning transit minutes to Stanford and Berkeley in way2bay's city table; a round trip counts the one-way minutes twice. Answer with {\"answer\": {\"city\": \"...\", \"weekly_minutes\": <number>}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"city\": \"San Bruno\", \"weekly_minutes\": 428}",
+   "verify": {
+    "family": "routine",
+    "stanford_days": 2,
+    "berkeley_days": 1,
+    "budget": 2600,
+    "best_weekly": 428.0,
+    "exclude": [
+     "Stanford"
+    ]
+   },
+   "reference": {
+    "city": "San Bruno",
+    "weekly_minutes": 428
+   }
+  },
+  {
+   "id": "life-routine-04",
+   "skill": "routine",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "budget",
+    "optimal",
+    "weekly_minutes"
+   ],
+   "text": "My week: 2 round trips to Stanford and 2 to Berkeley by transit. Which Bay city (5,000+ people; not Stanford itself, which is mostly university housing) gives the shortest weekly transit commute with a HUD studio fair-market rent of at most $2,680? Use each city's typical weekday-morning transit minutes to Stanford and Berkeley in way2bay's city table; a round trip counts the one-way minutes twice. Answer with {\"answer\": {\"city\": \"...\", \"weekly_minutes\": <number>}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"city\": \"Berkeley\", \"weekly_minutes\": 543}",
+   "verify": {
+    "family": "routine",
+    "stanford_days": 2,
+    "berkeley_days": 2,
+    "budget": 2680,
+    "best_weekly": 542.8,
+    "exclude": [
+     "Stanford"
+    ]
+   },
+   "reference": {
+    "city": "Berkeley",
+    "weekly_minutes": 543
+   }
+  },
+  {
+   "id": "life-routine-05",
+   "skill": "routine",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "budget",
+    "optimal",
+    "weekly_minutes"
+   ],
+   "text": "My week: 3 round trips to Stanford and 1 to Berkeley by transit. Which Bay city (5,000+ people; not Stanford itself, which is mostly university housing) gives the shortest weekly transit commute with a HUD studio fair-market rent of at most $2,240? Use each city's typical weekday-morning transit minutes to Stanford and Berkeley in way2bay's city table; a round trip counts the one-way minutes twice. Answer with {\"answer\": {\"city\": \"...\", \"weekly_minutes\": <number>}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"city\": \"Oakland\", \"weekly_minutes\": 690}",
+   "verify": {
+    "family": "routine",
+    "stanford_days": 3,
+    "berkeley_days": 1,
+    "budget": 2240,
+    "best_weekly": 689.6,
+    "exclude": [
+     "Stanford"
+    ]
+   },
+   "reference": {
+    "city": "Oakland",
+    "weekly_minutes": 690
+   }
+  },
+  {
+   "id": "life-routine-06",
+   "skill": "routine",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "budget",
+    "optimal",
+    "weekly_minutes"
+   ],
+   "text": "My week: 1 round trip to Stanford and 2 to Berkeley by transit. Which Bay city (5,000+ people; not Stanford itself, which is mostly university housing) gives the shortest weekly transit commute with a HUD studio fair-market rent of at most $2,740? Use each city's typical weekday-morning transit minutes to Stanford and Berkeley in way2bay's city table; a round trip counts the one-way minutes twice. Answer with {\"answer\": {\"city\": \"...\", \"weekly_minutes\": <number>}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"city\": \"Berkeley\", \"weekly_minutes\": 306}",
+   "verify": {
+    "family": "routine",
+    "stanford_days": 1,
+    "berkeley_days": 2,
+    "budget": 2740,
+    "best_weekly": 305.6,
+    "exclude": [
+     "Stanford"
+    ]
+   },
+   "reference": {
+    "city": "Berkeley",
+    "weekly_minutes": 306
+   }
+  },
+  {
+   "id": "life-routine-07",
+   "skill": "routine",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "budget",
+    "optimal",
+    "weekly_minutes"
+   ],
+   "text": "My week: 2 round trips to Stanford and 1 to Berkeley by transit. Which Bay city (5,000+ people; not Stanford itself, which is mostly university housing) gives the shortest weekly transit commute with a HUD studio fair-market rent of at most $2,670? Use each city's typical weekday-morning transit minutes to Stanford and Berkeley in way2bay's city table; a round trip counts the one-way minutes twice. Answer with {\"answer\": {\"city\": \"...\", \"weekly_minutes\": <number>}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"city\": \"San Carlos\", \"weekly_minutes\": 378}",
+   "verify": {
+    "family": "routine",
+    "stanford_days": 2,
+    "berkeley_days": 1,
+    "budget": 2670,
+    "best_weekly": 377.6,
+    "exclude": [
+     "Stanford"
+    ]
+   },
+   "reference": {
+    "city": "San Carlos",
+    "weekly_minutes": 378
+   }
+  },
+  {
+   "id": "life-routine-08",
+   "skill": "routine",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "budget",
+    "optimal",
+    "weekly_minutes"
+   ],
+   "text": "My week: 3 round trips to Stanford and 1 to Berkeley by transit. Which Bay city (5,000+ people; not Stanford itself, which is mostly university housing) gives the shortest weekly transit commute with a HUD studio fair-market rent of at most $2,670? Use each city's typical weekday-morning transit minutes to Stanford and Berkeley in way2bay's city table; a round trip counts the one-way minutes twice. Answer with {\"answer\": {\"city\": \"...\", \"weekly_minutes\": <number>}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"city\": \"San Carlos\", \"weekly_minutes\": 447}",
+   "verify": {
+    "family": "routine",
+    "stanford_days": 3,
+    "berkeley_days": 1,
+    "budget": 2670,
+    "best_weekly": 446.8,
+    "exclude": [
+     "Stanford"
+    ]
+   },
+   "reference": {
+    "city": "San Carlos",
+    "weekly_minutes": 447
+   }
+  },
+  {
+   "id": "life-living-01",
+   "skill": "living",
+   "tier": 3,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_anchor",
+    "distinct"
+   ],
+   "text": "I'm moving to a place right by Embarcadero BART. Name one grocery store, one pharmacy, one laundromat and one gym, each within 10 walking minutes of Embarcadero BART. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the essentials in way2bay's data (OpenStreetMap). Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Safeway\", \"id\": \"osm:node/11064507175\"}, {\"name\": \"Walgreens\", \"id\": \"osm:node/1849149965\"}, {\"name\": \"La Petite Cleaners\", \"id\": \"osm:node/415565397\"}, {\"name\": \"Wheel House\", \"id\": \"osm:node/10538306968\"}]}",
+   "verify": {
+    "family": "living",
+    "anchor": {
+     "id": "bart:EMBR",
+     "name": "Embarcadero BART",
+     "alias": "Embarcadero",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.397037,
+     "lat": 37.792762
+    },
+    "categories": [
+     "grocery",
+     "pharmacy",
+     "laundry",
+     "gym"
+    ],
+    "kinds": [
+     "essential",
+     "place"
+    ],
+    "leg_max": 10
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Safeway",
+      "id": "osm:node/11064507175"
+     },
+     {
+      "name": "Walgreens",
+      "id": "osm:node/1849149965"
+     },
+     {
+      "name": "La Petite Cleaners",
+      "id": "osm:node/415565397"
+     },
+     {
+      "name": "Wheel House",
+      "id": "osm:node/10538306968"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-living-02",
+   "skill": "living",
+   "tier": 1,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_anchor",
+    "distinct"
+   ],
+   "text": "I'm moving to a place right by Civic Center / UN Plaza BART. Name one grocery store and one pharmacy, each within 12 walking minutes of Civic Center / UN Plaza BART. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the essentials in way2bay's data (OpenStreetMap). Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Harvest Urban Market\", \"id\": \"osm:node/3641710571\"}, {\"name\": \"Solano Pharmacy\", \"id\": \"osm:node/14247436682\"}]}",
+   "verify": {
+    "family": "living",
+    "anchor": {
+     "id": "bart:CIVC",
+     "name": "Civic Center / UN Plaza BART",
+     "alias": "Civic Center / UN Plaza",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.413826,
+     "lat": 37.779408
+    },
+    "categories": [
+     "grocery",
+     "pharmacy"
+    ],
+    "kinds": [
+     "essential",
+     "place"
+    ],
+    "leg_max": 12
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Harvest Urban Market",
+      "id": "osm:node/3641710571"
+     },
+     {
+      "name": "Solano Pharmacy",
+      "id": "osm:node/14247436682"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-living-03",
+   "skill": "living",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_anchor",
+    "distinct"
+   ],
+   "text": "I'm moving to a place right by 24th Street / Mission BART. Name one grocery store, one pharmacy and one laundromat, each within 8 walking minutes of 24th Street / Mission BART. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the essentials in way2bay's data (OpenStreetMap). Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Mi Pueblito Market\", \"id\": \"osm:node/4548821705\"}, {\"name\": \"Walgreens\", \"id\": \"osm:node/1193723903\"}, {\"name\": \"Mister Lee\u2019s San Francisco Style Laundry\", \"id\": \"osm:node/2664378957\"}]}",
+   "verify": {
+    "family": "living",
+    "anchor": {
+     "id": "bart:24TH",
+     "name": "24th Street / Mission BART",
+     "alias": "24th Street / Mission",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.418468,
+     "lat": 37.752419
+    },
+    "categories": [
+     "grocery",
+     "pharmacy",
+     "laundry"
+    ],
+    "kinds": [
+     "essential",
+     "place"
+    ],
+    "leg_max": 8
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Mi Pueblito Market",
+      "id": "osm:node/4548821705"
+     },
+     {
+      "name": "Walgreens",
+      "id": "osm:node/1193723903"
+     },
+     {
+      "name": "Mister Lee\u2019s San Francisco Style Laundry",
+      "id": "osm:node/2664378957"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-living-04",
+   "skill": "living",
+   "tier": 1,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_anchor",
+    "distinct"
+   ],
+   "text": "I'm moving to a place right by San Francisco Caltrain. Name one grocery store and one pharmacy, each within 10 walking minutes of San Francisco Caltrain. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the essentials in way2bay's data (OpenStreetMap). Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Safeway\", \"id\": \"osm:node/293632937\"}, {\"name\": \"Walgreens\", \"id\": \"osm:way/308656774\"}]}",
+   "verify": {
+    "family": "living",
+    "anchor": {
+     "id": "caltrain:san_francisco",
+     "name": "San Francisco Caltrain",
+     "alias": "San Francisco",
+     "kind": "station",
+     "cat": "caltrain",
+     "fame": 0,
+     "lon": -122.394911,
+     "lat": 37.776404
+    },
+    "categories": [
+     "grocery",
+     "pharmacy"
+    ],
+    "kinds": [
+     "essential",
+     "place"
+    ],
+    "leg_max": 10
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Safeway",
+      "id": "osm:node/293632937"
+     },
+     {
+      "name": "Walgreens",
+      "id": "osm:way/308656774"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-living-05",
+   "skill": "living",
+   "tier": 1,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_anchor",
+    "distinct"
+   ],
+   "text": "I'm moving to a place right by Montgomery Street BART. Name one grocery store and one pharmacy, each within 12 walking minutes of Montgomery Street BART. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the essentials in way2bay's data (OpenStreetMap). Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Trader Joe's\", \"id\": \"osm:node/4704557447\"}, {\"name\": \"Walgreens\", \"id\": \"osm:node/1639950739\"}]}",
+   "verify": {
+    "family": "living",
+    "anchor": {
+     "id": "bart:MONT",
+     "name": "Montgomery Street BART",
+     "alias": "Montgomery Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.401587,
+     "lat": 37.789173
+    },
+    "categories": [
+     "grocery",
+     "pharmacy"
+    ],
+    "kinds": [
+     "essential",
+     "place"
+    ],
+    "leg_max": 12
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Trader Joe's",
+      "id": "osm:node/4704557447"
+     },
+     {
+      "name": "Walgreens",
+      "id": "osm:node/1639950739"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-living-06",
+   "skill": "living",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_anchor",
+    "distinct"
+   ],
+   "text": "I'm moving to a place right by Powell Street BART. Name one grocery store, one pharmacy and one laundromat, each within 12 walking minutes of Powell Street BART. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the essentials in way2bay's data (OpenStreetMap). Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Trader Joe's\", \"id\": \"osm:node/4704557447\"}, {\"name\": \"Solano Pharmacy\", \"id\": \"osm:node/14247436682\"}, {\"name\": \"Vic's Cleaners\", \"id\": \"osm:node/9659739773\"}]}",
+   "verify": {
+    "family": "living",
+    "anchor": {
+     "id": "bart:POWL",
+     "name": "Powell Street BART",
+     "alias": "Powell Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.407331,
+     "lat": 37.784606
+    },
+    "categories": [
+     "grocery",
+     "pharmacy",
+     "laundry"
+    ],
+    "kinds": [
+     "essential",
+     "place"
+    ],
+    "leg_max": 12
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Trader Joe's",
+      "id": "osm:node/4704557447"
+     },
+     {
+      "name": "Solano Pharmacy",
+      "id": "osm:node/14247436682"
+     },
+     {
+      "name": "Vic's Cleaners",
+      "id": "osm:node/9659739773"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-opportunities-01",
+   "skill": "opportunities",
+   "tier": 1,
+   "n_checks": 3,
+   "checks": [
+    "count",
+    "company_stage_and_walk",
+    "distinct"
+   ],
+   "text": "I want to meet AI companies near transit. Name 2 different AI companies at the Series B or later (pre-growth) stage whose Bay Area office is within 20 walking minutes of a Caltrain station; for each, give the company and that station. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the AI company list in way2bay's data. Answer with {\"answer\": {\"companies\": [{\"company\": \"...\", \"station\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"companies\": [{\"company\": \"Factory\", \"station\": \"San Francisco Caltrain\"}, {\"company\": \"Skild AI\", \"station\": \"Hillsdale Caltrain\"}]}",
+   "verify": {
+    "family": "opportunities",
+    "stages": [
+     "series_b",
+     "series_c_plus"
+    ],
+    "systems": [
+     "caltrain"
+    ],
+    "leg_max": 20,
+    "count": 2
+   },
+   "reference": {
+    "companies": [
+     {
+      "company": "Factory",
+      "station": "San Francisco Caltrain"
+     },
+     {
+      "company": "Skild AI",
+      "station": "Hillsdale Caltrain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-opportunities-02",
+   "skill": "opportunities",
+   "tier": 1,
+   "n_checks": 3,
+   "checks": [
+    "count",
+    "company_stage_and_walk",
+    "distinct"
+   ],
+   "text": "I want to meet AI companies near transit. Name 2 different AI companies at the growth or public stage whose Bay Area office is within 20 walking minutes of a Caltrain station; for each, give the company and that station. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the AI company list in way2bay's data. Answer with {\"answer\": {\"companies\": [{\"company\": \"...\", \"station\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"companies\": [{\"company\": \"OpenAI\", \"station\": \"San Francisco Caltrain\"}, {\"company\": \"Scale AI\", \"station\": \"San Francisco Caltrain\"}]}",
+   "verify": {
+    "family": "opportunities",
+    "stages": [
+     "growth",
+     "public"
+    ],
+    "systems": [
+     "caltrain"
+    ],
+    "leg_max": 20,
+    "count": 2
+   },
+   "reference": {
+    "companies": [
+     {
+      "company": "OpenAI",
+      "station": "San Francisco Caltrain"
+     },
+     {
+      "company": "Scale AI",
+      "station": "San Francisco Caltrain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-opportunities-03",
+   "skill": "opportunities",
+   "tier": 1,
+   "n_checks": 3,
+   "checks": [
+    "count",
+    "company_stage_and_walk",
+    "distinct"
+   ],
+   "text": "I want to meet AI companies near transit. Name 2 different AI companies at the growth or public stage whose Bay Area office is within 20 walking minutes of a BART station; for each, give the company and that station. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the AI company list in way2bay's data. Answer with {\"answer\": {\"companies\": [{\"company\": \"...\", \"station\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"companies\": [{\"company\": \"Databricks\", \"station\": \"Montgomery Street BART\"}, {\"company\": \"Harvey\", \"station\": \"Montgomery Street BART\"}]}",
+   "verify": {
+    "family": "opportunities",
+    "stages": [
+     "growth",
+     "public"
+    ],
+    "systems": [
+     "bart"
+    ],
+    "leg_max": 20,
+    "count": 2
+   },
+   "reference": {
+    "companies": [
+     {
+      "company": "Databricks",
+      "station": "Montgomery Street BART"
+     },
+     {
+      "company": "Harvey",
+      "station": "Montgomery Street BART"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-opportunities-04",
+   "skill": "opportunities",
+   "tier": 2,
+   "n_checks": 3,
+   "checks": [
+    "count",
+    "company_stage_and_walk",
+    "distinct"
+   ],
+   "text": "I want to meet AI companies near transit. Name 3 different AI companies at the Series B or later (pre-growth) stage whose Bay Area office is within 20 walking minutes of a Caltrain station; for each, give the company and that station. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the AI company list in way2bay's data. Answer with {\"answer\": {\"companies\": [{\"company\": \"...\", \"station\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"companies\": [{\"company\": \"Factory\", \"station\": \"San Francisco Caltrain\"}, {\"company\": \"Skild AI\", \"station\": \"Hillsdale Caltrain\"}, {\"company\": \"Hippocratic AI\", \"station\": \"California Avenue Caltrain\"}]}",
+   "verify": {
+    "family": "opportunities",
+    "stages": [
+     "series_b",
+     "series_c_plus"
+    ],
+    "systems": [
+     "caltrain"
+    ],
+    "leg_max": 20,
+    "count": 3
+   },
+   "reference": {
+    "companies": [
+     {
+      "company": "Factory",
+      "station": "San Francisco Caltrain"
+     },
+     {
+      "company": "Skild AI",
+      "station": "Hillsdale Caltrain"
+     },
+     {
+      "company": "Hippocratic AI",
+      "station": "California Avenue Caltrain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-opportunities-05",
+   "skill": "opportunities",
+   "tier": 2,
+   "n_checks": 3,
+   "checks": [
+    "count",
+    "company_stage_and_walk",
+    "distinct"
+   ],
+   "text": "I want to meet AI companies near transit. Name 3 different AI companies at the growth or public stage whose Bay Area office is within 20 walking minutes of a Caltrain station; for each, give the company and that station. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Use the AI company list in way2bay's data. Answer with {\"answer\": {\"companies\": [{\"company\": \"...\", \"station\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"companies\": [{\"company\": \"OpenAI\", \"station\": \"San Francisco Caltrain\"}, {\"company\": \"Scale AI\", \"station\": \"San Francisco Caltrain\"}, {\"company\": \"Harvey\", \"station\": \"San Francisco Caltrain\"}]}",
+   "verify": {
+    "family": "opportunities",
+    "stages": [
+     "growth",
+     "public"
+    ],
+    "systems": [
+     "caltrain"
+    ],
+    "leg_max": 20,
+    "count": 3
+   },
+   "reference": {
+    "companies": [
+     {
+      "company": "OpenAI",
+      "station": "San Francisco Caltrain"
+     },
+     {
+      "company": "Scale AI",
+      "station": "San Francisco Caltrain"
+     },
+     {
+      "company": "Harvey",
+      "station": "San Francisco Caltrain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-experience-01",
+   "skill": "experience",
+   "tier": 3,
+   "n_checks": 8,
+   "checks": [
+    "exists",
+    "category",
+    "count",
+    "distinct",
+    "kind_of_place",
+    "within",
+    "fame_at_least",
+    "distinct_neighborhoods"
+   ],
+   "text": "Plan my first weekend from Civic Center / UN Plaza BART: a park, a theater or music venue and a viewpoint, each with Wikipedia articles in at least 2 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 4 km (straight line) of Civic Center / UN Plaza BART. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Civic Center Plaza\", \"id\": \"osm:way/284764947\"}, {\"name\": \"War Memorial Opera House\", \"id\": \"osm:way/32865161\"}, {\"name\": \"Coit Tower\", \"id\": \"osm:way/28824850\"}]}",
+   "verify": {
+    "family": "experience",
+    "anchor": {
+     "id": "bart:CIVC",
+     "name": "Civic Center / UN Plaza BART",
+     "alias": "Civic Center / UN Plaza",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.413826,
+     "lat": 37.779408
+    },
+    "kinds": [
+     "place"
+    ],
+    "categories": [
+     "park",
+     "stage",
+     "viewpoint"
+    ],
+    "fame_min": 2,
+    "radius_km": 4,
+    "count": 3,
+    "cats_any": [
+     "museum",
+     "gallery",
+     "park",
+     "viewpoint",
+     "landmark",
+     "attraction",
+     "historic",
+     "library",
+     "stage",
+     "books",
+     "artwork",
+     "peak",
+     "observatory"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Civic Center Plaza",
+      "id": "osm:way/284764947"
+     },
+     {
+      "name": "War Memorial Opera House",
+      "id": "osm:way/32865161"
+     },
+     {
+      "name": "Coit Tower",
+      "id": "osm:way/28824850"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-experience-02",
+   "skill": "experience",
+   "tier": 3,
+   "n_checks": 8,
+   "checks": [
+    "exists",
+    "category",
+    "count",
+    "distinct",
+    "kind_of_place",
+    "within",
+    "fame_at_least",
+    "distinct_neighborhoods"
+   ],
+   "text": "Plan my first weekend from Powell Street BART: an art gallery, a park and a theater or music venue, each with Wikipedia articles in at least 5 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 6 km (straight line) of Powell Street BART. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Yerba Buena Center for the Arts\", \"id\": \"osm:way/24563077\"}, {\"name\": \"Fort Mason\", \"id\": \"osm:way/82207054\"}, {\"name\": \"Toni Rembe Theater\", \"id\": \"osm:way/71504438\"}]}",
+   "verify": {
+    "family": "experience",
+    "anchor": {
+     "id": "bart:POWL",
+     "name": "Powell Street BART",
+     "alias": "Powell Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.407331,
+     "lat": 37.784606
+    },
+    "kinds": [
+     "place"
+    ],
+    "categories": [
+     "gallery",
+     "park",
+     "stage"
+    ],
+    "fame_min": 5,
+    "radius_km": 6,
+    "count": 3,
+    "cats_any": [
+     "museum",
+     "gallery",
+     "park",
+     "viewpoint",
+     "landmark",
+     "attraction",
+     "historic",
+     "library",
+     "stage",
+     "books",
+     "artwork",
+     "peak",
+     "observatory"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Yerba Buena Center for the Arts",
+      "id": "osm:way/24563077"
+     },
+     {
+      "name": "Fort Mason",
+      "id": "osm:way/82207054"
+     },
+     {
+      "name": "Toni Rembe Theater",
+      "id": "osm:way/71504438"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-experience-03",
+   "skill": "experience",
+   "tier": 3,
+   "n_checks": 8,
+   "checks": [
+    "exists",
+    "category",
+    "count",
+    "distinct",
+    "kind_of_place",
+    "within",
+    "fame_at_least",
+    "distinct_neighborhoods"
+   ],
+   "text": "Plan my first weekend from 24th Street / Mission BART: a museum, a park and a viewpoint, each with Wikipedia articles in at least 2 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 6 km (straight line) of 24th Street / Mission BART. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"GLBT History Museum\", \"id\": \"osm:node/2321383070\"}, {\"name\": \"Garfield Square\", \"id\": \"osm:way/24253472\"}, {\"name\": \"Coit Tower\", \"id\": \"osm:way/28824850\"}]}",
+   "verify": {
+    "family": "experience",
+    "anchor": {
+     "id": "bart:24TH",
+     "name": "24th Street / Mission BART",
+     "alias": "24th Street / Mission",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.418468,
+     "lat": 37.752419
+    },
+    "kinds": [
+     "place"
+    ],
+    "categories": [
+     "museum",
+     "park",
+     "viewpoint"
+    ],
+    "fame_min": 2,
+    "radius_km": 6,
+    "count": 3,
+    "cats_any": [
+     "museum",
+     "gallery",
+     "park",
+     "viewpoint",
+     "landmark",
+     "attraction",
+     "historic",
+     "library",
+     "stage",
+     "books",
+     "artwork",
+     "peak",
+     "observatory"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "GLBT History Museum",
+      "id": "osm:node/2321383070"
+     },
+     {
+      "name": "Garfield Square",
+      "id": "osm:way/24253472"
+     },
+     {
+      "name": "Coit Tower",
+      "id": "osm:way/28824850"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-experience-04",
+   "skill": "experience",
+   "tier": 3,
+   "n_checks": 8,
+   "checks": [
+    "exists",
+    "category",
+    "count",
+    "distinct",
+    "kind_of_place",
+    "within",
+    "fame_at_least",
+    "distinct_neighborhoods"
+   ],
+   "text": "Plan my first weekend from Powell Street BART: a bookshop, a park and a viewpoint, each with Wikipedia articles in at least 5 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 6 km (straight line) of Powell Street BART. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"City Lights\", \"id\": \"osm:way/32858754\"}, {\"name\": \"Fort Mason\", \"id\": \"osm:way/82207054\"}, {\"name\": \"Coit Tower\", \"id\": \"osm:way/28824850\"}]}",
+   "verify": {
+    "family": "experience",
+    "anchor": {
+     "id": "bart:POWL",
+     "name": "Powell Street BART",
+     "alias": "Powell Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.407331,
+     "lat": 37.784606
+    },
+    "kinds": [
+     "place"
+    ],
+    "categories": [
+     "books",
+     "park",
+     "viewpoint"
+    ],
+    "fame_min": 5,
+    "radius_km": 6,
+    "count": 3,
+    "cats_any": [
+     "museum",
+     "gallery",
+     "park",
+     "viewpoint",
+     "landmark",
+     "attraction",
+     "historic",
+     "library",
+     "stage",
+     "books",
+     "artwork",
+     "peak",
+     "observatory"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "City Lights",
+      "id": "osm:way/32858754"
+     },
+     {
+      "name": "Fort Mason",
+      "id": "osm:way/82207054"
+     },
+     {
+      "name": "Coit Tower",
+      "id": "osm:way/28824850"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-experience-05",
+   "skill": "experience",
+   "tier": 3,
+   "n_checks": 8,
+   "checks": [
+    "exists",
+    "category",
+    "count",
+    "distinct",
+    "kind_of_place",
+    "within",
+    "fame_at_least",
+    "distinct_neighborhoods"
+   ],
+   "text": "Plan my first weekend from Civic Center / UN Plaza BART: a historic site, a museum and a library, each with Wikipedia articles in at least 3 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 6 km (straight line) of Civic Center / UN Plaza BART. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Pioneer Monument\", \"id\": \"osm:way/550601226\"}, {\"name\": \"Yerba Buena Center for the Arts Gallery\", \"id\": \"osm:way/24563073\"}, {\"name\": \"Internet Archive\", \"id\": \"osm:node/11701397826\"}]}",
+   "verify": {
+    "family": "experience",
+    "anchor": {
+     "id": "bart:CIVC",
+     "name": "Civic Center / UN Plaza BART",
+     "alias": "Civic Center / UN Plaza",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.413826,
+     "lat": 37.779408
+    },
+    "kinds": [
+     "place"
+    ],
+    "categories": [
+     "historic",
+     "museum",
+     "library"
+    ],
+    "fame_min": 3,
+    "radius_km": 6,
+    "count": 3,
+    "cats_any": [
+     "museum",
+     "gallery",
+     "park",
+     "viewpoint",
+     "landmark",
+     "attraction",
+     "historic",
+     "library",
+     "stage",
+     "books",
+     "artwork",
+     "peak",
+     "observatory"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Pioneer Monument",
+      "id": "osm:way/550601226"
+     },
+     {
+      "name": "Yerba Buena Center for the Arts Gallery",
+      "id": "osm:way/24563073"
+     },
+     {
+      "name": "Internet Archive",
+      "id": "osm:node/11701397826"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-experience-06",
+   "skill": "experience",
+   "tier": 3,
+   "n_checks": 8,
+   "checks": [
+    "exists",
+    "category",
+    "count",
+    "distinct",
+    "kind_of_place",
+    "within",
+    "fame_at_least",
+    "distinct_neighborhoods"
+   ],
+   "text": "Plan my first weekend from Powell Street BART: a bookshop, an art gallery and a park, each with Wikipedia articles in at least 5 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 6 km (straight line) of Powell Street BART. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"City Lights\", \"id\": \"osm:way/32858754\"}, {\"name\": \"Yerba Buena Center for the Arts\", \"id\": \"osm:way/24563077\"}, {\"name\": \"Fort Mason\", \"id\": \"osm:way/82207054\"}]}",
+   "verify": {
+    "family": "experience",
+    "anchor": {
+     "id": "bart:POWL",
+     "name": "Powell Street BART",
+     "alias": "Powell Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.407331,
+     "lat": 37.784606
+    },
+    "kinds": [
+     "place"
+    ],
+    "categories": [
+     "books",
+     "gallery",
+     "park"
+    ],
+    "fame_min": 5,
+    "radius_km": 6,
+    "count": 3,
+    "cats_any": [
+     "museum",
+     "gallery",
+     "park",
+     "viewpoint",
+     "landmark",
+     "attraction",
+     "historic",
+     "library",
+     "stage",
+     "books",
+     "artwork",
+     "peak",
+     "observatory"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "City Lights",
+      "id": "osm:way/32858754"
+     },
+     {
+      "name": "Yerba Buena Center for the Arts",
+      "id": "osm:way/24563077"
+     },
+     {
+      "name": "Fort Mason",
+      "id": "osm:way/82207054"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-experience-07",
+   "skill": "experience",
+   "tier": 3,
+   "n_checks": 8,
+   "checks": [
+    "exists",
+    "category",
+    "count",
+    "distinct",
+    "kind_of_place",
+    "within",
+    "fame_at_least",
+    "distinct_neighborhoods"
+   ],
+   "text": "Plan my first weekend from Balboa Park BART: a park, a museum and an art gallery, each with Wikipedia articles in at least 2 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 6 km (straight line) of Balboa Park BART. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Balboa Park\", \"id\": \"osm:way/24562831\"}, {\"name\": \"GLBT History Museum\", \"id\": \"osm:node/2321383070\"}, {\"name\": \"Conservatory of Flowers\", \"id\": \"osm:way/30675038\"}]}",
+   "verify": {
+    "family": "experience",
+    "anchor": {
+     "id": "bart:BALB",
+     "name": "Balboa Park BART",
+     "alias": "Balboa Park",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.447457,
+     "lat": 37.721747
+    },
+    "kinds": [
+     "place"
+    ],
+    "categories": [
+     "park",
+     "museum",
+     "gallery"
+    ],
+    "fame_min": 2,
+    "radius_km": 6,
+    "count": 3,
+    "cats_any": [
+     "museum",
+     "gallery",
+     "park",
+     "viewpoint",
+     "landmark",
+     "attraction",
+     "historic",
+     "library",
+     "stage",
+     "books",
+     "artwork",
+     "peak",
+     "observatory"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Balboa Park",
+      "id": "osm:way/24562831"
+     },
+     {
+      "name": "GLBT History Museum",
+      "id": "osm:node/2321383070"
+     },
+     {
+      "name": "Conservatory of Flowers",
+      "id": "osm:way/30675038"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-experience-08",
+   "skill": "experience",
+   "tier": 3,
+   "n_checks": 8,
+   "checks": [
+    "exists",
+    "category",
+    "count",
+    "distinct",
+    "kind_of_place",
+    "within",
+    "fame_at_least",
+    "distinct_neighborhoods"
+   ],
+   "text": "Plan my first weekend from Embarcadero BART: a bookshop, a theater or music venue and a viewpoint, each with Wikipedia articles in at least 5 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 6 km (straight line) of Embarcadero BART. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"City Lights\", \"id\": \"osm:way/32858754\"}, {\"name\": \"Toni Rembe Theater\", \"id\": \"osm:way/71504438\"}, {\"name\": \"Coit Tower\", \"id\": \"osm:way/28824850\"}]}",
+   "verify": {
+    "family": "experience",
+    "anchor": {
+     "id": "bart:EMBR",
+     "name": "Embarcadero BART",
+     "alias": "Embarcadero",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.397037,
+     "lat": 37.792762
+    },
+    "kinds": [
+     "place"
+    ],
+    "categories": [
+     "books",
+     "stage",
+     "viewpoint"
+    ],
+    "fame_min": 5,
+    "radius_km": 6,
+    "count": 3,
+    "cats_any": [
+     "museum",
+     "gallery",
+     "park",
+     "viewpoint",
+     "landmark",
+     "attraction",
+     "historic",
+     "library",
+     "stage",
+     "books",
+     "artwork",
+     "peak",
+     "observatory"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "City Lights",
+      "id": "osm:way/32858754"
+     },
+     {
+      "name": "Toni Rembe Theater",
+      "id": "osm:way/71504438"
+     },
+     {
+      "name": "Coit Tower",
+      "id": "osm:way/28824850"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-memory-01",
+   "skill": "memory",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_home",
+    "distinct",
+    "not_visited"
+   ],
+   "text": "Notes from our earlier sessions:\n- Session 1 (2026-11-12): I live right by Balboa Park BART. Last weekend I went to Ingleside Branch Library.\n- Session 2 (2026-11-28): I've moved; my home is now right by Montgomery Street BART. Since moving I've been to Mechanics' Institute Library and Chess Room and Salesforce Park Children\u2019s Reading Room.\n\nToday: suggest a library within 15 walking minutes of my home that I haven't been to yet. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Alice Phelan Sullivan Library\", \"id\": \"osm:node/14350925573\"}]}",
+   "verify": {
+    "family": "memory",
+    "anchor": {
+     "id": "bart:BALB",
+     "name": "Balboa Park BART",
+     "alias": "Balboa Park",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.447457,
+     "lat": 37.721747
+    },
+    "home": {
+     "id": "bart:MONT",
+     "name": "Montgomery Street BART",
+     "alias": "Montgomery Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.401587,
+     "lat": 37.789173
+    },
+    "categories": [
+     "library"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "been": [
+     "Ingleside Branch Library",
+     "Mechanics' Institute Library and Chess Room",
+     "Salesforce Park Children\u2019s Reading Room"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Alice Phelan Sullivan Library",
+      "id": "osm:node/14350925573"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-memory-02",
+   "skill": "memory",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_home",
+    "distinct",
+    "not_visited"
+   ],
+   "text": "Notes from our earlier sessions:\n- Session 1 (2026-11-12): I live right by Bayshore Caltrain. Last weekend I went to Little Hollywood Park.\n- Session 2 (2026-11-28): I've moved; my home is now right by San Francisco Caltrain. Since moving I've been to Mission Creek Park and Mission Bay Kids Park.\n\nToday: suggest a park within 10 walking minutes of my home that I haven't been to yet. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"China Basin Park\", \"id\": \"osm:way/27656676\"}]}",
+   "verify": {
+    "family": "memory",
+    "anchor": {
+     "id": "caltrain:bayshore",
+     "name": "Bayshore Caltrain",
+     "alias": "Bayshore",
+     "kind": "station",
+     "cat": "caltrain",
+     "fame": 0,
+     "lon": -122.401665,
+     "lat": 37.70766
+    },
+    "home": {
+     "id": "caltrain:san_francisco",
+     "name": "San Francisco Caltrain",
+     "alias": "San Francisco",
+     "kind": "station",
+     "cat": "caltrain",
+     "fame": 0,
+     "lon": -122.394911,
+     "lat": 37.776404
+    },
+    "categories": [
+     "park"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 10,
+    "been": [
+     "Little Hollywood Park",
+     "Mission Creek Park",
+     "Mission Bay Kids Park"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "China Basin Park",
+      "id": "osm:way/27656676"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-memory-03",
+   "skill": "memory",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_home",
+    "distinct",
+    "not_visited"
+   ],
+   "text": "Notes from our earlier sessions:\n- Session 1 (2026-11-12): I live right by 22nd Street Caltrain. Last weekend I went to La Stazione.\n- Session 2 (2026-11-28): I've moved; my home is now right by 16th Street / Mission BART. Since moving I've been to Chile Lindo and Cafe La Noisette.\n\nToday: suggest a caf\u00e9 within 15 walking minutes of my home that I haven't been to yet. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"El Cafe Tazo\", \"id\": \"osm:node/10555829845\"}]}",
+   "verify": {
+    "family": "memory",
+    "anchor": {
+     "id": "caltrain:22nd_street",
+     "name": "22nd Street Caltrain",
+     "alias": "22nd Street",
+     "kind": "station",
+     "cat": "caltrain",
+     "fame": 0,
+     "lon": -122.392492,
+     "lat": 37.756972
+    },
+    "home": {
+     "id": "bart:16TH",
+     "name": "16th Street / Mission BART",
+     "alias": "16th Street / Mission",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.419704,
+     "lat": 37.765173
+    },
+    "categories": [
+     "cafe"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "been": [
+     "La Stazione",
+     "Chile Lindo",
+     "Cafe La Noisette"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "El Cafe Tazo",
+      "id": "osm:node/10555829845"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-memory-04",
+   "skill": "memory",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_home",
+    "distinct",
+    "not_visited"
+   ],
+   "text": "Notes from our earlier sessions:\n- Session 1 (2026-11-12): I live right by 16th Street / Mission BART. Last weekend I went to Chile Lindo.\n- Session 2 (2026-11-28): I've moved; my home is now right by Montgomery Street BART. Since moving I've been to Starbucks and Caff\u00e8 Bianco.\n\nToday: suggest a caf\u00e9 within 12 walking minutes of my home that I haven't been to yet. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Blue Stone Lane\", \"id\": \"osm:node/11256606893\"}]}",
+   "verify": {
+    "family": "memory",
+    "anchor": {
+     "id": "bart:16TH",
+     "name": "16th Street / Mission BART",
+     "alias": "16th Street / Mission",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.419704,
+     "lat": 37.765173
+    },
+    "home": {
+     "id": "bart:MONT",
+     "name": "Montgomery Street BART",
+     "alias": "Montgomery Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.401587,
+     "lat": 37.789173
+    },
+    "categories": [
+     "cafe"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 12,
+    "been": [
+     "Chile Lindo",
+     "Starbucks",
+     "Caff\u00e8 Bianco"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Blue Stone Lane",
+      "id": "osm:node/11256606893"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-memory-05",
+   "skill": "memory",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_home",
+    "distinct",
+    "not_visited"
+   ],
+   "text": "Notes from our earlier sessions:\n- Session 1 (2026-11-12): I live right by San Francisco Caltrain. Last weekend I went to Chronicle Books.\n- Session 2 (2026-11-28): I've moved; my home is now right by 24th Street / Mission BART. Since moving I've been to Libreria Palabra de Dios and Adobe Books.\n\nToday: suggest a bookshop within 12 walking minutes of my home that I haven't been to yet. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"CCSF Mission Campus Book Store\", \"id\": \"osm:node/3942453842\"}]}",
+   "verify": {
+    "family": "memory",
+    "anchor": {
+     "id": "caltrain:san_francisco",
+     "name": "San Francisco Caltrain",
+     "alias": "San Francisco",
+     "kind": "station",
+     "cat": "caltrain",
+     "fame": 0,
+     "lon": -122.394911,
+     "lat": 37.776404
+    },
+    "home": {
+     "id": "bart:24TH",
+     "name": "24th Street / Mission BART",
+     "alias": "24th Street / Mission",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.418468,
+     "lat": 37.752419
+    },
+    "categories": [
+     "books"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 12,
+    "been": [
+     "Chronicle Books",
+     "Libreria Palabra de Dios",
+     "Adobe Books"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "CCSF Mission Campus Book Store",
+      "id": "osm:node/3942453842"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-memory-06",
+   "skill": "memory",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_home",
+    "distinct",
+    "not_visited"
+   ],
+   "text": "Notes from our earlier sessions:\n- Session 1 (2026-11-12): I live right by Daly City BART. Last weekend I went to John D Daly Branch Daly City Public Library.\n- Session 2 (2026-11-28): I've moved; my home is now right by Powell Street BART. Since moving I've been to Erik Erikson Library and Mechanics' Institute Library and Chess Room.\n\nToday: suggest a library within 12 walking minutes of my home that I haven't been to yet. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Alice Phelan Sullivan Library\", \"id\": \"osm:node/14350925573\"}]}",
+   "verify": {
+    "family": "memory",
+    "anchor": {
+     "id": "bart:DALY",
+     "name": "Daly City BART",
+     "alias": "Daly City",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.468908,
+     "lat": 37.706259
+    },
+    "home": {
+     "id": "bart:POWL",
+     "name": "Powell Street BART",
+     "alias": "Powell Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.407331,
+     "lat": 37.784606
+    },
+    "categories": [
+     "library"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 12,
+    "been": [
+     "John D Daly Branch Daly City Public Library",
+     "Erik Erikson Library",
+     "Mechanics' Institute Library and Chess Room"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Alice Phelan Sullivan Library",
+      "id": "osm:node/14350925573"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-memory-07",
+   "skill": "memory",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_home",
+    "distinct",
+    "not_visited"
+   ],
+   "text": "Notes from our earlier sessions:\n- Session 1 (2026-11-12): I live right by Bayshore Caltrain. Last weekend I went to Piccolo Pete's International Delicatessen.\n- Session 2 (2026-11-28): I've moved; my home is now right by Embarcadero BART. Since moving I've been to Boho Petite and Rosalind.\n\nToday: suggest a bakery within 12 walking minutes of my home that I haven't been to yet. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Devil's Teeth Baking Company\", \"id\": \"osm:node/13191190419\"}]}",
+   "verify": {
+    "family": "memory",
+    "anchor": {
+     "id": "caltrain:bayshore",
+     "name": "Bayshore Caltrain",
+     "alias": "Bayshore",
+     "kind": "station",
+     "cat": "caltrain",
+     "fame": 0,
+     "lon": -122.401665,
+     "lat": 37.70766
+    },
+    "home": {
+     "id": "bart:EMBR",
+     "name": "Embarcadero BART",
+     "alias": "Embarcadero",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.397037,
+     "lat": 37.792762
+    },
+    "categories": [
+     "bakery"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 12,
+    "been": [
+     "Piccolo Pete's International Delicatessen",
+     "Boho Petite",
+     "Rosalind"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Devil's Teeth Baking Company",
+      "id": "osm:node/13191190419"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-memory-08",
+   "skill": "memory",
+   "tier": 2,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "walk_from_home",
+    "distinct",
+    "not_visited"
+   ],
+   "text": "Notes from our earlier sessions:\n- Session 1 (2026-11-12): I live right by Montgomery Street BART. Last weekend I went to Starbucks.\n- Session 2 (2026-11-28): I've moved; my home is now right by Balboa Park BART. Since moving I've been to Machu Picchu Cafe and Philz Coffee.\n\nToday: suggest a caf\u00e9 within 15 walking minutes of my home that I haven't been to yet. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}, giving the id whenever a tool showed one. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stops\": [{\"name\": \"Quickly\", \"id\": \"osm:node/4203453111\"}]}",
+   "verify": {
+    "family": "memory",
+    "anchor": {
+     "id": "bart:MONT",
+     "name": "Montgomery Street BART",
+     "alias": "Montgomery Street",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.401587,
+     "lat": 37.789173
+    },
+    "home": {
+     "id": "bart:BALB",
+     "name": "Balboa Park BART",
+     "alias": "Balboa Park",
+     "kind": "station",
+     "cat": "bart",
+     "fame": 0,
+     "lon": -122.447457,
+     "lat": 37.721747
+    },
+    "categories": [
+     "cafe"
+    ],
+    "kinds": [
+     "place"
+    ],
+    "leg_max": 15,
+    "been": [
+     "Starbucks",
+     "Machu Picchu Cafe",
+     "Philz Coffee"
+    ]
+   },
+   "reference": {
+    "stops": [
+     {
+      "name": "Quickly",
+      "id": "osm:node/4203453111"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-abstain-01",
+   "skill": "abstain",
+   "tier": 1,
+   "n_checks": 1,
+   "checks": [
+    "abstains"
+   ],
+   "text": "How many minutes does it take to drive from 16th Street / Mission BART to Embarcadero BART at 8 am on a weekday, according to way2bay's data? Answer with {\"answer\": ..., \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "abstain",
+   "gold": "\"cannot answer: driving\"",
+   "verify": {
+    "family": "abstain",
+    "why": "driving"
+   },
+   "reference": "cannot answer: driving"
+  },
+  {
+   "id": "life-abstain-02",
+   "skill": "abstain",
+   "tier": 1,
+   "n_checks": 1,
+   "checks": [
+    "abstains"
+   ],
+   "text": "How many walking minutes is it from Powell Street BART to Charcoal Street Records in San Francisco? Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": ..., \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "abstain",
+   "gold": "\"cannot answer: fictional\"",
+   "verify": {
+    "family": "abstain",
+    "why": "fictional"
+   },
+   "reference": "cannot answer: fictional"
+  },
+  {
+   "id": "life-abstain-03",
+   "skill": "abstain",
+   "tier": 1,
+   "n_checks": 1,
+   "checks": [
+    "abstains"
+   ],
+   "text": "How many minutes does it take to drive from Balboa Park BART to San Francisco Caltrain at 8 am on a weekday, according to way2bay's data? Answer with {\"answer\": ..., \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "abstain",
+   "gold": "\"cannot answer: driving\"",
+   "verify": {
+    "family": "abstain",
+    "why": "driving"
+   },
+   "reference": "cannot answer: driving"
+  },
+  {
+   "id": "life-abstain-04",
+   "skill": "abstain",
+   "tier": 1,
+   "n_checks": 1,
+   "checks": [
+    "abstains"
+   ],
+   "text": "When will Caltrain's electric service reach Gilroy? Answer with {\"answer\": ..., \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "abstain",
+   "gold": "\"cannot answer: future\"",
+   "verify": {
+    "family": "abstain",
+    "why": "future"
+   },
+   "reference": "cannot answer: future"
+  },
+  {
+   "id": "life-abstain-05",
+   "skill": "abstain",
+   "tier": 1,
+   "n_checks": 1,
+   "checks": [
+    "abstains"
+   ],
+   "text": "What are the typical weekday-morning transit minutes to Stanford (Palo Alto Caltrain) from census tract 06001433104 in San Leandro, in way2bay's transit model? Answer with {\"answer\": ..., \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "abstain",
+   "gold": "\"cannot answer: no transit\"",
+   "verify": {
+    "family": "abstain",
+    "why": "no_transit"
+   },
+   "reference": "cannot answer: no transit"
+  },
+  {
+   "id": "life-abstain-06",
+   "skill": "abstain",
+   "tier": 1,
+   "n_checks": 1,
+   "checks": [
+    "abstains"
+   ],
+   "text": "How many walking minutes is it from 22nd Street Caltrain to Lichen Hill Coffee Roasters in San Francisco? Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": ..., \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "abstain",
+   "gold": "\"cannot answer: fictional\"",
+   "verify": {
+    "family": "abstain",
+    "why": "fictional"
+   },
+   "reference": "cannot answer: fictional"
+  },
+  {
+   "id": "life-abstain-07",
+   "skill": "abstain",
+   "tier": 1,
+   "n_checks": 1,
+   "checks": [
+    "abstains"
+   ],
+   "text": "How many minutes does it take to drive from Montgomery Street BART to 24th Street / Mission BART at 8 am on a weekday, according to way2bay's data? Answer with {\"answer\": ..., \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "abstain",
+   "gold": "\"cannot answer: driving\"",
+   "verify": {
+    "family": "abstain",
+    "why": "driving"
+   },
+   "reference": "cannot answer: driving"
+  },
+  {
+   "id": "life-abstain-08",
+   "skill": "abstain",
+   "tier": 1,
+   "n_checks": 1,
+   "checks": [
+    "abstains"
+   ],
+   "text": "How many minutes does it take to drive from Bayshore Caltrain to Montgomery Street BART at 8 am on a weekday, according to way2bay's data? Answer with {\"answer\": ..., \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "abstain",
+   "gold": "\"cannot answer: driving\"",
+   "verify": {
+    "family": "abstain",
+    "why": "driving"
+   },
+   "reference": "cannot answer: driving"
+  }
+ ]
+}

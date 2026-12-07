@@ -414,3 +414,85 @@ Not attempted: about 50 CB Insights AI 100 names that are seed or Series A stage
 | writer | w3 | A LinkedIn post excerpt mentions a '$100M Series C.. led by ICONIQ' (undated, conflicts with company release; not used). No 2025-2026 round found in 2 searches. ADDRESS: contact page; same address in writer.com/legal/privacy ('Attn Writer Legal, 111 Maiden Lane, Fourth Floor, San Francisco, CA 94108') (search excerpts). Data-provider figures seen were not used |
 | xai | w1 | Acquired by SpaceX (Reuters 2026-02-03, 'SpaceX acquires xAI'); site now branded SpaceXSI (x.ai). Series E also in TechCrunch 2026-01-06. City from search excerpt of x.ai/careers. Legal entity now 'SpaceX Super Intelligence LLC' with place of business at 800 W Cesar Chavez St., Austin, TX 78701 (x.ai/legal/terms-of-service excerpt); no Palo Alto street address found, so address blank. Data-provider figures seen were not used |
 | you-com | w3 | Date from TechCrunch 2025 list (announced September 3). City from thesaasnews (trade site, search excerpt) - weak; verify. No stated cumulative total found. No 2026 round found. |
+
+## Refresh 2026-12-07 (gis-steward)
+
+One steward cycle on the owner's request ("companies and valuation, and fundings are not up to date"). The cycle card and outcome are in `DECISIONS.md` (2026-12-07). The report is in `lab/results/steward/ai_funding_refresh.md`.
+
+**Scope.** 25 rows, taken from the fix order in `lab/results/data_quality.json`:
+- the 16 rows whose total was dated before their last round;
+- then the 9 largest other totals (Mistral AI, Safe Superintelligence, Nuro, Reflection AI, Skild AI, Thinking Machines Lab, Cyera, Perplexity, Cohere). Cursor was skipped because it is acquired.
+
+**Tools and spend.**
+- 48 web calls against a cap of 60: 21 WebSearch and 27 WebFetch. One fetch failed (reuters.com cannot be fetched by this tool).
+- No Firecrawl calls. Only company names were used in queries.
+- Search-result summaries were used only to find URLs. Every figure written to the CSV comes from a page fetched with WebFetch in this cycle.
+
+**New columns, at the end of the CSV.**
+- `valuation_usd`, `valuation_date` and `valuation_source_url`, for the row's last round.
+- They are filled only when a fetched page states a **post-money** valuation for that round.
+
+**Rules kept from the original build.**
+- Rounds are never summed into a total.
+- No licensed or aggregator figures are used (PitchBook, Sacra, DefiLlama, CB Insights and similar pages were seen and not used).
+- A "more than X" figure is recorded as X, with a note.
+- `verified` is unchanged on all 25 rows. No row met the rule for a change: Mistral AI's office city still rests on a job post.
+- `stage` and `notable_investors` were not edited. Where the last round changed, the note says so.
+
+**Notes.** Each changed row has an appended note starting "Refresh 2026-12-07 (gis-steward):". It quotes the fetched text and says what was not stated.
+
+### What changed
+
+| id | change | page fetched |
+|-|-|-|
+| anthropic | valuation $965B post-money (2026-05-28); `last_round_source_url` changed from Reuters to the company page | https://www.anthropic.com/news/series-h |
+| crusoe | valuation $30.9B post-money (2026-09-17) | https://www.crusoe.ai/resources/newsroom/crusoe-announces-series-f-funding |
+| dexterity | total as-of 2025-03 → 2025-03-12; valuation $1.65B post-money (per Bloomberg, not company-confirmed) | https://www.therobotreport.com/dexterity-picks-up-95m-funding-container-unloading-robots/ ; https://techcrunch.com/2025/03/11/yet-another-ai-robotics-firm-lands-major-funding-as-dexterity-closes-latest-round/ |
+| nuro | total $2.3B as-of 2025-08 → 2025-08-21; round date → 2025-08-21; valuation $6B post-money; total and round now cite TechCrunch | https://techcrunch.com/2025/08/21/nvidia-is-latest-investor-to-back-av-startup-nuro-in-203m-funding-round |
+| mistral-ai | new last round: Series D, €3B (TechCrunch: about $3.58B), 2026-09-08; valuation of more than €21B (about $24.39B) post-money | https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/ |
+| cyera | total $1.7B (Forbes) → $2.3B ("more than"), as-of 2026-06-10; new last round of $600M on 2026-06-10 | https://www.securityweek.com/cyera-raises-600-million-at-12-billion-valuation/ |
+| safe-superintelligence | last round $1B (2024-09-04, company) → $2B (2025-04-12, reported by the FT; SSI did not comment) | https://techcrunch.com/2025/04/12/openai-co-founder-ilya-sutskevers-safe-superintelligence-reportedly-valued-at-32b |
+| perplexity | last-round source changed from LinkedIn to TechCrunch; date 2025-09 → 2025-09-10; label "Series E" → undisclosed (no series named) | https://techcrunch.com/2025/09/10/perplexity-reportedly-raised-200m-at-20b-valuation/ |
+| cohere | new last round: Series E initial close, 2026-10-29, amount not disclosed (`last_round_usd` blank) | https://lightreading.com/ai-machine-learning/cohere-wraps-initial-close-of-new-funding-round-to-fuel-sovereign-ai-efforts |
+| uniphore | total as-of 2025-10 → 2025-10-22 ($870M, CMSWire) | https://www.cmswire.com/customer-experience/tech-giants-back-uniphores-260m-series-f-for-enterprise-ai-platform/ ; https://www.uniphore.com/press-releases/nvidia-amd-snowflake-databricks-invest-in-uniphores-series-f/ |
+| hedra | total as-of 2025-05 → 2025-05-16 ($44M) | https://finance.yahoo.com/news/ai-video-startup-hedra-secures-105024824.html ; https://techcrunch.com/2025/05/15/hedra-the-app-used-to-make-talking-baby-podcasts-raises-32m-from-a16z |
+| baseten | last round date 2026-06 → 2026-06-22 | https://www.baseten.co/blog/announcing-our-series-f/ |
+| fireworks-ai | `last_round_source_url` changed from BusinessWire to the company page | https://fireworks.ai/news/fireworks-raises-1-5-billion-series-d |
+| openai, databricks, cognition, sierra, fal, sambanova, ayar-labs, viz-ai, mercor, reflection-ai, skild-ai, thinking-machines-lab | notes only: what the fetched page states and does not state | see each row's note |
+
+### Valuations stated without a pre- or post-money basis
+
+These are recorded in notes, not in `valuation_*`. Each comes from a page fetched in this cycle.
+- **Stated by the company:** Databricks $190B, Cognition $48B, Sierra $30B, Fireworks AI $17.5B, Baseten $13B, Uniphore $2.5B ("priced at"), Viz.ai $1.2B (2022).
+- **Reported by the press:** Fal $16B, Cyera $12B, SambaNova $11B (per the CEO), Thinking Machines Lab $12B (company spokesperson), Reflection AI $8B, Hedra $200M.
+- **Reported and not confirmed by the company:** Skild AI over $14B (Bloomberg), Perplexity $20B (The Information), SSI $32B (FT).
+- **Cohere:** CAD 35.7B is what the round "would represent", in CAD, with no basis stated.
+
+### Not found
+
+- **No stated cumulative total after the latest round** for 13 of the 16 stale rows: OpenAI, Anthropic, Databricks, Crusoe, Cognition, Sierra, Baseten, Mercor, Fal, Fireworks AI, SambaNova, Ayar Labs and Viz.ai.
+  - Their round announcements give the round only. Ayar Labs gives a 2026-only figure.
+  - Under the no-summing rule, these totals stay stale.
+- **OpenAI:** no fetchable preferred page on the $11B tranche (Reuters is blocked), so there is no valuation basis.
+- **Mercor:** no fetchable preferred page.
+- **Reflection AI:** its 2026 round appears only on aggregator pages and as reported talks.
+- **Thinking Machines Lab and Perplexity:** 2026 rounds appear as talks only.
+- **Cohere:** the amount at the initial close was not disclosed.
+
+### Doubtful
+
+- **Inconsistent `stage`:**
+  - Mistral AI is `unknown`, but its round is now a Series D, which the rule maps to growth.
+  - Cohere is `unknown`, but its round is now a Series E (growth).
+  - Perplexity is `growth`, but its round is now unlabeled (unknown).
+- **Stale `notable_investors`:** SSI and Cohere still list the investors of their earlier rounds.
+- **Weaker sources:**
+  - SSI and Perplexity: the last rounds are press reports, not company announcements.
+  - Mistral AI: the USD figures are TechCrunch's conversions from EUR.
+  - Cyera: the total and round come from SecurityWeek (trade press), with no company release fetched.
+- **Dexterity:** The Robot Report does not say outright that $291M includes the March 2025 round. TechCrunch says "nearly $300 million altogether".
+- **WebFetch quotes:** the quoted text comes from WebFetch, which returns a model's reading of the page. The quotes were **not** checked against the raw HTML.
+
+## Refresh 2026-12-07 (Firecrawl provider fireround, via lab/procure/rounds.py)
+
+- **Simile**: last_round Series A → Series B; last_round_usd 100000000 → 200000000; last_round_date 2026-02-12 → 2026-07-30; last_round_source_url https://www.indexventures.com/perspectives/life-the-universe-and-simile-leading-similes-series-a/ → https://www.simile.com/blog/series-b; valuation_usd — → 2000000000; valuation_date — → 2026-07-30; valuation_source_url — → https://www.simile.com/blog/series-b; valuation_basis — → post-money (sources: https://www.simile.com/blog/series-b, https://techcrunch.com/2026/07/30/synthetic-user-startup-simile-raises-200m-at-2b-valuation-5-months-after-100m-series-a)

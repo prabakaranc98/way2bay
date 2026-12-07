@@ -1,6 +1,6 @@
 # Deploy the map (site/) and the Lab page (lab/) to GitHub Pages on every push to main.
 # Data is built locally (`make data`) and committed under site/data/; this workflow only publishes.
-# Layout on Pages: /site/ (map), /lab/ (Lab), / redirects to /site/.
+# Layout on Pages: /site/ (map), /site/mcp/ (the MCP server file, card and page), /lab/ (Lab), / redirects to /site/.
 # Two jobs, as in the deploy-pages README: the deploy job starts only after the artifact upload is complete.
 name: Deploy to GitHub Pages
 on:
@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Build the MCP server file, its card and its page from the current tools (stdlib only)
+        run: python3 lab/mcp/build.py
       - name: Assemble the public folder
         run: |
           mkdir -p _public/lab

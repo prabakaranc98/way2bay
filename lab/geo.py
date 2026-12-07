@@ -1,12 +1,13 @@
 """Deterministic geo functions over way2bay's site data. Used three ways, so they stay identical:
 1. lab/bench.py computes gold answers with them,
-2. lab/run_llm.py exposes them to the model as tools,
+2. the MCP server (lab/mcp/server.py) serves them to agents as tools,
 3. the 'tools oracle' baseline calls them directly (an upper bound that checks the plumbing).
 """
 from __future__ import annotations
 
 import json
 import math
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -14,7 +15,8 @@ import shapely
 from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "site" / "data"
+# WAY2BAY_DATA points the tools at another copy of site/data (the standalone MCP server downloads one).
+DATA = Path(os.environ["WAY2BAY_DATA"]) if os.environ.get("WAY2BAY_DATA") else ROOT / "site" / "data"
 WALK = (1.3, 80.0)  # detour factor, metres per minute (same as the site)
 COMPASS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
 

@@ -433,6 +433,12 @@ def funding(r):
             out["last_round_usd"] = int(float(lu))
         out["last_round_date"] = getattr(r, "last_round_date", None)
         out["last_round_src"] = getattr(r, "last_round_source_url", None)
+    vu = getattr(r, "valuation_usd", None)
+    if num(vu):  # recorded only with a stated basis (post-money unless the owner widens it); see ai_companies_log.md
+        out["valuation_usd"] = int(float(vu))
+        out["valuation_date"] = getattr(r, "valuation_date", None)
+        out["valuation_src"] = getattr(r, "valuation_source_url", None)
+        out["valuation_basis"] = getattr(r, "valuation_basis", None)
     inv = getattr(r, "notable_investors", None)
     if isinstance(inv, str) and inv.strip():
         out["investors"] = inv

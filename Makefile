@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 PORT ?= 8000
 
-.PHONY: setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines lab-mock lab-summary lab-serve
+.PHONY: setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
 
 setup:            ## create the Python environment
 	uv venv .venv --python 3.12
@@ -58,7 +58,7 @@ eval-v2-baseline: ## the same tasks on v1 (commit c0b49d8), served from a tempor
 	 python3 tests/ux_tasks.py http://127.0.0.1:8803/ v1 eval/results/ux_v1.json; kill `cat /tmp/way2bay-v1/pid`)
 
 test:             ## data-correctness tests
-	$(PY) -m pytest -q tests/test_data.py
+	$(PY) -m pytest -q tests/test_data.py tests/test_graph.py
 
 serve:            ## open http://localhost:$(PORT)
 	python3 -m http.server $(PORT) --directory site --bind 127.0.0.1
@@ -73,8 +73,27 @@ lab-bench:        ## regenerate BayGeoBench (fixed seed)
 lab-baselines:    ## free baselines: floor, tools oracle, parser routing
 	cd lab && ../$(PY) run_baselines.py && ../$(PY) summarize.py
 
-lab-mock:         ## free plumbing check: mock provider through all three harnesses
-	for h in closed_book bespoke freehand; do $(PY) lab/harness/run.py --provider mock --harness $$h --limit 2; done
+mcp:              ## build the MCP server file the site serves (site/mcp/way2bay_mcp.py) from lab/geo.py + lab/sqltool.py
+	$(PY) lab/mcp/build.py
+
+mcp-check:        ## the served file is up to date, and it starts and lists its tools
+	$(PY) lab/mcp/build.py --check && $(PY) site/mcp/way2bay_mcp.py --list --data site/data | $(PY) -c "import json,sys; print(len(json.load(sys.stdin)), 'tools')"
+
+lab-check:        ## free checks through the real agent + MCP: oracle must score 148/148, mock 0/148
+	$(PY) -W ignore lab/evals/run.py --model oracle --arms bespoke,guided --concurrency 8
+	$(PY) -W ignore lab/evals/run.py --model mock --arms closed,bespoke,sql,guided --concurrency 8
+
+lab-run:          ## paid: make lab-run MODEL=qwen/qwen4-35b-a3b ARGS="--per-skill 1" (ledger cap $$2 for everything)
+	$(PY) -W ignore lab/evals/run.py --model openrouter:$(MODEL) $(ARGS)
+
+lab-analyze:      ## traces + results -> lab/results/analysis.json and ANALYSIS.md
+	$(PY) -W ignore lab/evals/analyze.py
+
+lab-pack:         ## gzip the raw traces for the repo (lab/traces/*.jsonl.gz)
+	for f in lab/traces/*.jsonl lab/traces/pilot-2026-12-07/*.jsonl; do gzip -kf -9 $$f; done
+
+lab-export:       ## traces -> lab/traces/items.parquet + steps.parquet (one row per item / per model or tool call)
+	$(PY) lab/evals/export.py
 
 lab-summary:      ## fold any model runs (lab/results/*.jsonl) into the Lab page
 	cd lab && ../$(PY) summarize.py

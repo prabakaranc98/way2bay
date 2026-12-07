@@ -1,0 +1,43 @@
+"""Tools from the way2bay MCP server, for both agents: `langchain.mcp.MCPAdapter` (beta in langchain 1.5)
+over stdio. One session stays open for a whole run, so the server loads its data once. The server process gets
+the environment without the API key.
+
+    async with mcp_tools("bespoke,sql") as tools: ...
+"""
+from __future__ import annotations
+
+import os
+import sys
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SERVED_URL = "https://pracha.me/way2bay/site/mcp/way2bay_mcp.py"
+
+
+def server_command(toolset: str, server: str = "repo") -> tuple[str, list[str]]:
+    """repo: lab/mcp/server.py · served: the generated site/mcp file on local data · url: the live file via uv."""
+    if server == "repo":
+        return sys.executable, [str(ROOT / "lab" / "mcp" / "server.py"), "--tools", toolset]
+    if server == "served":
+        return sys.executable, [str(ROOT / "site" / "mcp" / "way2bay_mcp.py"), "--tools", toolset, "--data", str(ROOT / "site" / "data")]
+    if server == "url":
+        return "uv", ["run", "--quiet", SERVED_URL, "--tools", toolset]
+    raise ValueError(server)
+
+
+@asynccontextmanager
+async def mcp_tools(toolset: str | None, server: str = "repo"):
+    """LangChain tools from the way2bay MCP server, one stdio session for the whole block."""
+    if not toolset:
+        yield []
+        return
+    import warnings
+    from fastmcp.client.transports import StdioTransport
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # LangChainBetaWarning for langchain.mcp
+        from langchain.mcp import MCPAdapter
+    command, args = server_command(toolset, server)
+    env = {k: v for k, v in os.environ.items() if k != "OPENROUTER_API_KEY"}
+    async with MCPAdapter(StdioTransport(command=command, args=args, env=env, cwd=str(ROOT))) as adapter:
+        yield await adapter.list_tools()

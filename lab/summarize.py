@@ -19,10 +19,11 @@ def main():
         {"condition": "Map tools called directly (oracle)", "kind": "oracle", "by_skill": {k: base["tools_oracle"][k]["strict"] for k in skills},
          "all": base["tools_oracle"]["_all"]["strict"], "n": base["tools_oracle"]["_all"]["n"], "note": "Gold uses the same functions: an upper bound that checks the tools, not intelligence."},
     ]
-    LABEL = {"closed_book": "closed-book", "bespoke": "8 bespoke tools", "freehand": "FreeHand-style: one SQL tool + meter"}
+    LABEL = {"closed": "closed-book", "bespoke": "8 map tools (MCP)", "sql": "SQL, FreeHand-style (MCP)", "guided": "guided: map tools + SQL",
+             "analyst": "analyst: map tools + atlas SQL"}
     for f in sorted((ROOT / "lab" / "results").glob("*__*__*.jsonl")):
         provider, model, harness = f.stem.split("__")
-        if provider == "mock":
+        if provider in ("mock", "oracle"):
             continue
         recs = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
         clean = [r for r in recs if not r.get("fallback")]

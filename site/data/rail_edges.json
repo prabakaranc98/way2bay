@@ -1,0 +1,1378 @@
+{
+"rules": {
+"window": "weekday trips departing 07:00-10:00, service day 2026-12-09",
+"minutes": "median riding minutes between consecutive stops",
+"transfer": "BART and Caltrain stations within 500 m: walking minutes + 2.0 min to change",
+"source": "BART and Caltrain GTFS"
+},
+"edges": [
+{
+"u": "bart:12TH",
+"v": "bart:19TH",
+"minutes": 1.0,
+"trips": 37,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:12TH",
+"v": "bart:LAKE",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:12TH",
+"v": "bart:WOAK",
+"minutes": 4.0,
+"trips": 28,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:16TH",
+"v": "bart:24TH",
+"minutes": 2.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:16TH",
+"v": "bart:CIVC",
+"minutes": 2.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:19TH",
+"v": "bart:12TH",
+"minutes": 1.0,
+"trips": 36,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:19TH",
+"v": "bart:MCAR",
+"minutes": 3.0,
+"trips": 36,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:24TH",
+"v": "bart:16TH",
+"minutes": 2.0,
+"trips": 46,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:24TH",
+"v": "bart:GLEN",
+"minutes": 3.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:ANTC",
+"v": "bart:PCTR",
+"minutes": 7.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:ASHB",
+"v": "bart:DBRK",
+"minutes": 2.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:ASHB",
+"v": "bart:MCAR",
+"minutes": 3.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:BALB",
+"v": "bart:DALY",
+"minutes": 4.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:BALB",
+"v": "bart:GLEN",
+"minutes": 2.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:BAYF",
+"v": "bart:CAST",
+"minutes": 4.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:BAYF",
+"v": "bart:HAYW",
+"minutes": 4.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:BAYF",
+"v": "bart:SANL",
+"minutes": 4.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:BERY",
+"v": "bart:MLPT",
+"minutes": 4.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:CAST",
+"v": "bart:BAYF",
+"minutes": 4.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:CAST",
+"v": "bart:WDUB",
+"minutes": 10.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:CIVC",
+"v": "bart:16TH",
+"minutes": 2.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:CIVC",
+"v": "bart:POWL",
+"minutes": 1.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:COLM",
+"v": "bart:DALY",
+"minutes": 3.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:COLM",
+"v": "bart:SSAN",
+"minutes": 3.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:COLS",
+"v": "bart:FTVL",
+"minutes": 3.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:COLS",
+"v": "bart:OAKL",
+"minutes": 9.0,
+"trips": 29,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:COLS",
+"v": "bart:SANL",
+"minutes": 4.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:CONC",
+"v": "bart:NCON",
+"minutes": 3.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:CONC",
+"v": "bart:PHIL",
+"minutes": 5.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:DALY",
+"v": "bart:BALB",
+"minutes": 3.0,
+"trips": 46,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:DALY",
+"v": "bart:COLM",
+"minutes": 4.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:DBRK",
+"v": "bart:ASHB",
+"minutes": 2.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:DBRK",
+"v": "bart:NBRK",
+"minutes": 2.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:DELN",
+"v": "bart:PLZA",
+"minutes": 3.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:DELN",
+"v": "bart:RICH",
+"minutes": 4.0,
+"trips": 17,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:DUBL",
+"v": "bart:WDUB",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:EMBR",
+"v": "bart:MONT",
+"minutes": 1.0,
+"trips": 46,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:EMBR",
+"v": "bart:WOAK",
+"minutes": 7.0,
+"trips": 46,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:FRMT",
+"v": "bart:UCTY",
+"minutes": 4.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:FRMT",
+"v": "bart:WARM",
+"minutes": 6.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:FTVL",
+"v": "bart:COLS",
+"minutes": 3.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:FTVL",
+"v": "bart:LAKE",
+"minutes": 4.0,
+"trips": 28,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:GLEN",
+"v": "bart:24TH",
+"minutes": 2.0,
+"trips": 46,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:GLEN",
+"v": "bart:BALB",
+"minutes": 2.0,
+"trips": 46,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:HAYW",
+"v": "bart:BAYF",
+"minutes": 4.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:HAYW",
+"v": "bart:SHAY",
+"minutes": 4.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:LAFY",
+"v": "bart:ORIN",
+"minutes": 5.0,
+"trips": 19,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:LAFY",
+"v": "bart:WCRK",
+"minutes": 4.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:LAKE",
+"v": "bart:12TH",
+"minutes": 2.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:LAKE",
+"v": "bart:FTVL",
+"minutes": 3.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:LAKE",
+"v": "bart:WOAK",
+"minutes": 5.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:MCAR",
+"v": "bart:19TH",
+"minutes": 3.0,
+"trips": 36,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:MCAR",
+"v": "bart:ASHB",
+"minutes": 3.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:MCAR",
+"v": "bart:ROCK",
+"minutes": 2.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:MLBR",
+"v": "bart:SFIA",
+"minutes": 4.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:MLPT",
+"v": "bart:BERY",
+"minutes": 4.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:MLPT",
+"v": "bart:WARM",
+"minutes": 7.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:MONT",
+"v": "bart:EMBR",
+"minutes": 1.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:MONT",
+"v": "bart:POWL",
+"minutes": 2.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:NBRK",
+"v": "bart:DBRK",
+"minutes": 2.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:NBRK",
+"v": "bart:PLZA",
+"minutes": 2.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:NCON",
+"v": "bart:CONC",
+"minutes": 3.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:NCON",
+"v": "bart:PITT",
+"minutes": 6.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:OAKL",
+"v": "bart:COLS",
+"minutes": 9.0,
+"trips": 29,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:ORIN",
+"v": "bart:LAFY",
+"minutes": 4.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:ORIN",
+"v": "bart:ROCK",
+"minutes": 5.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:PCTR",
+"v": "bart:ANTC",
+"minutes": 7.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:PCTR",
+"v": "bart:PITT",
+"minutes": 11.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:PHIL",
+"v": "bart:CONC",
+"minutes": 5.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:PHIL",
+"v": "bart:WCRK",
+"minutes": 2.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:PITT",
+"v": "bart:NCON",
+"minutes": 6.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:PITT",
+"v": "bart:PCTR",
+"minutes": 11.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:PLZA",
+"v": "bart:DELN",
+"minutes": 3.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:PLZA",
+"v": "bart:NBRK",
+"minutes": 3.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:POWL",
+"v": "bart:CIVC",
+"minutes": 1.0,
+"trips": 46,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:POWL",
+"v": "bart:MONT",
+"minutes": 1.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:RICH",
+"v": "bart:DELN",
+"minutes": 3.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:ROCK",
+"v": "bart:MCAR",
+"minutes": 3.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:ROCK",
+"v": "bart:ORIN",
+"minutes": 5.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SANL",
+"v": "bart:BAYF",
+"minutes": 3.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SANL",
+"v": "bart:COLS",
+"minutes": 4.0,
+"trips": 28,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SBRN",
+"v": "bart:SFIA",
+"minutes": 5.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SBRN",
+"v": "bart:SSAN",
+"minutes": 3.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SFIA",
+"v": "bart:MLBR",
+"minutes": 4.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SFIA",
+"v": "bart:SBRN",
+"minutes": 4.0,
+"trips": 28,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SHAY",
+"v": "bart:HAYW",
+"minutes": 4.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SHAY",
+"v": "bart:UCTY",
+"minutes": 5.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SSAN",
+"v": "bart:COLM",
+"minutes": 3.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:SSAN",
+"v": "bart:SBRN",
+"minutes": 3.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:UCTY",
+"v": "bart:FRMT",
+"minutes": 4.0,
+"trips": 19,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:UCTY",
+"v": "bart:SHAY",
+"minutes": 5.0,
+"trips": 19,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:WARM",
+"v": "bart:FRMT",
+"minutes": 6.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:WARM",
+"v": "bart:MLPT",
+"minutes": 7.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:WCRK",
+"v": "bart:LAFY",
+"minutes": 4.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:WCRK",
+"v": "bart:PHIL",
+"minutes": 2.5,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:WDUB",
+"v": "bart:CAST",
+"minutes": 9.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:WDUB",
+"v": "bart:DUBL",
+"minutes": 4.0,
+"trips": 9,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:WOAK",
+"v": "bart:12TH",
+"minutes": 5.0,
+"trips": 27,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:WOAK",
+"v": "bart:EMBR",
+"minutes": 6.0,
+"trips": 45,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "bart:WOAK",
+"v": "bart:LAKE",
+"minutes": 5.0,
+"trips": 18,
+"kind": "ride",
+"system": "bart"
+},
+{
+"u": "caltrain:22nd_street",
+"v": "caltrain:bayshore",
+"minutes": 4.0,
+"trips": 7,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:22nd_street",
+"v": "caltrain:san_francisco",
+"minutes": 6.0,
+"trips": 12,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:22nd_street",
+"v": "caltrain:south_sf",
+"minutes": 8.0,
+"trips": 4,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:bayshore",
+"v": "caltrain:22nd_street",
+"minutes": 5.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:bayshore",
+"v": "caltrain:south_sf",
+"minutes": 6.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:belmont",
+"v": "caltrain:hillsdale",
+"minutes": 3.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:belmont",
+"v": "caltrain:san_carlos",
+"minutes": 2.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:blossom_hill",
+"v": "caltrain:capitol",
+"minutes": 6.0,
+"trips": 3,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:burlingame",
+"v": "caltrain:place_MLBR",
+"minutes": 4.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:burlingame",
+"v": "caltrain:san_mateo",
+"minutes": 3.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:california_ave",
+"v": "caltrain:palo_alto",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:california_ave",
+"v": "caltrain:san_antonio",
+"minutes": 4.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:capitol",
+"v": "caltrain:tamien",
+"minutes": 6.0,
+"trips": 3,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:college_park",
+"v": "caltrain:santa_clara",
+"minutes": 3.0,
+"trips": 1,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:college_park",
+"v": "caltrain:sj_diridon",
+"minutes": 15.0,
+"trips": 1,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:gilroy",
+"v": "caltrain:san_martin",
+"minutes": 12.0,
+"trips": 1,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:hayward_park",
+"v": "caltrain:hillsdale",
+"minutes": 2.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:hayward_park",
+"v": "caltrain:san_mateo",
+"minutes": 2.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:hillsdale",
+"v": "caltrain:belmont",
+"minutes": 4.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:hillsdale",
+"v": "caltrain:hayward_park",
+"minutes": 3.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:hillsdale",
+"v": "caltrain:redwood_city",
+"minutes": 7.0,
+"trips": 5,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:hillsdale",
+"v": "caltrain:san_mateo",
+"minutes": 3.0,
+"trips": 5,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:lawrence",
+"v": "caltrain:santa_clara",
+"minutes": 5.0,
+"trips": 8,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:lawrence",
+"v": "caltrain:sunnyvale",
+"minutes": 3.0,
+"trips": 8,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:menlo_park",
+"v": "caltrain:palo_alto",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:menlo_park",
+"v": "caltrain:redwood_city",
+"minutes": 5.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:morgan_hill",
+"v": "caltrain:blossom_hill",
+"minutes": 13.0,
+"trips": 2,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:mountain_view",
+"v": "caltrain:palo_alto",
+"minutes": 7.0,
+"trips": 2,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:mountain_view",
+"v": "caltrain:san_antonio",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:mountain_view",
+"v": "caltrain:sunnyvale",
+"minutes": 4.0,
+"trips": 12,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:palo_alto",
+"v": "caltrain:california_ave",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:palo_alto",
+"v": "caltrain:menlo_park",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:palo_alto",
+"v": "caltrain:mountain_view",
+"minutes": 7.0,
+"trips": 2,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:palo_alto",
+"v": "caltrain:redwood_city",
+"minutes": 6.0,
+"trips": 2,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:place_MLBR",
+"v": "caltrain:burlingame",
+"minutes": 4.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:place_MLBR",
+"v": "caltrain:san_bruno",
+"minutes": 3.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:place_MLBR",
+"v": "caltrain:san_mateo",
+"minutes": 5.0,
+"trips": 5,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:place_MLBR",
+"v": "caltrain:south_sf",
+"minutes": 5.5,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:redwood_city",
+"v": "caltrain:hillsdale",
+"minutes": 7.0,
+"trips": 5,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:redwood_city",
+"v": "caltrain:menlo_park",
+"minutes": 4.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:redwood_city",
+"v": "caltrain:palo_alto",
+"minutes": 6.0,
+"trips": 2,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:redwood_city",
+"v": "caltrain:san_carlos",
+"minutes": 4.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_antonio",
+"v": "caltrain:california_ave",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_antonio",
+"v": "caltrain:mountain_view",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_bruno",
+"v": "caltrain:place_MLBR",
+"minutes": 3.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_bruno",
+"v": "caltrain:south_sf",
+"minutes": 3.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_carlos",
+"v": "caltrain:belmont",
+"minutes": 2.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_carlos",
+"v": "caltrain:redwood_city",
+"minutes": 4.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_francisco",
+"v": "caltrain:22nd_street",
+"minutes": 5.0,
+"trips": 10,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_martin",
+"v": "caltrain:morgan_hill",
+"minutes": 6.0,
+"trips": 2,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_mateo",
+"v": "caltrain:burlingame",
+"minutes": 3.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_mateo",
+"v": "caltrain:hayward_park",
+"minutes": 2.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_mateo",
+"v": "caltrain:hillsdale",
+"minutes": 3.0,
+"trips": 5,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:san_mateo",
+"v": "caltrain:place_MLBR",
+"minutes": 5.0,
+"trips": 5,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:santa_clara",
+"v": "caltrain:college_park",
+"minutes": 2.0,
+"trips": 1,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:santa_clara",
+"v": "caltrain:lawrence",
+"minutes": 5.0,
+"trips": 8,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:santa_clara",
+"v": "caltrain:sj_diridon",
+"minutes": 7.0,
+"trips": 7,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:sj_diridon",
+"v": "caltrain:college_park",
+"minutes": 8.0,
+"trips": 1,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:sj_diridon",
+"v": "caltrain:santa_clara",
+"minutes": 6.0,
+"trips": 7,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:sj_diridon",
+"v": "caltrain:sunnyvale",
+"minutes": 10.0,
+"trips": 2,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:sj_diridon",
+"v": "caltrain:tamien",
+"minutes": 5.0,
+"trips": 3,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:south_sf",
+"v": "caltrain:22nd_street",
+"minutes": 7.5,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:south_sf",
+"v": "caltrain:bayshore",
+"minutes": 5.0,
+"trips": 7,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:south_sf",
+"v": "caltrain:place_MLBR",
+"minutes": 6.0,
+"trips": 5,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:south_sf",
+"v": "caltrain:san_bruno",
+"minutes": 3.0,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:sunnyvale",
+"v": "caltrain:lawrence",
+"minutes": 3.0,
+"trips": 9,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:sunnyvale",
+"v": "caltrain:mountain_view",
+"minutes": 4.0,
+"trips": 10,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:sunnyvale",
+"v": "caltrain:sj_diridon",
+"minutes": 11.0,
+"trips": 3,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "caltrain:tamien",
+"v": "caltrain:sj_diridon",
+"minutes": 5.5,
+"trips": 6,
+"kind": "ride",
+"system": "caltrain"
+},
+{
+"u": "bart:MLBR",
+"v": "caltrain:place_MLBR",
+"minutes": 2.6,
+"trips": null,
+"kind": "transfer",
+"system": "walk"
+},
+{
+"u": "caltrain:place_MLBR",
+"v": "bart:MLBR",
+"minutes": 2.6,
+"trips": null,
+"kind": "transfer",
+"system": "walk"
+}
+]
+}

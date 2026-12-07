@@ -1,0 +1,37 @@
+"""baygeo: the agent under test. LangChain `create_agent` + tools from the way2bay MCP server + tracing middleware.
+
+An arm is a system prompt, a tool set from the MCP server, and a model-call limit. Nothing else varies.
+
+    async with mcp_tools(ARMS["bespoke"]["tools"]) as tools:
+        tracer, agent = build_agent("bespoke", model, "qwen/qwen4-35b-a3b", tools)
+        out = await agent.ainvoke({"messages": [{"role": "user", "content": "..."}]})
+"""
+from __future__ import annotations
+
+from langchain.agents import create_agent
+from langchain.agents.middleware import ModelCallLimitMiddleware
+
+from agents.baygeo import prompts
+from agents.middleware import TraceMiddleware
+from sqltool import ATLAS_DOC, SCHEMA_DOC
+
+ARMS = {
+    "closed":  {"prompt": prompts.CLOSED_BOOK,          "tools": None,          "turns": 1,  "meter": False},
+    "bespoke": {"prompt": prompts.BESPOKE,              "tools": "bespoke",     "turns": 10, "meter": False},
+    "sql":     {"prompt": prompts.sql(SCHEMA_DOC),      "tools": "sql",         "turns": 12, "meter": True},
+    "guided":  {"prompt": prompts.guided(SCHEMA_DOC),   "tools": "bespoke,sql", "turns": 12, "meter": False},
+    # v0.2: every published table through atlas_sql, the same analyst method
+    "analyst": {"prompt": prompts.guided(ATLAS_DOC),    "tools": "bespoke,atlas", "turns": 14, "meter": False},
+    # C04: the same analyst plus the symbolic planner; the model translates, the solver searches
+    "solver":  {"prompt": prompts.solver(ATLAS_DOC),    "tools": "bespoke,atlas,solver", "turns": 10, "meter": False},
+    # C06: the same analyst plus graph traversal tools (the analyst arm sees the rail graph only as the rail_edges table)
+    "graph":   {"prompt": prompts.graph(ATLAS_DOC),     "tools": "bespoke,atlas,graph", "turns": 12, "meter": False},
+}
+
+
+def build_agent(arm: str, model, model_id: str, tools: list):
+    cfg = ARMS[arm]
+    tracer = TraceMiddleware(model_id, cfg["turns"], cfg["meter"])
+    agent = create_agent(model, tools=tools, system_prompt=cfg["prompt"], name=f"way2bay-{arm}",
+                         middleware=[tracer, ModelCallLimitMiddleware(run_limit=cfg["turns"], exit_behavior="end")])
+    return tracer, agent

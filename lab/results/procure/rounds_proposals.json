@@ -1,0 +1,367 @@
+{
+ "made": "2026-12-07",
+ "records_read": 200,
+ "proposals": [
+  {
+   "id": "mistral-ai",
+   "name": "Mistral AI",
+   "round_id": "mistral:series_d_plus:2026-11-25",
+   "certainty": "announced",
+   "accept": false,
+   "flags": [
+    "evidence sentence does not state the amount",
+    "no company or tier-1 source",
+    "headquarters 'france' (Bay office per our row: Palo Alto)"
+   ],
+   "evidence": "Mistral AI, a Paris, France-based provider of frontier AI models and enterprise software solutions, received an additional \u20ac100M in Series D funding from T.Capital Tech Fund, Deutsche Telekom\u2019s strategic investment arm.",
+   "sources": [
+    "https://www.mobileworldlive.com/ai-cloud/deutsche-telekom-unit-pumps-e100m-into-mistral-ai",
+    "https://www.finsmes.com/2026/11/mistral-ai-receives-100m-in-series-d-funding.html"
+   ],
+   "old": {
+    "last_round": "Series D",
+    "last_round_usd": "3580000000",
+    "last_round_date": "2026-09-08",
+    "last_round_source_url": "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/"
+   },
+   "new": {
+    "last_round": "Series D",
+    "last_round_usd": "109351000",
+    "last_round_date": "2026-11-25",
+    "last_round_source_url": "https://www.mobileworldlive.com/ai-cloud/deutsche-telekom-unit-pumps-e100m-into-mistral-ai"
+   }
+  },
+  {
+   "id": "mercor",
+   "name": "Mercor",
+   "round_id": "mercor:series_d_plus:2026-11-10",
+   "certainty": "announced",
+   "accept": true,
+   "flags": [
+    "page states amount: True; names company: True"
+   ],
+   "evidence": "Mercor raised a $750 million Series D at a $20 billion valuation.",
+   "sources": [
+    "https://www.mercor.com/blog/series-d",
+    "https://www.businesswire.com/news/home/20261110410031/en/Mercor-Raises-%24750-Million-Series-D-at-%2420-Billion-Valuation-to-Help-Enterprises-Own-Their-Intelligence",
+    "https://siliconangle.com/2026/11/10/mercor-raises-750m-at-20b-valuation-to-take-ai-agent-evaluation-to-enterprises"
+   ],
+   "old": {
+    "valuation_usd": "",
+    "valuation_date": "",
+    "valuation_source_url": "",
+    "valuation_basis": null
+   },
+   "new": {
+    "valuation_usd": "20000000000",
+    "valuation_date": "2026-11-07",
+    "valuation_source_url": "https://www.mercor.com/blog/series-d",
+    "valuation_basis": "as reported"
+   }
+  },
+  {
+   "id": "krea",
+   "name": "Krea",
+   "round_id": "krea:other:undated",
+   "certainty": "announced",
+   "accept": false,
+   "flags": [
+    "no company or tier-1 source"
+   ],
+   "evidence": "Krea AI, scaleup con base en San Francisco y dos fundadores espa\u00f1oles, ha levantado 83 millones de d\u00f3lares con el respaldo de Andreessen Horowitz.",
+   "sources": [
+    "https://camerajabber.com/photography-news/krea-3-ai-image-editing-model-price-features-and-availability-announced",
+    "https://camerajabber.com/photography-news/krea-3-ultra-ranks-in-the-top-five-for-ai-image-editing-ahead-of-google-and-meta",
+    "https://iaparahoy.com/noticia/12363-krea-ai-scaleup-con-sede-en-san-francisco-fundada-por-espanoles-levanta-83-millones-de-dolares"
+   ],
+   "old": {
+    "last_round": "Series B",
+    "last_round_usd": "47000000",
+    "last_round_date": "2025-04-07",
+    "last_round_source_url": "https://techcrunch.com/2025/04/07/kreas-founders-snubbed-postgrad-grants-from-the-king-of-spain-to-build-their-ai-startup-now-its-valued-at-500m/"
+   },
+   "new": {
+    "last_round": "funding round",
+    "last_round_usd": "83000000",
+    "last_round_date": "2026-10-19",
+    "last_round_source_url": "https://camerajabber.com/photography-news/krea-3-ai-image-editing-model-price-features-and-availability-announced"
+   }
+  },
+  {
+   "id": "uniphore",
+   "name": "Uniphore",
+   "round_id": "uniphore:other:2026-10-14",
+   "certainty": "announced",
+   "accept": false,
+   "flags": [
+    "headquarters 'india' (Bay office per our row: Palo Alto)",
+    "same amount as the existing last round: possibly the same round with a later date (held)"
+   ],
+   "evidence": "Exclusive: Enterprise AI company Uniphore raises $260M at a $2.5B valuation.",
+   "sources": [
+    "https://www.uniphore.com/in-the-news/exclusive-enterprise-ai-company-uniphore-raises-260m-at-a-2-5b-valuation",
+    "https://www.google.com/goto?url=CAESZwHEIkXXYEIDPSdiO8kojIw2HQeCGjMlP5gJypiOFvli06ahgRYjkcxaZSogfkaXHDY4y-mNh_Dio-7O759tuaEQgTSYHxTmhc6SEDpn3TiiPbIvAKewoT0pUZ1-coCAK8EJrUXamKc&gsessionid=dBMyc6yLPSh9qsiAPJwORU_dhJTt-rXqgrazgakzyO_V6spy2SLMHw"
+   ],
+   "old": {
+    "last_round": "Series F",
+    "last_round_usd": "260000000",
+    "last_round_date": "2025-10-22",
+    "last_round_source_url": "https://www.uniphore.com/press-releases/nvidia-amd-snowflake-databricks-invest-in-uniphores-series-f/"
+   },
+   "new": {
+    "last_round": "funding round",
+    "last_round_usd": "260000000",
+    "last_round_date": "2026-10-14",
+    "last_round_source_url": "https://www.uniphore.com/in-the-news/exclusive-enterprise-ai-company-uniphore-raises-260m-at-a-2-5b-valuation"
+   }
+  },
+  {
+   "id": "labelbox",
+   "name": "Labelbox",
+   "round_id": "labelbox:series_d_plus:2026-10-14",
+   "certainty": "announced",
+   "accept": false,
+   "flags": [
+    "same amount as the existing last round: possibly the same round with a later date (held)"
+   ],
+   "evidence": "Labelbox has raised $100M+ in Series E funding at $1.25B pre-money valuation, led by Infinitum Partners, with a16z, B Capital, Tau Ventures, Wipro Ventures, Snowpoint Ventures & others.",
+   "sources": [
+    "https://www.prnewswire.com/news-releases/labelbox-raises-100-million-in-series-e-funding-to-advance-reinforcement-learning-and-enterprise-ai-agents-302909147.html",
+    "https://finance.yahoo.com/technology/ai/articles/labelbox-raises-100-million-series-211100141.html",
+    "https://fourweekmba.com/ai-labelbox-raises-100m-at-1-25b-pre-money-after-5x-growth"
+   ],
+   "old": {
+    "last_round": "Series E",
+    "last_round_usd": "100000000",
+    "last_round_date": "",
+    "last_round_source_url": "https://www.prnewswire.com/news-releases/labelbox-raises-100-million-in-series-e-funding-to-advance-reinforcement-learning-and-enterprise-ai-agents-302909147.html",
+    "valuation_usd": "",
+    "valuation_date": "",
+    "valuation_source_url": "",
+    "valuation_basis": null
+   },
+   "new": {
+    "last_round": "Series E",
+    "last_round_usd": "100000000",
+    "last_round_date": "2026-10-10",
+    "last_round_source_url": "https://www.prnewswire.com/news-releases/labelbox-raises-100-million-in-series-e-funding-to-advance-reinforcement-learning-and-enterprise-ai-agents-302909147.html",
+    "valuation_usd": "1250000000",
+    "valuation_date": "2026-10-10",
+    "valuation_source_url": "https://www.prnewswire.com/news-releases/labelbox-raises-100-million-in-series-e-funding-to-advance-reinforcement-learning-and-enterprise-ai-agents-302909147.html",
+    "valuation_basis": "pre-money"
+   }
+  },
+  {
+   "id": "palebluedot-ai",
+   "name": "PaleBlueDot AI",
+   "round_id": "palebluedot:series_c:2026-10-01",
+   "certainty": "announced",
+   "accept": false,
+   "flags": [
+    "page states amount: False; names company: True"
+   ],
+   "evidence": "PaleBlueDot AI said it raised $200 million in a Series C funding round at a valuation of $3.2 billion.",
+   "sources": [
+    "https://www.palebluedot.ai/newsRoom/palebluedot-ai-raises-200m-series-c-to-scale-its-super-intelligence-infrastructure-platform",
+    "https://www.prnewswire.com/news-releases/palebluedot-ai-raises-200m-series-c-round-to-scale-super-intelligence-infrastructure-platform-302896601.html",
+    "https://finance.yahoo.com/technology/ai/articles/palebluedot-ai-raises-200m-series-204100349.html"
+   ],
+   "old": {
+    "last_round": "Series B",
+    "last_round_usd": "150000000",
+    "last_round_date": "2026-01-28",
+    "last_round_source_url": "https://www.reuters.com/world/asia-pacific/neocloud-startup-palebluedot-valued-1-billion-b-capital-led-round-2026-01-28/",
+    "valuation_usd": "",
+    "valuation_date": "",
+    "valuation_source_url": "",
+    "valuation_basis": null
+   },
+   "new": {
+    "last_round": "Series C",
+    "last_round_usd": "200000000",
+    "last_round_date": "2026-10-01",
+    "last_round_source_url": "https://www.palebluedot.ai/newsRoom/palebluedot-ai-raises-200m-series-c-to-scale-its-super-intelligence-infrastructure-platform",
+    "valuation_usd": "3200000000",
+    "valuation_date": "2026-10-01",
+    "valuation_source_url": "https://www.palebluedot.ai/newsRoom/palebluedot-ai-raises-200m-series-c-to-scale-its-super-intelligence-infrastructure-platform",
+    "valuation_basis": "as reported"
+   }
+  },
+  {
+   "id": "micro1",
+   "name": "micro1",
+   "round_id": "micro1:other:2026-09-24",
+   "certainty": "announced",
+   "accept": false,
+   "flags": [
+    "fetch failed: HTTPError"
+   ],
+   "evidence": "Micro1 Raises $100 Million At $4 Billion Valuation From Investors Including Microsoft And Amazon",
+   "sources": [
+    "https://www.forbes.com/sites/annatong/2026/09/22/this-25-year-old-raised-over-100-million-for-his-ai-data-startup-at-a-4-billion-valuation",
+    "https://traded.co/vc/deal/micro1-raises-100-million-at-4-billion-valuation-from-investors-including-microsoft-and-amazon",
+    "https://en.wowtale.net/2026/09/26/235238"
+   ],
+   "old": {
+    "last_round": "Series A",
+    "last_round_usd": "",
+    "last_round_date": "",
+    "last_round_source_url": "https://www.forbes.com/sites/sofiachierchio/2026/04/16/the-ai-50-brink-list/"
+   },
+   "new": {
+    "last_round": "Series B",
+    "last_round_usd": "100000000",
+    "last_round_date": "2026-09-22",
+    "last_round_source_url": "https://www.forbes.com/sites/annatong/2026/09/22/this-25-year-old-raised-over-100-million-for-his-ai-data-startup-at-a-4-billion-valuation"
+   }
+  },
+  {
+   "id": "factory",
+   "name": "Factory",
+   "round_id": "factory:other:2026-09-21",
+   "certainty": "announced",
+   "accept": true,
+   "flags": [
+    "page states amount: True; names company: True"
+   ],
+   "evidence": "Factory \u2013 $200.0M",
+   "sources": [
+    "https://factory.com/news/5-billion-valuation",
+    "https://www.businesswire.com/news/home/20260915284689/en/Factory-Raises-%24200-Million-at-a-%245-Billion-Valuation-to-Scale-Self-Improving-Software-Development-in-the-Enterprise",
+    "https://www.forbes.com/sites/maryroeloffs/2026/10/01/vinod-khosla-openly-trashes-his-own-ai-portfolio-startup-as-struggling-second-tier-competitor"
+   ],
+   "old": {
+    "valuation_usd": "",
+    "valuation_date": "",
+    "valuation_source_url": "",
+    "valuation_basis": null
+   },
+   "new": {
+    "valuation_usd": "5000000000",
+    "valuation_date": "2026-09-15",
+    "valuation_source_url": "https://factory.com/news/5-billion-valuation",
+    "valuation_basis": "as reported"
+   }
+  },
+  {
+   "id": "generalist-ai",
+   "name": "Generalist AI",
+   "round_id": "generalist:other:2026-08-24",
+   "certainty": "announced",
+   "accept": false,
+   "flags": [
+    "fetch failed: HTTPError"
+   ],
+   "evidence": "Generalist has quietly raised around $200 million in new funding, just two months after the robotics AI startup raised $400 million.",
+   "sources": [
+    "https://www.axios.com/2026/08/24/robotics-ai-generalist-200m"
+   ],
+   "old": {
+    "last_round": "Unlabeled",
+    "last_round_usd": "400000000",
+    "last_round_date": "2026-06-04",
+    "last_round_source_url": "https://boldstart.vc/companies/generalist/"
+   },
+   "new": {
+    "last_round": "funding round",
+    "last_round_usd": "200000000",
+    "last_round_date": "2026-08-24",
+    "last_round_source_url": "https://www.axios.com/2026/08/24/robotics-ai-generalist-200m"
+   }
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "round_id": "groq:series_a:2026-11-24",
+   "certainty": "announced",
+   "accept": true,
+   "flags": [
+    "page states amount: True; names company: True"
+   ],
+   "evidence": "Groq raises $350M Series A.",
+   "sources": [
+    "https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud",
+    "https://techcrunch.com/2026/08/17/groq-raises-350m-to-fuel-its-pivot-from-ai-chips-to-neocloud",
+    "https://superpowerdaily.com/research/capital-flow/versions/v94"
+   ],
+   "old": {
+    "valuation_usd": "",
+    "valuation_date": "",
+    "valuation_source_url": "",
+    "valuation_basis": null
+   },
+   "new": {
+    "valuation_usd": "3500000000",
+    "valuation_date": "2026-08-17",
+    "valuation_source_url": "https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud",
+    "valuation_basis": "as reported"
+   }
+  },
+  {
+   "id": "simile",
+   "name": "Simile",
+   "round_id": "simile:series_b:2026-07-31",
+   "certainty": "announced",
+   "accept": true,
+   "flags": [
+    "headquarters 'us' (Bay office per our row: Palo Alto)",
+    "page states amount: True; names company: True"
+   ],
+   "evidence": "Simile, creator of synthetic users for consumer research, raised a $200 million Series B led by Greenoaks and Index Ventures.",
+   "sources": [
+    "https://www.simile.com/blog/series-b",
+    "https://techcrunch.com/2026/07/30/synthetic-user-startup-simile-raises-200m-at-2b-valuation-5-months-after-100m-series-a",
+    "https://www.pymnts.com/news/artificial-intelligence/2026/simile-raises-200-million-dollars-ai-digital-twin-service"
+   ],
+   "old": {
+    "last_round": "Series A",
+    "last_round_usd": "100000000",
+    "last_round_date": "2026-02-12",
+    "last_round_source_url": "https://www.indexventures.com/perspectives/life-the-universe-and-simile-leading-similes-series-a/",
+    "valuation_usd": "",
+    "valuation_date": "",
+    "valuation_source_url": "",
+    "valuation_basis": null
+   },
+   "new": {
+    "last_round": "Series B",
+    "last_round_usd": "200000000",
+    "last_round_date": "2026-07-30",
+    "last_round_source_url": "https://www.simile.com/blog/series-b",
+    "valuation_usd": "2000000000",
+    "valuation_date": "2026-07-30",
+    "valuation_source_url": "https://www.simile.com/blog/series-b",
+    "valuation_basis": "post-money"
+   }
+  },
+  {
+   "id": "safe-superintelligence",
+   "name": "Safe Superintelligence",
+   "round_id": "safe-superintelligence:growth:2026-10-02",
+   "certainty": "reported",
+   "accept": false,
+   "flags": [
+    "reported, not announced",
+    "fetch failed: HTTPError"
+   ],
+   "evidence": "Safe Superintelligence raised $5 billion.",
+   "sources": [
+    "https://www.reuters.com/legal/transactional/nvidia-invest-5-billion-ilya-sutskevers-ai-startup-source-says-2026-07-27",
+    "https://www.calcalistech.com/ctechnews/article/qy9eg5jw4",
+    "https://www.citybiz.co/article/879861/nvidia-commits-5-billion-to-safe-superintelligence-in-major-ai-investment"
+   ],
+   "old": {
+    "last_round": "Undisclosed series (reported by the FT; not confirmed by SSI)",
+    "last_round_usd": "2000000000",
+    "last_round_date": "2025-04-12",
+    "last_round_source_url": "https://techcrunch.com/2025/04/12/openai-co-founder-ilya-sutskevers-safe-superintelligence-reportedly-valued-at-32b"
+   },
+   "new": {
+    "last_round": "strategic investment",
+    "last_round_usd": "5000000000",
+    "last_round_date": "2026-07-27",
+    "last_round_source_url": "https://www.reuters.com/legal/transactional/nvidia-invest-5-billion-ilya-sutskevers-ai-startup-source-says-2026-07-27"
+   }
+  }
+ ]
+}

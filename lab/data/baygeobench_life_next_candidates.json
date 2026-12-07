@@ -1,0 +1,726 @@
+{
+ "name": "BayGeoBench-life",
+ "version": "life-0.3-candidates",
+ "frozen": null,
+ "seed": 20261207,
+ "curation": "templates filled from the data (seed above); kept only if a reference passes every check; duplicates by anchor or answer set dropped; generic or tag-like place names excluded; read by Claude 2026-12-07; owner review pending",
+ "skills": {
+  "personal": 7,
+  "culture": 8,
+  "graph": 8
+ },
+ "n": 23,
+ "items": [
+  {
+   "id": "life-personal-01",
+   "skill": "personal",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "calm_at_least",
+    "slope_at_most",
+    "optimal"
+   ],
+   "text": "From our earlier sessions you know: I like quiet streets, I don't want steep hills, and money is tight. Which San Francisco neighborhood (DataSF Analysis Neighborhoods) has a calm score of at least 0.4 (way2bay's calm index, 0-1), a mean slope of at most 6%, and the lowest Census median rent (renter-weighted)? Answer with {\"answer\": {\"neighborhood\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Inner Richmond\"}",
+   "verify": {
+    "family": "personal",
+    "calm_min": 0.4,
+    "slope_max": 6,
+    "objective": "rent",
+    "best": 2661.0
+   },
+   "reference": {
+    "neighborhood": "Inner Richmond"
+   }
+  },
+  {
+   "id": "life-personal-02",
+   "skill": "personal",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "calm_at_least",
+    "slope_at_most",
+    "optimal"
+   ],
+   "text": "From our earlier sessions you know: I like quiet streets, I don't want steep hills, and money is tight. Which San Francisco neighborhood (DataSF Analysis Neighborhoods) has a calm score of at least 0.4 (way2bay's calm index, 0-1), a mean slope of at most 8%, and the lowest Census median rent (renter-weighted)? Answer with {\"answer\": {\"neighborhood\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Outer Mission\"}",
+   "verify": {
+    "family": "personal",
+    "calm_min": 0.4,
+    "slope_max": 8,
+    "objective": "rent",
+    "best": 2063.0
+   },
+   "reference": {
+    "neighborhood": "Outer Mission"
+   }
+  },
+  {
+   "id": "life-personal-03",
+   "skill": "personal",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "calm_at_least",
+    "slope_at_most",
+    "optimal"
+   ],
+   "text": "From our earlier sessions you know: I like quiet streets, I don't want steep hills, and I work at Stanford three days a week. Which San Francisco neighborhood (DataSF Analysis Neighborhoods) has a calm score of at least 0.4 (way2bay's calm index, 0-1), a mean slope of at most 6%, and the shortest typical weekday-morning transit to Stanford? Answer with {\"answer\": {\"neighborhood\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Mission Bay\"}",
+   "verify": {
+    "family": "personal",
+    "calm_min": 0.4,
+    "slope_max": 6,
+    "objective": "min_stanford",
+    "best": 58.2
+   },
+   "reference": {
+    "neighborhood": "Mission Bay"
+   }
+  },
+  {
+   "id": "life-personal-04",
+   "skill": "personal",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "calm_at_least",
+    "slope_at_most",
+    "optimal"
+   ],
+   "text": "From our earlier sessions you know: I like quiet streets, I don't want steep hills, and I study in Berkeley most days. Which San Francisco neighborhood (DataSF Analysis Neighborhoods) has a calm score of at least 0.6 (way2bay's calm index, 0-1), a mean slope of at most 8%, and the shortest typical weekday-morning transit to Berkeley? Answer with {\"answer\": {\"neighborhood\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Outer Mission\"}",
+   "verify": {
+    "family": "personal",
+    "calm_min": 0.6,
+    "slope_max": 8,
+    "objective": "min_berkeley",
+    "best": 54.8
+   },
+   "reference": {
+    "neighborhood": "Outer Mission"
+   }
+  },
+  {
+   "id": "life-personal-05",
+   "skill": "personal",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "calm_at_least",
+    "slope_at_most",
+    "optimal"
+   ],
+   "text": "From our earlier sessions you know: I like quiet streets, I don't want steep hills, and I work at Stanford three days a week. Which San Francisco neighborhood (DataSF Analysis Neighborhoods) has a calm score of at least 0.6 (way2bay's calm index, 0-1), a mean slope of at most 8%, and the shortest typical weekday-morning transit to Stanford? Answer with {\"answer\": {\"neighborhood\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Outer Mission\"}",
+   "verify": {
+    "family": "personal",
+    "calm_min": 0.6,
+    "slope_max": 8,
+    "objective": "min_stanford",
+    "best": 78.0
+   },
+   "reference": {
+    "neighborhood": "Outer Mission"
+   }
+  },
+  {
+   "id": "life-personal-06",
+   "skill": "personal",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "calm_at_least",
+    "slope_at_most",
+    "optimal"
+   ],
+   "text": "From our earlier sessions you know: I like quiet streets, I don't want steep hills, and I work at Stanford three days a week. Which San Francisco neighborhood (DataSF Analysis Neighborhoods) has a calm score of at least 0.6 (way2bay's calm index, 0-1), a mean slope of at most 10%, and the shortest typical weekday-morning transit to Stanford? Answer with {\"answer\": {\"neighborhood\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Visitacion Valley\"}",
+   "verify": {
+    "family": "personal",
+    "calm_min": 0.6,
+    "slope_max": 10,
+    "objective": "min_stanford",
+    "best": 67.4
+   },
+   "reference": {
+    "neighborhood": "Visitacion Valley"
+   }
+  },
+  {
+   "id": "life-personal-07",
+   "skill": "personal",
+   "tier": 2,
+   "n_checks": 4,
+   "checks": [
+    "exists",
+    "calm_at_least",
+    "slope_at_most",
+    "optimal"
+   ],
+   "text": "From our earlier sessions you know: I like quiet streets, I don't want steep hills, and I study in Berkeley most days. Which San Francisco neighborhood (DataSF Analysis Neighborhoods) has a calm score of at least 0.4 (way2bay's calm index, 0-1), a mean slope of at most 6%, and the shortest typical weekday-morning transit to Berkeley? Answer with {\"answer\": {\"neighborhood\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Mission Bay\"}",
+   "verify": {
+    "family": "personal",
+    "calm_min": 0.4,
+    "slope_max": 6,
+    "objective": "min_berkeley",
+    "best": 56.3
+   },
+   "reference": {
+    "neighborhood": "Mission Bay"
+   }
+  },
+  {
+   "id": "life-culture-01",
+   "skill": "culture",
+   "tier": 3,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "in_neighborhood",
+    "walk_between",
+    "distinct"
+   ],
+   "text": "For a culture evening in San Francisco, pick one neighborhood (DataSF Analysis Neighborhoods) and name a bookshop, a caf\u00e9 and an art gallery in it, all three within 12 walking minutes of each other. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"neighborhood\": \"...\", \"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"North Beach\", \"stops\": [{\"name\": \"Telegraph Hill Books\", \"id\": \"osm:node/366705487\"}, {\"name\": \"Caff\u00e8 Roma\", \"id\": \"osm:node/3663873573\"}, {\"name\": \"Berz Gallery Of African Art\", \"id\": \"osm:node/11495567280\"}]}",
+   "verify": {
+    "family": "culture",
+    "categories": [
+     "books",
+     "cafe",
+     "gallery"
+    ],
+    "leg_max": 12
+   },
+   "reference": {
+    "neighborhood": "North Beach",
+    "stops": [
+     {
+      "name": "Telegraph Hill Books",
+      "id": "osm:node/366705487"
+     },
+     {
+      "name": "Caff\u00e8 Roma",
+      "id": "osm:node/3663873573"
+     },
+     {
+      "name": "Berz Gallery Of African Art",
+      "id": "osm:node/11495567280"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-culture-02",
+   "skill": "culture",
+   "tier": 3,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "in_neighborhood",
+    "walk_between",
+    "distinct"
+   ],
+   "text": "For a culture evening in San Francisco, pick one neighborhood (DataSF Analysis Neighborhoods) and name a museum, a caf\u00e9 and a bookshop in it, all three within 12 walking minutes of each other. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"neighborhood\": \"...\", \"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Golden Gate Park\", \"stops\": [{\"name\": \"California Academy of Sciences\", \"id\": \"osm:way/28695389\"}, {\"name\": \"Academy Cafe\", \"id\": \"osm:node/3529576042\"}, {\"name\": \"Garden Bookstore\", \"id\": \"osm:node/10832358131\"}]}",
+   "verify": {
+    "family": "culture",
+    "categories": [
+     "museum",
+     "cafe",
+     "books"
+    ],
+    "leg_max": 12
+   },
+   "reference": {
+    "neighborhood": "Golden Gate Park",
+    "stops": [
+     {
+      "name": "California Academy of Sciences",
+      "id": "osm:way/28695389"
+     },
+     {
+      "name": "Academy Cafe",
+      "id": "osm:node/3529576042"
+     },
+     {
+      "name": "Garden Bookstore",
+      "id": "osm:node/10832358131"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-culture-03",
+   "skill": "culture",
+   "tier": 3,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "in_neighborhood",
+    "walk_between",
+    "distinct"
+   ],
+   "text": "For a culture evening in San Francisco, pick one neighborhood (DataSF Analysis Neighborhoods) and name a bookshop, an art gallery and a theater or music venue in it, all three within 12 walking minutes of each other. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"neighborhood\": \"...\", \"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"South of Market\", \"stops\": [{\"name\": \"Arkipelago Books\", \"id\": \"osm:node/14348279709\"}, {\"name\": \"Luggage Store Gallery\", \"id\": \"osm:node/10695669958\"}, {\"name\": \"Strand Theatre\", \"id\": \"osm:way/255960461\"}]}",
+   "verify": {
+    "family": "culture",
+    "categories": [
+     "books",
+     "gallery",
+     "stage"
+    ],
+    "leg_max": 12
+   },
+   "reference": {
+    "neighborhood": "South of Market",
+    "stops": [
+     {
+      "name": "Arkipelago Books",
+      "id": "osm:node/14348279709"
+     },
+     {
+      "name": "Luggage Store Gallery",
+      "id": "osm:node/10695669958"
+     },
+     {
+      "name": "Strand Theatre",
+      "id": "osm:way/255960461"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-culture-04",
+   "skill": "culture",
+   "tier": 3,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "in_neighborhood",
+    "walk_between",
+    "distinct"
+   ],
+   "text": "For a culture evening in San Francisco, pick one neighborhood (DataSF Analysis Neighborhoods) and name a museum, a caf\u00e9 and a bookshop in it, all three within 10 walking minutes of each other. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"neighborhood\": \"...\", \"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Castro/Upper Market\", \"stops\": [{\"name\": \"GLBT History Museum\", \"id\": \"osm:node/2321383070\"}, {\"name\": \"Cafe Mystique\", \"id\": \"osm:node/2318141840\"}, {\"name\": \"Fabulosa Books\", \"id\": \"osm:node/6426948686\"}]}",
+   "verify": {
+    "family": "culture",
+    "categories": [
+     "museum",
+     "cafe",
+     "books"
+    ],
+    "leg_max": 10
+   },
+   "reference": {
+    "neighborhood": "Castro/Upper Market",
+    "stops": [
+     {
+      "name": "GLBT History Museum",
+      "id": "osm:node/2321383070"
+     },
+     {
+      "name": "Cafe Mystique",
+      "id": "osm:node/2318141840"
+     },
+     {
+      "name": "Fabulosa Books",
+      "id": "osm:node/6426948686"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-culture-05",
+   "skill": "culture",
+   "tier": 3,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "in_neighborhood",
+    "walk_between",
+    "distinct"
+   ],
+   "text": "For a culture evening in San Francisco, pick one neighborhood (DataSF Analysis Neighborhoods) and name a bookshop, an art gallery and a theater or music venue in it, all three within 10 walking minutes of each other. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"neighborhood\": \"...\", \"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Chinatown\", \"stops\": [{\"name\": \"Louie Brothers Book Store\", \"id\": \"osm:node/806236999\"}, {\"name\": \"CMAC Edge on the Square\", \"id\": \"osm:node/9602225644\"}, {\"name\": \"Great Star Theater\", \"id\": \"osm:way/256733182\"}]}",
+   "verify": {
+    "family": "culture",
+    "categories": [
+     "books",
+     "gallery",
+     "stage"
+    ],
+    "leg_max": 10
+   },
+   "reference": {
+    "neighborhood": "Chinatown",
+    "stops": [
+     {
+      "name": "Louie Brothers Book Store",
+      "id": "osm:node/806236999"
+     },
+     {
+      "name": "CMAC Edge on the Square",
+      "id": "osm:node/9602225644"
+     },
+     {
+      "name": "Great Star Theater",
+      "id": "osm:way/256733182"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-culture-06",
+   "skill": "culture",
+   "tier": 3,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "in_neighborhood",
+    "walk_between",
+    "distinct"
+   ],
+   "text": "For a culture evening in San Francisco, pick one neighborhood (DataSF Analysis Neighborhoods) and name a bookshop, a caf\u00e9 and an art gallery in it, all three within 8 walking minutes of each other. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"neighborhood\": \"...\", \"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Noe Valley\", \"stops\": [{\"name\": \"Noe Valley Books\", \"id\": \"osm:node/13859085701\"}, {\"name\": \"Bernie's\", \"id\": \"osm:node/1713269606\"}, {\"name\": \"Art Haus\", \"id\": \"osm:node/6471124710\"}]}",
+   "verify": {
+    "family": "culture",
+    "categories": [
+     "books",
+     "cafe",
+     "gallery"
+    ],
+    "leg_max": 8
+   },
+   "reference": {
+    "neighborhood": "Noe Valley",
+    "stops": [
+     {
+      "name": "Noe Valley Books",
+      "id": "osm:node/13859085701"
+     },
+     {
+      "name": "Bernie's",
+      "id": "osm:node/1713269606"
+     },
+     {
+      "name": "Art Haus",
+      "id": "osm:node/6471124710"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-culture-07",
+   "skill": "culture",
+   "tier": 3,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "in_neighborhood",
+    "walk_between",
+    "distinct"
+   ],
+   "text": "For a culture evening in San Francisco, pick one neighborhood (DataSF Analysis Neighborhoods) and name a bookshop, a caf\u00e9 and an art gallery in it, all three within 10 walking minutes of each other. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"neighborhood\": \"...\", \"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Castro/Upper Market\", \"stops\": [{\"name\": \"Whatever\", \"id\": \"osm:node/2321299128\"}, {\"name\": \"Castro Tarts\", \"id\": \"osm:node/2321299158\"}, {\"name\": \"Queer Arts Featured\", \"id\": \"osm:node/2321299145\"}]}",
+   "verify": {
+    "family": "culture",
+    "categories": [
+     "books",
+     "cafe",
+     "gallery"
+    ],
+    "leg_max": 10
+   },
+   "reference": {
+    "neighborhood": "Castro/Upper Market",
+    "stops": [
+     {
+      "name": "Whatever",
+      "id": "osm:node/2321299128"
+     },
+     {
+      "name": "Castro Tarts",
+      "id": "osm:node/2321299158"
+     },
+     {
+      "name": "Queer Arts Featured",
+      "id": "osm:node/2321299145"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-culture-08",
+   "skill": "culture",
+   "tier": 3,
+   "n_checks": 5,
+   "checks": [
+    "exists",
+    "category",
+    "in_neighborhood",
+    "walk_between",
+    "distinct"
+   ],
+   "text": "For a culture evening in San Francisco, pick one neighborhood (DataSF Analysis Neighborhoods) and name a museum, a caf\u00e9 and a bookshop in it, all three within 8 walking minutes of each other. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"neighborhood\": \"...\", \"stops\": [{\"name\": \"...\", \"id\": \"...\"}, ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"neighborhood\": \"Japantown\", \"stops\": [{\"name\": \"Japantown Peace Gallery\", \"id\": \"osm:node/6693646147\"}, {\"name\": \"YakiniQ Cafe\", \"id\": \"osm:node/9579899926\"}, {\"name\": \"Forest Books\", \"id\": \"osm:node/8957596837\"}]}",
+   "verify": {
+    "family": "culture",
+    "categories": [
+     "museum",
+     "cafe",
+     "books"
+    ],
+    "leg_max": 8
+   },
+   "reference": {
+    "neighborhood": "Japantown",
+    "stops": [
+     {
+      "name": "Japantown Peace Gallery",
+      "id": "osm:node/6693646147"
+     },
+     {
+      "name": "YakiniQ Cafe",
+      "id": "osm:node/9579899926"
+     },
+     {
+      "name": "Forest Books",
+      "id": "osm:node/8957596837"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-graph-01",
+   "skill": "graph",
+   "tier": 1,
+   "n_checks": 2,
+   "checks": [
+    "precision",
+    "recall"
+   ],
+   "text": "Which BART or Caltrain stations can I reach from North Concord / Martinez BART within 6 riding minutes? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Answer with {\"answer\": {\"stations\": [\"...\", ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stations\": [\"Concord BART\", \"Pittsburg / Bay Point BART\"]}",
+   "verify": {
+    "family": "graph",
+    "kind": "reach",
+    "from": "North Concord / Martinez BART",
+    "max_minutes": 6
+   },
+   "reference": {
+    "stations": [
+     "Concord BART",
+     "Pittsburg / Bay Point BART"
+    ]
+   }
+  },
+  {
+   "id": "life-graph-02",
+   "skill": "graph",
+   "tier": 1,
+   "n_checks": 2,
+   "checks": [
+    "precision",
+    "recall"
+   ],
+   "text": "Which BART or Caltrain stations can I reach from Balboa Park BART within 6 riding minutes? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Answer with {\"answer\": {\"stations\": [\"...\", ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stations\": [\"Glen Park BART\", \"Daly City BART\", \"24th Street / Mission BART\", \"16th Street / Mission BART\"]}",
+   "verify": {
+    "family": "graph",
+    "kind": "reach",
+    "from": "Balboa Park BART",
+    "max_minutes": 6
+   },
+   "reference": {
+    "stations": [
+     "Glen Park BART",
+     "Daly City BART",
+     "24th Street / Mission BART",
+     "16th Street / Mission BART"
+    ]
+   }
+  },
+  {
+   "id": "life-graph-03",
+   "skill": "graph",
+   "tier": 3,
+   "n_checks": 2,
+   "checks": [
+    "reachable",
+    "best_count"
+   ],
+   "text": "From San Leandro BART, which station that I can reach within 8 riding minutes has the most parks within a 10-minute walk? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"station\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"station\": \"Hayward BART\"}",
+   "verify": {
+    "family": "graph",
+    "kind": "hop",
+    "from": "San Leandro BART",
+    "max_minutes": 8,
+    "cat": "park",
+    "walk": 10
+   },
+   "reference": {
+    "station": "Hayward BART"
+   }
+  },
+  {
+   "id": "life-graph-04",
+   "skill": "graph",
+   "tier": 1,
+   "n_checks": 2,
+   "checks": [
+    "precision",
+    "recall"
+   ],
+   "text": "Which BART or Caltrain stations can I reach from Hayward BART within 10 riding minutes? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Answer with {\"answer\": {\"stations\": [\"...\", ...]}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"stations\": [\"Bay Fair BART\", \"South Hayward BART\", \"Castro Valley BART\", \"San Leandro BART\", \"Union City BART\"]}",
+   "verify": {
+    "family": "graph",
+    "kind": "reach",
+    "from": "Hayward BART",
+    "max_minutes": 10
+   },
+   "reference": {
+    "stations": [
+     "Bay Fair BART",
+     "South Hayward BART",
+     "Castro Valley BART",
+     "San Leandro BART",
+     "Union City BART"
+    ]
+   }
+  },
+  {
+   "id": "life-graph-05",
+   "skill": "graph",
+   "tier": 3,
+   "n_checks": 2,
+   "checks": [
+    "reachable",
+    "best_count"
+   ],
+   "text": "From Fruitvale BART, which station that I can reach within 8 riding minutes has the most bookshops within a 8-minute walk? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"station\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"station\": \"12th Street / Oakland City Center BART\"}",
+   "verify": {
+    "family": "graph",
+    "kind": "hop",
+    "from": "Fruitvale BART",
+    "max_minutes": 8,
+    "cat": "books",
+    "walk": 8
+   },
+   "reference": {
+    "station": "12th Street / Oakland City Center BART"
+   }
+  },
+  {
+   "id": "life-graph-06",
+   "skill": "graph",
+   "tier": 3,
+   "n_checks": 2,
+   "checks": [
+    "reachable",
+    "best_count"
+   ],
+   "text": "From Lake Merritt BART, which station that I can reach within 8 riding minutes has the most parks within a 10-minute walk? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"station\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"station\": \"19th Street Oakland BART\"}",
+   "verify": {
+    "family": "graph",
+    "kind": "hop",
+    "from": "Lake Merritt BART",
+    "max_minutes": 8,
+    "cat": "park",
+    "walk": 10
+   },
+   "reference": {
+    "station": "19th Street Oakland BART"
+   }
+  },
+  {
+   "id": "life-graph-07",
+   "skill": "graph",
+   "tier": 3,
+   "n_checks": 2,
+   "checks": [
+    "reachable",
+    "best_count"
+   ],
+   "text": "From 16th Street / Mission BART, which station that I can reach within 6 riding minutes has the most caf\u00e9s within a 8-minute walk? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"station\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"station\": \"Embarcadero BART\"}",
+   "verify": {
+    "family": "graph",
+    "kind": "hop",
+    "from": "16th Street / Mission BART",
+    "max_minutes": 6,
+    "cat": "cafe",
+    "walk": 8
+   },
+   "reference": {
+    "station": "Embarcadero BART"
+   }
+  },
+  {
+   "id": "life-graph-08",
+   "skill": "graph",
+   "tier": 3,
+   "n_checks": 2,
+   "checks": [
+    "reachable",
+    "best_count"
+   ],
+   "text": "From Balboa Park BART, which station that I can reach within 10 riding minutes has the most bookshops within a 10-minute walk? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"station\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
+   "answer_type": "plan",
+   "gold": "{\"station\": \"24th Street / Mission BART\"}",
+   "verify": {
+    "family": "graph",
+    "kind": "hop",
+    "from": "Balboa Park BART",
+    "max_minutes": 10,
+    "cat": "books",
+    "walk": 10
+   },
+   "reference": {
+    "station": "24th Street / Mission BART"
+   }
+  }
+ ]
+}

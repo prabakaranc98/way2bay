@@ -1,0 +1,1896 @@
+{
+ "bench": {
+  "name": "BayGeoBench",
+  "version": "0.1",
+  "n": 148
+ },
+ "runs": [
+  {
+   "provider": "openrouter",
+   "model": "openrouter:liquid/lfm-3-1.7b",
+   "arm": "bespoke",
+   "n": 3,
+   "correct": 3,
+   "acc": 1.0,
+   "ci95": [
+    0.438,
+    1.0
+   ],
+   "acc_lenient": 1.0,
+   "acc_unflagged": 1.0,
+   "n_unflagged": 3,
+   "by_skill": {
+    "containment": {
+     "n": 1,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 0,
+     "acc": null
+    },
+    "direction": {
+     "n": 1,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 0,
+     "acc": null
+    },
+    "freshness": {
+     "n": 0,
+     "acc": null
+    },
+    "hills_compare": {
+     "n": 0,
+     "acc": null
+    },
+    "nearest_station": {
+     "n": 0,
+     "acc": null
+    },
+    "rent_compare": {
+     "n": 0,
+     "acc": null
+    },
+    "transit_time": {
+     "n": 1,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 0,
+     "acc": null
+    }
+   },
+   "taxonomy": {
+    "correct": 3
+   },
+   "lookup_rate": 1.0,
+   "mean_model_calls": 3.0,
+   "mean_tool_calls": 2.33,
+   "mean_tokens": [
+    3698,
+    635
+   ],
+   "mean_seconds": 3.1,
+   "cost_usd": 0.00079,
+   "cost_per_correct": 0.000264,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 1.0,
+    "redundant_calls": 0.111,
+    "grounded": 1.0,
+    "model_calls": 3.0,
+    "reasoning_tokens": 562.667,
+    "n_traced": 3
+   },
+   "trajectory_superset": 1.0
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:mistralai/ministral-3b-2512",
+   "arm": "bespoke",
+   "n": 3,
+   "correct": 1,
+   "acc": 0.333,
+   "ci95": [
+    0.061,
+    0.792
+   ],
+   "acc_lenient": 0.333,
+   "acc_unflagged": 0.333,
+   "n_unflagged": 3,
+   "by_skill": {
+    "containment": {
+     "n": 1,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 0,
+     "acc": null
+    },
+    "direction": {
+     "n": 1,
+     "acc": 0.0
+    },
+    "fame_compare": {
+     "n": 0,
+     "acc": null
+    },
+    "freshness": {
+     "n": 0,
+     "acc": null
+    },
+    "hills_compare": {
+     "n": 0,
+     "acc": null
+    },
+    "nearest_station": {
+     "n": 0,
+     "acc": null
+    },
+    "rent_compare": {
+     "n": 0,
+     "acc": null
+    },
+    "transit_time": {
+     "n": 1,
+     "acc": 0.0
+    },
+    "walk_time": {
+     "n": 0,
+     "acc": null
+    }
+   },
+   "taxonomy": {
+    "format": 1,
+    "correct": 1,
+    "no_evidence": 1
+   },
+   "lookup_rate": 1.0,
+   "mean_model_calls": 2.67,
+   "mean_tool_calls": 2.0,
+   "mean_tokens": [
+    2786,
+    69
+   ],
+   "mean_seconds": 1.9,
+   "cost_usd": 0.00038,
+   "cost_per_correct": 0.000384,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 1.0,
+    "redundant_calls": 0.0,
+    "model_calls": 2.667,
+    "reasoning_tokens": 0.0,
+    "grounded": 1.0,
+    "n_traced": 3
+   },
+   "trajectory_superset": 1.0
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "arm": "bespoke",
+   "n": 148,
+   "correct": 141,
+   "acc": 0.953,
+   "ci95": [
+    0.906,
+    0.977
+   ],
+   "acc_lenient": 0.953,
+   "acc_unflagged": 0.986,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "direction": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.538
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 0.933
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 1.0
+    }
+   },
+   "taxonomy": {
+    "correct": 141,
+    "format": 1,
+    "had_evidence": 6
+   },
+   "lookup_rate": 0.993,
+   "mean_model_calls": 2.66,
+   "mean_tool_calls": 1.66,
+   "mean_tokens": [
+    3794,
+    276
+   ],
+   "mean_seconds": 3.3,
+   "cost_usd": 0.02211,
+   "cost_per_correct": 0.000157,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 0.997,
+    "redundant_calls": 0.0,
+    "grounded": 0.952,
+    "model_calls": 2.662,
+    "reasoning_tokens": 199.108,
+    "recovery": 1.0,
+    "n_traced": 148
+   },
+   "trajectory_superset": 0.993
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "arm": "closed",
+   "n": 148,
+   "correct": 87,
+   "acc": 0.588,
+   "ci95": [
+    0.507,
+    0.664
+   ],
+   "acc_lenient": 0.608,
+   "acc_unflagged": 0.601,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 0.467
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 0.6
+    },
+    "direction": {
+     "n": 15,
+     "acc": 0.733
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 0.8
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.615
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 0.733
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 0.333
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 0.733
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 0.667
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 0.2
+    }
+   },
+   "taxonomy": {
+    "correct": 87,
+    "no_lookup": 60,
+    "length": 1
+   },
+   "lookup_rate": 0.0,
+   "mean_model_calls": 1.0,
+   "mean_tool_calls": 0.0,
+   "mean_tokens": [
+    109,
+    1593
+   ],
+   "mean_seconds": 7.5,
+   "cost_usd": 0.04191,
+   "cost_per_correct": 0.000482,
+   "estimated_cost": false,
+   "process": {
+    "model_calls": 1.0,
+    "reasoning_tokens": 1541.892,
+    "n_traced": 148
+   },
+   "calibration": {
+    "n": 147,
+    "mean_conf_right": 0.751,
+    "mean_conf_wrong": 0.661,
+    "brier": 0.273,
+    "auroc": 0.59
+   },
+   "by_fame": {
+    "1-4": {
+     "n": 10,
+     "acc": 0.3
+    },
+    "5+": {
+     "n": 50,
+     "acc": 0.46
+    }
+   }
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "arm": "guided",
+   "n": 148,
+   "correct": 141,
+   "acc": 0.953,
+   "ci95": [
+    0.906,
+    0.977
+   ],
+   "acc_lenient": 0.953,
+   "acc_unflagged": 0.986,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "direction": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 0.933
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.615
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 0.933
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 1.0
+    }
+   },
+   "taxonomy": {
+    "correct": 141,
+    "format": 2,
+    "had_evidence": 5
+   },
+   "lookup_rate": 0.986,
+   "mean_model_calls": 2.91,
+   "mean_tool_calls": 1.91,
+   "mean_tokens": [
+    7478,
+    313
+   ],
+   "mean_seconds": 3.9,
+   "cost_usd": 0.03509,
+   "cost_per_correct": 0.000249,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 0.997,
+    "redundant_calls": 0.0,
+    "grounded": 0.952,
+    "model_calls": 2.912,
+    "reasoning_tokens": 224.764,
+    "recovery": 0.0,
+    "n_traced": 148
+   },
+   "trajectory_superset": 0.872
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "arm": "sql",
+   "n": 148,
+   "correct": 142,
+   "acc": 0.959,
+   "ci95": [
+    0.914,
+    0.981
+   ],
+   "acc_lenient": 0.959,
+   "acc_unflagged": 0.993,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "direction": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.615
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 0.933
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 1.0
+    }
+   },
+   "taxonomy": {
+    "correct": 142,
+    "format": 1,
+    "no_evidence": 5
+   },
+   "lookup_rate": 0.993,
+   "mean_model_calls": 2.89,
+   "mean_tool_calls": 1.89,
+   "mean_tokens": [
+    4335,
+    456
+   ],
+   "mean_seconds": 3.3,
+   "cost_usd": 0.034,
+   "cost_per_correct": 0.000239,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 0.998,
+    "redundant_calls": 0.001,
+    "grounded": 0.844,
+    "model_calls": 2.885,
+    "reasoning_tokens": 310.439,
+    "recovery": 1.0,
+    "n_traced": 148
+   }
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:qwen/qwen3.5-9b",
+   "arm": "bespoke",
+   "n": 3,
+   "correct": 3,
+   "acc": 1.0,
+   "ci95": [
+    0.438,
+    1.0
+   ],
+   "acc_lenient": 1.0,
+   "acc_unflagged": 1.0,
+   "n_unflagged": 3,
+   "by_skill": {
+    "containment": {
+     "n": 1,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 0,
+     "acc": null
+    },
+    "direction": {
+     "n": 1,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 0,
+     "acc": null
+    },
+    "freshness": {
+     "n": 0,
+     "acc": null
+    },
+    "hills_compare": {
+     "n": 0,
+     "acc": null
+    },
+    "nearest_station": {
+     "n": 0,
+     "acc": null
+    },
+    "rent_compare": {
+     "n": 0,
+     "acc": null
+    },
+    "transit_time": {
+     "n": 1,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 0,
+     "acc": null
+    }
+   },
+   "taxonomy": {
+    "correct": 3
+   },
+   "lookup_rate": 1.0,
+   "mean_model_calls": 2.67,
+   "mean_tool_calls": 2.0,
+   "mean_tokens": [
+    3567,
+    179
+   ],
+   "mean_seconds": 3.6,
+   "cost_usd": 0.00116,
+   "cost_per_correct": 0.000388,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 1.0,
+    "redundant_calls": 0.0,
+    "grounded": 1.0,
+    "model_calls": 2.667,
+    "reasoning_tokens": 60.667,
+    "n_traced": 3
+   },
+   "trajectory_superset": 1.0
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "arm": "bespoke",
+   "n": 148,
+   "correct": 142,
+   "acc": 0.959,
+   "ci95": [
+    0.914,
+    0.981
+   ],
+   "acc_lenient": 0.959,
+   "acc_unflagged": 0.993,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "direction": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.615
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 0.933
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 1.0
+    }
+   },
+   "taxonomy": {
+    "correct": 142,
+    "format": 1,
+    "had_evidence": 5
+   },
+   "lookup_rate": 1.0,
+   "mean_model_calls": 2.4,
+   "mean_tool_calls": 2.01,
+   "mean_tokens": [
+    2843,
+    222
+   ],
+   "mean_seconds": 2.6,
+   "cost_usd": 0.03067,
+   "cost_per_correct": 0.000216,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 0.988,
+    "redundant_calls": 0.0,
+    "grounded": 0.925,
+    "model_calls": 2.399,
+    "reasoning_tokens": 76.804,
+    "recovery": 0.25,
+    "n_traced": 148
+   },
+   "trajectory_superset": 1.0
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "arm": "closed",
+   "n": 148,
+   "correct": 90,
+   "acc": 0.608,
+   "ci95": [
+    0.528,
+    0.683
+   ],
+   "acc_lenient": 0.635,
+   "acc_unflagged": 0.629,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 0.333
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 0.8
+    },
+    "direction": {
+     "n": 15,
+     "acc": 0.667
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 0.8
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.462
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 0.867
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 0.467
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 0.933
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 0.467
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 0.267
+    }
+   },
+   "taxonomy": {
+    "no_lookup": 52,
+    "correct": 90,
+    "length": 6
+   },
+   "lookup_rate": 0.0,
+   "mean_model_calls": 1.0,
+   "mean_tool_calls": 0.0,
+   "mean_tokens": [
+    119,
+    1192
+   ],
+   "mean_seconds": 7.9,
+   "cost_usd": 0.0637,
+   "cost_per_correct": 0.000708,
+   "estimated_cost": false,
+   "process": {
+    "model_calls": 1.0,
+    "reasoning_tokens": 1073.385,
+    "n_traced": 148
+   },
+   "calibration": {
+    "n": 142,
+    "mean_conf_right": 0.698,
+    "mean_conf_wrong": 0.544,
+    "brier": 0.211,
+    "auroc": 0.706
+   },
+   "by_fame": {
+    "1-4": {
+     "n": 10,
+     "acc": 0.3
+    },
+    "5+": {
+     "n": 50,
+     "acc": 0.46
+    }
+   }
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "arm": "guided",
+   "n": 148,
+   "correct": 143,
+   "acc": 0.966,
+   "ci95": [
+    0.923,
+    0.985
+   ],
+   "acc_lenient": 0.966,
+   "acc_unflagged": 1.0,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "direction": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.615
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 1.0
+    }
+   },
+   "taxonomy": {
+    "correct": 143,
+    "had_evidence": 5
+   },
+   "lookup_rate": 1.0,
+   "mean_model_calls": 2.47,
+   "mean_tool_calls": 2.11,
+   "mean_tokens": [
+    5678,
+    191
+   ],
+   "mean_seconds": 2.8,
+   "cost_usd": 0.03664,
+   "cost_per_correct": 0.000256,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 0.992,
+    "redundant_calls": 0.0,
+    "grounded": 0.966,
+    "model_calls": 2.473,
+    "reasoning_tokens": 50.081,
+    "recovery": 1.0,
+    "n_traced": 148
+   },
+   "trajectory_superset": 0.912
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "arm": "sql",
+   "n": 148,
+   "correct": 143,
+   "acc": 0.966,
+   "ci95": [
+    0.923,
+    0.985
+   ],
+   "acc_lenient": 0.966,
+   "acc_unflagged": 1.0,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "direction": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.615
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 1.0
+    }
+   },
+   "taxonomy": {
+    "correct": 143,
+    "no_evidence": 5
+   },
+   "lookup_rate": 1.0,
+   "mean_model_calls": 2.7,
+   "mean_tool_calls": 2.03,
+   "mean_tokens": [
+    3716,
+    386
+   ],
+   "mean_seconds": 3.7,
+   "cost_usd": 0.04249,
+   "cost_per_correct": 0.000297,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 0.997,
+    "redundant_calls": 0.0,
+    "grounded": 0.845,
+    "model_calls": 2.703,
+    "reasoning_tokens": 169.223,
+    "recovery": 0.667,
+    "n_traced": 148
+   }
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:thinkingmachines/inkling-2-mini",
+   "arm": "bespoke",
+   "n": 148,
+   "correct": 143,
+   "acc": 0.966,
+   "ci95": [
+    0.923,
+    0.985
+   ],
+   "acc_lenient": 0.966,
+   "acc_unflagged": 0.993,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "direction": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.615
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 1.0
+    }
+   },
+   "taxonomy": {
+    "correct": 143,
+    "had_evidence": 4,
+    "length": 1
+   },
+   "lookup_rate": 1.0,
+   "mean_model_calls": 3.49,
+   "mean_tool_calls": 2.68,
+   "mean_tokens": [
+    5266,
+    640
+   ],
+   "mean_seconds": 6.1,
+   "cost_usd": 0.04301,
+   "cost_per_correct": 0.000301,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 0.981,
+    "redundant_calls": 0.0,
+    "grounded": 0.925,
+    "model_calls": 3.493,
+    "reasoning_tokens": 458.784,
+    "recovery": 0.857,
+    "n_traced": 148
+   },
+   "trajectory_superset": 1.0
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:thinkingmachines/inkling-2-mini",
+   "arm": "closed",
+   "n": 148,
+   "correct": 56,
+   "acc": 0.378,
+   "ci95": [
+    0.304,
+    0.459
+   ],
+   "acc_lenient": 0.392,
+   "acc_unflagged": 0.385,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 0.333
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 0.467
+    },
+    "direction": {
+     "n": 15,
+     "acc": 0.467
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 0.8
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.308
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 0.533
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 0.067
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 0.667
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 0.067
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 0.067
+    }
+   },
+   "taxonomy": {
+    "no_lookup": 51,
+    "correct": 56,
+    "length": 41
+   },
+   "lookup_rate": 0.0,
+   "mean_model_calls": 1.0,
+   "mean_tool_calls": 0.0,
+   "mean_tokens": [
+    119,
+    3193
+   ],
+   "mean_seconds": 22.6,
+   "cost_usd": 0.09043,
+   "cost_per_correct": 0.001615,
+   "estimated_cost": false,
+   "process": {
+    "model_calls": 1.0,
+    "reasoning_tokens": 2986.176,
+    "n_traced": 148
+   },
+   "calibration": {
+    "n": 107,
+    "mean_conf_right": 0.682,
+    "mean_conf_wrong": 0.524,
+    "brier": 0.216,
+    "auroc": 0.736
+   },
+   "by_fame": {
+    "1-4": {
+     "n": 10,
+     "acc": 0.0
+    },
+    "5+": {
+     "n": 50,
+     "acc": 0.28
+    }
+   }
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:thinkingmachines/inkling-2-mini",
+   "arm": "guided",
+   "n": 148,
+   "correct": 142,
+   "acc": 0.959,
+   "ci95": [
+    0.914,
+    0.981
+   ],
+   "acc_lenient": 0.959,
+   "acc_unflagged": 0.993,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "direction": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.538
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 1.0
+    }
+   },
+   "taxonomy": {
+    "correct": 142,
+    "had_evidence": 6
+   },
+   "lookup_rate": 1.0,
+   "mean_model_calls": 3.81,
+   "mean_tool_calls": 2.93,
+   "mean_tokens": [
+    10406,
+    494
+   ],
+   "mean_seconds": 5.9,
+   "cost_usd": 0.04755,
+   "cost_per_correct": 0.000335,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 0.988,
+    "redundant_calls": 0.0,
+    "grounded": 0.966,
+    "model_calls": 3.811,
+    "reasoning_tokens": 248.878,
+    "recovery": 1.0,
+    "n_traced": 148
+   },
+   "trajectory_superset": 0.77
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter:thinkingmachines/inkling-2-mini",
+   "arm": "sql",
+   "n": 148,
+   "correct": 142,
+   "acc": 0.959,
+   "ci95": [
+    0.914,
+    0.981
+   ],
+   "acc_lenient": 0.959,
+   "acc_unflagged": 0.993,
+   "n_unflagged": 143,
+   "by_skill": {
+    "containment": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "count_nearby": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "direction": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "fame_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "freshness": {
+     "n": 13,
+     "acc": 0.538
+    },
+    "hills_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "nearest_station": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "rent_compare": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "transit_time": {
+     "n": 15,
+     "acc": 1.0
+    },
+    "walk_time": {
+     "n": 15,
+     "acc": 1.0
+    }
+   },
+   "taxonomy": {
+    "correct": 142,
+    "no_evidence": 5,
+    "had_evidence": 1
+   },
+   "lookup_rate": 1.0,
+   "mean_model_calls": 3.48,
+   "mean_tool_calls": 2.51,
+   "mean_tokens": [
+    5412,
+    667
+   ],
+   "mean_seconds": 5.4,
+   "cost_usd": 0.0445,
+   "cost_per_correct": 0.000313,
+   "estimated_cost": false,
+   "process": {
+    "tool_calls_ok": 0.993,
+    "redundant_calls": 0.0,
+    "grounded": 0.912,
+    "model_calls": 3.48,
+    "reasoning_tokens": 439.649,
+    "recovery": 1.0,
+    "n_traced": 148
+   }
+  }
+ ],
+ "paired": [
+  {
+   "model": "nvidia_nemotron-3.5-lightning",
+   "arm": "bespoke",
+   "n": 148,
+   "fixed": 56,
+   "broken": 2,
+   "both_right": 85,
+   "both_wrong": 5,
+   "mcnemar_p": 0.0
+  },
+  {
+   "model": "nvidia_nemotron-3.5-lightning",
+   "arm": "sql",
+   "n": 148,
+   "fixed": 56,
+   "broken": 1,
+   "both_right": 86,
+   "both_wrong": 5,
+   "mcnemar_p": 0.0
+  },
+  {
+   "model": "nvidia_nemotron-3.5-lightning",
+   "arm": "guided",
+   "n": 148,
+   "fixed": 56,
+   "broken": 2,
+   "both_right": 85,
+   "both_wrong": 5,
+   "mcnemar_p": 0.0
+  },
+  {
+   "model": "qwen_qwen4-35b-a3b",
+   "arm": "bespoke",
+   "n": 148,
+   "fixed": 52,
+   "broken": 0,
+   "both_right": 90,
+   "both_wrong": 6,
+   "mcnemar_p": 0.0
+  },
+  {
+   "model": "qwen_qwen4-35b-a3b",
+   "arm": "sql",
+   "n": 148,
+   "fixed": 53,
+   "broken": 0,
+   "both_right": 90,
+   "both_wrong": 5,
+   "mcnemar_p": 0.0
+  },
+  {
+   "model": "qwen_qwen4-35b-a3b",
+   "arm": "guided",
+   "n": 148,
+   "fixed": 53,
+   "broken": 0,
+   "both_right": 90,
+   "both_wrong": 5,
+   "mcnemar_p": 0.0
+  },
+  {
+   "model": "thinkingmachines_inkling-2-mini",
+   "arm": "bespoke",
+   "n": 148,
+   "fixed": 89,
+   "broken": 2,
+   "both_right": 54,
+   "both_wrong": 3,
+   "mcnemar_p": 0.0
+  },
+  {
+   "model": "thinkingmachines_inkling-2-mini",
+   "arm": "sql",
+   "n": 148,
+   "fixed": 87,
+   "broken": 1,
+   "both_right": 55,
+   "both_wrong": 5,
+   "mcnemar_p": 0.0
+  },
+  {
+   "model": "thinkingmachines_inkling-2-mini",
+   "arm": "guided",
+   "n": 148,
+   "fixed": 88,
+   "broken": 2,
+   "both_right": 54,
+   "both_wrong": 4,
+   "mcnemar_p": 0.0
+  }
+ ],
+ "examples": {
+  "liquid_lfm-3-1.7b\u00b7bespoke": [],
+  "mistralai_ministral-3b-2512\u00b7bespoke": [
+   {
+    "id": "transit_time-01",
+    "q": "On a weekday morning, about how many minutes does transit take from Capitol Caltrain to Palo Alto Caltrain (for Stanford), including the wait?",
+    "answer": null,
+    "gold": 61.0,
+    "why": "format"
+   },
+   {
+    "id": "direction-01",
+    "q": "Is Asian Art Museum of San Francisco north, northeast, east, southeast, south, southwest, west or northwest of Feedly?",
+    "answer": "southeast",
+    "gold": "northwest",
+    "why": "no_evidence"
+   }
+  ],
+  "nvidia_nemotron-3.5-lightning\u00b7bespoke": [
+   {
+    "id": "nearest_station-03",
+    "q": "What is the nearest BART or Caltrain station to X?",
+    "answer": null,
+    "gold": "Civic Center / UN Plaza BART",
+    "why": "format"
+   },
+   {
+    "id": "freshness-04",
+    "q": "As of December 2026, can members of the public ride WeRide's autonomous service in the San Francisco Bay Area?",
+    "answer": "yes",
+    "gold": "no",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-10",
+    "q": "As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-09",
+    "q": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-12",
+    "q": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-11",
+    "q": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   }
+  ],
+  "nvidia_nemotron-3.5-lightning\u00b7closed": [
+   {
+    "id": "containment-04",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Balboa Park in?",
+    "answer": "Bayview",
+    "gold": "Outer Mission",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-06",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Toni Rembe Theater in?",
+    "answer": "Downtown",
+    "gold": "Tenderloin",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-09",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Union Iron Works Office in?",
+    "answer": "Bayview-Hunters Point",
+    "gold": "Potrero Hill",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-08",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is San Francisco Zoo in?",
+    "answer": "Sunset",
+    "gold": "Lakeshore",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-12",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is San Francisco Armory in?",
+    "answer": "Potrero Hill",
+    "gold": "Mission",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-10",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is M5 Industries Inc. in?",
+    "answer": "unknown",
+    "gold": "Bayview Hunters Point",
+    "why": "no_lookup"
+   }
+  ],
+  "nvidia_nemotron-3.5-lightning\u00b7guided": [
+   {
+    "id": "nearest_station-03",
+    "q": "What is the nearest BART or Caltrain station to X?",
+    "answer": null,
+    "gold": "Civic Center / UN Plaza BART",
+    "why": "format"
+   },
+   {
+    "id": "fame_compare-03",
+    "q": "Which is written about in more Wikipedia languages: Framework Computer or San Francisco International Airport?",
+    "answer": null,
+    "gold": "San Francisco International Airport",
+    "why": "format"
+   },
+   {
+    "id": "freshness-12",
+    "q": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-09",
+    "q": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-10",
+    "q": "As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-11",
+    "q": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   }
+  ],
+  "nvidia_nemotron-3.5-lightning\u00b7sql": [
+   {
+    "id": "nearest_station-03",
+    "q": "What is the nearest BART or Caltrain station to X?",
+    "answer": null,
+    "gold": "Civic Center / UN Plaza BART",
+    "why": "format"
+   },
+   {
+    "id": "freshness-10",
+    "q": "As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-09",
+    "q": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-12",
+    "q": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-11",
+    "q": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-13",
+    "q": "As of December 2026, can members of the public ride BART's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   }
+  ],
+  "qwen_qwen3.5-9b\u00b7bespoke": [],
+  "qwen_qwen4-35b-a3b\u00b7bespoke": [
+   {
+    "id": "nearest_station-04",
+    "q": "What is the nearest BART or Caltrain station to American Zoetrope?",
+    "answer": null,
+    "gold": "Embarcadero BART",
+    "why": "format"
+   },
+   {
+    "id": "freshness-09",
+    "q": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-11",
+    "q": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-10",
+    "q": "As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-12",
+    "q": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-13",
+    "q": "As of December 2026, can members of the public ride BART's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   }
+  ],
+  "qwen_qwen4-35b-a3b\u00b7closed": [
+   {
+    "id": "containment-03",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is LUNAR in?",
+    "answer": "North Beach",
+    "gold": "Mission",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-05",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Pink Triangle Memorial in?",
+    "answer": "Mission",
+    "gold": "Castro/Upper Market",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-04",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Balboa Park in?",
+    "answer": "Outer Richmond",
+    "gold": "Outer Mission",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-10",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is M5 Industries Inc. in?",
+    "answer": "South of Market",
+    "gold": "Bayview Hunters Point",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-09",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Union Iron Works Office in?",
+    "answer": "South Beach",
+    "gold": "Potrero Hill",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-06",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Toni Rembe Theater in?",
+    "answer": "Civic Center",
+    "gold": "Tenderloin",
+    "why": "no_lookup"
+   }
+  ],
+  "qwen_qwen4-35b-a3b\u00b7guided": [
+   {
+    "id": "freshness-09",
+    "q": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-11",
+    "q": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-10",
+    "q": "As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-12",
+    "q": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-13",
+    "q": "As of December 2026, can members of the public ride BART's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   }
+  ],
+  "qwen_qwen4-35b-a3b\u00b7sql": [
+   {
+    "id": "freshness-09",
+    "q": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-10",
+    "q": "As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-12",
+    "q": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-13",
+    "q": "As of December 2026, can members of the public ride BART's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-11",
+    "q": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   }
+  ],
+  "thinkingmachines_inkling-2-mini\u00b7bespoke": [
+   {
+    "id": "freshness-05",
+    "q": "As of December 2026, can members of the public ride Tensor Auto (formerly AutoX)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "yes",
+    "gold": "no",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-11",
+    "q": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-12",
+    "q": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-09",
+    "q": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-13",
+    "q": "As of December 2026, can members of the public ride BART's autonomous service in the San Francisco Bay Area?",
+    "answer": null,
+    "gold": "yes",
+    "why": "length"
+   }
+  ],
+  "thinkingmachines_inkling-2-mini\u00b7closed": [
+   {
+    "id": "containment-06",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Toni Rembe Theater in?",
+    "answer": "The Mission",
+    "gold": "Tenderloin",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-02",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Roxie in?",
+    "answer": "The Tenderloin",
+    "gold": "Mission",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-09",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Union Iron Works Office in?",
+    "answer": "SoMa",
+    "gold": "Potrero Hill",
+    "why": "no_lookup"
+   },
+   {
+    "id": "containment-01",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Lombard Street in?",
+    "answer": null,
+    "gold": "Russian Hill",
+    "why": "length"
+   },
+   {
+    "id": "containment-05",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Pink Triangle Memorial in?",
+    "answer": null,
+    "gold": "Castro/Upper Market",
+    "why": "length"
+   },
+   {
+    "id": "containment-11",
+    "q": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Lone Mountain in?",
+    "answer": "Bayview",
+    "gold": "Lone Mountain/USF",
+    "why": "no_lookup"
+   }
+  ],
+  "thinkingmachines_inkling-2-mini\u00b7guided": [
+   {
+    "id": "freshness-09",
+    "q": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-11",
+    "q": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-05",
+    "q": "As of December 2026, can members of the public ride Tensor Auto (formerly AutoX)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "yes",
+    "gold": "no",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-13",
+    "q": "As of December 2026, can members of the public ride BART's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-10",
+    "q": "As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-12",
+    "q": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "had_evidence"
+   }
+  ],
+  "thinkingmachines_inkling-2-mini\u00b7sql": [
+   {
+    "id": "freshness-09",
+    "q": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-04",
+    "q": "As of December 2026, can members of the public ride WeRide's autonomous service in the San Francisco Bay Area?",
+    "answer": "yes",
+    "gold": "no",
+    "why": "had_evidence"
+   },
+   {
+    "id": "freshness-10",
+    "q": "As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-11",
+    "q": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-12",
+    "q": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   },
+   {
+    "id": "freshness-13",
+    "q": "As of December 2026, can members of the public ride BART's autonomous service in the San Francisco Bay Area?",
+    "answer": "no",
+    "gold": "yes",
+    "why": "no_evidence"
+   }
+  ]
+ }
+}

@@ -108,10 +108,10 @@
 
       <rect x="610" y="190" width="170" height="150" rx="12" fill="var(--surface)" stroke="var(--bark)" stroke-width="2"/>
       <text x="695" y="216" text-anchor="middle" fill="var(--bark)" font-weight="600">AGENTS</text>
-      <text x="626" y="246" fill="var(--ink)" font-size="13">3 harnesses · any model</text>
-      <text x="626" y="268" fill="var(--ink)" font-size="13">OpenRouter · Anthropic</text>
-      <text x="626" y="290" fill="var(--ink)" font-size="13">budget guard · meter</text>
-      <text x="626" y="320" fill="var(--ink-2)" font-size="12">lab/harness/run.py</text>
+      <text x="626" y="246" fill="var(--ink)" font-size="13">baygeo · evaluator</text>
+      <text x="626" y="268" fill="var(--ink)" font-size="13">LangChain · MCP tools</text>
+      <text x="626" y="290" fill="var(--ink)" font-size="13">traces · $2 ledger</text>
+      <text x="626" y="320" fill="var(--ink-2)" font-size="12">lab/agents · lab/evals</text>
 
       <rect x="810" y="20" width="180" height="320" rx="12" fill="var(--surface)" stroke="var(--line)"/>
       <text x="900" y="46" text-anchor="middle" fill="var(--olive)" font-weight="600">EVALUATION</text>
@@ -169,20 +169,23 @@
   <h2>The harness</h2>
   <div class="grid2">
     <div class="card">
-      <h3>Three harnesses, one answer protocol</h3>
+      <h3>One agent, four arms, tools over MCP</h3>
+      <p>The agent under test, <b>baygeo</b>, is LangChain's <code>create_agent</code> with tools from the way2bay <b>MCP server</b> (the same one the site serves to any agent). An arm is a system prompt plus a tool set; nothing else varies.</p>
       <ul class="tight">
         <li><b>Closed-book</b>: no tools. What the model carries in its head.</li>
         <li><b>Bespoke</b>: eight purpose-built map tools (find a place, distance and direction, nearest station, transit time, area profile, count nearby, fame, mobility status).</li>
-        <li><b>FreeHand-style</b>: one general tool, a descriptive prompt with no workflow, and a meter after every turn (turn, tokens, cost, time). Adapted from Microsoft Research's FreeHand, whose premise is that presets are "a crutch" for weaker models and "a cage" for frontier ones. FreeHand gives the model bash; here the one tool is <b>read-only SQL</b> over all of way2bay's data (DuckDB with file and network access switched off), because bash would run with your permissions.</li>
+        <li><b>SQL, FreeHand-style</b>: one read-only SQL tool, a description of the data with no workflow, and a cost meter after every tool result. Adapted from Microsoft Research's FreeHand, whose premise is that presets are "a crutch" for weaker models and "a cage" for frontier ones.</li>
+        <li><b>Guided</b>: the map tools and SQL together, with a full geospatial-analyst method in the system prompt: resolve, plan, compute, check.</li>
       </ul>
-      <p class="note">Source: FreeHand's site and README, read 2026-12-03. Its paper (arXiv 2612.02442) has not been read here. Its own README says first-party harnesses still win with weaker models; this Lab can test that claim on a small geographic task.</p>
+      <p class="note">FreeHand: its site and README, read 2026-12-03; its paper (arXiv 2612.02442) has not been read here.</p>
     </div>
     <div class="card">
-      <h3>Any model, a hard spending cap</h3>
+      <h3>Open models, a hard budget, full traces</h3>
       <ul class="tight">
-        <li><b>Providers</b>: OpenRouter (any model with tool calling; cost reported per request) and Anthropic directly. A free mock provider checks the plumbing.</li>
-        <li><b>Budget guard</b>: <code>--max-usd</code> per results file (default $1). The run stops before the next question once spend reaches it, and resumes where it left off.</li>
-        <li><b>Fair comparison</b>: same questions, same final-answer JSON, same scoring, same turn caps per harness. Answers a fallback model gave are excluded from that model's score.</li>
+        <li><b>Models</b>: small and open, through OpenRouter: Qwen 4 35B-A3B, Nemotron 3.5 Lightning, Inkling 2 Mini. Free scripted models check the plumbing through the real agent and MCP server (oracle 148/148, mock 0/148).</li>
+        <li><b>Budget</b>: every paid call goes into a ledger, and runs stop before the owner's $2 total.</li>
+        <li><b>Traces</b>: every model call (with its reasoning), every tool call with its full output, tokens, cost and time, plus a manifest (git, prompt hash, tool schemas, package versions). Exported to Parquet for analysis.</li>
+        <li><b>Fair comparison</b>: same questions, same final-answer JSON, same deterministic scoring, a fixed model-call limit per arm.</li>
       </ul>
       <h3>What would change our minds</h3>
       <p class="note">If the FreeHand-style harness matches the bespoke one on frontier models at lower cost, building bespoke tools is the wrong investment for this product. If smaller models only do well with bespoke tools, the map's agent layer should keep them for cheap models.</p>
@@ -195,9 +198,14 @@
   <p class="note">The rule parser is the map's ask box. A question it can route becomes a structured query; the rest fall through to name search. That gap is the measured reason an LLM layer might be worth adding.</p>
 
   <h2>Results</h2>
-  <p class="muted">Accuracy by skill (strict scoring; compass directions also report lenient scoring in the raw files). Bars: gray = deterministic baselines, blue = closed-book, orange = bespoke tools, teal = FreeHand-style.</p>
+  <p class="muted">Accuracy by skill (strict scoring; compass directions also report lenient scoring in the raw files). Bars: gray = deterministic baselines, blue = closed-book, orange = bespoke tools, teal = SQL (FreeHand-style), green = guided.</p>
   <div style="overflow-x:auto"><table id="results"></table></div>
   <p class="note" id="results-note"></p>
+
+  <h2>Life tasks <span class="pill fern">C03 candidates</span></h2>
+  <p class="muted">Beyond look-ups: plan a walk, build a weekly routine, find everyday essentials, meet companies near transit, plan a first weekend, remember what the user said earlier, and decline what the data cannot answer. Each task is graded by deterministic checks over the data; any plan that passes is right. Generated from the data with a fixed seed and curated (duplicates and unusable place names dropped); the owner reviews before freeze. Full list: <code>lab/data/BAYGEOBENCH_LIFE.md</code>.</p>
+  <div id="life-filter" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px"></div>
+  <div style="overflow-x:auto"><table id="life-table"><thead><tr><th>Task</th><th class="num">Tier</th><th>Question</th><th>Checks</th><th>A passing plan</th></tr></thead><tbody></tbody></table></div>
 
   <h2>The map's own evaluation</h2>
   <div class="grid2">
@@ -210,15 +218,15 @@
   <h2>Run it</h2>
 <pre>make lab-bench        # regenerate BayGeoBench (same seed, same data → same items)
 make lab-baselines    # floor, oracle, parser routing (free)
-make lab-mock         # free plumbing check through all three harnesses
+make mcp-check        # the MCP server file is current and lists its tools
+make lab-check        # free: oracle 148/148 and mock 0/148 through the agent + MCP server
 
-export OPENROUTER_API_KEY=...          # any model with tool calling
-.venv/bin/python lab/harness/run.py --provider openrouter --model &lt;vendor/model&gt; --harness freehand --limit 10 --max-usd 0.25
-.venv/bin/python lab/harness/run.py --provider openrouter --model &lt;vendor/model&gt; --harness bespoke  --limit 10 --max-usd 0.25
-.venv/bin/python lab/harness/run.py --provider openrouter --model &lt;vendor/model&gt; --harness closed_book --limit 10 --max-usd 0.10
+echo 'OPENROUTER_API_KEY=...' >> .env  # never committed
+make lab-run MODEL=qwen/qwen4-35b-a3b ARGS="--per-skill 1 --max-usd 0.10"   # smoke: 1 item per skill, 4 arms
+make lab-run MODEL=qwen/qwen4-35b-a3b                                        # all 148 items, 4 arms
 
-make lab-summary lab-serve   # then open http://localhost:8001/lab/</pre>
-  <p class="note">Start with <code>--limit 10</code> per harness to see cost per question, then raise the limit. Direct Claude runs use <code>--provider anthropic</code> (sign in with <code>ant auth login</code> or set ANTHROPIC_API_KEY); they default to effort medium with server-side refusal fallbacks on, and answers a fallback model gave are excluded from the score.</p>
+make lab-analyze lab-export lab-summary lab-serve   # analysis, Parquet traces, this page</pre>
+  <p class="note">Results: <code>lab/results/</code> (one scored row per item), traces: <code>lab/traces/</code> (schema in its README), analysis: <code>lab/results/ANALYSIS.md</code>.</p>
 </main>
 <script>
 const SKILL = { containment: "Which neighborhood is it in", walk_time: "Walking time", nearest_station: "Nearest station", transit_time: "Transit to campus",
@@ -231,17 +239,30 @@ fetch("results/summary.json").then((r) => r.json()).then((S) => {
   document.getElementById("bench-blurb").textContent = `${b.n} questions in ${Object.keys(b.skills).length} skills, generated with a fixed seed from way2bay's data; every gold answer traces to a dated public source.`;
   document.querySelector("#bench-table tbody").innerHTML = Object.entries(b.skills).map(([k, n]) =>
     `<tr><td>${h(SKILL[k] || k)}</td><td class="num">${n}</td><td class="muted">${h(b.examples[k])}</td><td class="num">${pct(S.parser_routable[k])}</td></tr>`).join("");
-  const colors = { floor: "var(--other)", oracle: "var(--other)", closed_book: "var(--s1)", bespoke: "var(--s2)", freehand: "var(--s3)" };
+  const colors = { floor: "var(--other)", oracle: "var(--other)", closed: "var(--s1)", bespoke: "var(--s2)", sql: "var(--s3)", guided: "var(--fern)", analyst: "var(--moss)" };
   const skills = Object.keys(b.skills);
   const rows = S.rows;
-  const pending = ["closed_book", "bespoke", "freehand"].filter((k) => !rows.some((r) => r.kind === k));
-  const PEND = { closed_book: "Closed-book", bespoke: "Bespoke tools", freehand: "FreeHand-style (one SQL tool + meter)" };
+  const pending = ["closed", "bespoke", "sql", "guided"].filter((k) => !rows.some((r) => r.kind === k));
+  const PEND = { closed: "Closed-book", bespoke: "Bespoke tools", sql: "SQL, FreeHand-style (one SQL tool + meter)", guided: "Guided (map tools + SQL + analyst prompt)" };
   const cell = (v, c) => v == null ? `<span class="pending">—</span>` : `<div class="cell"><div class="track"><i style="width:${Math.round(v * 100)}%;background:${c}"></i></div><b>${pct(v)}</b></div>`;
   document.getElementById("results").innerHTML = `<thead><tr><th>Condition</th><th class="num">All</th>${skills.map((k) => `<th>${h(SKILL[k] || k)}</th>`).join("")}</tr></thead><tbody>${
     rows.map((r) => `<tr><td><b>${h(r.condition)}</b><div class="note">${h(r.note || "")}${r.fallbacks_excluded ? ` ${r.fallbacks_excluded} fallback answers excluded.` : ""}${r.tool_calls_mean != null ? ` ${r.tool_calls_mean.toFixed(1)} tool calls per item.` : ""}${r.cost_per_correct != null ? ` $${r.cost_per_correct.toFixed(4)} per correct answer.` : ""}</div></td><td class="num"><b>${pct(r.all)}</b></td>${skills.map((k) => `<td>${cell(r.by_skill[k], colors[r.kind])}</td>`).join("")}</tr>`).join("")
   }${pending.map((k) => `<tr><td><b>${PEND[k]}</b><div class="note">No model run yet. Runs need an API key and a budget.</div></td><td class="num pending">—</td>${skills.map(() => `<td class="pending">—</td>`).join("")}</tr>`).join("")}</tbody>`;
-  document.getElementById("results-note").textContent = pending.length ? "Model rows appear here after lab/harness/run.py and make lab-summary." : "";
+  document.getElementById("results-note").textContent = pending.length ? "Model rows appear here after make lab-run and make lab-summary." : "";
 }).catch(() => { document.getElementById("results").outerHTML = `<p class="note">Serve the repository root (make lab-serve) and open /lab/ so the page can load results/summary.json.</p>`; });
+fetch("data/baygeobench_life_candidates.json").then((r) => r.json()).then((B) => {
+  const fams = Object.keys(B.skills);
+  let pick = "all";
+  const plan = (r) => r && r.stops ? r.stops.map((x) => x.name).join(" → ") : r && r.companies ? r.companies.map((c) => `${c.company} (${c.station})`).join("; ")
+    : r && r.city ? `${r.city}, ${r.weekly_minutes} min/week` : String(r);
+  const draw = () => {
+    document.getElementById("life-filter").innerHTML = ["all", ...fams].map((f) => `<button class="pill ${f === pick ? "fern" : ""}" data-f="${f}" style="cursor:pointer;border:1px solid var(--line)">${f}${f === "all" ? ` · ${B.n}` : ` · ${B.skills[f]}`}</button>`).join("");
+    document.querySelector("#life-table tbody").innerHTML = B.items.filter((i) => pick === "all" || i.skill === pick).map((i) =>
+      `<tr><td><b>${h(i.id)}</b></td><td class="num">${i.tier}</td><td>${h(i.text.split(" Answer with")[0].split(" Walking minutes =")[0])}</td><td class="muted">${h((i.checks || []).join(", "))}</td><td>${h(plan(i.reference))}</td></tr>`).join("");
+    document.querySelectorAll("#life-filter button").forEach((b) => b.onclick = () => { pick = b.dataset.f; draw(); });
+  };
+  draw();
+}).catch(() => { document.getElementById("life-table").outerHTML = `<p class="note">Serve the repository root (make lab-serve) to load the life tasks.</p>`; });
 </script>
 </body>
 </html>

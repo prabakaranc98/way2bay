@@ -1,0 +1,392 @@
+{
+ "_note": "way2bay MCP server card. Draft: the MCP server-card format (SEP-2127) is not final.",
+ "name": "way2bay",
+ "title": "way2bay: San Francisco Bay Area open data",
+ "version": "0.3",
+ "description": "Read-only map tools and SQL over sourced, dated open data for the SF Bay Area (Census ACS, DataSF, OpenStreetMap, Wikidata, BART/Caltrain/Muni/VTA timetables).",
+ "homepage": "https://pracha.me/way2bay/",
+ "repository": "https://github.com/prabakaranc98/way2bay",
+ "transport": "stdio",
+ "install": {
+  "command": "uv",
+  "args": [
+   "run",
+   "https://pracha.me/way2bay/site/mcp/way2bay_mcp.py"
+  ]
+ },
+ "server_file": {
+  "url": "https://pracha.me/way2bay/site/mcp/way2bay_mcp.py",
+  "sha256": "9d636f60d165ff0fcafe21e9f8a67c93ecf3b6ae37429d72fa929d88be58d25b"
+ },
+ "data": {
+  "base_url": "https://pracha.me/way2bay/site/data/",
+  "build_date": "2026-12-03",
+  "dictionary": "https://pracha.me/way2bay/site/llms.txt"
+ },
+ "read_only": true,
+ "tools": [
+  {
+   "name": "find_place",
+   "description": "Look up a place, BART/Caltrain station or San Francisco neighborhood by name. Returns coordinates, category and the SF neighborhood it lies in (null outside SF).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "geo_relation",
+   "description": "Straight-line distance, walking minutes (straight line x 1.3 at 80 m/min), bearing and compass direction of b as seen from a.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "nearest_station",
+   "description": "Nearest BART or Caltrain station to a named place, with walking minutes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "transit_minutes",
+   "description": "Weekday-morning transit minutes from a BART/Caltrain station to stanford (Palo Alto Caltrain), berkeley (Downtown Berkeley BART), fidi (Montgomery St BART) or mtv (Mountain View Caltrain).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "station": {
+      "type": "string"
+     },
+     "target": {
+      "type": "string",
+      "enum": [
+       "stanford",
+       "berkeley",
+       "fidi",
+       "mtv"
+      ]
+     }
+    },
+    "required": [
+     "station",
+     "target"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "area_profile",
+   "description": "Profile of a San Francisco Analysis Neighborhood: average Census rent, mean slope, police reports per km2, diversity, liveliness, neighborhood type, transit minutes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "neighborhood": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "neighborhood"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "count_nearby",
+   "description": "Count OpenStreetMap places of a category (books, cafe, library, museum, gallery, grocery, artwork, park, ...) within N walking minutes of a named place.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "category": {
+      "type": "string"
+     },
+     "place": {
+      "type": "string"
+     },
+     "walk_min": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "category",
+     "place",
+     "walk_min"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "place_fame",
+   "description": "How many Wikipedia language editions have an article on a place (from Wikidata).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "mobility_status",
+   "description": "Sourced, dated notes on an autonomous-vehicle or mobility operator in the Bay Area (Waymo, Zoox, Nuro, Tesla, Cruise, ...).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "operator": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "operator"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "sql",
+   "description": "Run one read-only DuckDB SQL query over way2bay's tables and macros (see the system prompt). Returns up to 60 rows.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "atlas_sql",
+   "description": "Run one read-only DuckDB SQL query over every way2bay table: tracts, neighborhoods, cities, stations, places, living, getaways, ai_companies, rooms, quakes, waymo_*, rail_edges (SHOW TABLES / DESCRIBE <table> list the columns), with macros dist_m, walk_min, bearing_deg, compass. Returns up to 60 rows.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "solve",
+   "description": "Plan with constraints over way2bay's data. Give a JSON spec; it searches every place, essential, station, AI company and city and returns plans that satisfy the constraints, with walking minutes (straight line \u00d7 1.3 at 80 m/min). Goals: walk (anchor, kinds, leg_max_min, total_max_min), nearby (anchor, kinds, within_min, exclude), weekend (anchor, kinds, fame_min, radius_km; each place in a different SF neighborhood), companies (stages, system bart|caltrain, within_min, count), home_city (stanford_days, berkeley_days, max_hud_studio, exclude). Kinds are plain words: bookshop, caf\u00e9, park, museum, art gallery, library, bakery, viewpoint, historic site, public art, theater, landmark, grocery store, pharmacy, laundromat, gym.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "goal": {
+      "type": "string",
+      "enum": [
+       "companies",
+       "home_city",
+       "nearby",
+       "walk",
+       "weekend"
+      ]
+     },
+     "anchor": {
+      "type": "string"
+     },
+     "kinds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "leg_max_min": {
+      "type": "number"
+     },
+     "total_max_min": {
+      "type": "number"
+     },
+     "within_min": {
+      "type": "number"
+     },
+     "exclude": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "fame_min": {
+      "type": "number"
+     },
+     "radius_km": {
+      "type": "number"
+     },
+     "count": {
+      "type": "integer"
+     },
+     "stages": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "pre_seed",
+        "seed",
+        "series_a",
+        "series_b",
+        "series_c_plus",
+        "growth",
+        "public",
+        "acquired"
+       ]
+      }
+     },
+     "system": {
+      "type": "string",
+      "enum": [
+       "bart",
+       "caltrain"
+      ]
+     },
+     "stanford_days": {
+      "type": "integer"
+     },
+     "berkeley_days": {
+      "type": "integer"
+     },
+     "max_hud_studio": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "goal"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "graph_node",
+   "description": "Look up a node of the Bay graph (a station, place, essential, AI company or SF neighborhood) and list its relations with counts: rides (next stations), near (what is within a 15-minute walk, by kind), in (neighborhood), contains, similar.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "graph_neighbors",
+   "description": "Follow one relation from a node: rides (stations one stop away, with riding minutes), transfer, near (places within a walk of a station, filter by kind and max walking minutes; or a place's nearest station), contains (places in a neighborhood, by kind), in, similar (neighborhoods of the same type).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "node": {
+      "type": "string"
+     },
+     "relation": {
+      "type": "string",
+      "enum": [
+       "rides",
+       "transfer",
+       "near",
+       "contains",
+       "in",
+       "similar"
+      ]
+     },
+     "kind": {
+      "type": "string"
+     },
+     "max_minutes": {
+      "type": "number"
+     },
+     "limit": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "node",
+     "relation"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "graph_route",
+   "description": "Fastest rail route between two BART or Caltrain stations by timetable riding minutes (no waiting): the stations in order, minutes, stops, and where it changes between BART and Caltrain.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from_station": {
+      "type": "string"
+     },
+     "to_station": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "from_station",
+     "to_station"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "graph_reach",
+   "description": "Every BART or Caltrain station reachable from a station within N riding minutes (timetable minutes between stops, no waiting).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from_station": {
+      "type": "string"
+     },
+     "max_minutes": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "from_station",
+     "max_minutes"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ]
+}

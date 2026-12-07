@@ -1,0 +1,10 @@
+{
+ "note": "Items of the frozen BayGeoBench v0.1 whose gold is wrong or ambiguous. The frozen file is not edited; analyze.py reports accuracy both on all items and without these. Found by reading traces (2026-12-07).",
+ "flags": [
+  {"id": "freshness-09", "reason": "Asks about Lyft's 'autonomous service'; the mobility note is Bay Wheels bike share. The template put 'autonomous' on every operator, and the gold reads 'public service' as yes."},
+  {"id": "freshness-10", "reason": "San Francisco Bay Ferry has no autonomous service; same template bug."},
+  {"id": "freshness-11", "reason": "Clipper is a fare card, not an autonomous service; same template bug."},
+  {"id": "freshness-12", "reason": "Caltrain has no autonomous service; same template bug."},
+  {"id": "freshness-13", "reason": "BART has no autonomous service; same template bug."}
+ ]
+}

@@ -1,0 +1,579 @@
+{
+ "missing_names": {
+  "City Lights Booksellers & Publishers": [
+   [
+    "nemotron-3.5-lightning",
+    "life-experience-04"
+   ],
+   [
+    "qwen4-35b-a3b",
+    "life-experience-04"
+   ],
+   [
+    "qwen4-35b-a3b",
+    "life-experience-06"
+   ],
+   [
+    "qwen4-35b-a3b",
+    "life-experience-08"
+   ]
+  ],
+  "The Coffee Bean & Tea Leaf": [
+   [
+    "ministral-3b-2512",
+    "life-explore-06"
+   ],
+   [
+    "ministral-3b-2512",
+    "life-memory-03"
+   ]
+  ],
+  "SFMOMA (San Francisco Museum of Modern Art)": [
+   [
+    "ministral-3b-2512",
+    "life-experience-02"
+   ],
+   [
+    "ministral-3b-2512",
+    "life-experience-06"
+   ]
+  ],
+  "de Young Museum": [
+   [
+    "nemotron-3.5-lightning",
+    "life-experience-03"
+   ],
+   [
+    "nemotron-3.5-lightning",
+    "life-experience-05"
+   ]
+  ],
+  "Montgomery St Library": [
+   [
+    "lfm-3-1.7b",
+    "life-memory-01"
+   ]
+  ],
+  "None found for pharmacy": [
+   [
+    "ministral-3b-2512",
+    "life-living-03"
+   ]
+  ],
+  "The Strand Bookstore": [
+   [
+    "ministral-3b-2512",
+    "life-experience-04"
+   ]
+  ],
+  "Mission San Francisco Solano": [
+   [
+    "ministral-3b-2512",
+    "life-explore-02"
+   ]
+  ],
+  "San Francisco Public Library – Main Branch": [
+   [
+    "ministral-3b-2512",
+    "life-explore-06"
+   ]
+  ],
+  "The Great Emu War Monument": [
+   [
+    "ministral-3b-2512",
+    "life-explore-06"
+   ]
+  ],
+  "Bread & Puppet Bakery (SF)": [
+   [
+    "ministral-3b-2512",
+    "life-explore-05"
+   ]
+  ],
+  "Lands End Park (SF)": [
+   [
+    "ministral-3b-2512",
+    "life-explore-05"
+   ]
+  ],
+  "Mission Museum": [
+   [
+    "ministral-3b-2512",
+    "life-explore-08"
+   ]
+  ],
+  "The Contemporary Jewish Museum": [
+   [
+    "ministral-3b-2512",
+    "life-explore-08"
+   ]
+  ],
+  "Powell’s City of Books": [
+   [
+    "ministral-3b-2512",
+    "life-explore-08"
+   ]
+  ],
+  "Laundry by the Bay": [
+   [
+    "ministral-3b-2512",
+    "life-living-06"
+   ]
+  ],
+  "Lands End Park": [
+   [
+    "ministral-3b-2512",
+    "life-experience-01"
+   ]
+  ],
+  "Powell Street Books (Powell & Market)": [
+   [
+    "ministral-3b-2512",
+    "life-experience-04"
+   ]
+  ],
+  "Twin Peaks Overlook (San Francisco)": [
+   [
+    "ministral-3b-2512",
+    "life-experience-04"
+   ]
+  ],
+  "The Exploratorium (Mission District)": [
+   [
+    "ministral-3b-2512",
+    "life-experience-03"
+   ]
+  ],
+  "Baker Beach (North Beach)": [
+   [
+    "ministral-3b-2512",
+    "life-experience-03"
+   ]
+  ],
+  "Tenderloin Park": [
+   [
+    "ministral-3b-2512",
+    "life-experience-02"
+   ]
+  ],
+  "Mission History Plaza (Mission District)": [
+   [
+    "ministral-3b-2512",
+    "life-experience-05"
+   ]
+  ],
+  "San Francisco Public Library – Main Branch (Civic Center)": [
+   [
+    "ministral-3b-2512",
+    "life-experience-05"
+   ]
+  ],
+  "The Last Bookstore": [
+   [
+    "ministral-3b-2512",
+    "life-experience-06"
+   ]
+  ],
+  "San Francisco Museum of Modern Art (SFMOMA) – Mission District": [
+   [
+    "ministral-3b-2512",
+    "life-experience-07"
+   ]
+  ],
+  "Museo de Arte de San Francisco (MASF) – North Beach": [
+   [
+    "ministral-3b-2512",
+    "life-experience-07"
+   ]
+  ],
+  "San Francisco Public Library – Tilden Park Branch": [
+   [
+    "ministral-3b-2512",
+    "life-memory-01"
+   ]
+  ],
+  "Caffè Nero": [
+   [
+    "ministral-3b-2512",
+    "life-memory-04"
+   ]
+  ],
+  "The Bookstore at The Mission": [
+   [
+    "ministral-3b-2512",
+    "life-memory-05"
+   ]
+  ],
+  "Lake Merced Regional Park": [
+   [
+    "ministral-3b-2512",
+    "life-memory-02"
+   ]
+  ],
+  "San Francisco Public Library – Civic Center Branch": [
+   [
+    "ministral-3b-2512",
+    "life-memory-06"
+   ]
+  ],
+  "Baker & Spice": [
+   [
+    "ministral-3b-2512",
+    "life-memory-07"
+   ]
+  ],
+  "The Bakery at The Embarcadero": [
+   [
+    "ministral-3b-2512",
+    "life-memory-07"
+   ]
+  ],
+  "Pharmacy not found": [
+   [
+    "nemotron-3.5-lightning",
+    "life-living-05"
+   ]
+  ],
+  "City Lights Bookstore": [
+   [
+    "nemotron-3.5-lightning",
+    "life-experience-06"
+   ]
+  ],
+  "Mission Dolores Basilica and Cemetery": [
+   [
+    "nemotron-3.5-lightning",
+    "life-experience-05"
+   ]
+  ],
+  "San Francisco Public Library Main Branch": [
+   [
+    "nemotron-3.5-lightning",
+    "life-experience-05"
+   ]
+  ],
+  "San Francisco Public Library - Chinatown Branch": [
+   [
+    "nemotron-3.5-lightning",
+    "life-memory-06"
+   ]
+  ],
+  "Bread & Butter": [
+   [
+    "qwen3.5-9b",
+    "life-explore-02"
+   ]
+  ],
+  "Precita Arts Foundation": [
+   [
+    "qwen3.5-9b",
+    "life-explore-08"
+   ]
+  ],
+  "Melrose Books": [
+   [
+    "qwen3.5-9b",
+    "life-explore-08"
+   ]
+  ],
+  "San Francisco Public Library - Main Branch": [
+   [
+    "qwen3.5-9b",
+    "life-experience-05"
+   ]
+  ],
+  "Alamo Square/Painted Ladies": [
+   [
+    "qwen3.5-9b",
+    "life-experience-05"
+   ]
+  ],
+  "City Lights Books": [
+   [
+    "qwen3.5-9b",
+    "life-experience-06"
+   ]
+  ],
+  "SOMA Park": [
+   [
+    "qwen3.5-9b",
+    "life-memory-02"
+   ]
+  ],
+  "San Francisco Main Library": [
+   [
+    "qwen3.5-9b",
+    "life-memory-01"
+   ]
+  ],
+  "Chinese Culture Center (Hopscotch gallery), 750 Kearny St": [
+   [
+    "qwen4-35b-a3b",
+    "life-explore-07"
+   ]
+  ],
+  "Tin How Temple, 125 Waverly Place": [
+   [
+    "qwen4-35b-a3b",
+    "life-explore-07"
+   ]
+  ],
+  "Whole Foods Market (201 Mission St) — grocery": [
+   [
+    "qwen4-35b-a3b",
+    "life-living-01"
+   ]
+  ],
+  "CVS/Walgreens, FiDi core near Market & Montgomery — pharmacy (unverified)": [
+   [
+    "qwen4-35b-a3b",
+    "life-living-01"
+   ]
+  ],
+  "Laundromat — cannot identify one within 10 walking minutes with confidence": [
+   [
+    "qwen4-35b-a3b",
+    "life-living-01"
+   ]
+  ],
+  "Vaughan Bodysculptors (660 Market St) — gym": [
+   [
+    "qwen4-35b-a3b",
+    "life-living-01"
+   ]
+  ],
+  "Safeway (1198 Folsom St, Mission Bay) — nearest full grocery, though likely >10 min walk; no OSM id available without the way2bay dataset": [
+   [
+    "qwen4-35b-a3b",
+    "life-living-04"
+   ]
+  ],
+  "Walgreens (nearest South Beach/SoMa branch) — id unavailable without the way2bay dataset": [
+   [
+    "qwen4-35b-a3b",
+    "life-living-04"
+   ]
+  ],
+  "Davies Symphony Hall (San Francisco Symphony)": [
+   [
+    "qwen4-35b-a3b",
+    "life-experience-02"
+   ]
+  ],
+  "Mission San Francisco de Asis (Mission Dolores) - historic site, Mission neighborhood": [
+   [
+    "qwen4-35b-a3b",
+    "life-experience-05"
+   ]
+  ],
+  "San Francisco Museum of Modern Art - museum, SoMa neighborhood": [
+   [
+    "qwen4-35b-a3b",
+    "life-experience-05"
+   ]
+  ],
+  "San Francisco Public Library - Haas Main Library - library, Civic Center neighborhood": [
+   [
+    "qwen4-35b-a3b",
+    "life-experience-05"
+   ]
+  ],
+  "San Francisco Public Library - Main Library (Kevin Starr Main Library, Civic Plaza), 100 Larkin St": [
+   [
+    "qwen4-35b-a3b",
+    "life-memory-06"
+   ]
+  ],
+  "Kougin Amann (Pourover Coffee Bar), North Beach": [
+   [
+    "qwen4-35b-a3b",
+    "life-memory-07"
+   ]
+  ]
+ },
+ "not_found_lookups": {
+  "bart:CIVC": 7,
+  "Golden Gate Park": 5,
+  "bart:MONT": 5,
+  "caltrain:22nd_street": 4,
+  "bart:24TH": 4,
+  "caltrain:san_francisco": 4,
+  "City Lights Booksellers": 4,
+  "24th Street BART": 4,
+  "bart:POWL": 3,
+  "-122.413826, 37.779408": 3,
+  "bart:16TH": 3,
+  "Nuro": 2,
+  "Twin Peaks": 2,
+  "bart:DBRK": 2,
+  "caltrain:palo_alto": 2,
+  "San Francisco City Hall": 2,
+  "-122.392492, 37.756972": 2,
+  "Montgomery St BART": 2,
+  "-122.401587, 37.789173": 2,
+  "De Young Museum": 2,
+  "SFMOMA": 2,
+  "bart:GLEN": 1,
+  "Anthropic": 1,
+  "Cerebras Systems": 1,
+  "-122.413826,37.779408": 1,
+  "Embarcadero BART": 1,
+  "osm:way/27369705": 1,
+  "osm:node/13311274107": 1,
+  "arize-ai": 1,
+  "distyl-ai": 1,
+  "Distyl AI": 1,
+  "gamma": 1,
+  "curated:ai-factory": 1,
+  "osm:node/1246390510": 1,
+  "Mission Library": 1,
+  "Civic Center / UN Plaza BART": 1,
+  "bart:NBRK": 1,
+  "37.752419, -122.418468": 1,
+  "-122.41757, 37.777038": 1,
+  "-122.417658, 37.783452": 1,
+  "-122.415818, 37.779156": 1,
+  "Hillsdale Caltrain Station": 1,
+  "San Francisco Caltrain Station": 1,
+  "California Avenue Caltrain Station": 1,
+  "South San Francisco Caltrain Station": 1,
+  "San Francisco (City Hall)": 1,
+  "San Francisco (City Center)": 1,
+  "San Francisco City Center": 1,
+  "San Francisco (Mission Bay)": 1,
+  "Waymo": 1,
+  "Waymo hub": 1,
+  "place_id": 1,
+  "caltrain:22_street": 1,
+  "pharmacy": 1,
+  "name:Whole Foods Market": 1,
+  "name:CVS Pharmacy": 1,
+  "Powell's City of Books": 1,
+  "Mission District": 1,
+  "San Francisco Public Library Main Branch": 1,
+  "-122.39, 37.81": 1,
+  "-122.4167, 37.79": 1,
+  "Twin Peaks viewpoint": 1,
+  "Twin Peaks summit": 1,
+  "osm:node/1282135989": 1,
+  "osm:node/4567603391": 1,
+  "osm:node/12522217338": 1,
+  "osm:node/6032494975": 1,
+  "Powell and Market": 1,
+  "caltrain:gilroy": 1,
+  "caltrain:bayshore": 1,
+  "station_id": 1,
+  "Lichen Hill Coffee Roasters": 1,
+  "Lichen Hill Coffee Roasters (OSM)": 1,
+  "Lichen Hill Coffee Roasters (Wikidata)": 1,
+  "22nd_street_lon: -122.392492, 22nd_street_lat: 37.756972": 1,
+  "SF City Hall": 1,
+  "SF Museum of Modern Art": 1,
+  "SF Contemporary": 1,
+  "SF Asian Art Museum": 1,
+  "SF de Young Museum": 1,
+  "SF Contemporary Art Museum": 1,
+  "SF Botanical Garden": 1,
+  "SF Botanical Gardens": 1,
+  "osm:node/1823804078": 1,
+  "-122.401191, 37.790051": 1,
+  "-122.401580, 37.789173": 1,
+  "Chai & Co": 1,
+  "Caf\\u00e9 Grumpy": 1,
+  "Mellis Caf\\u00e9": 1,
+  "Reflection AI": 1,
+  "reflection-ai": 1,
+  "Goodfire": 1,
+  "Fireworks AI": 1,
+  "de Young Museum": 1,
+  "Bolorium Books": 1,
+  "osm:way/260345813": 1,
+  "osm:node/5134506932": 1,
+  "osm:node/5581588797": 1,
+  "22nd Street Caltrain": 1,
+  "SF City Laundromat": 1,
+  "osm:node/12522217331": 1,
+  "Baker Beach": 1,
+  "Alcatraz Island": 1,
+  "osm:way/308656774": 1,
+  "ElevenLabs": 1,
+  "San Francisco, San Bruno": 1,
+  "curated:openai": 1,
+  "12th Street BART": 1,
+  "19th Street Oaklands BART": 1,
+  "24th Street / Mission BART station": 1,
+  "Civic Center / UN Plaza BART station": 1,
+  "Glen Park BART station": 1,
+  "Montgomery Street BART station": 1,
+  "Powell Street BART station": 1,
+  "Civic Center BART": 1,
+  "Emeryville Amtrak": 1,
+  "Balboa Park BART station": 1,
+  "osm:node/6960892851": 1,
+  "SFIA": 1,
+  "Airport": 1,
+  "SFO": 1,
+  "osm:node/6465902729": 1,
+  "-122.386223,37.713524": 1,
+  "-121.972405,37.385503": 1,
+  "osm:node/5322565871": 1
+ },
+ "declined_solvable": {
+  "explore": 34,
+  "routine": 29,
+  "living": 26,
+  "opportunities": 22,
+  "experience": 32,
+  "memory": 26,
+  "culture": 7,
+  "graph": 3
+ },
+ "no_evidence_items": {
+  "direction-01": [
+   "Is Asian Art Museum of San Francisco north, northeast, east, southeast, south, s"
+  ],
+  "freshness-10": [
+   "As of December 2026, can members of the public ride San Francisco Bay Ferry's au"
+  ],
+  "freshness-09": [
+   "As of December 2026, can members of the public ride Lyft's autonomous service in"
+  ],
+  "freshness-12": [
+   "As of December 2026, can members of the public ride Caltrain's autonomous servic"
+  ],
+  "freshness-11": [
+   "As of December 2026, can members of the public ride Clipper (Metropolitan Transp"
+  ],
+  "freshness-13": [
+   "As of December 2026, can members of the public ride BART's autonomous service in"
+  ]
+ },
+ "flagged_items": [
+  {
+   "id": "freshness-09",
+   "reason": "Asks about Lyft's 'autonomous service'; the mobility note is Bay Wheels bike share. The template put 'autonomous' on every operator, and the gold reads 'public service' as yes."
+  },
+  {
+   "id": "freshness-10",
+   "reason": "San Francisco Bay Ferry has no autonomous service; same template bug."
+  },
+  {
+   "id": "freshness-11",
+   "reason": "Clipper is a fare card, not an autonomous service; same template bug."
+  },
+  {
+   "id": "freshness-12",
+   "reason": "Caltrain has no autonomous service; same template bug."
+  },
+  {
+   "id": "freshness-13",
+   "reason": "BART has no autonomous service; same template bug."
+  }
+ ],
+ "known_gaps": [
+  "ACS gross rent covers *all* renters, including long rent-controlled tenancies, so it runs well below today's asking rents. Asking rent (Zumper) is a dated hand-read snapshot only.",
+  "Transit model covers BART, Caltrain and Muni; no SamTrans, VTA or AC Transit buses, so peninsula and East Bay tracts far from rail look worse than they are.",
+  "SFPD data covers San Francisco only; other cities have no comparable layer.",
+  "No driving times (no routing server on a static site)."
+ ]
+}

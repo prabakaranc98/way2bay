@@ -1,0 +1,1937 @@
+{
+ "as_of": "2026-12-07",
+ "ai_companies": {
+  "n": 150,
+  "fresh_total_90d": 0.033,
+  "dated_total": 0.6,
+  "sourced_total": 0.62,
+  "has_last_round": 0.88,
+  "has_valuation": 0.04,
+  "verified": 0.587,
+  "street_address": 0.153,
+  "total_older_than_last_round": 16
+ },
+ "provenance": {
+  "fields": 61,
+  "fields_with_source": 61,
+  "share": 1.0,
+  "build_date": "2026-12-03",
+  "build_age_days": 4
+ },
+ "ai_company_fix_order": [
+  {
+   "name": "Eudia",
+   "stage": "series_a",
+   "funding_usd": 100000000,
+   "funding_as_of": null,
+   "last_round_date": "2025-02-13",
+   "problems": [
+    "funding total undated",
+    "last round 662 days ago: check for a newer one",
+    "last round larger than the total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Mistral AI",
+   "stage": "unknown",
+   "funding_usd": 3100000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-09-08",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Cognition",
+   "stage": "growth",
+   "funding_usd": 1000000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-09-08",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Sierra",
+   "stage": "growth",
+   "funding_usd": 635000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-11-23",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Baseten",
+   "stage": "growth",
+   "funding_usd": 585000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-06-22",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Mercor",
+   "stage": "growth",
+   "funding_usd": 483000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-11-10",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Fal",
+   "stage": "growth",
+   "funding_usd": 330000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-11-03",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Fireworks AI",
+   "stage": "growth",
+   "funding_usd": 327000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-07-16",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Viz.ai",
+   "stage": "growth",
+   "funding_usd": 150000000,
+   "funding_as_of": "2021-03-17",
+   "last_round_date": "2022-04-07",
+   "problems": [
+    "funding total 2091 days old",
+    "total dated before the last round (out of date)",
+    "last round 1705 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Anthropic",
+   "stage": "growth",
+   "funding_usd": 60000000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-05-28",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Cursor (Anysphere)",
+   "stage": "acquired",
+   "funding_usd": 3300000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no last round",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Safe Superintelligence",
+   "stage": "unknown",
+   "funding_usd": 3000000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2025-04-12",
+   "problems": [
+    "funding total 235 days old",
+    "last round 604 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Crusoe",
+   "stage": "growth",
+   "funding_usd": 2900000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-09-17",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Reflection AI",
+   "stage": "series_b",
+   "funding_usd": 2100000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2025-10-09",
+   "problems": [
+    "funding total 235 days old",
+    "last round 424 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Thinking Machines Lab",
+   "stage": "seed",
+   "funding_usd": 2000000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2025-07-15",
+   "problems": [
+    "funding total 235 days old",
+    "last round 510 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Perplexity",
+   "stage": "growth",
+   "funding_usd": 1700000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2025-09-10",
+   "problems": [
+    "funding total 235 days old",
+    "last round 453 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Cohere",
+   "stage": "unknown",
+   "funding_usd": 1600000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-10-29",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "SambaNova",
+   "stage": "growth",
+   "funding_usd": 1500000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-07-08",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Physical Intelligence",
+   "stage": "unknown",
+   "funding_usd": 1000000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no last round",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Ayar Labs",
+   "stage": "growth",
+   "funding_usd": 870000000,
+   "funding_as_of": "2026-03",
+   "last_round_date": "2026-09-10",
+   "problems": [
+    "funding total undated",
+    "total dated before the last round (out of date)",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Uniphore",
+   "stage": "growth",
+   "funding_usd": 870000000,
+   "funding_as_of": "2025-10-22",
+   "last_round_date": "2025-10-22",
+   "problems": [
+    "funding total 411 days old",
+    "last round 411 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Lightmatter",
+   "stage": "growth",
+   "funding_usd": 850000000,
+   "funding_as_of": "2024-10-16",
+   "last_round_date": "2024-10-16",
+   "problems": [
+    "funding total 782 days old",
+    "last round 782 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Abridge",
+   "stage": "growth",
+   "funding_usd": 830000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2025-06-24",
+   "problems": [
+    "funding total 235 days old",
+    "last round 531 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Glean",
+   "stage": "growth",
+   "funding_usd": 770000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2025-06-10",
+   "problems": [
+    "funding total 235 days old",
+    "last round 545 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "d-Matrix",
+   "stage": "series_c_plus",
+   "funding_usd": 450000000,
+   "funding_as_of": "2025-11-12",
+   "last_round_date": "2025-11-12",
+   "problems": [
+    "funding total 390 days old",
+    "last round 390 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "EvenUp",
+   "stage": "growth",
+   "funding_usd": 385000000,
+   "funding_as_of": "2025-10-07",
+   "last_round_date": "2025-10-07",
+   "problems": [
+    "funding total 426 days old",
+    "last round 426 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Periodic Labs",
+   "stage": "seed",
+   "funding_usd": 300000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2025-09-30",
+   "problems": [
+    "funding total 235 days old",
+    "last round 433 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Genesis Therapeutics",
+   "stage": "series_b",
+   "funding_usd": 280000000,
+   "funding_as_of": "2023-08-21",
+   "last_round_date": "2023-08-21",
+   "problems": [
+    "funding total 1204 days old",
+    "last round 1204 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Cresta",
+   "stage": "growth",
+   "funding_usd": 270000000,
+   "funding_as_of": "2024-11",
+   "last_round_date": "2024-11",
+   "problems": [
+    "funding total undated",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Augment Code",
+   "stage": "series_b",
+   "funding_usd": 252000000,
+   "funding_as_of": "2024-04-24",
+   "last_round_date": "2024-04-24",
+   "problems": [
+    "funding total 957 days old",
+    "last round 957 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Turing",
+   "stage": "growth",
+   "funding_usd": 225000000,
+   "funding_as_of": "2025-03-06",
+   "last_round_date": "2025-03-06",
+   "problems": [
+    "funding total 641 days old",
+    "last round 641 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Typeface",
+   "stage": "series_b",
+   "funding_usd": 165000000,
+   "funding_as_of": "2023-06-29",
+   "last_round_date": "2023-06-29",
+   "problems": [
+    "funding total 1257 days old",
+    "last round 1257 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Speak",
+   "stage": "unknown",
+   "funding_usd": 162000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no last round",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "EnCharge AI",
+   "stage": "series_b",
+   "funding_usd": 144000000,
+   "funding_as_of": "2025-02-13",
+   "last_round_date": "2025-02-13",
+   "problems": [
+    "funding total 662 days old",
+    "last round 662 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Invisible Technologies",
+   "stage": "growth",
+   "funding_usd": 144000000,
+   "funding_as_of": "2025-09-16",
+   "last_round_date": "2025-09-16",
+   "problems": [
+    "funding total 447 days old",
+    "last round 447 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Simile",
+   "stage": "series_a",
+   "funding_usd": 100000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-07-30",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "last round larger than the total",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "OpenAI",
+   "stage": "growth",
+   "funding_usd": 182600000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-11-06",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "no valuation"
+   ]
+  },
+  {
+   "name": "Databricks",
+   "stage": "growth",
+   "funding_usd": 20000000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-08-13",
+   "problems": [
+    "funding total 235 days old",
+    "total dated before the last round (out of date)",
+    "no valuation"
+   ]
+  },
+  {
+   "name": "Nuro",
+   "stage": "growth",
+   "funding_usd": 2300000000,
+   "funding_as_of": "2025-08-21",
+   "last_round_date": "2025-08-21",
+   "problems": [
+    "funding total 473 days old",
+    "last round 473 days ago: check for a newer one",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Lambda",
+   "stage": "growth",
+   "funding_usd": 1500000000,
+   "funding_as_of": "2026-12-03",
+   "last_round_date": "2025-11-18",
+   "problems": [
+    "last round 384 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Harvey",
+   "stage": "growth",
+   "funding_usd": 1000000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no last round",
+    "no valuation"
+   ]
+  },
+  {
+   "name": "World Labs",
+   "stage": "unknown",
+   "funding_usd": 1000000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-02-18",
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Xaira Therapeutics",
+   "stage": "unknown",
+   "funding_usd": 1000000000,
+   "funding_as_of": "2024-04-23",
+   "last_round_date": "2024-04-23",
+   "problems": [
+    "funding total 958 days old",
+    "last round 958 days ago: check for a newer one",
+    "no valuation"
+   ]
+  },
+  {
+   "name": "Runway",
+   "stage": "growth",
+   "funding_usd": 860000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-02-10",
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Applied Intuition",
+   "stage": "growth",
+   "funding_usd": 850000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2025-06-17",
+   "problems": [
+    "funding total 235 days old",
+    "last round 538 days ago: check for a newer one",
+    "no valuation"
+   ]
+  },
+  {
+   "name": "ElevenLabs",
+   "stage": "growth",
+   "funding_usd": 800000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-02-04",
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Magic",
+   "stage": "unknown",
+   "funding_usd": 768000000,
+   "funding_as_of": "2026-12-02",
+   "last_round_date": null,
+   "problems": [
+    "no last round",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "insitro",
+   "stage": "series_c_plus",
+   "funding_usd": 700000000,
+   "funding_as_of": "2022-01-12",
+   "last_round_date": null,
+   "problems": [
+    "funding total 1790 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "humans&",
+   "stage": "seed",
+   "funding_usd": 500000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-01-20",
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Decagon",
+   "stage": "growth",
+   "funding_usd": 481000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-01-28",
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Hippocratic AI",
+   "stage": "series_c_plus",
+   "funding_usd": 404000000,
+   "funding_as_of": "2025-11-03",
+   "last_round_date": "2025-11-03",
+   "problems": [
+    "funding total 399 days old",
+    "last round 399 days ago: check for a newer one",
+    "no valuation"
+   ]
+  },
+  {
+   "name": "Bedrock Robotics",
+   "stage": "series_b",
+   "funding_usd": 350000000,
+   "funding_as_of": "2026-02-04",
+   "last_round_date": "2026-02-04",
+   "problems": [
+    "funding total 306 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Ricursive Intelligence",
+   "stage": "series_a",
+   "funding_usd": 335000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Notion",
+   "stage": "unknown",
+   "funding_usd": 330000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no last round",
+    "no valuation"
+   ]
+  },
+  {
+   "name": "Dexterity",
+   "stage": "unknown",
+   "funding_usd": 291000000,
+   "funding_as_of": "2025-03-12",
+   "last_round_date": "2025-03-11",
+   "problems": [
+    "funding total 635 days old",
+    "last round 636 days ago: check for a newer one",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Axiom",
+   "stage": "series_a",
+   "funding_usd": 264000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Parallel Web Systems",
+   "stage": "series_b",
+   "funding_usd": 230000000,
+   "funding_as_of": "2026-04-28",
+   "last_round_date": "2026-04-28",
+   "problems": [
+    "funding total 223 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Deepgram",
+   "stage": "series_c_plus",
+   "funding_usd": 215000000,
+   "funding_as_of": "2026-01-13",
+   "last_round_date": "2026-01-13",
+   "problems": [
+    "funding total 328 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Goodfire",
+   "stage": "series_b",
+   "funding_usd": 200000000,
+   "funding_as_of": "2026-02-05",
+   "last_round_date": "2026-02-05",
+   "problems": [
+    "funding total 305 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Resolve AI",
+   "stage": "series_a",
+   "funding_usd": 190000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-04-16",
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "1X Technologies",
+   "stage": "series_b",
+   "funding_usd": 125000000,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "funding total undated",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Listen Labs",
+   "stage": "series_b",
+   "funding_usd": 100000000,
+   "funding_as_of": "2026",
+   "last_round_date": "2026",
+   "problems": [
+    "funding total undated",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Cyera",
+   "stage": "unknown",
+   "funding_usd": 2300000000,
+   "funding_as_of": "2026-06-10",
+   "last_round_date": "2026-06-10",
+   "problems": [
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Skild AI",
+   "stage": "series_c_plus",
+   "funding_usd": 2000000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-01-14",
+   "problems": [
+    "funding total 235 days old",
+    "no valuation"
+   ]
+  },
+  {
+   "name": "Together AI",
+   "stage": "series_c_plus",
+   "funding_usd": 1300000000,
+   "funding_as_of": "2026-07-01",
+   "last_round_date": "2026-07-01",
+   "problems": [
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Replit",
+   "stage": "growth",
+   "funding_usd": 880000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2026-03",
+   "problems": [
+    "funding total 235 days old",
+    "no valuation"
+   ]
+  },
+  {
+   "name": "Genspark",
+   "stage": "unknown",
+   "funding_usd": 645000000,
+   "funding_as_of": "2026-06-11",
+   "last_round_date": "2026-06-11",
+   "problems": [
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Chai Discovery",
+   "stage": "series_c_plus",
+   "funding_usd": 600000000,
+   "funding_as_of": "2026-07-14",
+   "last_round_date": "2026-07-14",
+   "problems": [
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Upscale AI",
+   "stage": "series_a",
+   "funding_usd": 500000000,
+   "funding_as_of": "2026-06-22",
+   "last_round_date": "2026-06-22",
+   "problems": [
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Black Forest Labs",
+   "stage": "series_b",
+   "funding_usd": 450000000,
+   "funding_as_of": "2026-12-03",
+   "last_round_date": null,
+   "problems": [
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Wispr Flow",
+   "stage": "series_b",
+   "funding_usd": 361000000,
+   "funding_as_of": "2026-08-17",
+   "last_round_date": "2026-08-17",
+   "problems": [
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Assort Health",
+   "stage": "series_c_plus",
+   "funding_usd": 222000000,
+   "funding_as_of": "2026-06-24",
+   "last_round_date": "2026-06-24",
+   "problems": [
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "ChipAgents",
+   "stage": "series_a",
+   "funding_usd": 134000000,
+   "funding_as_of": "2026-07-29",
+   "last_round_date": "2026-07-29",
+   "problems": [
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Factory",
+   "stage": "series_c_plus",
+   "funding_usd": 400000000,
+   "funding_as_of": "2026-09-15",
+   "last_round_date": "2026-09-15",
+   "problems": [
+    "no valuation"
+   ]
+  },
+  {
+   "name": "Reevo",
+   "stage": "unknown",
+   "funding_usd": 80000000,
+   "funding_as_of": "2025-11-05",
+   "last_round_date": null,
+   "problems": [
+    "funding total 397 days old",
+    "no last round",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Ambience Healthcare",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-07-29",
+   "problems": [
+    "no funding total",
+    "last round 496 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Browser Use",
+   "stage": "seed",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-03-23",
+   "problems": [
+    "no funding total",
+    "last round 624 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Character.AI",
+   "stage": "unknown",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no last round",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Distyl AI",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-09-23",
+   "problems": [
+    "no funding total",
+    "last round 440 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Dyna Robotics",
+   "stage": "series_a",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-09-15",
+   "problems": [
+    "no funding total",
+    "last round 448 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Ellipsis Health",
+   "stage": "series_a",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-06-12",
+   "problems": [
+    "no funding total",
+    "last round 543 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Figure AI",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-09-16",
+   "problems": [
+    "no funding total",
+    "last round 447 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Google DeepMind (Bay Area)",
+   "stage": "unknown",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no last round",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Harmonic",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-11-26",
+   "problems": [
+    "no funding total",
+    "last round 376 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Imbue",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2023-09-07",
+   "problems": [
+    "no funding total",
+    "last round 1187 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Luma AI",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-11-19",
+   "problems": [
+    "no funding total",
+    "last round 383 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Pika",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2024-06-05",
+   "problems": [
+    "no funding total",
+    "last round 915 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Reka AI",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-07-22",
+   "problems": [
+    "no funding total",
+    "last round 503 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Rivos",
+   "stage": "acquired",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no last round",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Sesame",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-10-21",
+   "problems": [
+    "no funding total",
+    "last round 412 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "The Bot Company",
+   "stage": "unknown",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-03-21",
+   "problems": [
+    "no funding total",
+    "last round 626 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "You.com",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-09-03",
+   "problems": [
+    "no funding total",
+    "last round 460 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Gamma",
+   "stage": "series_b",
+   "funding_usd": 91000000,
+   "funding_as_of": "2025-11-10",
+   "last_round_date": "2025-11-10",
+   "problems": [
+    "funding total 392 days old",
+    "last round 392 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Krea",
+   "stage": "series_b",
+   "funding_usd": 83000000,
+   "funding_as_of": "2025-04-07",
+   "last_round_date": "2025-04-07",
+   "problems": [
+    "funding total 609 days old",
+    "last round 609 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Essential AI",
+   "stage": "series_a",
+   "funding_usd": 65000000,
+   "funding_as_of": "2023-12-12",
+   "last_round_date": "2023-12-12",
+   "problems": [
+    "funding total 1091 days old",
+    "last round 1091 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Hedra",
+   "stage": "series_a",
+   "funding_usd": 44000000,
+   "funding_as_of": "2025-05-16",
+   "last_round_date": "2025-05-15",
+   "problems": [
+    "funding total 570 days old",
+    "last round 571 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Virtue AI",
+   "stage": "series_a",
+   "funding_usd": 30000000,
+   "funding_as_of": "2025-04-16",
+   "last_round_date": "2025-04-16",
+   "problems": [
+    "funding total 600 days old",
+    "last round 600 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Moonlake AI",
+   "stage": "seed",
+   "funding_usd": 28000000,
+   "funding_as_of": "2025-10-02",
+   "last_round_date": "2025-10-02",
+   "problems": [
+    "funding total 431 days old",
+    "last round 431 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "LlamaIndex",
+   "stage": "series_a",
+   "funding_usd": 27500000,
+   "funding_as_of": "2025-03-05",
+   "last_round_date": "2025-03-05",
+   "problems": [
+    "funding total 642 days old",
+    "last round 642 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Creatify AI",
+   "stage": "series_a",
+   "funding_usd": 24000000,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "funding total undated",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Worktrace AI",
+   "stage": "unknown",
+   "funding_usd": 9600000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no last round",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "AMD",
+   "stage": "public",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no last round",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Anyscale",
+   "stage": "unknown",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no last round",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Applied Compute",
+   "stage": "growth",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-11-02",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Arena (LMArena)",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-10-08",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Arize AI",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-02",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Decart",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-05",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Elicit",
+   "stage": "series_a",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Flapping Airplanes",
+   "stage": "seed",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-01-28",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Fundamental",
+   "stage": "series_a",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-02-05",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Generalist AI",
+   "stage": "unknown",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-06-04",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Groq",
+   "stage": "series_a",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-08-17",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Inferact",
+   "stage": "seed",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-01-22",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Inflection AI",
+   "stage": "unknown",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2023",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Instinct",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-09-28",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Labelbox",
+   "stage": "growth",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Majestic Labs AI",
+   "stage": "series_a",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "MatX",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-02",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Midjourney",
+   "stage": "unknown",
+   "funding_usd": 0,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no last round",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Netic",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-11",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Nexthop AI",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "NVIDIA",
+   "stage": "public",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no last round",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Poolside",
+   "stage": "growth",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-08-20",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Qualified Health",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-03-25",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Rox",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-11-11",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Salient",
+   "stage": "series_a",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Scale AI",
+   "stage": "growth",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-06-12",
+   "problems": [
+    "no funding total",
+    "last round 543 days ago: check for a newer one",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Serval",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-10-29",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Snorkel AI",
+   "stage": "growth",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-09-22",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "SoundHound AI",
+   "stage": "public",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no last round",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Super Micro Computer",
+   "stage": "public",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no last round",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Surge AI",
+   "stage": "unknown",
+   "funding_usd": 0,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no last round",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Tenstorrent",
+   "stage": "growth",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-10-19",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Unconventional AI",
+   "stage": "seed",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-12-08",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Weka",
+   "stage": "growth",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": null,
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Writer",
+   "stage": "series_c_plus",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2024-11-12",
+   "problems": [
+    "no funding total",
+    "last round 755 days ago: check for a newer one",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "xAI",
+   "stage": "acquired",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-01-06",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "office known only to the city",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Irregular",
+   "stage": "series_a",
+   "funding_usd": 80000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Latent Health",
+   "stage": "series_a",
+   "funding_usd": 80000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Giga",
+   "stage": "series_a",
+   "funding_usd": 61000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": "2025-11",
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "micro1",
+   "stage": "series_a",
+   "funding_usd": 41000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "E2B",
+   "stage": "series_a",
+   "funding_usd": 38000000,
+   "funding_as_of": "2026-11-05",
+   "last_round_date": "2025-07-28",
+   "problems": [
+    "last round 497 days ago: check for a newer one",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Accordance",
+   "stage": "seed",
+   "funding_usd": 13000000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Nectar Social",
+   "stage": "seed",
+   "funding_usd": 10600000,
+   "funding_as_of": "2026-04-16",
+   "last_round_date": null,
+   "problems": [
+    "funding total 235 days old",
+    "no valuation",
+    "office known only to the city"
+   ]
+  },
+  {
+   "name": "Cerebras Systems",
+   "stage": "public",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-02-04",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Etched",
+   "stage": "growth",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-08-18",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "PaleBlueDot AI",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-01-28",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Prime Intellect",
+   "stage": "series_a",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-07",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "StackBlitz (Bolt.new)",
+   "stage": "series_b",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2025-01",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "figures not verified"
+   ]
+  },
+  {
+   "name": "Waymo",
+   "stage": "growth",
+   "funding_usd": null,
+   "funding_as_of": null,
+   "last_round_date": "2026-02-02",
+   "problems": [
+    "no funding total",
+    "no valuation",
+    "figures not verified"
+   ]
+  }
+ ]
+}

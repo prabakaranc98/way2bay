@@ -15,5 +15,12 @@ anthropic>=2.16
 openpyxl>=3.1
 scikit-learn>=1.5
 duckdb>=1.1
-openai>=1.50
 rasterio>=1.4
+# Lab agents and evals (LangChain stack; MCP via langchain.mcp needs fastmcp 4 / mcp 2.3)
+langchain[mcp]>=1.5.2,<2
+langchain-core>=1.9,<2
+langgraph>=1.2,<2
+langchain-openrouter>=0.3
+mcp>=2.3,<3
+agentevals>=0.0.9
+pyarrow>=18

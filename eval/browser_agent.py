@@ -263,24 +263,34 @@ class AnthropicAgent:
 
 
 class OpenRouterAgent:
-    """Any OpenRouter model through the Lab's provider (OpenAI-compatible; cost as OpenRouter reports it)."""
+    """Any OpenRouter model through the Lab's shared LangChain model layer (lab/agents/models.py): ChatOpenRouter,
+    cost as OpenRouter reports it (list price, flagged, when it does not)."""
 
     def __init__(self, model):
-        sys.path.insert(0, str(ROOT / "lab" / "harness"))
-        from providers import OpenRouterProvider
-        self.p = OpenRouterProvider(model)
-        self.tools = [SimpleNamespace(name=n, description=d, schema=s) for n, d, s in TOOLS]
+        sys.path.insert(0, str(ROOT / "lab"))
+        from agents.models import call_cost, make_model
+        self.model_id, self.call_cost = model, call_cost
+        self.llm = make_model("openrouter:" + model).bind_tools(
+            [{"type": "function", "function": {"name": n, "description": d, "parameters": sch}} for n, d, sch in TOOLS])
 
     def start(self, user, **_):
-        self.messages = [{"role": "user", "content": user}]
+        from langchain_core.messages import HumanMessage
+        self.messages = [HumanMessage(user)]
 
     def step(self):
-        s = self.p.step(SYSTEM, self.messages, self.tools)
-        self.messages.append({"role": "assistant", "content": s.text, "tool_calls": s.tool_calls})
-        return s.text, s.tool_calls, s.cost_usd, s.usage, s.stop
+        from langchain_core.messages import SystemMessage
+        r = self.llm.invoke([SystemMessage(SYSTEM)] + self.messages)
+        self.messages.append(r)
+        text = r.content if isinstance(r.content, str) else "".join(c.get("text", "") for c in r.content if isinstance(c, dict))
+        calls = [{"id": c["id"], "name": c["name"], "args": c["args"]} for c in r.tool_calls]
+        u = r.usage_metadata or {}
+        cost, _ = self.call_cost(r, self.model_id)
+        return text, calls, cost, {"input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0)}, \
+            ("tool_use" if calls else (r.response_metadata or {}).get("finish_reason"))
 
     def results(self, res):
-        self.messages += [{"role": "tool", "tool_call_id": i, "content": c} for i, c in res]
+        from langchain_core.messages import ToolMessage
+        self.messages += [ToolMessage(content=c, tool_call_id=i) for i, c in res]
 
 
 class MockAgent:

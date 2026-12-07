@@ -5,10 +5,12 @@
 > SF police incident density. Every value has a named, dated source (see data/meta.json).
 > All files are static JSON/GeoJSON (WGS84) and Parquet. No API key, no server.
 >
-> Three ways in for agents, cheapest first:
+> Four ways in for agents, cheapest first:
 > 1. SQL over HTTP: query `data/parquet/*.parquet` in place with DuckDB (range requests and CORS are on).
 > 2. The URL: every view is a link (grammar below); set it and read the page's text, no clicks needed.
 > 3. The page API, for agents that run JavaScript: `way2bay.describe()`, `way2bay.go({...})`.
+> 4. An MCP server (8 map tools + read-only SQL): `uv run https://pracha.me/way2bay/site/mcp/way2bay_mcp.py`. Runs on your machine over stdio,
+>    reads this site's data. Setup, tools and card: [mcp/](mcp/) · [mcp/server.json](mcp/server.json). In WebMCP browsers the map page registers its tools too.
 
 ## Files
 
@@ -33,7 +35,8 @@
 - [data/faults.geojson](data/faults.geojson): Alquist-Priolo active fault traces (California Geological Survey), `FAULT_NAME`. [data/quakes.json](data/quakes.json): historic earthquakes M5.5+ (USGS ComCat via CGS): `mag`, `place`, `time`, `url`.
 - [data/ground_effects.geojson](data/ground_effects.geojson): observed ground failure in historic earthquakes (USGS OFR 00-444 part 5): `eqk` (1906, 1989, ...), `effects` (BOIL sand boils, LATSP lateral spread, SETL settlement, CRK cracks, PIPE pipe breaks), `what`, `src`.
 - [data/liquefaction.geojson](data/liquefaction.geojson) (lazy, 1 MB compressed): liquefaction susceptibility `liq` = M, H, VH (USGS OFR 2006-1037; OFR 00-444 where the 2006 map has no coverage, e.g. northern San Francisco), plus features with `fill: true` = artificial fill (units af, afem, afbm). NAD27 converted to WGS84 (~10 m). [data/tsunami.geojson](data/tsunami.geojson): CGS tsunami hazard areas.
-- `data/parquet/`: the same tables as Parquet for SQL: `places`, `tracts`, `neighborhoods`, `stations`, `rooms`, `living`, `getaways`, `ai_companies`, `waymo_cities`, `waymo_evidence`, `waymo_hubs`, `cities` (percentiles as `pctile_*`), `quakes`. Attributes plus `lon`/`lat`; polygons stay in GeoJSON.
+- [data/rail_edges.json](data/rail_edges.json): the rail graph. `u`, `v` = station ids (as in stations.geojson), `minutes` = median timetable riding minutes between consecutive stops on weekday trips leaving 07:00-10:00, `trips`, `kind` (`ride`, or `transfer` = BART<->Caltrain within 500 m, walking + 2 min). BART and Caltrain only; directed (the Gilroy branch runs north in the morning).
+- `data/parquet/`: the same tables as Parquet for SQL: `places`, `tracts`, `neighborhoods`, `stations`, `rooms`, `living`, `getaways`, `ai_companies`, `waymo_cities`, `waymo_evidence`, `waymo_hubs`, `cities` (percentiles as `pctile_*`), `quakes`, `rail_edges`. Attributes plus `lon`/`lat`; polygons stay in GeoJSON.
 - [data/meta.json](data/meta.json): field dictionary (`fields`: label, fmt, src, better, note), sources with retrieval dates, owner's hand-read Zumper studio rents, and published-vs-computed trip times.
 
 ## Key tract fields
@@ -68,7 +71,7 @@ curated-only: food_street, investor, big_tech, ai_infra, ai_startup, startup_hub
 All 150 companies with a Bay Area office, placed or not (list of 2026-12-03). Per company: `name`, `category` (frontier_lab, neo_lab, ai_infra, ai_app), `city`,
 `precision` (street | city), `place_id` (the map feature, when it has a sourced street address), `stage` (pre_seed, seed, series_a, series_b,
 series_c_plus, growth = Series D or later, public, acquired, unknown), `ai_segment`, `funding_usd` + `funding_src` + `funding_as_of` (or `funding_undated`),
-`last_round`, `last_round_usd`, `last_round_date`, `last_round_src`, `investors`, `office_src`, `list_source`, `figures_verified`, `research_note`.
+`last_round`, `last_round_usd`, `last_round_date`, `last_round_src`, `valuation_usd` + `valuation_date` + `valuation_src` + `valuation_basis` (only when a source states it; post-money), `investors`, `office_src`, `list_source`, `figures_verified`, `research_note`.
 A total dated before `last_round_date` is out of date. `funding_usd: 0` is a sourced figure (self-funded), not a missing one.
 
 ## v3 fields

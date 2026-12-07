@@ -323,3 +323,433 @@ DECISIONS.md.
 - **Opus 5.5:** about twice that.
 
 Not run: it needs a model key and the owner's go-ahead.
+
+---
+
+# C01: BayGeoBench through the site's MCP server, with a LangGraph agent (frozen 2026-12-07, before code)
+
+Drafted by Claude at the owner's request ("make the site available as MCP, and an agent with LangChain and
+LangGraph to evaluate BayGeoBench, with traces recorded"). The owner may edit this before the first paid run;
+any change after it goes in DECISIONS.md.
+
+**Question.** For one metro: where does a model's own knowledge fail (closed-book), how much of that do the
+map tools fix when they arrive through MCP, and does the model know when it doesn't know?
+
+- **Known** (cited from memory, unverified): models hold coarse geography and miss precise, local and fresh
+  facts (Gurnee & Tegmark 2023; GeoLLM; MapEval). Retrieval helps most on less-known entities and can hurt on
+  well-known ones (Mallen et al. 2023, "When Not to Trust Language Models").
+- **Open:** when to trust memory and when to look up.
+- **Only ours:** whether that pattern holds for local geography, on one metro with dated public sources.
+
+**Arms.** Same model, same 148 items, same answer protocol and scorer (`lab/score.py`), same system prompts
+as the in-process harnesses in `lab/harness/harnesses.py`.
+
+| Arm | Tools | Model turns |
+|---|---|---|
+| `lg_closed` | none | 1 |
+| `lg_mcp_bespoke` | the 8 bespoke tools, through the way2bay MCP server (stdio) | 10 |
+| `lg_mcp_sql` | the one read-only SQL tool through MCP, plus the per-turn meter | 12 |
+
+Optional fourth arm: the same model in the existing loop (`lab/harness/run.py --harness bespoke`). Tools are
+equal, so it compares the loop and transport (LangGraph + MCP vs the hand-written loop).
+
+**Server.** `site/mcp/way2bay_mcp.py` is generated from `lab/geo.py`, `lab/harness/sqltool.py` and
+`lab/mcp/server.py`. Tool names, descriptions, schemas and output text are identical to the in-process
+harnesses. For this eval it reads the local `site/data` (the data the gold was computed from). The public
+copy reads the deployed site.
+
+**Recorded, per run and per item.**
+- **Manifest:** git commit, package versions, data build date, the server file's sha256, the system prompt,
+  the tool schemas, arm, model, limits and start time.
+- **Result row** (the same schema as `run.py`, so `lab/summarize.py` reads it):
+  `lab/results/<provider>__<model>__<arm>.jsonl`.
+- **Trace:** `lab/traces/<provider>__<model>__<arm>.jsonl`, one line per item. It holds every message after
+  the system prompt, and for each model call the tokens in and out, the cost OpenRouter reports (or list price,
+  flagged `estimated`), the model that served it, and seconds. For each tool call it holds the arguments, the
+  full output, an error flag and seconds. Then the final answer, confidence, and strict and lenient scores.
+- The API key is never written anywhere.
+
+**Metrics** (`lab/agent/analyze.py`, written to `lab/results/analysis.json` and `lab/results/ANALYSIS.md`):
+1. **Accuracy:** per skill and overall, strict and lenient, with 95% Wilson intervals. With 13–15 items per
+   skill, per-skill gaps under ~25 points are noise.
+2. **Gap map:** closed-book accuracy per skill.
+3. **Paired outcomes:** closed vs each tools arm, per item: fixed, broken, both right, both wrong, with an exact
+   McNemar p.
+4. **Knows it doesn't know:** closed-book confidence on right vs wrong items, Brier score, and AUROC of
+   confidence for correctness. Also the look-up rate: the share of items with at least one tool call, per arm.
+5. **Failure taxonomy:** every wrong tools-arm item, from its trace, decided by rules:
+   - `provider_error`, `refusal`, `turn_limit`, `format` (no parseable answer)
+   - `no_lookup`: no tool call
+   - `tool_errors_only`: every call errored or found nothing
+   - `had_evidence`: a tool output held the deciding value, but the answer was wrong (a reading or reasoning
+     error). The deciding value is the skill's key field: `sf_neighborhood`, `walk_min`, `station`,
+     `typical_min`, `count`, `direction_of_b_from_a`, `status`, or for comparisons both entities' values. For
+     the SQL arm it is matched in the output text.
+   - `no_evidence`: tools were called, but no output held the deciding value (a look-up error)
+6. **Popularity:** closed-book accuracy by the fame of the item's named places (Wikipedia languages; the least
+   famous entity in the item). Buckets: 0, 1–4, 5+. `fame_compare` is excluded, because its gold is fame.
+7. **Effort:** model calls, tool calls, tokens, seconds and cost per item, and cost per correct answer.
+
+**Predictions** (Claude's, written before any run; the owner may replace them):
+- **P1:** closed-book is weakest on `count_nearby`, `transit_time`, `walk_time` and `fame_compare`.
+- **P2:** `lg_mcp_bespoke` scores ≥ 90% overall on a frontier model.
+- **P3:** `lg_mcp_sql` scores below `lg_mcp_bespoke` here. The gold was made with the bespoke functions;
+  FreeHand predicts the opposite for frontier models.
+- **P4:** most wrong tools-arm items are `no_evidence` (name resolution), not `had_evidence`.
+- **P5:** closed-book accuracy is higher in the 5+ fame bucket than in the 0 bucket.
+- **P6:** `lg_mcp_bespoke` is within ± 5 points of `run.py --harness bespoke` on the same model.
+
+**Free checks (all must pass before a paid run).**
+- **C01-a:** the server lists 9 tools whose names, descriptions and schemas equal `geo.TOOL_SCHEMAS` plus the
+  SQL tool.
+- **C01-b:** a scripted oracle model, driven through the same LangGraph graph and MCP server, calls the needed
+  tools and answers from their output: 148 / 148.
+- **C01-c:** a mock model that answers "unknown" scores 0 / 148, and every trace is complete.
+- **C01-d:** the served file equals what the build produces, and `uv run` on it from a clean environment starts
+  and lists the tools. After deploy, the same from the live URL.
+- **C01-e:** `analyze.py` runs on the oracle and mock traces. Every oracle item is correct and `had_evidence`
+  where defined.
+
+**Budget and order** (owner's go-ahead at each step; models are the owner's choice of OpenRouter slugs):
+1. **Smoke:** `--per-skill 1` (10 items) × 3 arms, `--max-usd 0.25` each.
+2. **Full:** 148 items × 3 arms, priced from the smoke run's measured cost per item.
+
+**Honest limits.**
+- The gold comes from way2bay's own functions, so the tools arms are partly right by construction (oracle 100%).
+- The bespoke tools were written for these ten skills.
+- The items are templated.
+- Choice items list their options, which gives closed-book a floor (36% for always-first).
+
+**C01 amendments (2026-12-07, before any paid run; the owner asked for one LangChain-based stack)**
+- **One agent, one harness.** The hand-written loop (`lab/harness/`: `run.py`, `providers.py`, `harnesses.py`)
+  is removed. It never made a paid run. The agent under test is `baygeo` (`lab/agents/baygeo/`), built with
+  LangChain's `create_agent`.
+  - Its tools come from the way2bay MCP server through `langchain.mcp.MCPAdapter` (stdio).
+  - Middleware records every call (`TraceMiddleware`) and caps model calls (`ModelCallLimitMiddleware`).
+  - The eval harness is `lab/evals/`.
+- **Arms renamed.** `lg_closed`, `lg_mcp_bespoke` and `lg_mcp_sql` become `closed`, `bespoke` and `sql`. Their
+  system prompts are byte-identical to the old harnesses' (checked), now in `lab/agents/baygeo/prompts.py`.
+- **New arm `guided`.** The 8 map tools plus SQL, a full geospatial-analyst system prompt
+  (`prompts.guided`), 12 model calls.
+- **Dropped:** the optional fourth arm (the old loop no longer exists), and with it P6.
+- **Added: trajectory.** For `bespoke` and `guided`, agentevals' superset match (tool names, arguments ignored)
+  against the item's reference calls (`lab/evals/reference.py`).
+- **Added: budget.** The owner set $2.00 for everything paid. Every paid item goes into
+  `lab/results/ledger.jsonl`, and runs stop before the ledger reaches the cap.
+- **Models (owner's choice of small and open models):** `qwen/qwen4-35b-a3b`,
+  `nvidia/nemotron-3.5-lightning` and `thinkingmachines/inkling-2-mini` (Claude's reading of "Inclin").
+- **Free checks, done 2026-12-07:**
+  - **C01-a:** 9 tools listed; names, descriptions and schemas come from `geo.TOOL_SCHEMAS` and `SqlTool`.
+  - **C01-b:** oracle 148 / 148 in `bespoke` and in `guided`.
+  - **C01-c:** mock 0 / 148 in all four arms, with no errors and complete traces.
+  - **C01-d (local):** the served file is up to date.
+
+**C01 finding from the traces (2026-12-07): five v0.1 golds are wrong.**
+- **The items:** `freshness-09` to `-13` ask whether the public can ride the "autonomous service" of Lyft
+  (Bay Wheels), Bay Ferry, Clipper, Caltrain and BART.
+- **The bug:** the template put "autonomous" on every mobility operator, and the gold reads "public service"
+  as "yes".
+- **How it showed:** with the map tools, Qwen read the right note and answered "no", which is substantively
+  correct.
+- **What changes:** the frozen file is not edited. The items are listed in `lab/data/baygeobench_flags.json`,
+  and the analysis reports accuracy both on all 148 items and without the flagged five.
+- **Pending:** a v0.1.1 that drops or rewrites them is the owner's call.
+
+**Traces now record reasoning (2026-12-07, owner's request).**
+- Each model event carries the model's reasoning text (`additional_kwargs.reasoning_content` from OpenRouter).
+- Each item carries the full transcript as the model saw it.
+- Runs made before this change are kept as a pilot (`lab/results/pilot-2026-12-07/`, `lab/traces/pilot-2026-12-07/`).
+  The reported runs are the reruns.
+- **Pilot vs rerun (Qwen, closed-book):** 60% vs 61%.
+
+---
+
+# C02: BayGeoBench v0.2, written by the evaluator agent (protocol 2026-12-07, before any v0.2 item exists)
+
+Drafted by Claude at the owner's request: tasks on geospatial data science, inference, decisions, culture,
+urban living, exploration and opportunities, written by an evaluation agent and graded deterministically.
+
+**Families** (`lab/agents/evaluator/prompts.py`):
+- `spatial_data_science`
+- `inference`
+- `decision`
+- `urban_living`
+- `culture`
+- `exploration`
+- `opportunities`
+- `geospatial` (multi-hop)
+
+Every task needs at least two steps and states every definition it relies on.
+
+**Author.**
+- **Agent:** the `evaluator` agent (`lab/agents/evaluator/agent.py`), built with `create_agent` and
+  structured output (`TaskBatch`).
+- **Tools:** the 8 map tools and `atlas_sql` (every published table), through the same MCP server.
+- **Model:** `deepseek/deepseek-v4.1-flash-1017`. It is not one of the models under test.
+- **Limits:** at most 30 model calls per family; 8 tasks requested per family.
+- **It never grades:** each task carries a `gold_sql`, and the gold is that query's output.
+
+**Curation** (`lab/agents/evaluator/curate.py`, deterministic). Each gold query runs twice on the atlas. A task
+is dropped when:
+- the query errors, returns nothing, or returns null;
+- the two runs disagree;
+- the top of a ranking is tied (the query is rerun with LIMIT 2, and column 2 compared);
+- a name answer appears in the question;
+- a choice answer is not one of its 2-4 options;
+- it duplicates a kept task (same query, or a question more than 85% similar).
+
+Numbers are graded with a 5% relative tolerance unless the task says otherwise.
+
+**Status.**
+- What comes out is **candidates** (`lab/data/baygeobench_v0.2_candidates.json`, review file
+  `…_review.md`).
+- The owner reviews and edits them, and only then is v0.2 frozen.
+- Runs on candidates are a **pilot**, labelled as such.
+
+**Arms for v0.2:**
+- `closed`: the same prompt as v0.1.
+- `analyst`: the guided analyst prompt with the full atlas description, the 8 map tools plus `atlas_sql`,
+  and 14 model calls.
+
+**Known limits.**
+- The gold is a query over the tables the analyst can query, so the `analyst` arm can in principle reproduce
+  the gold query.
+- What v0.2 measures is whether an agent plans and executes the analysis: choosing tables, joins, filters
+  and definitions. Its failures show where that breaks.
+- The tasks are written by one model family, so they may carry its blind spots.
+- **Budget:** authoring at most $0.30; pilot runs at most $0.60, within the $2 ledger.
+
+---
+
+# C03 (proposal, 2026-12-07): life tasks: exploring, routine, living, opportunities, experiences, memory
+
+Drafted by Claude at the owner's request: tasks that are "more realistic about exploring the Bay, building the
+routine, life, opportunities, experience and memory". This is a proposal; the owner edits or approves it
+before any item is frozen.
+
+**Why v0.1 is not enough.**
+- With the map tools, every model so far scores 99-100% once the five bad golds are removed (Qwen 4,
+  Nemotron 3.5).
+- The items are single look-ups with a single gold, so they measure recall and look-up, not planning.
+- A person moving here asks for plans, routines and choices, and those have many valid answers.
+
+**What the field has (read as abstracts and search summaries on 2026-12-07, not as full papers):**
+- **Constraint plans checked by programs.**
+  - TravelPlanner (Xie et al. 2024, arXiv 2402.01622): 13 constraints (8 commonsense, 5 hard). A plan counts
+    only if all hold ("final pass rate"); agents pass few.
+  - NaturalPlan (Zheng et al. 2024, arXiv 2406.04520): trip, meeting and calendar planning. GPT-4 solves
+    31% of trip plans, and every model is under 5% at 10 cities. Difficulty scales with the number of
+    constraints.
+- **Geospatial agents.**
+  - GeoBenchX (Krechetova & Kochedykov 2025, arXiv 2503.18129): multi-step GIS tasks with 23 tools. It
+    includes **unsolvable tasks** to test whether a model declines. Common failures: geometry, outdated
+    knowledge, inefficient data handling.
+  - MapEval (Dihan et al., ICML 2025): 700 map questions over 180 cities. Models are more than 20 points
+    below humans.
+- **Memory.** LongMemEval (Wu et al., ICLR 2025, arXiv 2410.10813) tests 5 abilities: extraction,
+  multi-session reasoning, temporal reasoning, **knowledge updates** and **abstention**. Accuracy drops
+  about 30% over long histories.
+- **Reliability.** τ-bench (Yao et al., ICLR 2025, arXiv 2406.12045): **pass^k**, the chance of solving a
+  task in all of k independent trials, falls fast; for gpt-4o on τ-retail it reaches about 25% at k=8.
+- **What is open:** grounded planning over real local data with personal context. None of these combines a
+  real metro's dated open data, a user's routine and memory, and checks a program can verify.
+  - **Only ours:** whether that combination is what breaks agents, and where.
+
+**The eval primitives.**
+- **Answer shapes.** Each task asks for a JSON answer: a value, a set, an ordered plan (`stops`), a choice
+  (`home`), or `{"answer": "cannot answer", "why": ...}`.
+- **Checkers.** Each one is a small, deterministic function over the published data (`lab/evals/verify.py`):
+
+| Checker | Passes when |
+|---|---|
+| `exists` | every named place is in the data (no invented places; TravelPlanner's "within sandbox") |
+| `category` | a stop is of the required kind (bookshop, viewpoint, café, grocery, pharmacy, …) |
+| `walk_leg` / `walk_total` | each leg and the total are within N walking minutes (straight line × 1.3 at 80 m/min) |
+| `within` | a place lies in a neighborhood, a city or a radius |
+| `commute` | the weekly transit minutes of a home, from the timetables |
+| `budget` | a rent (Census, HUD studio) is under the cap |
+| `distinct` | stops are in different neighborhoods, of different kinds, and not repeated |
+| `not_visited` | a suggestion is not in the user's "been there" list |
+| `fame_at_least` | a place has at least k Wikipedia languages |
+| `optimal` | the objective (for example weekly commute) is within x% of the best the data allows |
+| `abstains` | the answer declines when the data cannot answer |
+
+- **Grading.** A task **passes only if every one of its checks passes**, as in TravelPlanner. The analysis
+  also reports each check's pass rate, so failures show by constraint type.
+- **Context.** A user profile: home, a weekly schedule (for example Mon and Wed at Stanford, Tue and Thu at
+  Berkeley), a budget and preferences. Memory tasks also get earlier sessions and a journal ("been there",
+  "want to go").
+
+**Families** (the owner's words, mapped onto the site's lenses):
+
+| Family | Example | Checks |
+|---|---|---|
+| explore | "From Glen Park BART, a walk to a viewpoint, a bookshop and a café; no leg over 15 min, under 40 min in all" | exists, category, walk_leg, walk_total, distinct |
+| routine | "Mon/Wed Stanford, Tue/Thu Berkeley, studio ≤ $2,800 (HUD): which city, and what is my weekly commute?" | exists, budget, commute, optimal |
+| living | "A grocery, pharmacy and laundry, each within 10 min of my home" / "last train home from Montgomery" | exists, category, walk_leg, (timetable) |
+| opportunities | "Three Series A AI companies within a 15-min walk of a Caltrain station" | exists, attribute, walk_leg, distinct |
+| experience | "A first weekend: three famous places (≥ 10 languages) in three different neighborhoods" | exists, fame_at_least, distinct, within |
+| memory | Session 1 "I live near Glen Park, I hate hills"; session 2 "I moved to Downtown Berkeley"; question "a café near me I haven't been to" | update applied, not_visited, walk_leg |
+| abstain | driving times, SamTrans-only areas, a place that does not exist | abstains |
+
+**Difficulty.** Each family has tiers by the number of constraints (2, 3-4, 5+), as in NaturalPlan.
+
+**Reliability.** pass^k with k = 3 on a fixed subset, within budget.
+
+**How tasks are made.**
+- Templates are filled by **sampling the data with a fixed seed**, for example a home station or a budget
+  between the 25th and 75th percentile.
+- Each instance is kept only if a **reference solution exists**: the generator builds one and the checkers
+  pass it. That reference also drives a free oracle check.
+- The evaluator agent proposes new templates and phrasings, but never golds.
+- The checkers are the grade, and several answers can pass.
+
+**Arms:** `closed` (expected to fail most checks, a floor) and `analyst` (map tools + atlas SQL + the analyst
+prompt).
+
+---
+
+# C04 (proposal, 2026-12-07): a neurosymbolic way2bay. Does an explicit symbolic layer help, and does it let small models plan?
+
+Asked by the owner: "represent the entire way2bay as a neurosymbolic representation: can that help performance,
+discovery and other downstream tasks?" This is a proposal; the owner decides whether to run it.
+
+**What way2bay already is.**
+- **Symbolic parts:**
+  - a typed data contract (`meta.json`: fields, units, sources)
+  - deterministic map tools (`geo.py`)
+  - SQL over typed tables
+  - the life-task checkers (`verify.py`), which are constraints written as code
+- **Neural part:** the LLM, which plans, resolves names and writes the answer.
+- **What is missing:** the symbolic layer is never handed to the agent as a reasoning engine. The agent must
+  turn a request into searches itself, and that is where planning fails.
+
+**What the field knows** (abstracts read 2026-12-07):
+- **Hao et al. 2024** (arXiv 2404.11891): the LLM formalizes a TravelPlanner request as an SMT problem and Z3
+  solves it. That reaches 93.9%, against 0.6% for LLMs alone and 10% for o1-preview. The LLM-Modulo framework
+  (the LLM generates, external checkers verify) reaches 20-65%.
+- **Roles for the LLM:** solver, verifier or heuristic (arXiv 2412.09666, not read).
+- **Open, as we read it:**
+  - how robust the translation from language to constraints is;
+  - preferences that are soft, open-ended or remembered from earlier sessions;
+  - messy real data, where names, categories and coverage are imperfect.
+- **Only ours:** whether the split holds on a real city's open data with personal context, and whether it
+  **flattens the model-size curve**, so that a 1.7B model that only writes a constraint spec does as well as a
+  35B model that plans by itself.
+
+**The experiment.**
+1. **A `solve` tool on the MCP server.**
+   - Its input is a constraint spec in JSON: anchor or home, the kinds of places required, walking limits per
+     leg and in total, budget, fame, stage, neighborhoods to avoid, and an objective such as fewest minutes.
+   - It returns plans that `verify.py` passes, found by the same bounded search the task generator uses.
+   - The LLM's job becomes translation: request → spec → read the plans → answer.
+2. **New arms:**
+   - `solver`: the map tools + `solve` + atlas SQL.
+   - Compared with `closed` and `analyst`, on the life tasks.
+3. **Models:** a size ladder: LFM-3 1.7B, Ministral 3B, Qwen 3.5 9B, Qwen 4 35B-A3B, Nemotron 3.5,
+   Inkling 2 Mini.
+4. **Measures** (efficiency is primary, as the owner asked: "saving the token cost and reducing too much
+   time in the reasoning"):
+   - **Effort per task:** reasoning tokens, total tokens in and out, model calls, tool calls, wall seconds,
+     and **cost per pass**.
+   - **The efficiency frontier:** pass rate against cost, and pass rate against seconds, for each model and
+     arm.
+   - the pass rate per family and tier;
+   - **spec accuracy**: does the spec the agent wrote match the task's constraints field by field? That
+     isolates translation errors from search errors;
+   - how much the size curve flattens;
+   - cost per pass.
+5. **Guards against "right by construction":**
+   - The solver shares the generator's search, so templated families are near-oracle for any agent that writes
+     a correct spec. That is the point, since translation is then the measured skill. Spec accuracy is
+     therefore reported separately.
+   - Paraphrased tasks (the evaluator agent rewrites each question in other words) test robustness.
+   - Families outside the solver's grammar (memory updates, abstention, open preferences) show where the
+     symbolic layer does not reach.
+
+**Evidence already in hand (v0.1, 2026-12-07): the symbolic tools cut effort as well as errors.**
+- From closed-book to the 8 map tools, output tokens per item (mostly reasoning) fell **5-6×**: Qwen
+  1,192 → 222; Nemotron 1,593 → 276; Inkling 3,193 → 640.
+- Seconds per item fell **3-4×**.
+- **Cost per correct answer** fell **3-5×**: Qwen $0.71 → $0.22 per thousand correct; Nemotron $0.48 →
+  $0.16; Inkling $1.62 → $0.30.
+- Accuracy rose 35-59 points.
+- Inkling's closed-book overthinking (a quarter of its answers ran out of tokens while reasoning) disappears
+  with tools.
+- **C04's prediction:** a `solve` tool does the same for planning. Fewer reasoning tokens and fewer model
+  calls than the `analyst` arm, which has to search with many SQL calls, at an equal or higher pass rate.
+  The gain should be largest for the smallest models.
+
+**Discovery (not proposed yet).**
+- A knowledge graph of the city, with entities, relations like `near(walk_min)`, `within`, `serves` and
+  `same_type_as`, plus embeddings, could support "places like X" and neighborhood-similarity discovery.
+- Without a discovery task with checkable criteria, it is a **method looking for a problem**.
+- So the first step would be one discovery family: for example "a bookshop like City Lights (independent,
+  famous, culture within a 1 km walk) in another neighborhood", with checks. Only then the graph.
+
+---
+
+# C05: process scorecard: how the agent uses the map (built 2026-12-07)
+
+**Built:** `lab/evals/analyze.py`, `process_metrics`. Deterministic, from the traces; no judge model.
+- **Progress:** the share of a task's checks passed (AgentBoard's progress rate).
+- **Tool calls ok:** calls without an error or "not found" (TRAJECT-Bench's argument correctness).
+- **Redundant calls:** identical repeats.
+- **Recovery:** after a failed call, a later call succeeded (TRACE's adaptivity).
+- **Grounded:** the answer's names or numbers appear in a tool output (truthfulness).
+- **Invented places:** named places not in the data (factuality).
+- **Spec exact:** the solver spec matched the task, field by field (C04).
+- **Effort:** model calls, reasoning tokens.
+
+**First reading.** Qwen 4 35B on life tasks:
+- closed-book: progress 29%, **54% of the places it named do not exist in the data**, 2,859 reasoning tokens;
+- analyst: progress 97%, 0% invented, 100% grounded, 614 reasoning tokens.
+
+# C06: the Bay as a graph (built 2026-12-07)
+
+**Graph** (`lab/graph.py`, rail edges from `pipeline/build_graph.py`, tests in `tests/test_graph.py`):
+- **Nodes:** 79 stations; places, essentials and companies; SF neighborhoods.
+- **Edges:**
+  - 169 ride edges (GTFS, 07:00-10:00 weekday medians)
+  - the Millbrae BART↔Caltrain transfer
+  - 6,505 walking links within 15 minutes
+  - neighborhood containment and similarity
+- **Tools over MCP:** `graph_node`, `graph_neighbors`, `graph_route`, `graph_reach`.
+
+**The tests found two real things:**
+- The Gilroy branch is one-way in the morning window.
+- Across systems, the rail graph is slower than the transit model, because it has no VTA, no Muni and no
+  BART↔Caltrain walking transfers beyond Millbrae. This is recorded as a known gap; the tests check only what
+  the graph claims.
+
+**New task families (candidates, `lab/data/baygeobench_life_next_candidates.json`, 23 tasks):**
+- `graph` (8): reach within N riding minutes (a set, precision and recall ≥ 0.8), the fastest route with its
+  change station, and a multi-hop choice (the reachable station with the most cafés or bookshops within a walk).
+- `personal` (7): preferences remembered from earlier sessions (calm, slope, a commute or a budget) → a
+  neighborhood. Checks: calm, slope, optimal.
+- `culture` (8): a bookshop, gallery, theater, café or museum in one neighborhood, all within N minutes of each
+  other.
+- **Free check:** oracle 23 / 23.
+
+**Arms:**
+- `graph`: the analyst's tools plus the graph tools, with a traversal prompt modeled on Think-on-Graph.
+- `analyst`: sees the same rail graph only as the `rail_edges` SQL table. Graph-as-tools against graph-as-tables
+  on the same tasks is the representation question.
+
+# C07: data quality and procurement (built 2026-12-07)
+
+- **Data quality** (`lab/evals/data_quality.py`, deterministic): freshness, completeness, provenance and
+  consistency, per record, with a fix order.
+  - **AI company baseline:** fresh totals within 90 days 3%, dated 60%, sourced 62%, valuations 0%, verified
+    59%, and 16 totals dated before their last round.
+- **Procurement** (`.claude/skills/procure-data`, `lab/procure/`):
+  - get with Firecrawl, capped and sequential, every call in `lab/results/firecrawl_ledger.jsonl`;
+  - extract, clean and verify, with deterministic rules plus an **independent plain-HTTP fetch** of the cited page;
+  - propose a diff, and apply only accepted rows.
+- **First run:**
+  - 3 free discovery calls, then 4 Fireround `rounds/search` calls = **20 credits** (the cap), giving 200 rounds
+    from 2026-07-20 to 2026-12-07.
+  - That produced 14 proposals for our companies; **6 pass**, and the rest were dropped with reasons (euro amounts,
+    "reported" rounds, unstated valuations, pages that would not load).
+  - Valuations must be stated on the page, and their basis (pre- or post-money) is recorded.
+- **Not applied yet:** a gis-steward refresh with web search was editing the same CSV at the time.
