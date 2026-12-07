@@ -24,3 +24,6 @@ langchain-openrouter>=0.3
 mcp>=2.3,<3
 agentevals>=0.0.9
 pyarrow>=18
+# the local server (server/way2bay_server.py); both also come with mcp
+starlette>=0.40
+uvicorn>=0.30

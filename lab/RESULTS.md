@@ -38,9 +38,9 @@ tested (7/8 vs 4-5/8 graph tasks).
 
 | Model | From memory | With map tools | Without the 5 bad golds | Answers grounded in a tool output | Tool calls that worked |
 |---|---|---|---|---|---|
-| Qwen 4 35B | 61% (53-68%) | 96% | 99% | 93% | 99% |
-| Nemotron 3.5 | 59% (51-66%) | 95% | 99% | 95% | 100% |
-| Inkling 2 Mini | 38% (30-46%) | 97% | 99% | 93% | 98% |
+| Qwen 4 35B | 61% (53-68%); v0.1.1 64% | 96% | **99%** (v0.1.1) | 93% | 99% |
+| Nemotron 3.5 | 59% (51-66%); v0.1.1 60% | 95% | **99%** (v0.1.1) | 95% | 100% |
+| Inkling 2 Mini | 38% (30-46%); v0.1.1 39% | 97% | **98%** (v0.1.1) | 93% | 98% |
 
 - From memory, models are weakest on walking times, containment and nearest stations, and better on rent and hills.
 - Tools fixed 52-89 items per model and broke at most 2.
@@ -84,8 +84,8 @@ Longer histories (LongMemEval scale) are untested.
 
 | Model | Graph as a SQL table (`analyst`) | Graph as traversal tools (`graph`) |
 |---|---|---|
-| Qwen 4 35B | 5/8 | **7/8** |
-| Nemotron 3.5 | 4/8 | **7/8** |
+| Qwen 4 35B | 5/8 | **8/8** |
+| Nemotron 3.5 | 4/8 | **8/8** |
 
 On all 23 new tasks, the graph arm also used fewer calls (5.6 vs 6.3, and 6.2 vs 7.9) and cost less. The SQL agent wrote
 105 queries for joins that one traversal call answers. The sample is small.
@@ -121,7 +121,25 @@ On all 23 new tasks, the graph arm also used fewer calls (5.6 vs 6.3, and 6.2 vs
 | **…and cuts reasoning, calls, time and cost (C04)** | **Supported** | For every model: fewer calls and reasoning tokens, less time, lower cost per pass |
 | **…and flattens the size curve (C04)** | **Not supported** | Planning: 26% at 1.7B vs 100% at 35B with the solver |
 | **…and moves the bottleneck to translation (C04, LLM-Modulo)** | **Supported, with a twist** | Spec exact 66-94%. Qwen 3.5 9B writes 94% correct specs but passes 63%: it loses tasks *after* the solver, in composing the answer and in declining |
-| **Graph traversal tools beat the same graph as tables (C06, Think-on-Graph)** | **Supported**, small n | 7/8 vs 5/8 and 7/8 vs 4/8, with fewer calls |
+| **Graph traversal tools beat the same graph as tables (C06, Think-on-Graph)** | **Supported**, small n | 8/8 vs 5/8 and 8/8 vs 4/8, with fewer calls (after fixing one wrong reference) |
+
+## Review and fixes after the first pass (2026-12-07)
+
+- **BayGeoBench v0.1.1** (`lab/data/baygeobench_v0.1.1.json`): the five wrong freshness golds are corrected to "no"
+  (Lyft, Bay Ferry, Clipper, Caltrain and BART have no autonomous service). The **WeRide** item is removed: WeRide holds
+  CPUC driverless pilot permits for free rides and DMV driverless testing in San Jose and Santa Clara, so "can the
+  public ride it" has no single answer. A precise rewrite (`freshness-04b`: bookable as an open public service? No) is
+  added for future runs. Stored answers are re-graded, so no runs were repeated.
+- **Item analysis of the life tasks** (which items every model fails, which pass from memory, which checks fail most)
+  found:
+  - **A checker bug.** The graph's "near" linked each café only to its nearest station, but the question asks for a
+    walking radius. Fixed; `life-graph-07`'s answer is Montgomery Street, which the agents gave.
+  - **A task bug.** `life-experience-07`'s only "art gallery" is a greenhouse with an OpenStreetMap gallery tag. Qwen 4
+    declined it correctly. It is excluded (`lab/data/baygeobench_life_flags.json`).
+  - **A behaviour finding.** Most failed plans with tools ran out of model calls while still exploring (90 cases),
+    not declines (9) or parsing problems (22).
+- **Grading is reproducible from the answers alone:** the analysis re-grades every stored answer with the current
+  checkers. After the fixes, only the two `graph-07` verdicts changed.
 
 ## What the experiments taught us about the system
 
@@ -142,7 +160,8 @@ On all 23 new tasks, the graph arm also used fewer calls (5.6 vs 6.3, and 6.2 vs
   composition, not search. Paraphrased tasks are the planned control.
 - **Partial runs:** some stopped at their per-arm budget cap (Qwen 3.5 9B: n = 31 and 35; LFM analyst n = 47). Ministral had
   no solver run.
-- **One run per cell:** no pass^k yet; temperatures are the provider defaults.
+- **One run per cell so far:** pass^k is built (`run.py --rep k`, and a reliability section in ANALYSIS_LIFE.md); it
+  waits for the budget raise. Temperatures are the provider defaults.
 - **Grounding is literal matching:** a correct paraphrase can count as ungrounded, so treat the number as a lower bound.
 - **Generator and checkers share code:** they share the resolver and walking-time math with the tools. Independent checks
   are the oracle and mock runs, raw-source references for v0.1, and fetched pages for data.

@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 PORT ?= 8000
 
-.PHONY: setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
+.PHONY: server setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
 
 setup:            ## create the Python environment
 	uv venv .venv --python 3.12
@@ -59,6 +59,9 @@ eval-v2-baseline: ## the same tasks on v1 (commit c0b49d8), served from a tempor
 
 test:             ## data-correctness tests
 	$(PY) -m pytest -q tests/test_data.py tests/test_graph.py
+
+server:           ## the whole stack locally: map + Lab + data + MCP over HTTP (/mcp) + REST (/api/tools) on :8780
+	$(PY) server/way2bay_server.py
 
 serve:            ## open http://localhost:$(PORT)
 	python3 -m http.server $(PORT) --directory site --bind 127.0.0.1

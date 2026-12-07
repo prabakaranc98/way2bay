@@ -144,7 +144,8 @@ async def run_item(a, arm, model, model_id, tools, item):
 async def run_arm(a, arm, model, bench, items):
     model_id = a.model.split(":", 1)[1] if ":" in a.model else a.model
     provider, safe = (a.model.split(":", 1)[0], model_id.replace("/", "_").replace(":", "_")) if ":" in a.model else (a.model, a.model)
-    label = arm if bench["version"] == "0.1" else f"{arm}@{bench['name'].split('-')[-1].lower() if '-' in bench['name'] else bench['version']}"
+    rep = f"~r{a.rep}" if a.rep > 1 else ""  # repeated runs (pass^k) get their own files: arm~r2, arm~r3, ...
+    label = f"{arm}{rep}" if bench["version"] == "0.1" else f"{arm}{rep}@{bench['name'].split('-')[-1].lower() if '-' in bench['name'] else bench['version']}"
     res_path = LAB / "results" / f"{provider}__{safe}__{label}.jsonl"
     tr_path = LAB / "traces" / f"{provider}__{safe}__{label}.jsonl"
     res_path.parent.mkdir(exist_ok=True)
@@ -199,11 +200,12 @@ def main():
     ap.add_argument("--model", required=True, help="openrouter:<vendor/model>, oracle or mock")
     ap.add_argument("--arms", default="closed,bespoke,sql,guided")
     ap.add_argument("--bench", default=str(LAB / "data" / "baygeobench.json"))
-    ap.add_argument("--server", default="repo", choices=["repo", "served", "url"], help="which copy of the MCP server")
+    ap.add_argument("--server", default="repo", help="repo | served | url (stdio), or http / http://host:port/mcp (the local way2bay server)")
     ap.add_argument("--ids"), ap.add_argument("--skills")
     ap.add_argument("--per-skill", type=int), ap.add_argument("--limit", type=int)
     ap.add_argument("--max-usd", type=float, default=0.25, help="per arm and model; the ledger's $2 cap applies on top")
     ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--rep", type=int, default=1, help="repetition number for reliability (pass^k); run 1 is the default files")
     ap.add_argument("--timeout", type=float, default=240)
     a = ap.parse_args()
     bench = json.loads(Path(a.bench).read_text())

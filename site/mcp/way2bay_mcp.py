@@ -153,6 +153,7 @@ def build_server(toolsets):
 
     server = Server("way2bay", version="0.3", instructions=INSTRUCTIONS, website_url="https://pracha.me/way2bay/",
                     get_tool_input_schema=schemas.get, on_list_tools=on_list_tools, on_call_tool=on_call_tool)
+    server.way2bay_functions = fns  # the same functions, for the local HTTP server's REST API
     return server, geo, tools
 
 
@@ -869,7 +870,7 @@ Nodes: rail stations, SF neighborhoods, cities, places, everyday essentials, AI 
 Edges (relations):
   rides     station -> next station on a BART or Caltrain trip; riding minutes (timetable median, 07-10 weekdays)
   transfer  BART <-> Caltrain station within 500 m; walking minutes + 2 to change
-  near      station <-> place / essential / company within a 15-minute walk (straight line × 1.3 at 80 m/min)
+  near      station <-> every place / essential / company within a 15-minute walk (a radius; straight line × 1.3 at 80 m/min)
   in        place / station -> SF neighborhood -> city
   similar   SF neighborhood <-> neighborhoods of the same type (k-means over 9 traits)
 Tools (Think-on-Graph style: explore relations, then entities; plus two classic graph queries):
@@ -908,12 +909,13 @@ def G():
     things = [r for r in records() if r["kind"] in ("place", "essential", "ai_company") and (r["kind"] != "place" or good_name(r))]
     near_station, station_near = {}, defaultdict(list)
     st_list = list(stations.values())
-    for t in things:  # nearest station within the walk, both directions
-        best = min(st_list, key=lambda s: (s["lon"] - t["lon"]) ** 2 + (s["lat"] - t["lat"]) ** 2 * 1.5)
-        w = walk_min(best, t)
-        if w <= NEAR_MIN:
-            near_station[id(t)] = (best, w)
-            station_near[best["id"]].append((t, w))
+    for t in things:  # near = every station within the walk (a radius); near_station = the nearest of them
+        within = [(s, walk_min(s, t)) for s in st_list if abs(s["lat"] - t["lat"]) < 0.02 and abs(s["lon"] - t["lon"]) < 0.025]
+        within = [(s, w) for s, w in within if w <= NEAR_MIN]
+        for s, w in within:
+            station_near[s["id"]].append((t, w))
+        if within:
+            near_station[id(t)] = min(within, key=lambda sw: sw[1])
     nb_of = {}
     for t in things + st_list:
         nb = geo.neighborhood_of(t["lon"], t["lat"]) if -122.52 < t["lon"] < -122.35 and 37.70 < t["lat"] < 37.84 else None

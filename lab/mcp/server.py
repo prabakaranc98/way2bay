@@ -142,6 +142,7 @@ def build_server(toolsets):
 
     server = Server("way2bay", version="0.3", instructions=INSTRUCTIONS, website_url="https://pracha.me/way2bay/",
                     get_tool_input_schema=schemas.get, on_list_tools=on_list_tools, on_call_tool=on_call_tool)
+    server.way2bay_functions = fns  # the same functions, for the local HTTP server's REST API
     return server, geo, tools
 
 

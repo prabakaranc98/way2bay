@@ -685,7 +685,7 @@
    ],
    "text": "From 16th Street / Mission BART, which station that I can reach within 6 riding minutes has the most caf\u00e9s within a 8-minute walk? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Walking minutes = straight-line distance \u00d7 1.3 at 80 m per minute. Answer with {\"answer\": {\"station\": \"...\"}, \"confidence\": 0-1}. If the data cannot answer this, say so in the answer instead.",
    "answer_type": "plan",
-   "gold": "{\"station\": \"Embarcadero BART\"}",
+   "gold": "{\"station\": \"Montgomery Street BART\"}",
    "verify": {
     "family": "graph",
     "kind": "hop",
@@ -695,7 +695,7 @@
     "walk": 8
    },
    "reference": {
-    "station": "Embarcadero BART"
+    "station": "Montgomery Street BART"
    }
   },
   {

@@ -37,7 +37,27 @@ async def mcp_tools(toolset: str | None, server: str = "repo"):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # LangChainBetaWarning for langchain.mcp
         from langchain.mcp import MCPAdapter
+    if server.startswith("http"):  # the local way2bay server (server/way2bay_server.py): MCP over streamable HTTP
+        url = server if "://" in server else os.environ.get("WAY2BAY_MCP_URL", "http://127.0.0.1:8780/mcp")
+        wanted = None if toolset == "all" else toolset.split(",")
+        async with MCPAdapter(url) as adapter:
+            tools = await adapter.list_tools()
+            yield tools if wanted is None else [t for t in tools if _toolset_of(t.name) in wanted]
+        return
     command, args = server_command(toolset, server)
     env = {k: v for k, v in os.environ.items() if k != "OPENROUTER_API_KEY"}
     async with MCPAdapter(StdioTransport(command=command, args=args, env=env, cwd=str(ROOT))) as adapter:
         yield await adapter.list_tools()
+
+
+def _toolset_of(name: str) -> str:
+    """Which toolset a tool belongs to (the HTTP server serves all of them; arms pick theirs)."""
+    if name == "sql":
+        return "sql"
+    if name == "atlas_sql":
+        return "atlas"
+    if name == "solve":
+        return "solver"
+    if name.startswith("graph_"):
+        return "graph"
+    return "bespoke"

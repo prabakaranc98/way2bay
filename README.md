@@ -64,6 +64,34 @@ For Claude Desktop, Cursor or any MCP client:
   - WebMCP: the page registering its tools for in-browser agents. Chrome origin trial only.
   - An MCP server card for discovery: the spec is still moving.
 
+### Run the whole stack locally: map, data, MCP and REST in one server
+
+<p align="center"><img src="docs/local_stack.svg" alt="way2bay on your machine: one server serving the map, the Lab, the data contract, MCP over HTTP and a REST API from the same read-only tool modules; people, agents, scripts and the eval harness all use it" width="100%"></p>
+
+GitHub Pages is one presentation. The same stack runs on your machine as a server, giving agents an environment with
+the same tools, the same data and the same map a person sees.
+
+```bash
+make setup                      # once: Python 3.12 venv with the pipeline, agents and server dependencies
+make server                     # http://127.0.0.1:8780
+claude mcp add --transport http way2bay http://127.0.0.1:8780/mcp     # connect any MCP client over HTTP
+curl -s -X POST http://127.0.0.1:8780/api/tools/graph_route \
+     -H 'Content-Type: application/json' -d '{"from_station":"Glen Park BART","to_station":"Downtown Berkeley BART"}'
+.venv/bin/python lab/evals/run.py --model oracle --arms solver --bench lab/data/baygeobench_life_candidates.json --server http
+```
+
+| Path | What it serves |
+|---|---|
+| `/site/` | the map (GIS + UX) |
+| `/lab/` | the Lab: tasks and results |
+| `/site/data/` | the data contract: GeoJSON, Parquet, `meta.json`, `llms.txt` |
+| `/mcp` | all 15 tools over MCP's streamable HTTP transport |
+| `/api/tools`, `/api/tools/{name}` | the same tools as JSON over REST, for scripts and notebooks |
+| `/api/health` | the tool count and the data build date |
+
+The server binds to 127.0.0.1 by default, and every tool is read-only. The eval harness can run against it
+(`--server http`), so agents are measured against exactly what the server gives anyone.
+
 ## What it does
 
 **Seventeen lenses in five groups** (Live, Move, Explore, Work, Tools), each a different reading of the same map:
@@ -346,11 +374,14 @@ Wilson intervals. Full tables: [`lab/results/ANALYSIS.md`](lab/results/ANALYSIS.
 
 **1. Look-ups (v0.1, 148 items): memory fails, map tools fix it, and they make it cheaper.**
 
-| Model | From memory | With the 8 map tools | Without the 5 bad golds | Output tokens per item | Cost per 1,000 correct |
+Scored on **BayGeoBench v0.1.1**: the five wrong freshness golds are corrected to "no", and the ambiguous WeRide
+item is removed. The stored answers were re-graded, so no new runs were needed.
+
+| Model | From memory (v0.1.1) | With the 8 map tools (v0.1.1) | v0.1 as frozen | Output tokens per item | Cost per 1,000 correct |
 |---|---|---|---|---|---|
-| Qwen 4 35B | 61% | 96% | 99% | 1,192 → 222 | $0.71 → $0.22 |
-| Nemotron 3.5 Lightning | 59% | 95% | 99% | 1,593 → 276 | $0.48 → $0.16 |
-| Inkling 2 Mini | 38% | 97% | 99% | 3,193 → 640 | $1.62 → $0.30 |
+| Qwen 4 35B | 64% (56-71%) | **99%** (96-100%) | 61% → 96% | 1,192 → 222 | $0.71 → $0.22 |
+| Nemotron 3.5 Lightning | 60% (52-68%) | **99%** (96-100%) | 59% → 95% | 1,593 → 276 | $0.48 → $0.16 |
+| Inkling 2 Mini | 39% (31-47%) | **98%** (94-99%) | 38% → 97% | 3,193 → 640 | $1.62 → $0.30 |
 
 - Tools fixed 52-89 items per model and broke at most 2 (McNemar p < 0.001).
 - From memory, models are weakest on walking times, containment and nearest stations. Inkling's reasoning
@@ -388,8 +419,12 @@ Wilson intervals. Full tables: [`lab/results/ANALYSIS.md`](lab/results/ANALYSIS.
 
 | Model | `graph` arm (traversal tools) | `analyst` (rail graph as a SQL table) | On graph tasks alone |
 |---|---|---|---|
-| Qwen 4 35B | **22 / 23** (5.6 calls, $0.021) | 18 / 23 (6.3 calls, $0.028) | **7/8** vs 5/8 |
-| Nemotron 3.5 | **15 / 23** (6.2 calls, $0.032) | 13 / 23 (7.9 calls, $0.039) | **7/8** vs 4/8 |
+| Qwen 4 35B | **23 / 23** (5.6 calls, $0.021) | 18 / 23 (6.3 calls, $0.028) | **8/8** vs 5/8 |
+| Nemotron 3.5 | **16 / 23** (6.2 calls, $0.032) | 13 / 23 (7.9 calls, $0.039) | **8/8** vs 4/8 |
+
+These numbers are after an item analysis found one wrong reference. `life-graph-07` counted cafés "near" a station by
+nearest-station assignment, while the question asks for a walking radius. The graph is fixed, and stored answers are
+re-graded (the agents had answered Montgomery Street, which is right).
 
 The SQL agent spent 105 queries on joins that one traversal call answers. Representation is a real variable,
 measured here on a small pilot.
@@ -410,8 +445,9 @@ correctly and was marked wrong. These items are flagged, not edited.
     $2B post-money).
   - Uniphore and Labelbox were held as the same round re-dated, and 4 valuations were held because their
     source does not say post-money.
-- **After:** valuations 0% → 4% (6 companies, each with its basis and source), last rounds 87% → 88%, 14
-  companies refreshed. The published file and Parquet are rebuilt, and valuations are now in `ai_companies.json`.
+- **After:** valuations **0% → 19%** (28 companies: 6 post-money, 19 as reported, 3 press-reported and unconfirmed).
+  Each has its basis, date and source, and the owner chose to publish figures without a stated basis, labeled as such.
+  Last rounds rose 87% → 88%. Published through `pipeline/refresh_ai_companies.py` and Parquet.
 
 **Spend:**
 - Paid model calls: **$1.87 of the owner's $2**. The ledger matches OpenRouter's own count ($1.866).
@@ -542,6 +578,7 @@ lab/        geo.py + sqltool.py (the tools), bench.py, score.py, run_baselines.p
 lab/mcp/    server.py (MCP over stdio), build.py (-> site/mcp/way2bay_mcp.py, server.json, mcp/index.html)
 lab/        solver.py (constraint planner, C04), graph.py (the Bay as a graph, C06), METHOD.md (method + references)
 lab/procure/ rounds.py (extract, verify, propose, apply), ledger.py (Firecrawl ledger)
+server/     way2bay_server.py (the whole stack locally: map, Lab, data, MCP over HTTP, REST)
 lab/agents/ models.py, middleware.py (traces, reasoning), mcp_client.py; baygeo/ (agent under test: prompts, arms); evaluator/ (prompts, agent, curate)
 lab/evals/  run.py (harness), life_tasks.py + verify.py (life tasks and their checks), author.py (v0.2 via the evaluator), reference.py, scripted.py, ledger.py, analyze.py, export.py, gaps.py
 .claude/    agents/gis-steward.md, skills/improve-gis/ (the self-improving GIS loop)

@@ -1,0 +1,7 @@
+{
+ "note": "Life-task items found faulty by item analysis (2026-12-07). Flagged items are excluded from pass rates; the analysis re-grades every stored answer with the current checkers.",
+ "flags": [
+  {"id": "life-experience-07", "kind": "excluded", "reason": "Its only qualifying 'art gallery' is the Conservatory of Flowers, a greenhouse tagged as a gallery in OpenStreetMap. Qwen 4 declined it for that reason, correctly."},
+  {"id": "life-graph-07", "kind": "fixed", "reason": "The graph's 'near' relation linked each cafe only to its nearest station; the question asks for a radius. Fixed in lab/graph.py; the answer is now Montgomery Street BART (62 cafes within 8 minutes), which the agents gave."}
+ ]
+}

@@ -60,6 +60,29 @@ Newest first. Gate passes, kills, scope changes, method and stack choices.
     - `stage` for Mistral AI, Cohere and Perplexity, and `notable_investors` for SSI and Cohere.
   - Report: `lab/results/steward/ai_funding_refresh.md`.
 
+## 2026-12-07 (later) — Owner decisions: publish valuations, fix golds (v0.1.1), WeRide, repeated runs, local server, $5 budget
+- **Valuations without a stated basis: publish** (owner: "we can just publish it").
+  - They are labeled `as reported`, or `reported by press (unconfirmed)` when a publisher cites unnamed people.
+  - 28 of 150 companies now have a valuation (6 post-money, 19 as reported, 3 press). 9 were left blank: a figure
+    from an older round, a hypothetical CAD figure, two disagreeing sources, or no cited URL.
+  - Published with `pipeline/refresh_ai_companies.py`.
+- **Golds fixed as BayGeoBench v0.1.1, without editing the frozen v0.1:**
+  - freshness-09 to -13 are corrected to "no".
+  - The WeRide item (freshness-04) is removed as ambiguous: its CPUC driverless pilot permits allow free rides, so
+    "can the public ride" has no single answer. A precise rewrite, freshness-04b, is added for future runs.
+  - Stored answers are re-graded.
+- **Item analysis of the life tasks** fixed a checker bug (graph "near" is now a walking radius; life-graph-07's
+  answer becomes Montgomery Street) and excluded life-experience-07 (its gallery reference is a greenhouse).
+  - The analysis now re-grades stored answers with the current checkers, so grading is reproducible from the answers.
+- **Repeated runs (pass^k):** `run.py --rep k` and a reliability section in the analysis. They run once the
+  OpenRouter key's limit is raised.
+- **Budget:** the owner raised the total to **$5** ("$2 or $3 more"). The ledger's default cap is now 5.00; OpenRouter
+  enforces the key's own limit (still $2 at the time of writing).
+- **The whole stack as a local server** (`server/way2bay_server.py`, `make server`, port 8780; 8765 is used by another
+  local project): the map, Lab, data contract, MCP over streamable HTTP at /mcp, and REST at /api/tools, all on
+  127.0.0.1, all read-only. Diagram: `docs/local_stack.svg`. The eval harness runs against it with `--server http`
+  (oracle checked).
+
 ## 2026-12-07 — Reasoning in traces; five bad v0.1 golds flagged; v0.2 by an evaluator agent (C02)
 - **Reasoning recorded (owner: "record the reasoning and traces").**
   - Model events keep the reasoning text, and items keep the full transcript.

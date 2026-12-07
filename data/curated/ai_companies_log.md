@@ -496,3 +496,42 @@ These are recorded in notes, not in `valuation_*`. Each comes from a page fetche
 ## Refresh 2026-12-07 (Firecrawl provider fireround, via lab/procure/rounds.py)
 
 - **Simile**: last_round Series A → Series B; last_round_usd 100000000 → 200000000; last_round_date 2026-02-12 → 2026-07-30; last_round_source_url https://www.indexventures.com/perspectives/life-the-universe-and-simile-leading-similes-series-a/ → https://www.simile.com/blog/series-b; valuation_usd — → 2000000000; valuation_date — → 2026-07-30; valuation_source_url — → https://www.simile.com/blog/series-b; valuation_basis — → post-money (sources: https://www.simile.com/blog/series-b, https://techcrunch.com/2026/07/30/synthetic-user-startup-simile-raises-200m-at-2b-valuation-5-months-after-100m-series-a)
+
+## Refresh 2026-12-07 (Firecrawl provider fireround, via lab/procure/rounds.py)
+
+- **Mercor**: valuation_usd — → 20000000000; valuation_date — → 2026-11-07; valuation_source_url — → https://www.mercor.com/blog/series-d; valuation_basis — → as reported (sources: https://www.mercor.com/blog/series-d, https://www.businesswire.com/news/home/20261110410031/en/Mercor-Raises-%24750-Million-Series-D-at-%2420-Billion-Valuation-to-Help-Enterprises-Own-Their-Intelligence)
+- **Factory**: valuation_usd — → 5000000000; valuation_date — → 2026-09-15; valuation_source_url — → https://factory.com/news/5-billion-valuation; valuation_basis — → as reported (sources: https://factory.com/news/5-billion-valuation, https://www.businesswire.com/news/home/20260915284689/en/Factory-Raises-%24200-Million-at-a-%245-Billion-Valuation-to-Scale-Self-Improving-Software-Development-in-the-Enterprise)
+- **Groq**: valuation_usd — → 3500000000; valuation_date — → 2026-08-17; valuation_source_url — → https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud; valuation_basis — → as reported (sources: https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud, https://techcrunch.com/2026/08/17/groq-raises-350m-to-fuel-its-pivot-from-ai-chips-to-neocloud)
+
+## Valuations from notes 2026-12-07 (gis-steward, no web)
+
+Owner's decision (2026-12-07): publish valuations whose source does not state pre- or post-money, labelled as such. No web calls were made. Every figure, date and URL below comes from this row's CSV notes, its URL columns or this log. `valuation_basis` is `as reported` unless the quoted source cites other outlets or unnamed people, which gives `reported by press (unconfirmed)`. No quote said pre- or post-money. Only the four `valuation_*` columns were edited.
+
+- Databricks: $190B (190000000000); 2026-08-13; as reported; https://www.cnbc.com/2026/08/13/databricks-funding-round-190-billion-valuation.html
+- Safe Superintelligence: $32B (32000000000); 2025-04-12; reported by press (unconfirmed), FT via TechCrunch, SSI did not comment; https://techcrunch.com/2025/04/12/openai-co-founder-ilya-sutskevers-safe-superintelligence-reportedly-valued-at-32b
+- Reflection AI: $8B (8000000000); 2025-10-09; as reported; https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/
+- Skild AI: $14B (14000000000, source says "more than $14 billion"); 2026-01-14; reported by press (unconfirmed), Bloomberg via TechCrunch; https://techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/
+- Thinking Machines Lab: $12B (12000000000); 2025-07-15; as reported (company spokesperson); https://techcrunch.com/2025/07/15/mira-muratis-thinking-machines-lab-is-worth-12b-in-seed-round/
+- Cyera: $12B (12000000000); 2026-06-10; as reported; https://www.securityweek.com/cyera-raises-600-million-at-12-billion-valuation/
+- Perplexity: $20B (20000000000); 2025-09-10; reported by press (unconfirmed), The Information via TechCrunch; https://techcrunch.com/2025/09/10/perplexity-reportedly-raised-200m-at-20b-valuation/
+- SambaNova: $11B (11000000000); 2026-07-08; as reported (per the CEO; Series F first close); https://techcrunch.com/2026/07/08/sambanova-draws-1b-at-11b-valuation-in-series-f-first-close/
+- Cognition: $48B (48000000000); 2026-09-08; as reported; https://techcrunch.com/2026/09/08/cognition-hits-48b-valuation-signaling-investors-believe-ai-coding-is-far-from-a-winner-take-all-market/ (the earlier May 2026 round, $25B pre-money, was not used)
+- Uniphore: $2.5B (2500000000); 2025-10-22; as reported ("priced at"); https://www.uniphore.com/press-releases/nvidia-amd-snowflake-databricks-invest-in-uniphores-series-f/ (the date is the CMSWire date for the same Series F; the release's own date is not in the notes)
+- Sierra: $30B (30000000000); 2026-11-23; as reported (company post: "We're raising"); https://sierra.ai/blog/series-f-30b
+- Baseten: $13B (13000000000); 2026-06-22; as reported; https://www.baseten.co/blog/announcing-our-series-f/
+- Wispr Flow: $2B (2000000000); 2026-08-17; as reported; https://www.reuters.com/technology/wispr-flow-valued-2-billion-latest-funding-round-2026-08-17/ (the note says "Valuation $2B" without naming its source; the row's only cited URL is this Reuters article, whose URL matches)
+- Fal: $16B (16000000000); 2026-11-03; as reported; https://techcrunch.com/2026/11/03/ai-inference-startup-fal-doubles-its-valuation-to-16b-as-demand-surges/ (the earlier Series E, "$8B" in the note, was not used)
+- Fireworks AI: $17.5B (17500000000); 2026-07-16; as reported; https://fireworks.ai/news/fireworks-raises-1-5-billion-series-d
+- Viz.ai: $1.2B (1200000000); 2022-04-07; as reported; https://www.viz.ai/news/viz-ai-raises-100-million-in-series-d-funding (stale: 2022)
+- Hedra: $200M (200000000); 2025-05-15; as reported; https://finance.yahoo.com/news/ai-video-startup-hedra-secures-105024824.html (round date; the Verdict article itself is dated 2025-05-16)
+- Generalist AI: $2B (2000000000); 2026-06-04; as reported; https://boldstart.vc/companies/generalist/ (weak: the figure is the slug of a Bloomberg link seen on this investor page, in a search excerpt)
+- Reka AI: $1B (1000000000); 2025-07-22; as reported; https://techcrunch.com/2026/01/19/here-are-the-49-us-ai-startups-that-have-raised-100m-or-more-in-2025/ (the date is the row's `last_round_date`; the notes give no date for the valuation)
+
+Not filled:
+- OpenAI: the CSV note quotes no valuation. The log's $852B post-money is from the March 2026 round, not the last round (the $11B tranche of 2026-11-06).
+- Cohere: CAD 35.7B is in CAD, and it is what the round "would represent".
+- Fundamental: two figures for the same round. The TechCrunch list gives $1.4B. Calcalist gives $1.2B, but no URL is cited for it.
+- Inferact ($800M) and Poolside ($12B pre-money): no URL is cited for the quote (a TechCrunch LinkedIn post and The Information).
+- Reevo ($500M): the source is a Bloomberg TV video title, with no URL.
+- The Bot Company: the $4B is a round "set to raise" (people familiar), with no URL.
+- Abridge and Ayar Labs: no figure is quoted.
