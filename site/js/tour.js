@@ -16,7 +16,7 @@ export function tourStops(D) {
   const within60 = pts.filter((p) => p.x <= 60).sort((a, b) => a.y - b.y)[0];
   if (within60) S.push({ lens: "move", target: "stanford", view: { center: [within60.lon ?? -122.2, within60.lat ?? 37.5], zoom: 10.5 }, sel: `tract|${within60.id}`,
     title: "Cheap and close rarely meet",
-    text: `Of ${pts.length} lived-in tracts, ${fr.length} are on the rent-versus-commute frontier for Stanford: no other tract is both cheaper and closer. Within an hour by transit, the lowest median rent is ${usd(within60.y)} (${within60.name}, ${within60.city}).`,
+    text: `Of ${pts.length} lived-in tracts, ${fr.length} are on the rent-versus-commute frontier for Stanford: no other tract is both cheaper and closer. Within an hour by transit, the lowest median rent is ${usd(within60.y)} (${within60.name && within60.name !== within60.city ? `${within60.name}, ${within60.city}` : within60.city}).`,
     sources: [["Census ACS 2020–24", "https://www.census.gov/programs-surveys/acs"], ["BART, Caltrain, Muni, VTA timetables (GTFS)", "https://511.org/open-data/transit"]], plan: true });
 
   const marina = D.neighborhoodsByName["Marina"], mb = D.neighborhoodsByName["Mission Bay"];
