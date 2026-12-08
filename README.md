@@ -572,6 +572,8 @@ Every question with its full text and results: [QUESTIONS_DISCOVERY.md](lab/resu
 <p align="center"><img src="docs/figures/discovery_process.svg" alt="Discovery as a process: discoverable places the agent has been shown after each tool call; programs reach their plateau in a few calls, search and graph tools climb slowly" width="100%"></p>
 <p align="center"><img src="docs/figures/discovery_programs.svg" alt="The graph programs the agents wrote: the program arm writes full pipelines; the loop arm writes short exploratory ones and filters by hand" width="100%"></p>
 
+<p align="center"><img src="docs/figures/discovery_iterations.svg" alt="How the program and the loop iterate: on the meet task the program keeps reaching from both homes and adjusts kinds and filters; the loop jumps between single stations (Downtown Berkeley, 19th Street Oakland, Lake Merritt), losing the both-can-reach constraint" width="100%"></p>
+
 - **The loop is not a better program, yet.** Its hypotheses are about kinds of place, so its programs are short (route ›
   near) and the request's structure drops out: on *meet* tasks Nemotron's loop never reached from both people's stations
   (0 of 9). The trace analyst agent's reading agrees: iterations "retry with a different vocabulary or kind set" rather

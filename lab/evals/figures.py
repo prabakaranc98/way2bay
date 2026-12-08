@@ -1025,6 +1025,102 @@ def questions_md():
     (LAB / "results" / "QUESTIONS_DISCOVERY.md").write_text("\n".join(L) + "\n")
 
 
+def _prog_diff(a, b):
+    """What changed from program a to program b, in a few words."""
+    import discover as D
+    def heads(p_):
+        for st in p_:
+            if isinstance(st, dict) and st.get("op") in ("route", "reach", "from"):
+                f = st.get("from") or st.get("station")
+                f = f if isinstance(f, list) else [f]
+                return st["op"] + ("" if st["op"] != "reach" else f" ×{len(f)}")
+        return "?"
+    def kinds(p_):
+        return {D.cat_of(k) or k for st in p_ if isinstance(st, dict) and st.get("op") == "near" for k in (st.get("kinds") or [])}
+    def words(p_):
+        return {w for st in p_ if isinstance(st, dict) and st.get("op") == "match" for w in (st.get("words") or [])}
+    ops = lambda p_: [st.get("op") for st in p_ if isinstance(st, dict)]  # noqa: E731
+    out = []
+    if heads(a) != heads(b):
+        out.append(f"start: {heads(a)} → {heads(b)}")
+    ka, kb = kinds(a), kinds(b)
+    if kb - ka:
+        out.append("+" + ", ".join(sorted(kb - ka))[:28])
+    if ka - kb:
+        out.append("−" + ", ".join(sorted(ka - kb))[:28])
+    wa, wb = words(a), words(b)
+    if wb != wa:
+        out.append("match " + ", ".join(sorted(wb))[:26] if wb else "drops match")
+    oa, ob = set(ops(a)), set(ops(b))
+    for o in sorted(ob - oa - {"match"}):
+        out.append(f"+{o}")
+    for o in sorted(oa - ob - {"match"}):
+        out.append(f"−{o}")
+    return "; ".join(out) or "same steps, new limits"
+
+
+def fig_discovery_iterations(model="qwen_qwen4-35b-a3b", tasks=("disc-p0-way_home", "disc-p0-meet")):
+    """How the program and the loop iterate: each program in order, what it returned, what changed, then the picks."""
+    import re as _re
+    import discover as D
+    sys.path.insert(0, str(LAB))
+    from evals.programs_discovery import fmt
+    colw, x_cols = (W - 60) / 2, (24, 24 + (W - 60) / 2 + 12)
+    body, y0 = "", 96
+    for task in tasks:
+        it = next(i for i in json.loads((LAB / "data" / "baygeobench_discovery_candidates.json").read_text())["items"] if i["id"] == task)
+        body += f'<text x="24" y="{y0}" {FONT} font-size="14.5" font-weight="600" fill="{FOREST}">{esc(task.split("-")[1])} · {esc(it["skill"].replace("_", " "))}</text>'
+        y_end = y0
+        for col, (arm, name) in enumerate((("discover-program", "program"), ("discover-loop", "program loop"))):
+            x = x_cols[col]
+            tf, rf = LAB / "traces" / f"openrouter__{model}__{arm}@discovery.jsonl", LAB / "results" / f"openrouter__{model}__{arm}@discovery.jsonl"
+            t = next(t for t in map(json.loads, tf.read_text().splitlines()) if t.get("type") == "item" and t.get("id") == task)
+            r = next(r for r in map(json.loads, rf.read_text().splitlines()) if r["id"] == task)
+            calls = [e for e in t["events"] if e.get("type") == "tool" and e.get("name") == "discover"]
+            y = y0 + 14
+            body += f'<rect x="{x}" y="{y}" width="{colw:.1f}" height="6" rx="3" fill="{ARMCOL[arm]}"/>'
+            body += f'<text x="{x}" y="{y + 24}" {FONT} font-size="13" font-weight="600" fill="{INK}">{name} · {len(calls)} programs</text>'
+            y += 34
+            prev = None
+            for k, e in enumerate(calls[:7]):
+                steps = (e.get("args") or {}).get("steps") or []
+                try:
+                    o = json.loads(e.get("output") or "{}")
+                except json.JSONDecodeError:
+                    o = {}
+                res = f"✗ {str(o.get('error'))[:30]}" if o.get("error") else f"→ {o.get('count')} places" + (" ⚠" if o.get("warnings") else "")
+                if prev is not None:
+                    body += f'<text x="{x + 14}" y="{y + 11}" {FONT} font-size="10.5" fill="{OLIVE}">↓ {esc(_prog_diff(prev, steps)[:48])}</text>'
+                    y += 16
+                txt = " | ".join(fmt(st) for st in steps)
+                lines = [txt[i:i + 44] for i in range(0, min(len(txt), 132), 44)]
+                hh = 10 + 14 * len(lines) + 16
+                body += f'<rect x="{x}" y="{y}" width="{colw:.1f}" height="{hh}" rx="7" fill="{SURF}" stroke="{ARMCOL[arm]}" stroke-width="1.2"/>'
+                for li, line in enumerate(lines):
+                    body += f'<text x="{x + 8}" y="{y + 16 + li * 14}" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10" fill="{INK}">{esc(line)}</text>'
+                body += f'<text x="{x + 8}" y="{y + hh - 6}" {FONT} font-size="11" font-weight="600" fill="{INK2}">{k + 1} {esc(res)}</text>'
+                y += hh + 4
+                if not o.get("error"):
+                    prev = steps
+            if len(calls) > 7:
+                body += f'<text x="{x + 8}" y="{y + 12}" {FONT} font-size="11" fill="{INK2}">+{len(calls) - 7} more programs</text>'
+                y += 18
+            det = next((c.get("detail") for c in r.get("checks") or [] if c.get("check") == "picks"), []) or []
+            picks = (r.get("answer") or {}).get("picks", []) if isinstance(r.get("answer"), dict) else []
+            hyps = sorted({m.group(1).strip() for p_ in picks if isinstance(p_, dict) for m in [_re.search(r"[Ff]rom the (.{3,30}?) hypothesis", str(p_.get("why", "")))] if m})
+            nd = sum(1 for d in det if d.get("status") == "discovered")
+            body += f'<text x="{x}" y="{y + 16}" {FONT} font-size="12" font-weight="600" fill="{FOREST}">picks: {nd} of {len(det)} discovered</text>'
+            y += 20
+            if hyps:
+                body += f'<text x="{x}" y="{y + 12}" {FONT} font-size="11" fill="{INK2}">hypotheses: {esc(", ".join(hyps)[:38])}{"…" if len(", ".join(hyps)) > 38 else ""}</text>'
+                y += 16
+            y_end = max(y_end, y)
+        y0 = y_end + 34
+    h = int(y0)
+    return frame(h, "How the program and the loop iterate", "Qwen 4 35B: each program in order, what it returned, and what changed (↓)",
+                 body, "⚠ = the engine warned that the program misses the request. ✗ = the engine rejected the program.")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     items, runs = life_rows()
@@ -1040,6 +1136,7 @@ def main():
         figs["discovery_traversal.svg"] = fig_discovery_traversal()
         figs["discovery_program_steps.svg"] = fig_program_steps()
         figs["discovery_questions.svg"] = fig_discovery_questions()
+        figs["discovery_iterations.svg"] = fig_discovery_iterations()
         questions_md()
         figs["discovery_calls.svg"] = fig_discovery_calls()
         jq = fig_discovery_judging()
