@@ -16,7 +16,7 @@
  },
  "server_file": {
   "url": "https://pracha.me/way2bay/site/mcp/way2bay_mcp.py",
-  "sha256": "488cc0de12ca82a4c203597b1fdf6354c99e8815def7c64ae6d8b9b2323b4e90"
+  "sha256": "bb8ecb724a5b8e43d98d42e52d36c5024918de4d6226c88633459ca9b934715d"
  },
  "data": {
   "base_url": "https://pracha.me/way2bay/site/data/",
@@ -390,7 +390,7 @@
   },
   {
    "name": "discover",
-   "description": "Run a small program over the Bay graph (BART and Caltrain stations linked by riding minutes; places linked to stations by walks) and get places with the path that reaches each. Steps run left to right: from {station} | route {from, to} | reach {from: [stations], max_minutes} (stations within that ride of every from) -> stations; near {kinds: [...], max_walk <= 15} -> places of those kinds near those stations; long_tail {max_fame: 0} (places without Wikipedia articles) | match {words: [...]} (name or description contains a word: carry the curiosity) | exclude {names: [...]} or {near_station, max_walk} | rank {by: walk|ride|total|fame} | diversify {by: station|kind, per} | limit {n}. Kinds include books, public_bookcase, library, gallery, artwork, art_shop, museum, historic, viewpoint, park, community_garden, trailhead, peak, stage, cinema, bakery, market, cafe, hackerspace, coworking, climbing, bike_shop, observatory. Kinds may be [\"any\"] (then narrow with match). Optionally state the request, {type: way_home|outing|meet, stations}, and the engine warns if the program does not encode it. Errors say which step failed and how to fix it. Riding minutes: weekday 07-10 timetable median; walking: straight line x 1.3 at 80 m/min.",
+   "description": "Run a small program over the Bay graph (BART and Caltrain stations linked by riding minutes; places linked to stations by walks) and get places with the path that reaches each. Steps run left to right: from {station} | route {from, to} | reach {from: [stations], max_minutes} (stations within that ride of every from) -> stations; near {kinds: [...], max_walk <= 15} -> places of those kinds near those stations; long_tail {max_fame: 0} (places without Wikipedia articles) | match {words: [...]} (name or description contains a word: carry the curiosity) | exclude {names: [...]} or {near_station, max_walk} | rank {by: walk|ride|total|fame} | diversify {by: station|kind, per} | limit {n}. For decisions on stations: count_near {kinds, max_walk, as} scores each station; keep {at_least: {<as>: n}} filters; pareto {objectives: {ride|ride_total|<as>: min|max}} keeps the stations no other beats on every objective. Kinds include books, public_bookcase, library, gallery, artwork, art_shop, museum, historic, viewpoint, park, community_garden, trailhead, peak, stage, cinema, bakery, market, cafe, hackerspace, coworking, climbing, bike_shop, observatory. Kinds may be [\"any\"] (then narrow with match). Optionally state the request, {type: way_home|outing|meet, stations}, and the engine warns if the program does not encode it. Errors say which step failed and how to fix it. Riding minutes: weekday 07-10 timetable median; walking: straight line x 1.3 at 80 m/min.",
    "inputSchema": {
     "type": "object",
     "properties": {

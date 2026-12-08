@@ -30,6 +30,14 @@ ARMS = {
     # reasoning protocol change (memory -> search box -> graph tools -> graph programs -> hypothesis loop over programs)
     "discover-memory":  {"prompt": prompts.DISCOVER_MEMORY,  "tools": None,       "turns": 1,  "meter": False},
     "discover-search":  {"prompt": prompts.DISCOVER_SEARCH,  "tools": "search",   "turns": 12, "meter": False},
+    "discover-vector":  {"prompt": prompts.DISCOVER_VECTOR,  "tools": "semantic", "turns": 12, "meter": False},
+    "discover-bm25":    {"prompt": prompts.DISCOVER_BM25,    "tools": "bm25",     "turns": 12, "meter": False},
+    "discover-dense":   {"prompt": prompts.DISCOVER_DENSE,   "tools": "dense",    "turns": 12, "meter": False},
+    "discover-kgrag":   {"prompt": prompts.DISCOVER_KG,      "tools": "kgrag",    "turns": 12, "meter": False},
+    # way2bay-Bench decisions (Pareto): the same ladder of tools, a decision prompt
+    **{f"decide-{k}": {"prompt": prompts.DECIDE_BASE + "\n\n" + v, "turns": 1 if k == "memory" else 14, "meter": False,
+                       "tools": {"memory": None, "search": "search", "hybrid": "semantic", "kgrag": "kgrag", "graph": "graph",
+                                 "analyst": "bespoke,atlas", "program": "discover"}[k]} for k, v in prompts.DECIDE_PARAS.items()},
     "discover-graph":   {"prompt": prompts.DISCOVER_GRAPH,   "tools": "graph",    "turns": 14, "meter": False},
     "discover-program": {"prompt": prompts.DISCOVER_PROGRAM, "tools": "discover", "turns": 10, "meter": False},
     "discover-loop":    {"prompt": prompts.DISCOVER_LOOP,    "tools": "discover", "turns": 14, "meter": False},

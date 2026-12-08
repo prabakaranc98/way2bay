@@ -1,0 +1,62 @@
+[
+ {
+  "retriever": "bm25",
+  "results": 250,
+  "fit": 0.076,
+  "discovered": 0.076
+ },
+ {
+  "retriever": "dense",
+  "results": 250,
+  "fit": 0.088,
+  "discovered": 0.088
+ },
+ {
+  "retriever": "keyword",
+  "results": 250,
+  "fit": 0.108,
+  "discovered": 0.096
+ },
+ {
+  "retriever": "bm25 + kinds filter",
+  "results": 250,
+  "fit": 0.108,
+  "discovered": 0.1
+ },
+ {
+  "retriever": "dense + kinds filter",
+  "results": 250,
+  "fit": 0.112,
+  "discovered": 0.108
+ },
+ {
+  "retriever": "hybrid + kinds filter",
+  "results": 250,
+  "fit": 0.112,
+  "discovered": 0.108
+ },
+ {
+  "retriever": "hybrid",
+  "results": 250,
+  "fit": 0.12,
+  "discovered": 0.116
+ },
+ {
+  "retriever": "knowledge-graph RAG",
+  "results": 250,
+  "fit": 0.704,
+  "discovered": 0.612
+ },
+ {
+  "retriever": "hybrid near every allowed station",
+  "results": 236,
+  "fit": 0.996,
+  "discovered": 0.864
+ },
+ {
+  "retriever": "graph program (reference)",
+  "results": 206,
+  "fit": 1.0,
+  "discovered": 1.0
+ }
+]

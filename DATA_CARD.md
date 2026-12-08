@@ -7,6 +7,11 @@
 
 
 
+
+
+
+
+
 | Field | Value |
 |-------|-------|
 | Source / publisher | U.S. Census Bureau (ACS, TIGER); DataSF / SFPD; BART, Caltrain, SFMTA, VTA (GTFS); OpenStreetMap contributors (via Geofabrik); AWS Terrain Tiles (USGS 3DEP); NYC Open Data; owner's notes |

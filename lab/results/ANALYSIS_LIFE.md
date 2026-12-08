@@ -7,6 +7,11 @@
 
 
 
+
+
+
+
+
 A task passes only if every check passes. Several answers can pass; the checks grade, not a single gold.
 
 | Model | Arm | Pass (95% CI) | explore | routine | living | opportunities | experience | memory | abstain | personal | culture | graph | Tier 1 / 2 / 3 | False declines | Tool calls | Cost per pass |

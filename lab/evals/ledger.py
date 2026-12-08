@@ -1,7 +1,7 @@
 """The spend ledger: every paid model call of every run and of the evaluator agent, append-only.
 
 lab/results/ledger.jsonl, one line per item or task: time, who (run or agent), model, cost, estimated flag.
-`remaining(cap)` is checked before every paid item; the default cap is the owner's whole budget, $5.00 (raised from $2.00 on 2026-12-07)
+`remaining(cap)` is checked before every paid item; the default cap is the owner's whole budget, $10.00 (raised from $2 to $5 on 2026-12-07, to $10 on 2026-12-08)
 (WAY2BAY_BUDGET_USD overrides). A small reserve keeps in-flight items from crossing it.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ RESERVE = 0.03
 
 
 def cap() -> float:
-    return float(os.environ.get("WAY2BAY_BUDGET_USD", "5.00"))  # owner raised the total from $2 to $5 (2026-12-07)
+    return float(os.environ.get("WAY2BAY_BUDGET_USD", "10.00"))  # owner: $2 -> $5 (2026-12-07) -> $10 (2026-12-08)
 
 
 def spent() -> float:

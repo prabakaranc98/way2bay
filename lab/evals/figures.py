@@ -259,7 +259,8 @@ def fig_graph():
 
 
 # ------------------------------------------------------------------ C08 discovery figures (from analyze_discovery.py / profile_personas.py)
-DARMS = [("discover-memory", "memory"), ("discover-search", "search"), ("discover-graph", "graph tools"),
+DARMS = [("discover-memory", "memory"), ("discover-search", "keyword search"), ("discover-bm25", "BM25 search"), ("discover-dense", "dense search"),
+         ("discover-vector", "hybrid search"), ("discover-kgrag", "knowledge-graph RAG"), ("discover-graph", "graph tools"),
          ("discover-program", "program"), ("discover-loop", "program loop")]
 DMODELS = [("openrouter:qwen/qwen4-35b-a3b", "Qwen 4 35B"), ("openrouter:nvidia/nemotron-3.5-lightning", "Nemotron 3.5"),
            ("openrouter:thinkingmachines/inkling-2-mini", "Inkling 2 Mini")]
@@ -386,7 +387,8 @@ def fig_personas():
 
 
 # the five discovery arms, in ladder order; validated categorical palette (dataviz validate_palette.js, light, on #ffffff: all checks pass)
-ARMCOL = {"discover-memory": "#3567b0", "discover-search": "#c2602a", "discover-graph": "#0f8f76", "discover-program": "#b8890f",
+ARMCOL = {"discover-memory": "#3567b0", "discover-search": "#d4773e", "discover-bm25": "#c2602a", "discover-dense": "#a14d1f", "discover-vector": "#7d3a14",
+          "discover-kgrag": "#6c4fb0", "discover-graph": "#0f8f76", "discover-program": "#b8890f",
           "discover-loop": "#b8588c"}
 ARMNAME = dict(DARMS)
 JUDGE = "anthropic/claude-haiku-5.5"
@@ -804,7 +806,7 @@ def fig_discovery_calls():
     body = legend([(c, col, False) for c, _, col in cats[:3]], 24, 86) + legend([(c, col, False) for c, _, col in cats[3:]], 24, 108)
     y = top
     for mid, ml in DMODELS:
-        rows_ = [(a, C.get((mid, a))) for a in ("discover-search", "discover-graph", "discover-program", "discover-loop") if C.get((mid, a), {}).get("calls")]
+        rows_ = [(a, C.get((mid, a))) for a in ("discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-program", "discover-loop") if C.get((mid, a), {}).get("calls")]
         if not rows_:
             continue
         body += f'<text x="24" y="{y + 4}" {FONT} font-size="14" font-weight="600" fill="{FOREST}">{esc(ml)}</text>'
@@ -1589,6 +1591,67 @@ def fig_qa_skills():
                  body, "Freshness stays low with tools because 5 golds were wrong (v0.1 as frozen); fixed in v0.1.1, tools reach 98-99%.")
 
 
+def fig_why_search():
+    """Why the search box struggles at discovery: coverage of the request, empty calls, and what its picks turn out to be."""
+    Dg = {tuple(k.split("|")): v for k, v in _disc_json().get("diagnostics", {}).items()}
+    arms = ["discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-program", "discover-loop"]
+    mshape = {"openrouter:qwen/qwen4-35b-a3b": ("Qwen", 0), "openrouter:nvidia/nemotron-3.5-lightning": ("Nemotron", 1), "openrouter:thinkingmachines/inkling-2-mini": ("Inkling", 2)}
+    x0, x1 = 170, W - 40
+    X = lambda v: x0 + (x1 - x0) * v  # noqa: E731
+    body, y = "", 84
+    def dots_panel(y, title, sub, key):
+        out = f'<text x="24" y="{y}" {FONT} font-size="14.5" font-weight="700" fill="{FOREST}">{esc(title)}</text>'
+        out += f'<text x="24" y="{y + 18}" {FONT} font-size="12" fill="{INK2}">{esc(sub)}</text>'
+        y += 52
+        for g in (0, 0.25, 0.5, 0.75, 1):
+            out += f'<line x1="{X(g):.1f}" y1="{y - 6}" x2="{X(g):.1f}" y2="{y + len(arms) * 26 - 8}" stroke="{LINE}"/>'
+            out += f'<text x="{X(g):.1f}" y="{y - 10}" {FONT} font-size="10.5" fill="{INK2}" text-anchor="middle">{g:.0%}</text>'
+        for i, a in enumerate(arms):
+            yy = y + i * 26 + 6
+            out += f'<text x="{x0 - 10}" y="{yy + 4}" {FONT} font-size="12.5" fill="{INK}" text-anchor="end">{esc(ARMNAME[a])}</text>'
+            vals = [(mshape[m][0], Dg[(m, a)][key]) for m in mshape if (m, a) in Dg and Dg[(m, a)][key] is not None]
+            if vals:
+                lo, hi = min(v for _, v in vals), max(v for _, v in vals)
+                out += f'<line x1="{X(lo):.1f}" y1="{yy}" x2="{X(hi):.1f}" y2="{yy}" stroke="{ARMCOL[a]}" stroke-width="5" stroke-linecap="round" opacity=".35"/>'
+                for nm, v in vals:
+                    out += f'<circle cx="{X(v):.1f}" cy="{yy}" r="6" fill="{ARMCOL[a]}" stroke="{PAGE}" stroke-width="1.5"><title>{nm}: {v:.0%}</title></circle>'
+                lab_ = f"{lo:.0%}–{hi:.0%}"
+                out += (f'<text x="{X(lo) - 10:.1f}" y="{yy + 4}" {FONT} font-size="11" fill="{INK2}" text-anchor="end">{lab_}</text>' if hi > 0.8 else
+                        f'<text x="{X(hi) + 10:.1f}" y="{yy + 4}" {FONT} font-size="11" fill="{INK2}">{lab_}</text>')
+        return out, y + len(arms) * 26 + 10
+    b1, y = dots_panel(y, "1 · How much of the request it ever looked at", "Share of the stations the request allows whose surroundings the setup examined; one dot per model", "coverage")
+    body += b1
+    b2, y = dots_panel(y + 12, "2 · How many of its calls came back empty", "Searches with no results; hops or programs that found nothing", "empty_calls")
+    body += b2
+    y += 12
+    body += f'<text x="24" y="{y}" {FONT} font-size="14.5" font-weight="700" fill="{FOREST}">3 · What its picks turned out to be</text>'
+    body += f'<text x="24" y="{y + 18}" {FONT} font-size="12" fill="{INK2}">Share of all picks, by the checker (Qwen 4 35B and Nemotron 3.5)</text>'
+    y += 40
+    cats = [("discovered", ["discovered"], S3), ("what a search returns", ["lookup", "known"], S1), ("outside the limits", ["off_request"], S2),
+            ("not a kind they like", ["wrong_kind"], "#e0a35a"), ("not in the data", ["invented", "ambiguous"], GRAY)]
+    body += legend([(c, col, False) for c, _, col in cats[:3]], 24, y) + legend([(c, col, False) for c, _, col in cats[3:]], 24, y + 22)
+    y += 40
+    for m in ("openrouter:qwen/qwen4-35b-a3b", "openrouter:nvidia/nemotron-3.5-lightning"):
+        for a in ("discover-search", "discover-vector", "discover-kgrag", "discover-program"):
+            v = Dg.get((m, a), {}).get("picks") or {}
+            if not v:
+                continue
+            body += f'<text x="{x0 - 10}" y="{y + 14}" {FONT} font-size="12.5" fill="{INK}" text-anchor="end">{mshape[m][0]} · {esc(ARMNAME[a])}</text>'
+            x = x0
+            for c, keys, col in cats:
+                w = (x1 - x0) * sum(v.get(k, 0) for k in keys)
+                if w > 0.5:
+                    body += f'<rect x="{x:.1f}" y="{y}" width="{max(.5, w - 1.5):.1f}" height="20" rx="3" fill="{col}"><title>{c}: {sum(v.get(k, 0) for k in keys):.0%}</title></rect>'
+                    if w > 30:
+                        body += f'<text x="{x + 5:.1f}" y="{y + 14.5}" {FONT} font-size="11" fill="#ffffff">{sum(v.get(k, 0) for k in keys):.0%}</text>'
+                x += w
+            y += 26
+        y += 6
+    h = y + 34
+    return frame(h, "Why the search box struggles at discovery", "Same persona, same request, same model: what goes wrong with retrieval",
+                 body, "The search box sees one place at a time and checks the person's limits in its head; a program states them once.")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     items, runs = life_rows()
@@ -1611,6 +1674,7 @@ def main():
         figs["program_vs_loop_detail.svg"] = fig_program_vs_loop(task="disc-p0-meet")
         questions_md()
         figs["discovery_calls.svg"] = fig_discovery_calls()
+        figs["discovery_why_search.svg"] = fig_why_search()
         jq = fig_discovery_judging()
         if jq:
             figs["discovery_judging.svg"] = jq

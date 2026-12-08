@@ -7,6 +7,11 @@
 
 
 
+
+
+
+
+
 How well does an agent reason about, plan in, and discover a real place? Everything here is one of five layers; each
 layer only calls the ones above it. Studies and their results are at the bottom.
 

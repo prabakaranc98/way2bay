@@ -7,6 +7,11 @@
 
 
 
+
+
+
+
+
 For each request below, read the lists A-E as if they were suggestions for you. They were written by the same model in five different setups; the order is shuffled per request, and nothing says which setup wrote which list. The facts under each pick come from the map data. Please do **not** open `p0_key.json` until you are done.
 
 Score each list 1-5 on the same four scales the LLM judges used, and name the list you would most want:

@@ -36,7 +36,7 @@ DATA_FILES = ["meta.json", "neighborhoods.geojson", "places.geojson", "stations.
               "creeks.geojson", "trails.geojson", "mobility.json"] + [f"parquet/{t}.parquet" for t in (
               "tracts", "neighborhoods", "cities", "stations", "places", "living", "getaways", "ai_companies", "rooms",
               "quakes", "waymo_cities", "waymo_evidence", "waymo_hubs", "rail_edges")]
-TOOLSETS = {"bespoke", "sql", "atlas", "solver", "graph", "search", "discover"}
+TOOLSETS = {"bespoke", "sql", "atlas", "solver", "graph", "search", "discover", "semantic", "bm25", "dense", "kgrag"}
 INSTRUCTIONS = (
     "way2bay: open data for people moving to San Francisco and the Bay Area (Census ACS, DataSF, OpenStreetMap, "
     "Wikidata, BART/Caltrain/Muni/VTA timetables). Tools are read-only. Transit minutes are weekday arrivals "
@@ -136,6 +136,18 @@ def build_server(toolsets):
             if (sch["name"] == "search_places" and "search" in toolsets) or (sch["name"] == "discover" and "discover" in toolsets):
                 specs.append((sch["name"], sch["description"], sch["input_schema"]))
                 fns[sch["name"]] = discover.TOOLS[sch["name"]]
+    want = {"semantic_search": "semantic", "bm25_search": "bm25", "dense_search": "dense", "kg_retrieve": "kgrag"}
+    if toolsets & set(want.values()) and "_EMBEDDED" not in globals():  # C08 retrieval baselines: repository and local servers only
+        try:
+            import kgrag
+            import semsearch
+            for mod in (semsearch, kgrag):
+                for sch in mod.TOOL_SCHEMAS:
+                    if want[sch["name"]] in toolsets:
+                        specs.append((sch["name"], sch["description"], sch["input_schema"]))
+                        fns[sch["name"]] = mod.TOOLS[sch["name"]]
+        except ImportError as e:
+            log(f"retrieval tools unavailable ({e}); install fastembed")
     schemas = {n: sch for n, _, sch in specs}
     tools = [types.Tool(name=n, description=d, input_schema=sch,
                         annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False))
@@ -174,7 +186,7 @@ async def serve(toolsets):
 
 def main():
     ap = argparse.ArgumentParser(description="way2bay MCP server (stdio)")
-    ap.add_argument("--tools", default="all", help="all, or a comma list of: bespoke (8 map tools), sql (v0.1 SQL tool), atlas (SQL over every published table), solver (constraint planner), graph (Bay graph traversal), search (place search box), discover (graph programs)")
+    ap.add_argument("--tools", default="all", help="all, or a comma list of: bespoke (8 map tools), sql (v0.1 SQL tool), atlas (SQL over every published table), solver (constraint planner), graph (Bay graph traversal), search (place search box), discover (graph programs), semantic (BM25 + embeddings), bm25, dense, kgrag (knowledge-graph retrieval); these four repository only")
     ap.add_argument("--data", default=None, help="a local copy of site/data (default: the repository's, or a download)")
     ap.add_argument("--site", default=SITE_DATA, help="where the standalone copy downloads data from")
     ap.add_argument("--list", action="store_true", help="print the tool list as JSON and exit (no protocol)")
@@ -1090,6 +1102,11 @@ A program is a list of steps run left to right over a frame of stations or place
   rank      {"by": "walk" | "ride" | "total" | "fame"}  ascending (fame ascending = least known first)
   diversify {"by": "station" | "kind", "per": k}        at most k results per station or per kind
   limit     {"n": k}
+  count_near {"kinds": [...], "max_walk": w, "as": name}  stations: add how many places of those kinds are within the walk
+  keep      {"at_least": {name: n, ...}}                stations: keep those with at least n of each count_near score
+  pareto    {"objectives": {attr: "min" | "max", ...}}  stations: keep those no other station beats on every objective;
+                                                        attrs: ride (the longest ride from the starts), ride_total, or a
+                                                        count_near name
 
 A call may also state the request it serves, {"request": {"type": "way_home" | "outing" | "meet", "stations": [...]}}; the
 engine then warns when the program does not encode it (way home: a route between the two stations; outing: reach from
@@ -1110,7 +1127,7 @@ from solver import KINDS, kind_of, matches, walk_min
 
 MAX_STEPS = 12
 SHOW = 15
-OPS = ("from", "route", "reach", "near", "long_tail", "match", "exclude", "rank", "diversify", "limit")
+OPS = ("from", "route", "reach", "near", "long_tail", "match", "exclude", "rank", "diversify", "limit", "count_near", "keep", "pareto")
 EXTRA = {  # everyday words for kinds the solver's vocabulary does not name
     "little free library": "public_bookcase", "public bookcase": "public_bookcase", "bookcase": "public_bookcase",
     "community garden": "community_garden", "garden": "community_garden", "makerspace": "hackerspace",
@@ -1379,6 +1396,40 @@ def execute(steps):
                     seen[k] = seen.get(k, 0) + 1
                     out.append(p)
             pl = out
+        elif op == "count_near":
+            if frame != "stations":
+                return _err(i, s, "count_near scores stations", "put from, route or reach before count_near")
+            kinds = s.get("kinds") or []
+            want_c = {cat_of(k) for k in kinds}
+            if not kinds or None in want_c:
+                return _err(i, s, f"unknown kind(s) in {kinds}", f"kinds: {', '.join(sorted(cats()))}")
+            w, name = float(s.get("max_walk", 10)), str(s.get("as") or "count")
+            for sid, sv in st.items():
+                sv.setdefault("attrs", {})[name] = sum(1 for t, wk in g["station_near"].get(sid, []) if t["cat"] in want_c and wk <= w)
+        elif op == "keep":
+            if frame != "stations":
+                return _err(i, s, "keep filters stations")
+            mins = s.get("at_least") or {}
+            st = {k: v for k, v in st.items() if all((v.get("attrs") or {}).get(a, 0) >= n for a, n in mins.items())}
+        elif op == "pareto":
+            if frame != "stations":
+                return _err(i, s, "pareto works on stations", "put reach (and count_near) before pareto")
+            obj = s.get("objectives") or {}
+            if not obj or any(d not in ("min", "max") for d in obj.values()):
+                return _err(i, s, "pareto needs objectives {attr: min|max}", 'e.g. {"ride": "min", "liked": "max"}')
+            def val(sv, a):
+                if a == "ride":
+                    return sv["ride"]
+                if a == "ride_total":
+                    return sum((sv.get("each") or {"x": sv["ride"]}).values())
+                return (sv.get("attrs") or {}).get(a)
+            missing = [a for a in obj if any(val(sv, a) is None for sv in st.values())]
+            if missing:
+                return _err(i, s, f"unknown objective(s) {missing}", "use ride, ride_total, or a name given to count_near")
+            vec = {sid: tuple(val(sv, a) if d == "min" else -val(sv, a) for a, d in obj.items()) for sid, sv in st.items()}
+            keep = {sid for sid, v in vec.items()
+                    if not any(all(o <= x for o, x in zip(w_, v)) and w_ != v for w_ in vec.values())}
+            st = {k: v for k, v in st.items() if k in keep}
         elif op == "limit":
             n = int(s.get("n", 10))
             if frame == "places":
@@ -1397,7 +1448,7 @@ def _render(frame, st, pl, steps):
         return f"ride {ride:.0f} min from {nm(chain[0])} ({len(chain) - 1} stop{'s' * (len(chain) > 2)}) to {nm(chain[-1])}"
     if frame == "stations":
         rows = [{"station": nm(sid), "ride_min": round(v["ride"], 1), "path": path(v["chain"], v["ride"]),
-                 **({"ride_min_from_each": v["each"]} if v.get("each") and len(v["each"]) > 1 else {})}
+                 **({"ride_min_from_each": v["each"]} if v.get("each") and len(v["each"]) > 1 else {}), **(v.get("attrs") or {})}
                 for sid, v in sorted(st.items(), key=lambda kv: kv[1]["ride"])]
     else:
         rows = [{"name": p["t"]["name"], "kind": p["t"]["cat"], "station": nm(p["sid"]), "ride_min": round(p["ride"], 1),
@@ -1461,6 +1512,8 @@ TOOL_SCHEMAS = [
         "long_tail {max_fame: 0} (places without Wikipedia articles) | match {words: [...]} (name or description contains a word: carry the curiosity) | "
         "exclude {names: [...]} or {near_station, max_walk} | "
         "rank {by: walk|ride|total|fame} | diversify {by: station|kind, per} | limit {n}. "
+        "For decisions on stations: count_near {kinds, max_walk, as} scores each station; keep {at_least: {<as>: n}} filters; pareto {objectives: {ride|ride_total|<as>: min|max}} keeps "
+        "the stations no other beats on every objective. "
         "Kinds include books, public_bookcase, library, gallery, artwork, art_shop, museum, historic, viewpoint, park, community_garden, "
         "trailhead, peak, stage, cinema, bakery, market, cafe, hackerspace, coworking, climbing, bike_shop, observatory. "
         "Kinds may be [\"any\"] (then narrow with match). Optionally state the request, {type: way_home|outing|meet, stations}, and the engine "

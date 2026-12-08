@@ -25,7 +25,7 @@ DATA_FILES = ["meta.json", "neighborhoods.geojson", "places.geojson", "stations.
               "creeks.geojson", "trails.geojson", "mobility.json"] + [f"parquet/{t}.parquet" for t in (
               "tracts", "neighborhoods", "cities", "stations", "places", "living", "getaways", "ai_companies", "rooms",
               "quakes", "waymo_cities", "waymo_evidence", "waymo_hubs", "rail_edges")]
-TOOLSETS = {"bespoke", "sql", "atlas", "solver", "graph", "search", "discover"}
+TOOLSETS = {"bespoke", "sql", "atlas", "solver", "graph", "search", "discover", "semantic", "bm25", "dense", "kgrag"}
 INSTRUCTIONS = (
     "way2bay: open data for people moving to San Francisco and the Bay Area (Census ACS, DataSF, OpenStreetMap, "
     "Wikidata, BART/Caltrain/Muni/VTA timetables). Tools are read-only. Transit minutes are weekday arrivals "
@@ -125,6 +125,18 @@ def build_server(toolsets):
             if (sch["name"] == "search_places" and "search" in toolsets) or (sch["name"] == "discover" and "discover" in toolsets):
                 specs.append((sch["name"], sch["description"], sch["input_schema"]))
                 fns[sch["name"]] = discover.TOOLS[sch["name"]]
+    want = {"semantic_search": "semantic", "bm25_search": "bm25", "dense_search": "dense", "kg_retrieve": "kgrag"}
+    if toolsets & set(want.values()) and "_EMBEDDED" not in globals():  # C08 retrieval baselines: repository and local servers only
+        try:
+            import kgrag
+            import semsearch
+            for mod in (semsearch, kgrag):
+                for sch in mod.TOOL_SCHEMAS:
+                    if want[sch["name"]] in toolsets:
+                        specs.append((sch["name"], sch["description"], sch["input_schema"]))
+                        fns[sch["name"]] = mod.TOOLS[sch["name"]]
+        except ImportError as e:
+            log(f"retrieval tools unavailable ({e}); install fastembed")
     schemas = {n: sch for n, _, sch in specs}
     tools = [types.Tool(name=n, description=d, input_schema=sch,
                         annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False))
@@ -163,7 +175,7 @@ async def serve(toolsets):
 
 def main():
     ap = argparse.ArgumentParser(description="way2bay MCP server (stdio)")
-    ap.add_argument("--tools", default="all", help="all, or a comma list of: bespoke (8 map tools), sql (v0.1 SQL tool), atlas (SQL over every published table), solver (constraint planner), graph (Bay graph traversal), search (place search box), discover (graph programs)")
+    ap.add_argument("--tools", default="all", help="all, or a comma list of: bespoke (8 map tools), sql (v0.1 SQL tool), atlas (SQL over every published table), solver (constraint planner), graph (Bay graph traversal), search (place search box), discover (graph programs), semantic (BM25 + embeddings), bm25, dense, kgrag (knowledge-graph retrieval); these four repository only")
     ap.add_argument("--data", default=None, help="a local copy of site/data (default: the repository's, or a download)")
     ap.add_argument("--site", default=SITE_DATA, help="where the standalone copy downloads data from")
     ap.add_argument("--list", action="store_true", help="print the tool list as JSON and exit (no protocol)")

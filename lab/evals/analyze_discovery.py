@@ -31,8 +31,8 @@ sys.path.insert(0, str(LAB))
 import discover as D  # noqa: E402
 
 BENCH = LAB / "data" / "baygeobench_discovery_candidates.json"
-ARMS = ["discover-memory", "discover-search", "discover-graph", "discover-program", "discover-loop", "discover-program2", "discover-loop2"]
-SHORT = {"discover-program2": "program + match + request check", "discover-loop2": "loop + match + request check", "discover-memory": "memory", "discover-search": "search", "discover-graph": "graph tools",
+ARMS = ["discover-memory", "discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-program", "discover-loop", "discover-program2", "discover-loop2"]
+SHORT = {"discover-vector": "hybrid search", "discover-bm25": "BM25 search", "discover-dense": "dense search", "discover-kgrag": "knowledge-graph RAG", "discover-program2": "program + match + request check", "discover-loop2": "loop + match + request check", "discover-memory": "memory", "discover-search": "search", "discover-graph": "graph tools",
          "discover-program": "program", "discover-loop": "program loop"}
 STATUSES = ["discovered", "lookup", "known", "off_request", "wrong_kind", "ambiguous", "invented", "duplicate"]
 OPS = list(D.OPS)
@@ -208,6 +208,10 @@ def _places_in(name, out):
         return [(r.get("name"), r.get("station")) for r in o.get("results", []) if isinstance(r, dict) and r.get("name") and r.get("kind")]
     if name == "search_places":
         return [(r.get("name"), o.get("near")) for r in o.get("results", []) if isinstance(r, dict) and r.get("name")]
+    if name in ("semantic_search", "bm25_search", "dense_search"):
+        return [(r.get("name"), r.get("nearest_station") or o.get("near")) for r in o.get("results", []) if isinstance(r, dict) and r.get("name")]
+    if name == "kg_retrieve":
+        return [(r.get("name"), r.get("station")) for r in o.get("results", []) if isinstance(r, dict) and r.get("name")]
     if name == "graph_neighbors":
         return [(r.get("name"), o.get("node")) for r in o.get("neighbors", []) if isinstance(r, dict) and r.get("kind") not in ("station", "neighborhood", "city")]
     return []
@@ -256,7 +260,7 @@ def paired(runs):
     out = []
     for m in sorted(runs):
         P = runs[m].get("discover-program", {})
-        for other in ("discover-memory", "discover-search", "discover-graph", "discover-loop"):
+        for other in ("discover-memory", "discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-loop"):
             O = runs[m].get(other, {})
             ids = [i for i in P if i in O]
             if len(ids) < 20:
@@ -309,6 +313,10 @@ def call_breakdown(model, arm, items):
                     ns = D.G.G()["near_station"].get(id(ms[0])) if ms else None
                     anc = ns[0] if ns else None
                 inside = anc is not None and anc["id"] in aid
+            elif name in ("semantic_search", "bm25_search", "dense_search", "kg_retrieve"):
+                anc = D.station(args.get("near") or args.get("from_station")) if (args.get("near") or args.get("from_station")) else None
+                near_ids = {(D.station(r.get("nearest_station") or r.get("station")) or {}).get("id") for r in o.get("results", []) if isinstance(r, dict)}
+                inside = (anc["id"] in aid) if anc else bool(near_ids & aid)
             elif name == "graph_neighbors":
                 anc = D.station(o.get("node") or args.get("node"))
                 inside = anc is not None and anc["id"] in aid
@@ -420,6 +428,64 @@ def provenance(model, arm, items):
             "picked_per_task": round(sum(picked_n) / len(picked_n), 1) if picked_n else None,
             "discovered_share_shown": round(shown_disc / shown_all, 3) if shown_all else None,
             "discovered_share_picked": round(pick_disc / pick_all, 3) if pick_all else None}
+
+
+def search_diagnostics(model, arm, items):
+    """Why a setup does or does not discover: how much of the request's region it ever looked at (coverage), how many calls
+    came back empty, and what its picks turned out to be."""
+    cov, zero, calls_n, picks = [], 0, 0, Counter()
+    for t in traces(model, arm):
+        it = items.get(t["id"])
+        if not it:
+            continue
+        allowed = {x["id"] for x in (D.station(n) for n in it["verify"]["stations"]) if x}
+        seen = set()
+        for e in t["events"]:
+            if e.get("type") != "tool":
+                continue
+            a = e.get("args") or {}
+            try:
+                o = json.loads(e.get("output") or "{}")
+            except json.JSONDecodeError:
+                o = {}
+            o = o if isinstance(o, dict) else {}
+            name = e.get("name")
+            if name == "search_places":
+                calls_n += 1
+                zero += (o.get("count") == 0)
+                s_ = D.station(a.get("near")) if a.get("near") else None
+                if s_:
+                    seen.add(s_["id"])
+            elif name in ("semantic_search", "bm25_search", "dense_search", "kg_retrieve"):
+                calls_n += 1
+                zero += not o.get("results")
+                s_ = D.station(a.get("near") or a.get("from_station")) if (a.get("near") or a.get("from_station")) else None
+                if s_:
+                    seen.add(s_["id"])
+                seen |= {x["id"] for x in (D.station(r.get("nearest_station") or r.get("station")) for r in o.get("results", []) if isinstance(r, dict)) if x}
+            elif name == "discover":
+                calls_n += 1
+                ex = D.execute(a.get("steps") or [])
+                zero += ("error" in ex) or not (ex.get("places") or ex.get("stations"))
+                if "error" not in ex:
+                    seen |= set(ex["stations"])  # the engine looked around every station in the program's frame
+            elif name and name.startswith("graph_"):
+                calls_n += 1
+                zero += (o.get("count") == 0)
+                for k in ("node", "name", "from_station", "to_station"):
+                    s_ = D.station(a.get(k)) if a.get(k) else None
+                    if s_:
+                        seen.add(s_["id"])
+        cov.append(len(seen & allowed) / len(allowed) if allowed else 0)
+    for r in (runs_cache.get((model, arm)) or {}).values():
+        for d in picks_of(r):
+            picks[d.get("status")] += 1
+    n = sum(picks.values())
+    return {"coverage": round(sum(cov) / len(cov), 3) if cov else None, "empty_calls": round(zero / calls_n, 3) if calls_n else None,
+            "calls": calls_n, "picks": {k: round(v / n, 3) for k, v in picks.items()} if n else {}}
+
+
+runs_cache = {}
 
 
 def md(bench, rows, sit, progs, tools, judge, pairs=(), calls=None, jq=None):
@@ -557,7 +623,11 @@ def main():
                                                              "progress": {f"{m}|{a}": v for (m, a), v in prog_curves.items() if v},
                                                              "paired": paired(runs)}, indent=1))
     pairs = paired(runs)
-    calls = {(m, a): call_breakdown(m, a, items) for m in sorted(runs) for a in ("discover-search", "discover-graph", "discover-program",
+    for m_ in runs:
+        for a_ in runs[m_]:
+            runs_cache[(m_, a_)] = runs[m_][a_]
+    diag = {(m, a): search_diagnostics(m, a, items) for m in sorted(runs) for a in ("discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-program", "discover-loop") if a in runs[m]}
+    calls = {(m, a): call_breakdown(m, a, items) for m in sorted(runs) for a in ("discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-program",
                                                                                  "discover-loop", "discover-program2", "discover-loop2") if a in runs[m]}
     jq = judge_quality(judge, runs, items) if judge else {}
     prov = {(m, a): provenance(m, a, items) for m in sorted(runs) for a in ("discover-program", "discover-loop", "discover-program2", "discover-loop2") if a in runs[m]}
@@ -580,6 +650,7 @@ def main():
     data["calls"] = {f"{m}|{a}": v for (m, a), v in calls.items()}
     data["judge_quality"] = jq
     data["provenance"] = {f"{m}|{a}": v for (m, a), v in prov.items()}
+    data["diagnostics"] = {f"{m}|{a}": v for (m, a), v in diag.items()}
     P_ = ["## How places get picked: from the engine's lists to the final picks", "",
           "For each final pick: which program showed it (the engine shows at most 15 places per call), at what rank, and how well the "
           "model chooses (share of discovered places among those shown vs among those picked).", "",

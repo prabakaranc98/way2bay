@@ -101,9 +101,13 @@ in both orders, scoring 1-5 and writing a short critique.</div></div>
   <span>picks: <i class="dot" style="background:var(--good)"></i>discovered <i class="dot" style="background:var(--known)"></i>known or searchable <i class="dot" style="background:var(--out)"></i>outside the request</span>
 </div>
 <script>
-const ARMCOL = { "discover-search": "#c2602a", "discover-graph": "#0f8f76", "discover-program": "#b8890f", "discover-loop": "#b8588c" };
+const ARMCOL = { "discover-search": "#d4773e", "discover-bm25": "#c2602a", "discover-dense": "#a14d1f", "discover-vector": "#7d3a14", "discover-kgrag": "#6c4fb0", "discover-graph": "#0f8f76", "discover-program": "#b8890f", "discover-loop": "#b8588c" };
 const BRANCH = ["#b8588c", "#6c4fb0", "#3567b0", "#c2602a", "#8a6a1c", "#5d6557", "#d0789f", "#4b7bd0"];
 const HOW = { "discover-search": "A search box: the model guesses where to look and which words to use, one query at a time, and checks every result in its head.",
+  "discover-bm25": "BM25 search: keyword relevance over every place's description; the model chooses words and checks results against the person's limits in its head.",
+  "discover-dense": "Dense search: neural embeddings over every place's description, ranked by closeness in meaning; the model checks results against the person's limits in its head.",
+  "discover-vector": "Hybrid search: BM25 and neural embeddings over every place's description, fused; the model describes what it wants in words and checks the results against the person's limits in its head.",
+  "discover-kgrag": "Knowledge-graph RAG: words linked to places in the Bay graph, expanded along rides and walks from a station, ranked by meaning then distance; each result comes with its path.",
   "discover-graph": "Graph tools: the model walks the rail graph one hop per call and keeps the frontier in mind.",
   "discover-program": "A graph program: the model states the whole request once (where, what, minus what they know, minus the famous, spread) and the engine does the search; then it tightens the program.",
   "discover-loop": "A program loop: the model splits the curiosity into hypotheses, writes a short program for each, compares what comes back, and picks by hand." };
@@ -206,7 +210,7 @@ function render(fit) {
     r.steps.forEach(st => st.places.forEach(([k]) => bounds.extend(D.places[k].slice(0, 2))));
     r.picks.forEach(([k]) => { if (k !== null) bounds.extend(D.places[k].slice(0, 2)); });
     if (S.step === 0) {
-      cap.innerHTML = `<div class="k">${n} ${arm === "discover-search" ? "searches" : arm === "discover-graph" ? "hops" : "programs"}</div><div class="l">${HOW[arm]}</div><div class="how">Press play to watch it, one step at a time.</div>`;
+      cap.innerHTML = `<div class="k">${n} ${["discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag"].includes(arm) ? "searches" : arm === "discover-graph" ? "hops" : "programs"}</div><div class="l">${HOW[arm]}</div><div class="how">Press play to watch it, one step at a time.</div>`;
     } else if (done) {
       const nd = r.picks.filter(p => p[2] === "discovered").length;
       cap.innerHTML = `<div class="k">the picks · ${nd} of ${r.picks.length} discovered${r.passed ? " · passed" : ""}</div>` +

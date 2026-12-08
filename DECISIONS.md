@@ -7,7 +7,20 @@
 
 
 
+
+
+
+
+
 Newest first. Gate passes, kills, scope changes, method and stack choices.
+
+## 2026-12-08 — Budget to $10; retrieval is tested as a ladder, not a straw man (owner)
+- **Budget.** The owner raised the Lab's total from $5 to $10 (`lab/evals/ledger.py` default cap 10.00). The OpenRouter key
+  has its own limit (still $5 at the time of writing); runs past it fail until the owner raises it.
+- **Retrieval ladder.** The keyword search box was too weak to stand for retrieval. Added, as MCP tools and setups:
+  BM25 only, dense embeddings only (BGE-small, local), hybrid (both, reciprocal rank fusion), and knowledge-graph RAG
+  (link words to places, expand along rides and walks, rank by meaning then graph distance). The claim "structure, not
+  retrieval, is what discovers" now has to hold against each rung.
 
 ## 2026-12-07 — C08: discovery as a study, built into the harness (owner: "a persona and a curiosity … retrieval vs discovery … nothing hard-coded")
 - **Decision.** Discovery is a study with five arms that differ only in how much is handed to symbols (memory, search

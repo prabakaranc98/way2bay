@@ -48,15 +48,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", default="disc-p0-way_home")
     ap.add_argument("--model", default="qwen_qwen4-35b-a3b")
+    ap.add_argument("--left", default="discover-program")
+    ap.add_argument("--right", default="discover-loop")
     ap.add_argument("--base", default="http://127.0.0.1:8780/site/discovery/")
     ap.add_argument("--out", default=None, help="default: docs/figures/discovery_replay.gif for the way home, else docs/figures/replay/<task>.gif")
     a = ap.parse_args()
-    a.out = a.out or str(ROOT / "docs" / "figures" / ("discovery_replay.gif" if a.task == "disc-p0-way_home" else f"replay/{a.task.replace('disc-', '')}.gif"))
+    pair_ = "" if (a.left, a.right) == ("discover-program", "discover-loop") else f"-{a.left.replace('discover-', '')}-vs-{a.right.replace('discover-', '')}"
+    a.out = a.out or str(ROOT / "docs" / "figures" / ("discovery_replay.gif" if a.task == "disc-p0-way_home" and not pair_ else f"replay/{a.task.replace('disc-', '')}{pair_}.gif"))
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
-        card = ROOT / "docs" / "figures" / "replay" / f"{a.task.replace('disc-', '')}.png"
+        pair = "" if (a.left, a.right) == ("discover-program", "discover-loop") else f"-{a.left.replace('discover-', '')}-vs-{a.right.replace('discover-', '')}"
+        card = ROOT / "docs" / "figures" / "replay" / f"{a.task.replace('disc-', '')}{pair}.png"
         card.parent.mkdir(parents=True, exist_ok=True)
-        n = asyncio.run(asyncio.wait_for(frames(f"{a.base}?capture=1&task={a.task}&model={a.model}", d, card), 240))
+        n = asyncio.run(asyncio.wait_for(frames(f"{a.base}?capture=1&task={a.task}&model={a.model}&left={a.left}&right={a.right}", d, card), 240))
         lst = d / "list.txt"
         lines = [f"file '{d / f'f{k:02d}.png'}'\nduration {3.6 if k == n - 1 else 1.6}" for k in range(n)]
         lst.write_text("\n".join(lines) + f"\nfile '{d / f'f{n - 1:02d}.png'}'\n")

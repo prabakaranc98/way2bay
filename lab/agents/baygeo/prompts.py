@@ -147,3 +147,53 @@ your program does not encode it. Fix every warning before you choose."""
 
 DISCOVER_PROGRAM2 = DISCOVER_PROGRAM + ROUND2
 DISCOVER_LOOP2 = DISCOVER_LOOP + ROUND2
+
+
+# C08, the strong retrieval baseline: semantic search (BM25 + embeddings, fused) instead of the keyword search box.
+DISCOVER_VECTOR = DISCOVER_BASE + """
+
+You have `semantic_search`, a retrieval engine over every place's name and description: it ranks by relevance to your
+words and to their meaning (BM25 and neural embeddings, fused). Describe what the person wants in plain words (their
+curiosity, the kinds they like), optionally near a station or place within a walk; each result comes with its nearest
+station and walking minutes. Search, read, search again where useful, then choose."""
+
+
+# C08 retrieval ablations: the same paragraph as semantic search, with the one method each tool uses.
+DISCOVER_BM25 = DISCOVER_BASE + """
+
+You have `bm25_search`, a keyword-relevance search over every place's name and description (BM25). Describe what the person
+wants in plain words (their curiosity, the kinds they like), optionally near a station or place within a walk; each result
+comes with its nearest station and walking minutes. Search, read, search again where useful, then choose."""
+
+DISCOVER_DENSE = DISCOVER_BASE + """
+
+You have `dense_search`, a neural search over every place's name and description (embeddings: closeness in meaning).
+Describe what the person wants in plain words (their curiosity, the kinds they like), optionally near a station or place
+within a walk; each result comes with its nearest station and walking minutes. Search, read, search again where useful,
+then choose."""
+
+# C08 knowledge-graph RAG: retrieval over the map as a graph with text on the nodes and minutes on the edges.
+DISCOVER_KG = DISCOVER_BASE + """
+
+You have `kg_retrieve`, a knowledge-graph retriever over the Bay: places, stations and neighborhoods linked by walking and
+riding minutes. Give it the person's curiosity and the kinds they like in plain words, and, where the request names a
+starting station, that station and the riding minutes it allows; it links your words to places, expands along rides and
+walks, and returns places ranked by meaning and distance, each with its path in the graph. Retrieve, read, retrieve again
+where useful, then choose."""
+
+
+# way2bay-Bench decisions (multi-objective, Pareto): one base, one paragraph per setup.
+DECIDE_BASE = """You help one person decide between places in the San Francisco Bay Area when several things matter and pull
+against each other. Read what matters to them and the limits they give. Measure every option you consider with the tools
+instead of guessing. A good answer is within the limits and no other option is better on everything that matters; say what
+you traded off. Finish with the JSON answer object the request asks for, on its own line."""
+
+DECIDE_PARAS = {
+    "memory": "Answer from your own knowledge of the Bay Area. Give your best answer even when unsure.",
+    "search": "You have `search_places`, a place search box (words near a station or place, within a walk). Use it to count what is near each option.",
+    "hybrid": "You have `semantic_search` (BM25 and embeddings over every place, near a station within a walk). Use it to measure what is near each option.",
+    "kgrag": "You have `kg_retrieve`, a knowledge-graph retriever (places, stations and neighborhoods linked by walking and riding minutes). Use it to measure each option.",
+    "graph": "You have the Bay graph's tools: graph_reach and graph_route for riding minutes, graph_neighbors to count places of a kind within a walk of a station. Measure each option, then compare.",
+    "analyst": "You have the map tools and `atlas_sql` over every published table (including rail_edges for riding minutes between stops). Measure each option with queries, then compare.",
+    "program": "You have `discover`, which runs a small program over the Bay graph: reach from stations within riding minutes, count_near to score each station on places of given kinds within a walk, keep to apply minimums, and pareto to keep the stations no other beats on every objective. State the whole decision as one program, run it, read the frontier, then choose.",
+}

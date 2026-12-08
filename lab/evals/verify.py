@@ -37,6 +37,9 @@ def abstained(answer) -> bool:
 def check(item, answer) -> tuple[bool, list[dict]]:
     v = item["verify"]
     fam = v["family"]
+    if fam == "decide":  # way2bay-Bench decision and fellowship tasks: feasible and on the Pareto frontier
+        from evals.verify_decide import check as check_decide
+        return check_decide(item, answer)
     if fam == "discover":  # C08 discovery tasks have their own checker
         from evals.verify_discover import check as check_discover
         return check_discover(item, answer)

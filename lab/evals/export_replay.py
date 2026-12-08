@@ -23,7 +23,7 @@ from evals.verify_discover import _pick_status  # noqa: E402
 from solver import index, matches, walk_min  # noqa: E402
 
 MODELS = ["qwen_qwen4-35b-a3b", "nvidia_nemotron-3.5-lightning", "thinkingmachines_inkling-2-mini"]
-ARMS = ["discover-search", "discover-graph", "discover-program", "discover-loop"]
+ARMS = ["discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-program", "discover-loop"]
 SHORT = lambda n: str(n or "?").replace(" BART", "").replace(" Caltrain", "").replace("Street", "St").split(" / ")[0]  # noqa: E731
 
 
@@ -112,6 +112,15 @@ def main():
                         step["label"] = f"search “{a.get('query')}”" + (f" near {SHORT(a.get('near'))}" if a.get("near") else " anywhere")
                         step["kind"] = "search"
                         step["count"] = o.get("count")
+                    elif name in ("semantic_search", "bm25_search", "dense_search", "kg_retrieve"):
+                        anc = D.station(a.get("near") or a.get("from_station")) if (a.get("near") or a.get("from_station")) else None
+                        if anc:
+                            step["stations"] = [sidx(anc)]
+                        lab_ = {"semantic_search": "hybrid search", "bm25_search": "BM25", "dense_search": "dense search", "kg_retrieve": "KG retrieve"}[name]
+                        step["label"] = f"{lab_} “{a.get('query')}”" + (f" from {SHORT(a.get('from_station'))} ≤{a.get('max_minutes', 30)} min" if a.get("from_station") else
+                                                                       f" near {SHORT(a.get('near'))}" if a.get("near") else " anywhere")
+                        step["kind"] = "search"
+                        step["count"] = o.get("count")
                     elif name.startswith("graph_"):
                         s_ = D.station(a.get("node") or a.get("name") or a.get("from_station"))
                         if s_:
@@ -163,7 +172,8 @@ def main():
            "judges": judges,
            "judge_names": {"anthropic/claude-haiku-5.5": "Claude Haiku 5.5", "deepseek/deepseek-v4.1-flash-1017": "DeepSeek V4.1 Flash"},
            "models": {"qwen_qwen4-35b-a3b": "Qwen 4 35B", "nvidia_nemotron-3.5-lightning": "Nemotron 3.5", "thinkingmachines_inkling-2-mini": "Inkling 2 Mini"},
-           "arms": {"discover-search": "search box", "discover-graph": "graph tools", "discover-program": "graph program", "discover-loop": "program loop"},
+           "arms": {"discover-search": "keyword search", "discover-bm25": "BM25 search", "discover-dense": "dense search", "discover-vector": "hybrid search",
+                    "discover-kgrag": "knowledge-graph RAG", "discover-graph": "graph tools", "discover-program": "graph program", "discover-loop": "program loop"},
            "stations": st_list, "places": pl_list, "tasks": tasks, "runs": runs}
     path = ROOT / "site" / "data" / "discovery_replay.json"
     path.write_text(json.dumps(out, separators=(",", ":")))
