@@ -8,13 +8,13 @@ One structure, five layers. Each layer has a reference it follows, a way it is m
 References were read as abstracts and search summaries on 2026-12-07 unless marked; claims from them are theirs, not ours.
 
 ```
-world model  →  tools (MCP)  →  agents  →  evals  →  improvement loop
+map data  →  tools (MCP)  →  agents  →  evals  →  improvement loop
 (data, graph)   (map, SQL,      (baygeo,    (outcome, progress,   (gis-steward: one measured
                  solver, graph)  evaluator)  process, efficiency,   change per cycle)
                                              reliability, honesty)
 ```
 
-## 1. World model: what the agent reasons over
+## 1. The map's data: what the agent reasons over
 
 **What we have.**
 - A typed data contract (`site/data/`, `meta.json`: fields, units, sources and dates).

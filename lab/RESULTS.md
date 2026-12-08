@@ -25,7 +25,7 @@ tested (7/8 vs 4-5/8 graph tasks).
 
 | Part | What it is |
 |---|---|
-| **World model** | way2bay's published data: Census ACS, DataSF, OpenStreetMap, Wikidata, GTFS (BART, Caltrain, Muni, VTA), USGS/CGS, HUD, CPUC; 13 Parquet tables, every field sourced and dated. A graph derived from it: 79 stations, 169 timetable ride edges, 6,505 walking links, neighborhood containment and similarity. |
+| **The map's data** | way2bay's published data: Census ACS, DataSF, OpenStreetMap, Wikidata, GTFS (BART, Caltrain, Muni, VTA), USGS/CGS, HUD, CPUC; 13 Parquet tables, every field sourced and dated. A graph derived from it: 79 stations, 169 timetable ride edges, 6,505 walking links, neighborhood containment and similarity. |
 | **Tools** | One MCP server, also served live from GitHub Pages with 15 read-only tools: 8 map tools, `sql` (v0.1 tables), `atlas_sql` (all tables plus rail edges), `solve` (constraint planner), and `graph_node` / `graph_neighbors` / `graph_route` / `graph_reach`. |
 | **Agent** | `baygeo`: LangChain `create_agent`, tools over MCP (`langchain.mcp`), trace middleware (every call, with reasoning, tokens, cost and seconds), and a cap on model calls. |
 | **Arms** (a system prompt plus a tool set; nothing else varies) | `closed` (no tools) · `bespoke` (8 map tools) · `sql` (one SQL tool, FreeHand-style) · `guided` (map + SQL + analyst method) · `analyst` (map + atlas SQL + method) · **`solver`** (analyst + `solve`) · **`graph`** (analyst + graph tools) |

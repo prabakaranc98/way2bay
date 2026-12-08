@@ -1,20 +1,29 @@
 # way2bay
 
-**A field guide to the San Francisco Bay Area that is also a world model for AI agents, and a lab that measures how well
-agents use it.**
+**A map of the San Francisco Bay Area built by stacking open GIS data, and a workbench of tools and a harness for testing
+what AI agents can discover in it.**
 
 [The map](https://pracha.me/way2bay/) · [Tools for agents (MCP)](https://pracha.me/way2bay/site/mcp/) ·
 [The Bay as a graph](https://pracha.me/way2bay/site/graph/) · [The Lab](https://pracha.me/way2bay/lab/) ·
 [Discovery study](lab/DISCOVERY.md) · [All results](lab/RESULTS.md)
 
-It began as a map for one person moving to San Francisco in January 2027: rent, getting to Stanford and Berkeley, hills
-and calm streets, culture, groceries, the AI ecosystem, every number sourced and dated. The same open data now does
-three jobs:
+I started way2bay by stacking GIS data to explore San Francisco and the Bay and find interesting places in and around
+them. It is what I do with any big city: build a mental model of where things are, and of how to explore them.
+
+way2bay has since become a workbench for building and experimenting with agents, around one question: **what can an
+agent discover when it is given the map, and how is discovery different from retrieval?** To ask it, I built a system
+around the map: an MCP server with 17 tools, a harness of agents and evaluations, and a set of experiments with three
+open models (Qwen, Inkling and Nemotron). The data, more than 15 layers, is published as a web page to explore, and the
+whole stack can also run locally, so a model can do its work against it.
+
+The experiments test whether a model can explore and discover as a search, as a walk on a graph, as a program, or as a
+continuous loop of programs, judged by code and by LLM judges. One number from the persona-based evaluation: **given the
+map as graph programs, Qwen found 3.9 new places per request, against 2.2 with a search box and none from memory.**
 
 | | What it is | For whom | Where |
 |---|---|---|---|
 | **A map** | a field guide in the browser: 17 lenses, tours, a personal "My Bay", the rail network as a graph | people moving here | [the map](https://pracha.me/way2bay/) · [what it does](#the-map-what-it-does) |
-| **A world model for agents** | the same data as 17 read-only tools over MCP: map look-ups, SQL, a constraint planner, graph traversal, a search box, and `discover`, a small language of graph programs | any AI agent: Claude, Cursor, your own | [the tool server](https://pracha.me/way2bay/site/mcp/) · [how it runs](#the-site-as-an-mcp-server) |
+| **Tools and a harness for agents** | the same data as 17 read-only tools over MCP: map look-ups, SQL, a constraint planner, graph traversal, a search box, and `discover`, a small language of graph programs | any AI agent: Claude, Cursor, your own | [the tool server](https://pracha.me/way2bay/site/mcp/) · [how it runs](#the-site-as-an-mcp-server) |
 | **A lab** | LangChain agents, benchmarks with deterministic checks, a trace of every call, and studies of how agents look up, plan and discover | researchers, and the owner deciding where to live | [lab/README.md](lab/README.md) · [results](#results-at-a-glance) |
 
 ### What we built, and what we learned
@@ -307,7 +316,7 @@ measured here on a small pilot.
 "autonomous service" to Caltrain, BART, Clipper, Bay Ferry and Lyft. A model reading the tool output answered
 correctly and was marked wrong. These items are flagged, not edited.
 
-**4. The world model's own quality is measurable, and improvable.**
+**4. The data's own quality is measurable, and improvable.**
 - **AI companies before:** totals fresh within 90 days 3%; dated 60%; sourced 62%; valuations 0%; verified 59%;
   16 totals dated before their own last round.
 - **A gis-steward cycle** (web search, 48 of 60 calls, no Firecrawl) refreshed 25 companies.

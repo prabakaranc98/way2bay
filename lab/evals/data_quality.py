@@ -1,4 +1,4 @@
-"""Data quality of the world model: freshness, completeness, provenance, consistency. Deterministic, no network.
+"""Data quality of the map's data: freshness, completeness, provenance, consistency. Deterministic, no network.
 
     .venv/bin/python lab/evals/data_quality.py      # -> lab/results/DATA_QUALITY.md, lab/results/data_quality.json
 

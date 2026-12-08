@@ -12,7 +12,7 @@ tools (the world, read-only)  →  MCP server  →  agents (LangChain)  →  eva
         lab/*.py                  lab/mcp/       lab/agents/            lab/evals/        lab/evals/, lab/results/
 ```
 
-## 1. Tools: the world model (read-only, deterministic, no model calls)
+## 1. Tools: the map as tools (read-only, deterministic, no model calls)
 
 | Module | What it is | MCP tools |
 |---|---|---|
