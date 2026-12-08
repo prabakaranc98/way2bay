@@ -133,7 +133,8 @@ disc-judge:       ## paid: blind LLM judge in both orders: make disc-judge MODEL
 	$(PY) lab/evals/judge_discovery.py --agent-model openrouter:$(MODEL) $(ARGS)
 
 disc-analyze:     ## free: checker measures, unexpectedness, judge, programs -> lab/results/ANALYSIS_DISCOVERY.md; persona profile
-	$(PY) lab/evals/analyze_discovery.py && $(PY) lab/evals/profile_personas.py
+	$(PY) lab/evals/analyze_discovery.py && $(PY) lab/evals/profile_personas.py && $(PY) lab/evals/programs_discovery.py && \
+	$(PY) lab/evals/examples_discovery.py && $(PY) lab/evals/nav.py
 
 disc-traces:      ## paid: the trace analyst agent reads the traces -> lab/results/TRACE_FINDINGS_DISCOVERY.md
 	$(PY) lab/evals/trace_findings.py $(ARGS)

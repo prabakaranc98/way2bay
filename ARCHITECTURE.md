@@ -1,5 +1,9 @@
 # way2bay — architecture
 
+[← way2bay](README.md) · [Lab](lab/README.md) · [All results](lab/RESULTS.md) · [Discovery study](lab/DISCOVERY.md) <!-- nav -->
+
+
+
 way2bay is built the way a map service with AI on top is built, in five layers. Each layer has
 one job, and every layer below the model is deterministic and testable on its own.
 

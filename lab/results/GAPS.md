@@ -1,5 +1,9 @@
 # Improvement backlog (generated)
 
+[← way2bay](../../README.md) · [Lab](../README.md) · [All results](../RESULTS.md) · [Discovery study](../DISCOVERY.md) <!-- nav -->
+
+
+
 From the runs' traces by `lab/evals/gaps.py`. The gis-steward agent picks one item per cycle, states what should improve, fixes it, and re-measures. Counts are (model, item) pairs.
 
 ## Names agents gave that the data does not contain (coverage or resolution)

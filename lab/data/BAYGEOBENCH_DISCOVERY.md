@@ -1,5 +1,9 @@
 # BayGeoBench discovery tasks (C08): candidates
 
+[← way2bay](../../README.md) · [Lab](../README.md) · [All results](../RESULTS.md) · [Discovery study](../DISCOVERY.md) <!-- nav -->
+
+
+
 Personas by the persona designer agent (and the owner's draft, p0); tasks compiled by `lab/agents/evaluator/compile_discovery.py`; graded by `lab/evals/verify_discover.py`. Owner review pending.
 
 ## Personas

@@ -1,5 +1,9 @@
 # C08 · Retrieval or discovery? A persona with a curiosity, and five setups
 
+[← way2bay](../README.md) · [Lab](README.md) · [All results](RESULTS.md) · [Discovery study](DISCOVERY.md) <!-- nav -->
+
+
+
 *Status: pilot, 2026-12-07. Tasks are candidates (owner review pending). Hypotheses below were written before any
 full-run result was read (only a 2-task smoke run on one model had been seen). Results: [§8](#8-results).*
 

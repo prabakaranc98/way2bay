@@ -1,5 +1,9 @@
 # Decisions log — way2bay
 
+[← way2bay](README.md) · [Lab](lab/README.md) · [All results](lab/RESULTS.md) · [Discovery study](lab/DISCOVERY.md) <!-- nav -->
+
+
+
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
 ## 2026-12-07 — C08: discovery as a study, built into the harness (owner: "a persona and a curiosity … retrieval vs discovery … nothing hard-coded")

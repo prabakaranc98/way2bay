@@ -1583,3 +1583,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    from evals import nav
+    nav.stamp()  # back-links on every report

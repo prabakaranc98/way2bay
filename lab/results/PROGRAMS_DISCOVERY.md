@@ -1,10 +1,13 @@
 # C08 discovery: the programs the agents wrote
 
+[← way2bay](../../README.md) · [Lab](../README.md) · [All results](../RESULTS.md) · [Discovery study](../DISCOVERY.md) <!-- nav -->
+
+
 Every `discover` call, as written, from the traces (`lab/evals/programs_discovery.py`; no model calls). Notation: route(A → B) · reach(A + B; ≤ ride min) · near(kinds; ≤ walk min) · exclude(near S) · long_tail · diversify(by, per) · limit(n). ✗ = the engine returned an error. Picks: the checker's status.
 
 ## nvidia/nemotron-3.5-lightning · discover-loop
 
-25 tasks · 87 programs · passed 19 · 88/96 picks were returned by one of the task's programs · errors: {'near starts from stations': 3} · first → last program: {'+near': 6, '+limit': 2, '-near': 1, '-long_tail': 1, '+reach': 1, '-route': 1}
+25 tasks · 87 programs · passed 19 · 88/96 picks were returned by one of the task's programs · errors: {'near starts from stations': 3} · first → last program: {'+limit': 2, '+near': 6, '-near': 1, '-long_tail': 1, '+reach': 1, '-route': 1}
 
 **disc-p0-meet** · meet · ✓ passed · 6 programs · 4/4 picks returned by a program
 > We need to parse user constraints.  User: arrives SF for postdoc, week schedule: Tuesdays Stanford, Thursdays Berkeley, other three days at home desk. Lives down by 24th Street (likely 24th Street Mission BART). Preference: bakery, produce stall, shelf of used books within few blocks. Keeps notebook of street names, old water lines, creek references, reads local history.  Wondering: which creeks still show above grou…
@@ -245,7 +248,7 @@ Picks: Redwood Square *(discovered)*; Sons of San José *(discovered)*; Lytton P
 
 ## nvidia/nemotron-3.5-lightning · discover-program
 
-25 tasks · 67 programs · passed 20 · 98/102 picks were returned by one of the task's programs · errors: {'near starts from stations': 2} · first → last program: {'-limit': 1, '-exclude': 2, '-diversify': 2, '+exclude': 5, '+limit': 5, '+near': 4, '+diversify': 3, '+long_tail': 3, '-long_tail': 1, '+rank': 1}
+25 tasks · 67 programs · passed 20 · 98/102 picks were returned by one of the task's programs · errors: {'near starts from stations': 2} · first → last program: {'-exclude': 2, '-diversify': 2, '-limit': 1, '+exclude': 5, '+diversify': 3, '+limit': 5, '+near': 4, '+long_tail': 3, '-long_tail': 1, '+rank': 1}
 
 **disc-p0-meet** · meet · ✓ passed · 2 programs · 4/4 picks returned by a program
 ```
@@ -440,7 +443,7 @@ Picks: Redwood Square *(discovered)*; First Train *(discovered)*; Lawrence Stati
 
 ## qwen/qwen4-35b-a3b · discover-loop
 
-25 tasks · 152 programs · passed 21 · 119/120 picks were returned by one of the task's programs · errors: {'exclude needs names or near_station': 1, 'near starts from stations': 3, 'a program is a non-empty list of steps': 2, 'unknown kind(s)': 1, 'no rail path from San Jose Diridon Caltrain to Gilroy Caltra': 1, 'station not found': 1} · first → last program: {'+from': 2, '-route': 5, '-limit': 1, '-exclude': 5, '-diversify': 5, '+exclude': 2, '+rank': 6, '+near': 1, '+diversify': 1, '+route': 4, '+limit': 3, '-from': 1, '+reach': 3, '-long_tail': 1, '+long_tail': 1, '-rank': 3, '-reach': 2}
+25 tasks · 152 programs · passed 21 · 119/120 picks were returned by one of the task's programs · errors: {'exclude needs names or near_station': 1, 'near starts from stations': 3, 'a program is a non-empty list of steps': 2, 'unknown kind(s)': 1, 'no rail path from San Jose Diridon Caltrain to Gilroy Caltra': 1, 'station not found': 1} · first → last program: {'+from': 2, '-exclude': 5, '-diversify': 5, '-route': 5, '-limit': 1, '+rank': 6, '+exclude': 2, '+diversify': 1, '+near': 1, '+route': 4, '+limit': 3, '-from': 1, '+reach': 3, '-long_tail': 1, '+long_tail': 1, '-rank': 3, '-reach': 2}
 
 **disc-p0-meet** · meet · ✓ passed · 9 programs · 5/5 picks returned by a program
 > Let me organize the problem. The user lives near the 24th St/Mission BART station. Friend lives near Rockridge BART. Each travels up to 35 minutes by rail. They're looking for a Saturday meeting spot roughly midway between Rockridge and 24th St (both on BART: Rockridge, then through MacArthur, Oakdale... and down to 12th St/Oakland, 19th St, 24th St Mission). Actually, the BART line goes: Rockridge – MacArthur – Oakd…
@@ -746,7 +749,7 @@ Picks: Little River Park *(discovered)*; Cahill Park *(discovered)*; Secundino R
 
 ## qwen/qwen4-35b-a3b · discover-program
 
-25 tasks · 132 programs · passed 22 · 119/120 picks were returned by one of the task's programs · errors: {"rank by 'station'?": 2, 'station not found': 1} · first → last program: {'-exclude': 7, '-diversify': 8, '+route': 3, '-reach': 3, '-long_tail': 4, '-limit': 1, '+rank': 6, '+limit': 3, '+reach': 2, '+exclude': 2, '+long_tail': 2, '+diversify': 1, '-route': 3, '+near': 1, '-rank': 3}
+25 tasks · 132 programs · passed 22 · 119/120 picks were returned by one of the task's programs · errors: {"rank by 'station'?": 2, 'station not found': 1} · first → last program: {'-exclude': 7, '-diversify': 8, '+route': 3, '-limit': 1, '-reach': 3, '-long_tail': 4, '+rank': 6, '+limit': 3, '+reach': 2, '+long_tail': 2, '+exclude': 2, '+diversify': 1, '-route': 3, '+near': 1, '-rank': 3}
 
 **disc-p0-meet** · meet · ✓ passed · 8 programs · 4/4 picks returned by a program
 ```
@@ -1007,7 +1010,7 @@ Picks: Burgess Park *(discovered)*; Camp Fremont Park *(discovered)*; Little Riv
 
 ## thinkingmachines/inkling-2-mini · discover-loop
 
-29 tasks · 264 programs · passed 13 · 76/79 picks were returned by one of the task's programs · errors: {'near starts from stations': 5, 'match filters places': 3, 'station not found': 1} · first → last program: {'+match': 11, '+exclude': 7, '+diversify': 5, '+route': 1, '-reach': 1, '-diversify': 11, '+long_tail': 5, '+from': 1, '+near': 1, '+limit': 4, '-route': 6, '+reach': 4, '+rank': 2, '-exclude': 3, '-long_tail': 4, '-near': 1, '-rank': 1, '-limit': 1}
+29 tasks · 264 programs · passed 13 · 76/79 picks were returned by one of the task's programs · errors: {'near starts from stations': 5, 'match filters places': 3, 'station not found': 1} · first → last program: {'+match': 11, '+exclude': 7, '+diversify': 5, '+route': 1, '-reach': 1, '-diversify': 11, '+long_tail': 5, '+from': 1, '+limit': 4, '+near': 1, '-route': 6, '+reach': 4, '+rank': 2, '-long_tail': 4, '-exclude': 3, '-near': 1, '-rank': 1, '-limit': 1}
 
 **disc-p0-meet** · meet · ✗ turn_limit · 14 programs · 0/0 picks returned by a program
 > We need answer to user's request. Need use discover tool. Need loop with hypotheses, run programs, compare/expand/prune, choose. We need be careful. Let's parse.  User: arriving San Francisco January for research postdoc splits week: Tuesdays at Stanford (Palo Alto Caltrain), Thursdays at Berkeley (Downtown Berkeley BART), other days at home. Chose live down by 24th Street because prefer bakery, produce stall, shelf …
@@ -1437,7 +1440,7 @@ Picks: Belmont Farmer's Market *(discovered)*; Palo Alto Farmer's Market *(disco
 
 ## thinkingmachines/inkling-2-mini · discover-program
 
-26 tasks · 168 programs · passed 12 · 57/58 picks were returned by one of the task's programs · errors: none · first → last program: {'+route': 2, '-near': 2, '-reach': 2, '-exclude': 4, '-long_tail': 7, '-diversify': 11, '-limit': 2, '+exclude': 7, '+rank': 7, '+diversify': 6, '+near': 5, '+long_tail': 6, '+limit': 8, '+reach': 1, '-route': 2, '+from': 1}
+26 tasks · 168 programs · passed 12 · 57/58 picks were returned by one of the task's programs · errors: none · first → last program: {'+route': 2, '-limit': 2, '-reach': 2, '-near': 2, '-long_tail': 7, '-exclude': 4, '-diversify': 11, '+rank': 7, '+exclude': 7, '+diversify': 6, '+limit': 8, '+near': 5, '+long_tail': 6, '+reach': 1, '-route': 2, '+from': 1}
 
 **disc-p0-meet** · meet · ✓ passed · 8 programs · 5/5 picks returned by a program
 ```

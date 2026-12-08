@@ -1,19 +1,41 @@
 # way2bay
 
-A field guide to San Francisco and the Bay Area, built from open data. It is for someone moving
-here who needs, in one place:
+**A field guide to the San Francisco Bay Area that is also a world model for AI agents, and a lab that measures how well
+agents use it.**
 
-- rent: studios and 1-bedrooms
-- getting around: Stanford, Berkeley, robotaxis
-- hills, and calm vs busy streets
-- culture, groceries and kindness
-- tech, capital and builders
-- the stories behind places
+[The map](https://pracha.me/way2bay/) · [Tools for agents (MCP)](https://pracha.me/way2bay/site/mcp/) ·
+[The Bay as a graph](https://pracha.me/way2bay/site/graph/) · [The Lab](https://pracha.me/way2bay/lab/) ·
+[Discovery study](lab/DISCOVERY.md) · [All results](lab/RESULTS.md)
 
-Every number on the map is sourced and dated.
+It began as a map for one person moving to San Francisco in January 2027: rent, getting to Stanford and Berkeley, hills
+and calm streets, culture, groceries, the AI ecosystem, every number sourced and dated. The same open data now does
+three jobs:
 
-It is a static site (GitHub Pages) plus a Python pipeline that precomputes the data, with no
-server and no API key. The map follows the owner's fern palette, where each green has one job.
+| | What it is | For whom | Where |
+|---|---|---|---|
+| **A map** | a field guide in the browser: 17 lenses, tours, a personal "My Bay", the rail network as a graph | people moving here | [the map](https://pracha.me/way2bay/) · [what it does](#the-map-what-it-does) |
+| **A world model for agents** | the same data as 17 read-only tools over MCP: map look-ups, SQL, a constraint planner, graph traversal, a search box, and `discover`, a small language of graph programs | any AI agent: Claude, Cursor, your own | [the tool server](https://pracha.me/way2bay/site/mcp/) · [how it runs](#the-site-as-an-mcp-server) |
+| **A lab** | LangChain agents, benchmarks with deterministic checks, a trace of every call, and studies of how agents look up, plan and discover | researchers, and the owner deciding where to live | [lab/README.md](lab/README.md) · [results](#results-at-a-glance) |
+
+### What we built, and what we learned
+
+- **Data, built and checked.** Census, DataSF, OpenStreetMap, Wikidata, four transit timetables, ground hazards and AI-company
+  funding, joined and tested into one data contract (13.5k places, 79 stations, 169 rail links). [DATA_CARD.md](DATA_CARD.md) ·
+  [the agents' guide, llms.txt](site/llms.txt) · [data quality](lab/results/DATA_QUALITY.md)
+- **A tool server any agent can run** from the website as one file (`uv run`), or locally with the map and a data API in one
+  process. [How it runs](#the-site-as-an-mcp-server) · [run it locally](#run-the-whole-stack-locally-map-data-mcp-and-rest-in-one-server)
+- **Two agents.** *baygeo*, the agent under test, in 12 setups (a system prompt and a tool set each); *evaluator*, which writes
+  tasks and personas, judges answers blind, and reads traces. [lab/README.md](lab/README.md)
+- **Three benchmarks**, every answer checked by code: look-ups (148 questions), life tasks (plans, routines, decisions; 74),
+  and discovery (25 requests from personas with a curiosity). [EVAL.md](EVAL.md) · [lab/METHOD.md](lab/METHOD.md)
+- **Eight studies** (C01-C08), from "can tools fix memory?" to "can graph programs discover what a person didn't know to ask
+  for?". [lab/RESULTS.md](lab/RESULTS.md) · [lab/DISCOVERY.md](lab/DISCOVERY.md) · [decisions](DECISIONS.md)
+- **A self-improving loop.** A Claude Code steward mines the traces for data gaps, fixes one, and re-measures.
+  [The steward](#a-self-improving-gis-loop-claude-code) · [the gap list](lab/results/GAPS.md)
+
+**Contents:** [Results at a glance](#results-at-a-glance) · [Discovery](#discovery-retrieval-or-discovery) ·
+[Earlier studies](#earlier-studies-look-ups-plans-and-the-graph) · [How it works](#how-it-works) · [Run it](#run-it) ·
+[Data](#data) · [Known gaps](#known-gaps) · [Layout](#layout)
 
 ## Results at a glance
 
@@ -35,7 +57,9 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
 | [the Lab page](https://pracha.me/way2bay/lab/) · [lab/README.md](lab/README.md) | benchmarks, results, and how the code is laid out |
 | [lab/DISCOVERY.md](lab/DISCOVERY.md) · [lab/RESULTS.md](lab/RESULTS.md) | the studies: discovery (C08); retrieval, plans, the solver and the graph (C01-C07) |
 
-## Discovery: retrieval or discovery? (C08, pilot 2026-12-07: 3 models × 5 setups × 25 tasks, plus round 2)
+## Discovery: retrieval or discovery?
+
+*Study C08, pilot 2026-12-07: 3 models × 5 setups × 25 tasks, plus a second round. Full write-up: [lab/DISCOVERY.md](lab/DISCOVERY.md).*
 
 ### The problem
 
@@ -208,7 +232,9 @@ Muni and walking routes in the graph. Study, hypotheses, sources: [lab/DISCOVERY
 [ANALYSIS_DISCOVERY.md](lab/results/ANALYSIS_DISCOVERY.md) · every program: [PROGRAMS_DISCOVERY.md](lab/results/PROGRAMS_DISCOVERY.md) ·
 personas: [PERSONA_PROFILE.md](lab/results/PERSONA_PROFILE.md).
 
-## Earlier studies: look-ups, plans and the graph (C01-C07, pilot 2026-12-07)
+## Earlier studies: look-ups, plans and the graph
+
+*Studies C01-C07, pilot 2026-12-07. Full report: [lab/RESULTS.md](lab/RESULTS.md).*
 
 <p align="center"><img src="docs/figures/ladder.svg" alt="Planning by model: life tasks passed from memory, with tools, and with the solver" width="100%"></p>
 <p align="center"><img src="docs/figures/capabilities.svg" alt="Qwen 4 35B by capability: retrieve, plan, decide, remember, traverse" width="100%"></p>
@@ -392,6 +418,22 @@ The server binds to 127.0.0.1 by default, and every tool is read-only. The eval 
 (`--server http`), so agents are measured against exactly what the server gives anyone.
 
 ### The map: what it does
+
+A field guide to San Francisco and the Bay Area, built from open data. It is for someone moving
+here who needs, in one place:
+
+- rent: studios and 1-bedrooms
+- getting around: Stanford, Berkeley, robotaxis
+- hills, and calm vs busy streets
+- culture, groceries and kindness
+- tech, capital and builders
+- the stories behind places
+
+Every number on the map is sourced and dated.
+
+It is a static site (GitHub Pages) plus a Python pipeline that precomputes the data, with no
+server and no API key. The map follows the owner's fern palette, where each green has one job.
+
 
 **Seventeen lenses in five groups** (Live, Move, Explore, Work, Tools), each a different reading of the same map:
 

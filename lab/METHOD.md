@@ -1,5 +1,9 @@
 # The method: how way2bay's agents and evals are built and improved
 
+[← way2bay](../README.md) · [Lab](README.md) · [All results](RESULTS.md) · [Discovery study](DISCOVERY.md) <!-- nav -->
+
+
+
 One structure, five layers. Each layer has a reference it follows, a way it is measured, and a rule for changing it.
 References were read as abstracts and search summaries on 2026-12-07 unless marked; claims from them are theirs, not ours.
 
