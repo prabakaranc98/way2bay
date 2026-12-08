@@ -226,3 +226,18 @@ The four program arms judged together (blind, both orders), separately from the 
 | deepseek-v4.1-flash-1017 | qwen4-35b-a3b | loop + match + request check | 4.27 | 3.69 | 3.53 | 3.53 | 45 |
 | deepseek-v4.1-flash-1017 | qwen4-35b-a3b | program | 3.76 | 3.42 | 3.33 | 3.47 | 45 |
 | deepseek-v4.1-flash-1017 | qwen4-35b-a3b | program + match + request check | 4.14 | 3.91 | 3.51 | 3.77 | 43 |
+
+## How places get picked: from the engine's lists to the final picks
+
+For each final pick: which program showed it (the engine shows at most 15 places per call), at what rank, and how well the model chooses (share of discovered places among those shown vs among those picked).
+
+| model | arm | shown / task | picked / task | from the first program | from a later program | not shown by any program | median rank · top 5 | discovered: shown → picked |
+|---|---|---|---|---|---|---|---|---|
+| nemotron-3.5-lightning | program | 9.3 | 4.1 | 49% | 47% | 4% | 3 · 91% | 76% → 82% |
+| nemotron-3.5-lightning | program loop | 18.0 | 3.8 | 36% | 55% | 8% | 4 · 62% | 55% → 67% |
+| qwen4-35b-a3b | program | 33.9 | 4.8 | 32% | 67% | 1% | 5 · 55% | 71% → 81% |
+| qwen4-35b-a3b | program loop | 41.0 | 4.8 | 30% | 69% | 1% | 6 · 50% | 65% → 73% |
+| qwen4-35b-a3b | program + match + request check | 38.9 | 4.4 | 20% | 80% | 0% | 5 · 57% | 62% → 72% |
+| qwen4-35b-a3b | loop + match + request check | 34.8 | 4.7 | 30% | 69% | 1% | 5 · 57% | 62% → 75% |
+| inkling-2-mini | program | 30.9 | 2.3 | 28% | 71% | 2% | 4 · 63% | 82% → 95% |
+| inkling-2-mini | program loop | 45.2 | 2.9 | 33% | 63% | 4% | 4 · 66% | 58% → 77% |

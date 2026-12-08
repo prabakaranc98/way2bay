@@ -585,6 +585,26 @@ Every question with its full text and results: [QUESTIONS_DISCOVERY.md](lab/resu
   both orders) scores them higher on every dimension (program: curiosity 3.76 → 4.14, fit 3.42 → 3.91), better on 21
   tasks and worse on 9 for fit (sign test p = 0.04, not significant after correction). Suggestive, not settled.
 
+**Program vs program loop: how a place gets from the map to a pick.**
+
+1. *The model writes a program*: where (the route home, or what both people can reach), what (the kinds they like, within
+   their walk), minus what they know (around home), minus what is famous (long tail), spread (one per station).
+2. *The engine enumerates* every place in the graph that satisfies it, with the path to each, and shows the agent at most
+   15 per call.
+3. *The model refines or chooses.* Most picks come from a refined, later program (Qwen 67%), from near the top of its list
+   (median rank 3-6); almost none come from memory (1-8%).
+4. *The checker verifies* each pick against the data, independently of the path the agent claims.
+
+The two arms differ in step 1. **The program arm** writes one program that encodes the whole request, then tightens it,
+so the engine's list is mostly discoverable already (71-82% of what it shows) and the model's picks are 81-95%
+discovered. **The loop** writes a short, broad program per hypothesis (route › near, without the "what they know" and
+"famous" filters), so it is shown more places (41-45 per task) of which fewer are discoverable (55-65%); the model has to
+filter by hand, and its picks are 67-77% discovered. Its hypotheses are about places, so the request's structure can drop
+out (on *meet* tasks it reached from one station at a time). In both arms the model chooses better than the list it is
+shown: the discovered share rises from what was shown to what was picked.
+
+<p align="center"><img src="docs/figures/discovery_picking.svg" alt="How places get picked: most picks come from a later, refined program and almost none from memory; the discovered share rises from what the engine showed to what the model picked, from a higher starting point in the program arm than in the loop" width="100%"></p>
+
 **How good is the judging?** What the checker cannot decide (does a pick speak to the curiosity, would it surprise this
 person) goes to two LLM judges from other model families, blind, each comparison in two orders:
 

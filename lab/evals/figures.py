@@ -1121,6 +1121,60 @@ def fig_discovery_iterations(model="qwen_qwen4-35b-a3b", tasks=("disc-p0-way_hom
                  body, "⚠ = the engine warned that the program misses the request. ✗ = the engine rejected the program.")
 
 
+def fig_discovery_picking():
+    """How places get picked: where picks come from, and shown → picked share of discovered places."""
+    PV = {tuple(k.split("|")): v for k, v in _disc_json().get("provenance", {}).items()}
+    arms = [("discover-program", "program"), ("discover-loop", "program loop")]
+    cats = [("first program", S1), ("a later program", S3), ("not shown by any program", S2)]
+    top, x0, x1, rowh = 140, 150, W - 40, 28
+    X = lambda v: x0 + (x1 - x0) * v  # noqa: E731
+    body = f'<text x="24" y="86" {FONT} font-size="13.5" font-weight="600" fill="{FOREST}">Where each pick came from</text>'
+    body += legend([(c, col, False) for c, col in cats], 24, 110)
+    y = top
+    for mid, ml in DMODELS:
+        rows_ = [(a, n, PV.get((mid, a))) for a, n in arms if PV.get((mid, a), {}).get("picks")]
+        if not rows_:
+            continue
+        body += f'<text x="24" y="{y + 4}" {FONT} font-size="13" font-weight="600" fill="{INK}">{esc(ml)}</text>'
+        y += 10
+        for a, n, v in rows_:
+            body += f'<text x="{x0 - 8}" y="{y + 14}" {FONT} font-size="12.5" fill="{INK}" text-anchor="end">{n}</text>'
+            x = x0
+            for c, col in cats:
+                w = (x1 - x0) * v["source"].get(c, 0)
+                if w > 0.5:
+                    body += f'<rect x="{x:.1f}" y="{y}" width="{max(0.5, w - 1.5):.1f}" height="18" rx="3" fill="{col}"><title>{c}: {v["source"].get(c, 0):.0%}</title></rect>'
+                    if w > 30:
+                        body += f'<text x="{x + 5:.1f}" y="{y + 13}" {FONT} font-size="11" fill="#ffffff">{v["source"][c]:.0%}</text>'
+                x += w
+            y += rowh - 4
+        y += 12
+    y += 16
+    body += f'<text x="24" y="{y}" {FONT} font-size="13.5" font-weight="600" fill="{FOREST}">How well the model chooses: discovered share, shown → picked</text>'
+    y += 24
+    for g in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
+        gx = x0 + (x1 - x0) * (g - 0.5) / 0.5
+        nrows = sum(1 for mid, _ in DMODELS for a, _ in arms if PV.get((mid, a), {}).get("discovered_share_shown") is not None)
+        body += f'<line x1="{gx:.1f}" y1="{y - 6}" x2="{gx:.1f}" y2="{y + 6 + nrows * 22 - 10}" stroke="{LINE}"/>'
+        body += f'<text x="{gx:.1f}" y="{y - 10}" {FONT} font-size="11" fill="{INK2}" text-anchor="middle">{g:.0%}</text>'
+    XS = lambda v: x0 + (x1 - x0) * (max(0.5, v) - 0.5) / 0.5  # noqa: E731
+    y += 6
+    for mid, ml in DMODELS:
+        for a, n in arms:
+            v = PV.get((mid, a))
+            if not v or v.get("discovered_share_shown") is None:
+                continue
+            a_, b_ = XS(v["discovered_share_shown"]), XS(v["discovered_share_picked"])
+            body += f'<text x="{x0 - 8}" y="{y + 5}" {FONT} font-size="12" fill="{INK}" text-anchor="end">{esc(ml.split()[0])} · {n}</text>'
+            body += f'<line x1="{a_:.1f}" y1="{y}" x2="{b_:.1f}" y2="{y}" stroke="{ARMCOL[a]}" stroke-width="2.5"/>'
+            body += f'<circle cx="{a_:.1f}" cy="{y}" r="5" fill="{PAGE}" stroke="{ARMCOL[a]}" stroke-width="2"><title>shown: {v["discovered_share_shown"]:.0%}</title></circle>'
+            body += f'<circle cx="{b_:.1f}" cy="{y}" r="6" fill="{ARMCOL[a]}"><title>picked: {v["discovered_share_picked"]:.0%}</title></circle>'
+            y += 22
+    h = y + 36
+    return frame(h, "How places get picked", "The engine proposes (at most 15 per call); the model chooses",
+                 body, "Ring: share of the places shown that count as discovered. Dot: share among the places picked.")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     items, runs = life_rows()
@@ -1137,6 +1191,7 @@ def main():
         figs["discovery_program_steps.svg"] = fig_program_steps()
         figs["discovery_questions.svg"] = fig_discovery_questions()
         figs["discovery_iterations.svg"] = fig_discovery_iterations()
+        figs["discovery_picking.svg"] = fig_discovery_picking()
         questions_md()
         figs["discovery_calls.svg"] = fig_discovery_calls()
         jq = fig_discovery_judging()

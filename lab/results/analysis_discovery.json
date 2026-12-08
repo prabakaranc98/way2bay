@@ -2639,5 +2639,118 @@
    "surprise_vs_discovered_r_tool_arms": 0.43,
    "pairs_scored": 230
   }
+ },
+ "provenance": {
+  "openrouter:nvidia/nemotron-3.5-lightning|discover-program": {
+   "picks": 102,
+   "source": {
+    "first program": 0.49,
+    "not shown by any program": 0.039,
+    "a later program": 0.471
+   },
+   "median_rank": 3,
+   "top5_share": 0.908,
+   "shown_per_task": 9.3,
+   "picked_per_task": 4.1,
+   "discovered_share_shown": 0.759,
+   "discovered_share_picked": 0.824
+  },
+  "openrouter:nvidia/nemotron-3.5-lightning|discover-loop": {
+   "picks": 96,
+   "source": {
+    "a later program": 0.552,
+    "first program": 0.365,
+    "not shown by any program": 0.083
+   },
+   "median_rank": 4,
+   "top5_share": 0.625,
+   "shown_per_task": 18.0,
+   "picked_per_task": 3.8,
+   "discovered_share_shown": 0.551,
+   "discovered_share_picked": 0.667
+  },
+  "openrouter:qwen/qwen4-35b-a3b|discover-program": {
+   "picks": 120,
+   "source": {
+    "a later program": 0.667,
+    "first program": 0.325,
+    "not shown by any program": 0.008
+   },
+   "median_rank": 5,
+   "top5_share": 0.546,
+   "shown_per_task": 33.9,
+   "picked_per_task": 4.8,
+   "discovered_share_shown": 0.712,
+   "discovered_share_picked": 0.808
+  },
+  "openrouter:qwen/qwen4-35b-a3b|discover-loop": {
+   "picks": 120,
+   "source": {
+    "a later program": 0.692,
+    "first program": 0.3,
+    "not shown by any program": 0.008
+   },
+   "median_rank": 6,
+   "top5_share": 0.496,
+   "shown_per_task": 41.0,
+   "picked_per_task": 4.8,
+   "discovered_share_shown": 0.654,
+   "discovered_share_picked": 0.733
+  },
+  "openrouter:qwen/qwen4-35b-a3b|discover-program2": {
+   "picks": 110,
+   "source": {
+    "a later program": 0.8,
+    "first program": 0.2
+   },
+   "median_rank": 5,
+   "top5_share": 0.573,
+   "shown_per_task": 38.9,
+   "picked_per_task": 4.4,
+   "discovered_share_shown": 0.619,
+   "discovered_share_picked": 0.718
+  },
+  "openrouter:qwen/qwen4-35b-a3b|discover-loop2": {
+   "picks": 117,
+   "source": {
+    "first program": 0.299,
+    "a later program": 0.692,
+    "not shown by any program": 0.009
+   },
+   "median_rank": 5,
+   "top5_share": 0.569,
+   "shown_per_task": 34.8,
+   "picked_per_task": 4.7,
+   "discovered_share_shown": 0.625,
+   "discovered_share_picked": 0.752
+  },
+  "openrouter:thinkingmachines/inkling-2-mini|discover-program": {
+   "picks": 58,
+   "source": {
+    "a later program": 0.707,
+    "first program": 0.276,
+    "not shown by any program": 0.017
+   },
+   "median_rank": 4,
+   "top5_share": 0.632,
+   "shown_per_task": 30.9,
+   "picked_per_task": 2.3,
+   "discovered_share_shown": 0.815,
+   "discovered_share_picked": 0.948
+  },
+  "openrouter:thinkingmachines/inkling-2-mini|discover-loop": {
+   "picks": 79,
+   "source": {
+    "a later program": 0.633,
+    "first program": 0.329,
+    "not shown by any program": 0.038
+   },
+   "median_rank": 4,
+   "top5_share": 0.658,
+   "shown_per_task": 45.2,
+   "picked_per_task": 2.9,
+   "discovered_share_shown": 0.579,
+   "discovered_share_picked": 0.772
+  }
  }
 }

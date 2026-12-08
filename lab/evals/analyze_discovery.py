@@ -369,6 +369,59 @@ def judge_quality(judge, runs, items):
     return out
 
 
+def provenance(model, arm, items):
+    """How places get picked: for each final pick, which program call showed it (first, later, none) and at what rank;
+    and how well the model chooses: the share of discovered places among those shown vs among those picked."""
+    from evals.verify_discover import _pick_status
+    src, rank, shown_n, picked_n = Counter(), [], [], []
+    shown_disc = shown_all = pick_disc = pick_all = 0
+    for t in traces(model, arm):
+        it = items.get(t["id"])
+        if not it:
+            continue
+        v = it["verify"]
+        allowed = [x for x in (D.station(n) for n in v["stations"]) if x]
+        calls = []
+        for e in t["events"]:
+            if e.get("type") == "tool" and e.get("name") == "discover":
+                calls.append(_places_in("discover", e.get("output")))
+        if not calls:
+            continue
+        seen = {}
+        for ci, places in enumerate(calls):
+            for ri, (nm, st) in enumerate(places):
+                if nm not in seen:
+                    seen[nm] = (ci, ri, st)
+        cache = {}
+        for nm, (_, _, st) in seen.items():
+            d = _pick_status({"name": nm, "station": st}, v, allowed, set())
+            cache[nm] = d.get("status")
+            shown_all += 1
+            shown_disc += d.get("status") == "discovered"
+        row_ = next((r for r in map(json.loads, (LAB / "results" / f"{model.split(':')[0]}__{model.split(':', 1)[1].replace('/', '_')}__{arm}@discovery.jsonl").read_text().splitlines()) if r["id"] == t["id"]), None)
+        picks = (row_.get("answer") or {}).get("picks", []) if row_ and isinstance(row_.get("answer"), dict) else []
+        det = picks_of(row_) if row_ else []
+        shown_n.append(len(seen))
+        picked_n.append(len(picks))
+        for p_, d in zip(picks, det):
+            nm = p_.get("name") if isinstance(p_, dict) else str(p_)
+            pick_all += 1
+            pick_disc += d.get("status") == "discovered"
+            if nm in seen:
+                ci, ri, _ = seen[nm]
+                src["first program" if ci == 0 else "a later program"] += 1
+                rank.append(ri + 1)
+            else:
+                src["not shown by any program"] += 1
+    n = sum(src.values())
+    return {"picks": n, "source": {k: round(v / n, 3) for k, v in src.items()} if n else {},
+            "median_rank": sorted(rank)[len(rank) // 2] if rank else None, "top5_share": round(sum(r <= 5 for r in rank) / len(rank), 3) if rank else None,
+            "shown_per_task": round(sum(shown_n) / len(shown_n), 1) if shown_n else None,
+            "picked_per_task": round(sum(picked_n) / len(picked_n), 1) if picked_n else None,
+            "discovered_share_shown": round(shown_disc / shown_all, 3) if shown_all else None,
+            "discovered_share_picked": round(pick_disc / pick_all, 3) if pick_all else None}
+
+
 def md(bench, rows, sit, progs, tools, judge, pairs=(), calls=None, jq=None):
     models = sorted({r["model"] for r in rows})
     L = ["# C08 discovery study: analysis", "",
@@ -507,6 +560,7 @@ def main():
     calls = {(m, a): call_breakdown(m, a, items) for m in sorted(runs) for a in ("discover-search", "discover-graph", "discover-program",
                                                                                  "discover-loop", "discover-program2", "discover-loop2") if a in runs[m]}
     jq = judge_quality(judge, runs, items) if judge else {}
+    prov = {(m, a): provenance(m, a, items) for m in sorted(runs) for a in ("discover-program", "discover-loop", "discover-program2", "discover-loop2") if a in runs[m]}
     text = md(bench, rows, sit, progs, tools, judge, pairs, calls, jq)
     if judge_r2:
         agg = defaultdict(lambda: defaultdict(list))
@@ -525,6 +579,19 @@ def main():
     data = json.loads((out / "analysis_discovery.json").read_text())
     data["calls"] = {f"{m}|{a}": v for (m, a), v in calls.items()}
     data["judge_quality"] = jq
+    data["provenance"] = {f"{m}|{a}": v for (m, a), v in prov.items()}
+    P_ = ["## How places get picked: from the engine's lists to the final picks", "",
+          "For each final pick: which program showed it (the engine shows at most 15 places per call), at what rank, and how well the "
+          "model chooses (share of discovered places among those shown vs among those picked).", "",
+          "| model | arm | shown / task | picked / task | from the first program | from a later program | not shown by any program | median rank · top 5 | discovered: shown → picked |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for (m, a), v in prov.items():
+        if v["picks"]:
+            sh = v["source"]
+            P_.append(f"| {m.split('/')[-1]} | {SHORT.get(a, a)} | {v['shown_per_task']} | {v['picked_per_task']} | {sh.get('first program', 0):.0%} | "
+                      f"{sh.get('a later program', 0):.0%} | {sh.get('not shown by any program', 0):.0%} | {v['median_rank']} · {v['top5_share']:.0%} | "
+                      f"{v['discovered_share_shown']:.0%} → {v['discovered_share_picked']:.0%} |")
+    (out / "ANALYSIS_DISCOVERY.md").write_text((out / "ANALYSIS_DISCOVERY.md").read_text() + "\n" + "\n".join(P_) + "\n")
     (out / "analysis_discovery.json").write_text(json.dumps(data, indent=1))
     print((out / "ANALYSIS_DISCOVERY.md").read_text()[:4000])
 
