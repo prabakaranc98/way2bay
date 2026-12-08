@@ -1,0 +1,7 @@
+budget: ledger left $1.186 · key left 1.0721832370000008 · planning reserve $0.25
+  X14|nemotron|decide-program-people|r1|h2                     0/32  est $0.067  (model average on the bench family × 1.3)
+  X14|nemotron|decide-program-people|r1|h2                     0/22  est $0.046  (model average on the bench family × 1.3)
+estimated total $0.112 of $1.072 left
+  [12:20:16] X14|nemotron|decide-program-people|r1|h2 → complete
+  [12:21:29] X14|nemotron|decide-program-people|r1|h2 → complete
+ledger $8.8797 · key {'usage': 9.036762099, 'limit': 10, 'limit_remaining': 0.9632379009999994, 'is_free_tier': False}

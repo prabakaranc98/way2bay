@@ -487,6 +487,46 @@
    "p": 1.0
   }
  },
+ "decide|nemotron|decide-program-people~h2": {
+  "n": 0,
+  "v1": {
+   "pass": 0,
+   "n": 0,
+   "ran": 0,
+   "status": "complete",
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "answered": 0,
+   "endings": {
+    "answer": 0,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   }
+  },
+  "v2": {
+   "pass": 0,
+   "n": 0,
+   "ran": 0,
+   "status": "complete",
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "answered": 0,
+   "endings": {
+    "answer": 0,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   }
+  },
+  "mcnemar": {}
+ },
  "decide|nemotron|decide-program~h2": {
   "n": 22,
   "v1": {

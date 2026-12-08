@@ -1,0 +1,68 @@
+
+### 2026-12-08T12:18:32 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms decide-program-people --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_fellowship_candidates.json --max-usd 0.08 --concurrency 4 --timeout 300 --tag h2 --harness 2
+OpenRouter key usage before: {'usage': 8.927816763, 'limit': 10, 'limit_remaining': 1.0721832370000008, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · decide-program-people · 32 items to run (0 done) · ledger $8.7840 of $10.00
+  fellow-p8-p7-meet_pair_frontier ✓ {'options': ['Palo Alto Caltra gold={'frontier': ['Menlo P answer     calls=1 turns=2 $0.00073 7.4s
+  fellow-p4-p0-meet_pair_frontier ✓ {'options': ['San Mateo Caltra gold={'frontier': ['Burling answer     calls=2 turns=3 $0.00114 9.2s
+  fellow-p4-p0-meet_pair ✓ {'choice': 'San Mateo Caltrain gold={'frontier': ['Burling answer     calls=3 turns=4 $0.00134 13.1s
+  fellow-p4-p3-meet_pair_frontier ✓ {'options': ['California Avenu gold={'frontier': ['Califor answer     calls=1 turns=2 $0.00081 6.6s
+  fellow-p8-p7-meet_pair ✓ {'choice': 'Palo Alto Caltrain gold={'frontier': ['Menlo P answer     calls=4 turns=5 $0.00193 16.0s
+  fellow-p4-p3-meet_pair ✗ {'choice': 'Menlo Park Caltrai gold={'frontier': ['Califor answer     calls=1 turns=2 $0.00124 11.1s
+  fellow-p2-p3-meet_pair ✓ {'choice': 'San Bruno BART', ' gold={'frontier': ['16th St answer     calls=2 turns=3 $0.00105 10.4s
+  fellow-p5-p6-meet_pair ✓ {'choice': 'Montgomery Street  gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00105 9.6s
+  fellow-p5-p6-meet_pair_frontier ✓ {'options': ['Embarcadero BART gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00136 11.5s
+  fellow-p2-p3-meet_pair_frontier ✓ {'options': ['San Bruno BART', gold={'frontier': ['16th St answer     calls=1 turns=2 $0.00191 15.5s
+  fellow-p1-p5-meet_pair ✓ {'choice': 'Montgomery Street  gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00122 9.9s
+  fellow-p3-p0-meet_pair ✓ {'choice': '24th St Mission BA gold={'frontier': ['24th St answer     calls=0 turns=1 $0.00067 7.2s
+  fellow-p1-p5-meet_pair_frontier ✗ {'options': ['Glen Park BART', gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00151 12.7s
+  fellow-p3-p0-meet_pair_frontier ✗ {'options': ['San Francisco In gold={'frontier': ['24th St answer     calls=1 turns=2 $0.00088 7.6s
+  fellow-p2-p4-meet_pair ✗ {'choice': 'Palo Alto Caltrain gold={'frontier': ['Hillsda answer     calls=1 turns=2 $0.00087 8.2s
+  fellow-p6-p1-meet_pair ✓ {'choice': 'MacArthur BART', ' gold={'frontier': ['12th St answer     calls=2 turns=3 $0.00096 7.7s
+  fellow-p7-p3-meet_pair ✓ {'choice': 'Menlo Park Caltrai gold={'frontier': ['Belmont answer     calls=0 turns=1 $0.00041 4.5s
+  fellow-p6-p1-meet_pair_frontier ✓ {'options': ['MacArthur BART', gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00119 12.8s
+  fellow-p7-p3-meet_pair_frontier ✓ {'options': ['Belmont Caltrain gold={'frontier': ['Belmont answer     calls=1 turns=2 $0.00087 9.6s
+  fellow-p2-p4-meet_pair_frontier ✓ {'options': ['Hillsdale Caltra gold={'frontier': ['Hillsda answer     calls=2 turns=3 $0.00255 23.2s
+  fellow-p2-p1-meet_pair_frontier ✗ {'options': ['Rockridge BART', gold={'frontier': ['Embarca answer     calls=1 turns=2 $0.00096 9.0s
+  fellow-p1-p3-meet_pair ✗ {'choice': 'San Francisco Inte gold={'frontier': ['24th St answer     calls=1 turns=2 $0.00085 8.9s
+  fellow-p1-p3-meet_pair_frontier ✗ {'options': ['San Mateo Caltra gold={'frontier': ['24th St answer     calls=1 turns=2 $0.00130 11.9s
+  fellow-p2-p1-meet_pair ✓ {'choice': 'West Oakland BART' gold={'frontier': ['Embarca answer     calls=7 turns=8 $0.00305 26.9s
+  fellow-p3-p8-meet_pair_frontier ✗ {'options': ['Mountain View Ca gold={'frontier': ['Menlo P answer     calls=2 turns=3 $0.00132 10.6s
+  fellow-p0-p8-meet_pair ✓ {'choice': 'Millbrae BART', 't gold={'frontier': ['22nd St answer     calls=1 turns=2 $0.00113 8.3s
+  fellow-p5-p2-meet_pair ✓ {'choice': '24th Street / Miss gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00083 6.8s
+  fellow-p3-p8-meet_pair ✗ {'choice': 'California Avenue  gold={'frontier': ['Menlo P answer     calls=1 turns=2 $0.00088 22.4s
+  fellow-p0-p8-meet_pair_frontier ✓ {'options': ['Millbrae BART',  gold={'frontier': ['22nd St answer     calls=3 turns=4 $0.00149 11.0s
+  fellow-p5-p4-meet_pair ✓ {'choice': 'Hillsdale Caltrain gold={'frontier': ['Burling answer     calls=1 turns=2 $0.00081 6.9s
+  fellow-p5-p2-meet_pair_frontier ✓ {'options': ['Glen Park BART', gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00199 13.5s
+  fellow-p5-p4-meet_pair_frontier ✗ {'options': [], 'confidence':  gold={'frontier': ['Burling answer     calls=6 turns=7 $0.00235 16.9s
+  run spend $0.04066 · ledger $8.8481
+OpenRouter key usage after: {'usage': 8.991418249, 'limit': 10, 'limit_remaining': 1.0085817509999995, 'is_free_tier': False}
+
+### 2026-12-08T12:20:16 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms decide-program-people --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_v2_candidates.json --max-usd 0.06 --concurrency 4 --timeout 300 --tag h2 --harness 2
+OpenRouter key usage before: {'usage': 8.991418249, 'limit': 10, 'limit_remaining': 1.0085817509999995, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · decide-program-people · 22 items to run (0 done) · ledger $8.8481 of $10.00
+  decide2-p1-live_frontier ✗ {'options': ['Rockridge BART', gold={'frontier': ['12th St answer     calls=2 turns=3 $0.00113 10.7s
+  decide2-p1-live        ✗ {'choice': 'Lake Merritt BART' gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00128 10.7s
+  decide2-p0-meet        ✓ {'choice': 'Embarcadero BART', gold={'frontier': ['12th St answer     calls=2 turns=3 $0.00137 11.1s
+  decide2-p1-meet        ✓ {'choice': 'Embarcadero BART', gold={'frontier': ['12th St answer     calls=2 turns=3 $0.00117 11.1s
+  decide2-p3-live        ✗ {'choice': 'San Mateo Caltrain gold={'frontier': ['Redwood answer     calls=1 turns=2 $0.00076 5.9s
+  decide2-p2-live        ✓ {'choice': '24th Street / Miss gold={'frontier': ['12th St answer     calls=3 turns=4 $0.00112 9.2s
+  decide2-p2-meet        ✓ {'choice': 'Embarcadero BART', gold={'frontier': ['Embarca answer     calls=2 turns=3 $0.00123 9.4s
+  decide2-p4-live        ✗ {'choice': 'San Jose Diridon C gold={'frontier': ['Menlo P answer     calls=0 turns=1 $0.00039 3.5s
+  decide2-p3-live_frontier ✗ {'options': ['San Mateo Caltra gold={'frontier': ['Redwood answer     calls=2 turns=3 $0.00110 7.2s
+  decide2-p2-live_frontier ✗ None                           gold={'frontier': ['12th St length     calls=0 turns=1 $0.00169 15.2s
+  decide2-p3-meet        ✓ {'choice': 'Daly City BART', ' gold={'frontier': ['Daly Ci answer     calls=1 turns=2 $0.00106 7.8s
+  decide2-p4-meet        ✓ {'choice': 'Sunnyvale Caltrain gold={'frontier': ['Califor answer     calls=1 turns=2 $0.00097 7.5s
+  decide2-p5-live        ✗ {'choice': 'Daly City BART', ' gold={'frontier': ['12th St answer     calls=0 turns=1 $0.00071 8.7s
+  decide2-p5-live_frontier ✓ {'options': ['24th Street / Mi gold={'frontier': ['12th St answer     calls=2 turns=3 $0.00123 10.6s
+  decide2-p4-live_frontier ✗ None                           gold={'frontier': ['Menlo P length     calls=0 turns=1 $0.00169 18.6s
+  decide2-p6-live_frontier ✓ {'options': ['Downtown Berkele gold={'frontier': ['12th St answer     calls=2 turns=3 $0.00095 9.3s
+  decide2-p6-live        ✓ {'choice': '12th Street / Oakl gold={'frontier': ['12th St answer     calls=4 turns=5 $0.00173 13.9s
+  decide2-p5-meet        ✓ {'choice': 'Montgomery Street  gold={'frontier': ['24th St answer     calls=5 turns=6 $0.00277 20.1s
+  decide2-p7-meet        ✓ {'choice': 'California Avenue  gold={'frontier': ['Califor answer     calls=1 turns=2 $0.00084 6.4s
+  decide2-p8-live        ✓ {'choice': 'Mountain View Calt gold={'frontier': ['Menlo P answer     calls=2 turns=3 $0.00068 5.8s
+  decide2-p8-live_frontier ✗ {'options': ['Mountain View Ca gold={'frontier': ['Menlo P answer     calls=2 turns=3 $0.00110 9.1s
+  decide2-p6-meet        ✓ {'choice': '12th Street / Oakl gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00039 26.7s
+  run spend $0.02538 · ledger $8.8797
+OpenRouter key usage after: {'usage': 9.036762099, 'limit': 10, 'limit_remaining': 0.9632379009999994, 'is_free_tier': False}

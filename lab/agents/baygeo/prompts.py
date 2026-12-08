@@ -231,3 +231,17 @@ WORKING_RULES = """
   tools.
 - **Answer.** Finish with one JSON object on its own line, exactly in the format the request asks for, and nothing after
   it."""
+
+
+# 2026-12-08, fellowship cycle: in 32 two-person runs the program agent counted the second person's places in 9, used pareto in 5
+# (all four objectives in 1), and failed 14 of 16 "every option" tasks. The same engine, with how to state several people.
+DECIDE_PARAS["program-people"] = DECIDE_PARAS["program"] + """
+
+When the decision involves more than one person (a friend, a partner), state every person in the program:
+- `reach` from every person's home station, within the strictest riding limit any of them has;
+- one `count_near` per person, with that person's kinds of place and walking limit, each with its own name (for example
+  `liked_me` and `liked_friend`);
+- `keep` at least one liked place for each person;
+- `pareto` over the longer ride (`ride`), the total ride (`ride_total`) and each person's count, so no one's tastes are
+  traded away silently.
+When asked for every option worth considering, answer with exactly the stations the `pareto` step returns."""

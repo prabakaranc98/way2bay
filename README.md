@@ -59,8 +59,8 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
 | **plan** a day, a routine, a move? (51 life tasks) | 0-16% | **98%** (Qwen 4 35B) with a symbolic planner | the planner does the search: $0.00043 instead of $0.0011 per pass |
 | **discover** what a person didn't know to ask for? (25 persona tasks) | 0 places | **3.7 new places** per request (Qwen) with graph programs, 22/25 requests passed | the engine does the search: 5 calls instead of 22 with a search box |
 | **analyse** the Bay across layers? (35 GIS analytics tasks) | 31% (Nemotron) | **74%** with SQL over every table | joins across tables: the bespoke map tools alone got 26% |
-| **decide** under trade-offs? (22 Pareto tasks) | 0-5% | **32-41%** (Nemotron: program, hybrid search 7/22; Qwen: keyword search, KG-RAG 9/22) | measuring every option; luck alone passes about 2.5 of the 15 one-choice tasks |
-| **coordinate two people** with different homes and tastes? (32 fellowship tasks) | 6% | **25%** (retrieval and programs alike) | still open: no setup lists the fair options |
+| **decide** under trade-offs? (22 Pareto tasks) | 0-5% | **82%** (Qwen, graph program with Pareto: 18/22, 7 calls a task) | the engine measures every option; retrieval reaches 32-41% with up to 37 calls; luck alone passes about 2.5 of the 15 one-choice tasks |
+| **coordinate two people** with different homes and tastes? (32 fellowship tasks) | 6% | **69%** (Nemotron, a people-aware graph program: 22/32) | stating every person in the program; every setup sat at 25% before, and listing the fair options went from 1 to 10 of 16 |
 
 ### Family by family
 
@@ -75,10 +75,11 @@ reached it, is in [CAPABILITIES.md](lab/results/CAPABILITIES.md).*
 - **Solved only with the right tool:**
   - GIS analytics: SQL over every table 74%; the bespoke map tools 26%, below memory's 31%.
   - Discovery: graph programs 76-88%.
-- **Still hard:**
-  - Decisions under trade-offs: the best single choices reach 57-86% per skill, but listing every reasonable option
-    reaches 14-29%.
-  - Fellowship: two people with different homes and tastes, 25% at best; listing the fair options, 1 of 16.
+- **Hard, and solved by stating the whole problem to an engine:**
+  - Decisions under trade-offs: a graph program with Pareto passes 18 of 22 (Qwen). Retrieval and graph tools reach 7-11
+    with up to 37 calls.
+  - Fellowship: every setup sat at 25%. A people-aware program prompt lifts Nemotron to 22 of 32 (McNemar p = 0.0005).
+    On the held-out split it goes from 2 to 8 of 12, and listing the fair options from 1 to 10 of 16.
 - **One skill where tools hurt:** saying "the data cannot answer". Memory abstains on 8 of 8; with tools, the best setup
   does on 6 of 8, because tools tempt agents to answer anyway.
 
@@ -99,9 +100,9 @@ reached it, is in [CAPABILITIES.md](lab/results/CAPABILITIES.md).*
      closes most of the gap to programs.
 4. **Small models need structure most.** Inkling 2 Mini passes 0/25 with the search box and 2/25 with hybrid search (it
    loops until it runs out of calls), but 12/25 with a graph program.
-5. **Trade-off decisions are hard for everyone.**
-   - The best setups pass 7-10 of 22 Pareto tasks; luck alone gives about 2.5 of the 15 one-choice tasks.
-   - Only programs ever list the whole frontier.
+5. **Trade-off decisions need an engine that measures every option.**
+   - A graph program with Pareto passes 18 of 22 (Qwen), in 7 calls.
+   - Retrieval and graph tools reach 7-11, with up to 37 calls; luck alone gives about 2.5 of the 15 one-choice tasks.
    - The process judge finds many of hybrid search's passes lucky.
 6. **Realistic tasks expose the agents.**
    - We kept the same checker and moved the person's profile into context, with the request in their own words. Nemotron's
@@ -119,8 +120,8 @@ reached it, is in [CAPABILITIES.md](lab/results/CAPABILITIES.md).*
    The checker was tightened (a generic name no longer passes) and everything was re-scored.
 9. **Every family has its own right tool.**
    - Analytics needs SQL over every table: 26 of 35, against 9 with the map tools.
-   - Fellowship defeats every setup so far (about 25%, frontier 1 of 16): coordinating two people's homes, tastes and
-     limits is the open problem.
+   - Fellowship, two people's homes, tastes and limits at once, needed the program told how to state every person:
+     from 8 to 22 of 32. The engine could always do it; the prompt had not shown how.
    - Look-ups do not care how they are asked.
 10. **Judges: cheap, current, still uncalibrated.**
    - A nine-model panel picked GPT-6 Luna for the task audit and Solar Pro 4 for the process ($0.0003 a run).
@@ -145,7 +146,7 @@ reached it, is in [CAPABILITIES.md](lab/results/CAPABILITIES.md).*
 
 **Open datasets:**
 - [way2bay-bench](https://huggingface.co/datasets/prabakaranchandran/way2bay-bench): 520 tasks over six families.
-- [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces): 4,842 agent runs, for
+- [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces): 4,922 agent runs, for
   distillation and process supervision.
 - All results are development results.
 

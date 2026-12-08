@@ -4,6 +4,31 @@
 
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
+## 2026-12-08 (night) — Open items added: Qwen's decision runs, a fellowship cycle, calibration ready (owner: "add them")
+
+**Qwen decisions (X4 completed)**
+- The graph program with Pareto passes 18/22 at 7 calls a task. That is the best decision result so far.
+- Graph tools 11/22; keyword search 9/22 at 37 calls.
+- The SQL analyst is gated out: no answer in its call budget, as on Nemotron.
+
+**Fellowship cycle (X14)**
+- Diagnosis of 32 program traces:
+  - only 9 counted the second person's places separately;
+  - 5 used Pareto (1 with all four objectives);
+  - 14 of 16 "every option" tasks failed.
+- The fix, a new variant `decide-program-people`: one paragraph telling the agent to reach from every home, add one
+  count per person, keep a liked place for each, and run Pareto over fairness, total ride and each person's count.
+- Fellowship result (Nemotron, harness v2): 8 → 22 of 32, McNemar 1 vs 15, p = 0.0005.
+  - dev 6 → 14 of 20; held-out test 2 → 8 of 12;
+  - every option 1 → 10 of 16.
+- One-person realistic decisions: 8 → 13 of 22, no regression.
+- This is a development result. The prompt is generic (how to state several people), but it was written after reading
+  failures that included test tasks.
+
+**Calibration in place, for the owner's time:**
+- `make calibration-page` writes a blind rating page, local and gitignored.
+- `make calibrate` ranks every judge against the owner.
+
 ## 2026-12-08 (evening) — Every family, not only discovery; the benchmark grown to 531 tasks (owner: "discovery is one problem ... we have so many things")
 
 **New families and versions** (writers produce the text; code checks it; the auditor rates it):

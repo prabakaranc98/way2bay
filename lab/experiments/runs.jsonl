@@ -70,3 +70,8 @@
 {"t": "2026-12-08T12:05:56", "cell": "X13|nemotron|closed|r1|", "estimate_usd": 0.007, "cost_usd": 0.01207, "done_before": 11, "done_after": 35, "outcome": "complete"}
 {"t": "2026-12-08T12:06:32", "cell": "X13|nemotron|bespoke|r1|", "estimate_usd": 0.0034, "cost_usd": 0.01064, "done_before": 11, "done_after": 35, "outcome": "complete"}
 {"t": "2026-12-08T12:07:01", "cell": "X13|nemotron|analyst|r1|", "estimate_usd": 0.0351, "cost_usd": 0.01032, "done_before": 11, "done_after": 35, "outcome": "complete"}
+{"t": "2026-12-08T12:20:16", "cell": "X14|nemotron|decide-program-people|r1|h2", "estimate_usd": 0.0666, "cost_usd": 0.04066, "done_before": 0, "done_after": 32, "outcome": "complete"}
+{"t": "2026-12-08T12:21:29", "cell": "X14|nemotron|decide-program-people|r1|h2", "estimate_usd": 0.0458, "cost_usd": 0.02538, "done_before": 0, "done_after": 22, "outcome": "complete"}
+{"t": "2026-12-08T12:22:45", "cell": "X4|qwen|decide-graph|r1|", "estimate_usd": 0.0513, "cost_usd": 0.0216, "done_before": 16, "done_after": 22, "outcome": "complete"}
+{"t": "2026-12-08T12:25:48", "cell": "X4|qwen|decide-analyst|r1|", "estimate_usd": 0.1349, "cost_usd": 0.01583, "done_before": 0, "done_after": 3, "outcome": "gated out: 0/3 answered"}
+{"t": "2026-12-08T12:33:17", "cell": "X4|qwen|decide-program|r1|", "estimate_usd": 0.1349, "cost_usd": 0.08626, "done_before": 0, "done_after": 22, "outcome": "complete"}

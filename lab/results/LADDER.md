@@ -95,7 +95,7 @@ Pass = a choice on the frontier (no other station beats it on every objective), 
 | keyword search | 9/22 | 2/22 |
 | hybrid search | 7/22 | 7/22 |
 | knowledge-graph RAG | 9/22 | 4/22 |
-| graph tools | 10/16 | 3/22 |
-| SQL analyst (every table) | — | 0/3 |
-| graph program | — | 7/22 |
+| graph tools | 11/22 | 3/22 |
+| SQL analyst (every table) | 0/3 | 0/3 |
+| graph program | 18/22 | 7/22 |
 

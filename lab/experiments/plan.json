@@ -163,8 +163,7 @@
      },
      "old_tasks": true
     }
-   ],
-   "note": "2026-12-08: Qwen decide-analyst and decide-program not run (Qwen ~37 calls per task, ~$0.15 per cell, two hung runs); the decision question rests on Nemotron's seven setups and Qwen's four"
+   ]
   },
   {
    "id": "X5",
@@ -472,6 +471,50 @@
      ],
      "cap_usd": 0.06,
      "override_gate": "owner, 2026-12-08: grow and measure every family (auditor uncalibrated)"
+    }
+   ]
+  },
+  {
+   "id": "X14",
+   "title": "Fellowship cycle: a people-aware program prompt",
+   "question": "Does telling the program setup how to state several people (reach from every home, one count per person, pareto over fairness, total ride and each person's count) lift two-person decisions, and does it cost anything on one-person decisions?",
+   "hypothesis": "Fellowship rises well above the 8/32 of the plain program, mostly on the 'every option' tasks (1 of 16 now); one-person decisions stay level.",
+   "unknown": "ours (prompting a symbolic engine for multi-party objectives)",
+   "sources": [
+    "diagnosis of 32 fellowship program traces (2026-12-08)",
+    "Anthropic, Effective context engineering: canonical examples (read)"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "fellowship",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "decide-program-people"
+     ],
+     "tag": "h2",
+     "args": {
+      "harness": 2
+     },
+     "cap_usd": 0.08
+    },
+    {
+     "kind": "eval",
+     "bench": "decide-v2",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "decide-program-people"
+     ],
+     "tag": "h2",
+     "args": {
+      "harness": 2
+     },
+     "cap_usd": 0.06,
+     "override_gate": "owner, 2026-12-08: grow and measure every family"
     }
    ]
   }

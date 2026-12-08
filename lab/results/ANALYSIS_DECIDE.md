@@ -38,7 +38,9 @@ How each task ended:
 | keyword search | 9/22 | 0.23–0.61 | 17 | 3/7 | 2/7 | 4/8 | 0.83 · 0.5 | 0.00663 | 37.5 |
 | hybrid search | 7/22 | 0.16–0.53 | 16 | 1/7 | 2/7 | 4/8 | 0.75 · 0.63 | 0.00805 | 20.2 |
 | knowledge-graph RAG | 9/22 | 0.23–0.61 | 14 | 4/7 | 0/7 | 5/8 | — · — | 0.00960 | 19.1 |
-| graph tools | 10/22 (ran 16) | 0.27–0.65 | 13 | 4/7 | 0/7 | 6/8 | — · — | 0.00892 | 35.2 |
+| graph tools | 11/22 | 0.31–0.69 | 14 | 5/7 | 0/7 | 6/8 | — · — | 0.00915 | 36.6 |
+| SQL analyst | 0/22 (ran 3) | 0.00–0.15 | 0 | 0/7 | 0/7 | 0/8 | — · — | 0.00528 | 26.7 |
+| program (with pareto) | 18/22 | 0.61–0.93 | 22 | 5/7 | 5/7 | 8/8 | 0.88 · 0.92 | 0.00392 | 7.0 |
 
 How each task ended:
 
@@ -48,7 +50,9 @@ How each task ended:
 | keyword search | 9 | 6 | 0 | 1 | 1 | 5 | 0 | 0 |
 | hybrid search | 7 | 7 | 1 | 0 | 1 | 5 | 1 | 0 |
 | knowledge-graph RAG | 9 | 5 | 0 | 0 | 0 | 7 | 1 | 0 |
-| graph tools | 10 | 3 | 0 | 0 | 0 | 0 | 2 | 1 |
+| graph tools | 11 | 3 | 0 | 0 | 0 | 3 | 4 | 1 |
+| SQL analyst | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+| program (with pareto) | 18 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 
 ## Paired: the program against each setup (same tasks)
 
@@ -61,6 +65,10 @@ McNemar exact on pass; with seven setups per model, compare p with 0.05 / 6 ≈ 
 | nemotron-3.5-lightning | hybrid search | 22 | 5 | 5 | 1.0 |
 | nemotron-3.5-lightning | knowledge-graph RAG | 22 | 4 | 1 | 0.375 |
 | nemotron-3.5-lightning | graph tools | 22 | 6 | 2 | 0.2891 |
+| qwen4-35b-a3b | keyword search | 22 | 10 | 1 | 0.0117 |
+| qwen4-35b-a3b | hybrid search | 22 | 11 | 0 | 0.001 |
+| qwen4-35b-a3b | knowledge-graph RAG | 22 | 10 | 1 | 0.0117 |
+| qwen4-35b-a3b | graph tools | 22 | 8 | 1 | 0.0391 |
 
 ## Examples of dominated choices
 

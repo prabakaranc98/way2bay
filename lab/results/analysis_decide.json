@@ -383,22 +383,23 @@
    },
    "decide-graph": {
     "n": 22,
-    "ran": 16,
-    "pass": 10,
+    "ran": 22,
+    "pass": 11,
     "ci95": [
-     0.269,
-     0.653
+     0.307,
+     0.693
     ],
-    "answered": 13,
+    "answered": 14,
     "fails": {
      "dominated": 3,
-     "pass": 10,
+     "pass": 11,
      "no answer": 1,
-     "no answer: ran out of calls": 2
+     "no answer: ran out of calls": 4,
+     "no answer: ran out of tokens": 3
     },
     "by_skill": {
      "live": [
-      4,
+      5,
       7
      ],
      "live_frontier": [
@@ -412,8 +413,72 @@
     },
     "precision": null,
     "recall": null,
-    "cost_per_task": 0.008918035,
-    "calls_per_task": 35.25
+    "cost_per_task": 0.009149173636363637,
+    "calls_per_task": 36.63636363636363
+   },
+   "decide-analyst": {
+    "n": 22,
+    "ran": 3,
+    "pass": 0,
+    "ci95": [
+     0.0,
+     0.149
+    ],
+    "answered": 0,
+    "fails": {
+     "no answer: ran out of calls": 3
+    },
+    "by_skill": {
+     "live": [
+      0,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      0,
+      8
+     ]
+    },
+    "precision": null,
+    "recall": null,
+    "cost_per_task": 0.005277843333333333,
+    "calls_per_task": 26.666666666666668
+   },
+   "decide-program": {
+    "n": 22,
+    "ran": 22,
+    "pass": 18,
+    "ci95": [
+     0.615,
+     0.927
+    ],
+    "answered": 22,
+    "fails": {
+     "pass": 18,
+     "list too loose": 2,
+     "dominated": 2
+    },
+    "by_skill": {
+     "live": [
+      5,
+      7
+     ],
+     "live_frontier": [
+      5,
+      7
+     ],
+     "meet": [
+      8,
+      8
+     ]
+    },
+    "precision": 0.88,
+    "recall": 0.92,
+    "cost_per_task": 0.003921029090909091,
+    "calls_per_task": 7.0
    }
   }
  },
@@ -457,6 +522,38 @@
    "program_only": 6,
    "other_only": 2,
    "p": 0.2891
+  },
+  {
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "other": "decide-search",
+   "n": 22,
+   "program_only": 10,
+   "other_only": 1,
+   "p": 0.0117
+  },
+  {
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "other": "decide-hybrid",
+   "n": 22,
+   "program_only": 11,
+   "other_only": 0,
+   "p": 0.001
+  },
+  {
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "other": "decide-kgrag",
+   "n": 22,
+   "program_only": 10,
+   "other_only": 1,
+   "p": 0.0117
+  },
+  {
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "other": "decide-graph",
+   "n": 22,
+   "program_only": 8,
+   "other_only": 1,
+   "p": 0.0391
   }
  ]
 }

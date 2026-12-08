@@ -44,9 +44,9 @@
 
 | skill | tasks | memory alone | best with tools | setups at that rate | cheapest of them · model |
 |---|---|---|---|---|---|
-| where to live (one pick) | 7 | 1/7 (14%) | 4/6 (67%) | 1 | graph tools · qwen4-35b-a3b |
-| where to live (all options) | 7 | 0/7 (0%) | 2/7 (29%) | 3 | graph program · nemotron-3.5-lightning |
-| where to meet a friend | 8 | 0/8 (0%) | 6/7 (86%) | 1 | graph tools · qwen4-35b-a3b |
+| where to live (one pick) | 7 | 1/7 (14%) | 5/7 (71%) | 2 | graph program · qwen4-35b-a3b |
+| where to live (all options) | 7 | 0/7 (0%) | 5/7 (71%) | 1 | graph program · qwen4-35b-a3b |
+| where to meet a friend | 8 | 0/8 (0%) | 8/8 (100%) | 1 | graph program · qwen4-35b-a3b |
 
 ## GIS analytics
 
@@ -64,8 +64,8 @@
 | skill | tasks | memory alone | best with tools | setups at that rate | cheapest of them · model |
 |---|---|---|---|---|---|
 | where to live (one pick) | 7 | 0/7 (0%) | 4/7 (57%) | 1 | graph program ~h2 · nemotron-3.5-lightning |
-| where to live (all options) | 7 | 0/5 (0%) | 1/7 (14%) | 1 | graph program · nemotron-3.5-lightning |
-| where to meet a friend | 8 | 1/7 (14%) | 5/8 (62%) | 1 | keyword search · nemotron-3.5-lightning |
+| where to live (all options) | 7 | 0/5 (0%) | 2/7 (29%) | 1 | graph program, people-aware ~h2 · nemotron-3.5-lightning |
+| where to meet a friend | 8 | 1/7 (14%) | 8/8 (100%) | 1 | graph program, people-aware ~h2 · nemotron-3.5-lightning |
 
 ## Discovery, realistic format
 
@@ -79,8 +79,8 @@
 
 | skill | tasks | memory alone | best with tools | setups at that rate | cheapest of them · model |
 |---|---|---|---|---|---|
-| two people: one place | 16 | 2/16 (12%) | 8/16 (50%) | 2 | hybrid search ~h2 · nemotron-3.5-lightning |
-| two people: all options | 16 | 0/16 (0%) | 1/16 (6%) | 1 | graph program ~h2 · nemotron-3.5-lightning |
+| two people: one place | 16 | 2/16 (12%) | 12/16 (75%) | 1 | graph program, people-aware ~h2 · nemotron-3.5-lightning |
+| two people: all options | 16 | 0/16 (0%) | 10/16 (62%) | 1 | graph program, people-aware ~h2 · nemotron-3.5-lightning |
 
 ## Look-ups, in a person's words
 

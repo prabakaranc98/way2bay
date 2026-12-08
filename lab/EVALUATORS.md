@@ -70,6 +70,15 @@ no gold yet, so "agreement" means agreement with the rest of the panel; the owne
 **Choice now:** GPT-6 Luna audits tasks, Solar Pro 4 judges processes, and Haiku and Jev are kept as second raters. All of
 them are uncalibrated until the owner rates a sample; the panel narrows the choice, it does not settle it.
 
+## Calibration, ready when the owner is
+
+`make calibration-page` writes a blind rating page with the judge panel's sample: 24 tasks and 16 decision trajectories,
+on the same anchored scales the judges used, with no judge's score, verdict or setup shown. Ratings save in the browser;
+"Download ratings" writes `owner_ratings.json`, which goes in `lab/data/`. Then `make calibrate` ranks every judge
+against the owner on Spearman, mean absolute error and share within one point: the nine panel models, Jev, and the
+auditor and process judge in use. That table picks the auditor, the process judge and the task-quality gate. The page
+stays local (gitignored) because the sample includes the owner's own persona.
+
 ## How to tune them (in order)
 
 1. **Calibrate against a person.** The owner judges their own persona's lists blind

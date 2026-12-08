@@ -59,6 +59,7 @@ tools (the world, read-only)  →  MCP server  →  agents (LangChain)  →  eva
 | [`evals/write_requests.py`](evals/write_requests.py) (paid, small) | three-part tasks: profile and request writers, each checked by code (facts kept, no invented weights, genders or context) |
 | [`evals/process_eval.py`](evals/process_eval.py) | `results/PROCESS_EVAL.md`: grounded answers, recovery after errors, reference-program operations (code) and the blind process judge (sample) |
 | [`evals/trace_health.py`](evals/trace_health.py) · [`evals/trace_view.py`](evals/trace_view.py) → [`trace_explorer/`](trace_explorer/) | `results/TRACE_HEALTH.md` (coverage, latency, context size, cost spikes) · the local trace explorer (any item's steps, two setups side by side) |
+| [`evals/calibrate.py`](evals/calibrate.py) | the owner's blind rating page (`make calibration-page`, local only) and every judge ranked against the owner's ratings (`make calibrate` → `results/CALIBRATION.md`) |
 | [`evals/hf_export.py`](evals/hf_export.py) | Hugging Face packages in `dist/hf/` (bench + agent traces, dev/test by persona, dataset cards); uploading is the owner's decision |
 | [`evals/judge_discovery.py`](evals/judge_discovery.py) (paid) · [`evals/trace_findings.py`](evals/trace_findings.py) (paid) | `results/judge_discovery.jsonl` · `results/TRACE_FINDINGS_DISCOVERY.md` |
 | [`evals/figures.py`](evals/figures.py) | `docs/figures/*.svg` |

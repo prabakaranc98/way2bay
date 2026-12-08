@@ -101,10 +101,12 @@
 | memory (no tools) | single call | nemotron-3.5-lightning | 1/22 | 0.01–0.22 | — | 7 · 0 · 15 · 0 | 0.0 (0% · 0%) | 7,217 | 13.9 | 0.0012 | 0.0271 |
 | graph program | agent writes a program | nemotron-3.5-lightning | 7/22 | 0.16–0.53 | — | 21 · 1 · 0 · 0 | 3.5 (6% · 3%) | 4,382 | 11.0 | 0.0013 | 0.0041 |
 | keyword search | retrieval | nemotron-3.5-lightning | 2/22 | 0.03–0.28 | — | 8 · 12 · 0 · 2 | 10.82 (0% · 0%) | 3,851 | 18.7 | 0.0015 | 0.0161 |
-| graph tools | agent with tools | qwen4-35b-a3b | 10/16 (of 22) | 0.39–0.81 (partial) | — | 13 · 2 · 0 · 1 | 35.25 (0% · 0%) | 10,952 | 102.1 | 0.0089 | 0.0143 |
+| SQL analyst (every table) | agent with tools | qwen4-35b-a3b | 0/3 (of 22) | 0.00–0.56 (partial) | — | 0 · 3 · 0 · 0 | 26.67 (0% · 12%) | 7,682 | 145.0 | 0.0053 | — |
+| graph tools | agent with tools | qwen4-35b-a3b | 11/22 | 0.31–0.69 | — | 14 · 4 · 3 · 1 | 36.64 (0% · 0%) | 12,541 | 111.7 | 0.0092 | 0.0183 |
 | hybrid search | retrieval | qwen4-35b-a3b | 7/22 | 0.16–0.53 | — | 16 · 1 · 5 · 0 | 20.18 (0% · 0%) | 14,197 | 94.0 | 0.0080 | 0.0253 |
 | knowledge-graph RAG | retrieval | qwen4-35b-a3b | 9/22 | 0.23–0.61 | — | 14 · 1 · 7 · 0 | 19.14 (0% · 0%) | 14,265 | 93.9 | 0.0096 | 0.0235 |
 | memory (no tools) | single call | qwen4-35b-a3b | 0/3 (of 22) | 0.00–0.56 (partial) | — | 0 · 0 · 3 · 0 | 0.0 (0% · 0%) | 8,000 | 49.9 | 0.0029 | — |
+| graph program | agent writes a program | qwen4-35b-a3b | 18/22 | 0.61–0.93 | — | 22 · 0 · 0 · 0 | 7.0 (0% · 20%) | 7,588 | 57.6 | 0.0039 | 0.0048 |
 | keyword search | retrieval | qwen4-35b-a3b | 9/22 | 0.23–0.61 | — | 17 · 0 · 5 · 0 | 37.45 (1% · 0%) | 13,496 | 81.1 | 0.0066 | 0.0162 |
 
 ## analytics (35 items) · details in [ANALYSIS_ANALYTICS.md](ANALYSIS_ANALYTICS.md)
@@ -130,6 +132,7 @@
 | hybrid search ~h2 | retrieval | nemotron-3.5-lightning | 5/22 | 0.10–0.43 | — | 20 · 0 · 2 · 0 | 4.91 (0% · 0%) | 3,491 | 61.8 | 0.0012 | 0.0052 |
 | knowledge-graph RAG | retrieval | nemotron-3.5-lightning | 5/22 | 0.10–0.43 | — | 22 · 0 · 0 · 0 | 4.14 (6% · 0%) | 3,358 | 9.7 | 0.0015 | 0.0065 |
 | memory (no tools) | single call | nemotron-3.5-lightning | 1/19 (of 22) | 0.01–0.25 (partial) | — | 14 · 0 · 3 · 2 | 0.0 (0% · 0%) | 1,549 | 6.0 | 0.0003 | 0.0065 |
+| graph program, people-aware ~h2 | agent writes a program | nemotron-3.5-lightning | 13/22 | 0.39–0.77 | — | 20 · 0 · 2 · 0 | 1.64 (3% · 39%) | 4,841 | 10.8 | 0.0011 | 0.002 |
 | graph program | agent writes a program | nemotron-3.5-lightning | 8/22 | 0.20–0.57 | — | 21 · 0 · 0 · 1 | 2.18 (0% · 44%) | 3,580 | 71.9 | 0.0009 | 0.0026 |
 | graph program ~h2 | agent writes a program | nemotron-3.5-lightning | 8/22 | 0.20–0.57 | — | 19 · 0 · 3 · 0 | 2.05 (0% · 38%) | 6,490 | 13.4 | 0.0014 | 0.004 |
 | keyword search | retrieval | nemotron-3.5-lightning | 7/22 | 0.16–0.53 | — | 14 · 8 · 0 · 0 | 9.09 (0% · 0%) | 2,833 | 12.2 | 0.0011 | 0.0036 |
@@ -155,6 +158,7 @@
 | hybrid search ~h2 | retrieval | nemotron-3.5-lightning | 8/32 | 0.13–0.42 | — | 30 · 0 · 1 · 1 | 6.19 (0% · 1%) | 4,357 | 12.0 | 0.0015 | 0.0059 |
 | knowledge-graph RAG ~h2 | retrieval | nemotron-3.5-lightning | 8/32 | 0.13–0.42 | — | 32 · 0 · 0 · 0 | 5.72 (0% · 0%) | 5,281 | 14.4 | 0.0022 | 0.0088 |
 | memory (no tools) ~h2 | single call | nemotron-3.5-lightning | 2/32 | 0.02–0.20 | — | 7 · 0 · 23 · 2 | 0.0 (0% · 0%) | 7,380 | 13.0 | 0.0013 | 0.0203 |
+| graph program, people-aware ~h2 | agent writes a program | nemotron-3.5-lightning | 22/32 | 0.51–0.82 | — | 32 · 0 · 0 · 0 | 1.66 (0% · 11%) | 5,114 | 11.5 | 0.0013 | 0.0018 |
 | graph program ~h2 | agent writes a program | nemotron-3.5-lightning | 8/32 | 0.13–0.42 | — | 31 · 0 · 1 · 0 | 2.88 (1% · 28%) | 4,995 | 10.6 | 0.0013 | 0.0054 |
 | keyword search ~h2 | retrieval | nemotron-3.5-lightning | 7/32 | 0.11–0.39 | — | 24 · 0 · 4 · 4 | 8.66 (0% · 0%) | 5,337 | 14.8 | 0.0016 | 0.0072 |
 

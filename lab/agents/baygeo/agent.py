@@ -39,7 +39,7 @@ ARMS = {
     # way2bay-Bench decisions (Pareto): the same ladder of tools, a decision prompt
     **{f"decide-{k}": {"prompt": prompts.DECIDE_BASE + "\n\n" + v, "turns": 1 if k == "memory" else 14, "meter": False,
                        "tools": {"memory": None, "search": "search", "hybrid": "semantic", "kgrag": "kgrag", "graph": "graph",
-                                 "analyst": "bespoke,atlas", "program": "discover"}[k]} for k, v in prompts.DECIDE_PARAS.items()},
+                                 "analyst": "bespoke,atlas", "program": "discover", "program-people": "discover"}[k]} for k, v in prompts.DECIDE_PARAS.items()},
     "discover-graph":   {"prompt": prompts.DISCOVER_GRAPH,   "tools": "graph",    "turns": 14, "meter": False},
     "discover-program": {"prompt": prompts.DISCOVER_PROGRAM, "tools": "discover", "turns": 10, "meter": False},
     "discover-loop":    {"prompt": prompts.DISCOVER_LOOP,    "tools": "discover", "turns": 14, "meter": False},
@@ -62,6 +62,7 @@ SYSTEMS = {
     "graph": ("graph tools", "agent with tools"), "program": ("graph program", "agent writes a program"),
     "loop": ("program loop", "evaluator-optimizer"), "program2": ("program + match + request check", "agent writes a program"),
     "loop2": ("loop + match + request check", "evaluator-optimizer"),
+    "program-people": ("graph program, people-aware", "agent writes a program"),
 }
 _FULL = {"graph": ("analyst + graph tools", "agent with tools")}  # the C06 QA setup, not the discovery one
 # How each system works, for every report: how it finds places · what the agent has to state · who keeps the region the
@@ -92,6 +93,8 @@ HOW = {
                 "the whole request, once", "the engine, for every station at once"),
     "loop": ("a program loop: programs as hypotheses; write, run, critique against the request, expand or prune, repeat",
              "a hypothesis per program", "the engine, plus the agent's critique"),
+    "program-people": ("a graph program that states every person: reach from each home, one count per person, pareto over "
+                       "fairness, total ride and each person's count", "the whole decision, every person", "the engine, for every person"),
 }
 
 

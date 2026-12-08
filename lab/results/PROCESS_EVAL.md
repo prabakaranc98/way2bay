@@ -29,10 +29,12 @@
 | memory (no tools) | nemotron-3.5-lightning | 22 | 1 | 7 | — | — | — |
 | graph program | nemotron-3.5-lightning | 22 | 7 | 21 | 0.83 | 1.00 | 0.32 |
 | keyword search | nemotron-3.5-lightning | 22 | 2 | 8 | 0.88 | 1.00 | — |
-| graph tools | qwen4-35b-a3b | 16 | 10 | 13 | 1.00 | 1.00 | — |
+| SQL analyst (every table) | qwen4-35b-a3b | 3 | 0 | 0 | — | 1.00 | — |
+| graph tools | qwen4-35b-a3b | 22 | 11 | 14 | 1.00 | 1.00 | — |
 | hybrid search | qwen4-35b-a3b | 22 | 7 | 16 | 1.00 | 1.00 | — |
 | knowledge-graph RAG | qwen4-35b-a3b | 22 | 9 | 14 | 1.00 | 1.00 | — |
 | memory (no tools) | qwen4-35b-a3b | 3 | 0 | 0 | — | — | — |
+| graph program | qwen4-35b-a3b | 22 | 18 | 22 | 1.00 | 1.00 | 1.00 |
 | keyword search | qwen4-35b-a3b | 22 | 9 | 17 | 0.92 | 1.00 | — |
 
 ## decide2
@@ -45,6 +47,7 @@
 | knowledge-graph RAG | nemotron-3.5-lightning | 22 | 5 | 22 | 0.94 | — | — |
 | memory (no tools) | nemotron-3.5-lightning | 19 | 1 | 14 | — | — | — |
 | graph program | nemotron-3.5-lightning | 22 | 8 | 21 | 0.67 | 1.00 | 0.62 |
+| graph program, people-aware ~h2 | nemotron-3.5-lightning | 22 | 13 | 20 | 0.78 | 0.89 | 0.81 |
 | graph program ~h2 | nemotron-3.5-lightning | 22 | 8 | 19 | 0.72 | 1.00 | 0.59 |
 | keyword search | nemotron-3.5-lightning | 22 | 7 | 14 | 0.71 | 1.00 | — |
 
@@ -120,6 +123,7 @@
 | hybrid search ~h2 | nemotron-3.5-lightning | 32 | 8 | 30 | 0.90 | 1.00 | — |
 | knowledge-graph RAG ~h2 | nemotron-3.5-lightning | 32 | 8 | 32 | 0.89 | — | — |
 | memory (no tools) ~h2 | nemotron-3.5-lightning | 32 | 2 | 7 | — | — | — |
+| graph program, people-aware ~h2 | nemotron-3.5-lightning | 32 | 22 | 32 | 1.00 | 1.00 | 0.90 |
 | graph program ~h2 | nemotron-3.5-lightning | 32 | 8 | 31 | 0.82 | 1.00 | 0.41 |
 | keyword search ~h2 | nemotron-3.5-lightning | 32 | 7 | 24 | 0.96 | 1.00 | — |
 

@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 PORT ?= 8000
 
-.PHONY: traces trace-health selfcheck task-audit scoreboard exp-status exp-plan exp-run exp-analyze replay figures diagrams disc-personas disc-check disc-run disc-judge disc-analyze disc-traces server setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
+.PHONY: calibration-page calibrate traces trace-health selfcheck task-audit scoreboard exp-status exp-plan exp-run exp-analyze replay figures diagrams disc-personas disc-check disc-run disc-judge disc-analyze disc-traces server setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
 
 setup:            ## create the Python environment
 	uv venv .venv --python 3.12
@@ -171,3 +171,9 @@ task-audit:       ## free report; paid with ARGS="--max-usd 0.05": task realism,
 
 scoreboard:       ## free: every family x setup x model on the shared metrics -> lab/results/SCOREBOARD.md
 	$(PY) lab/evals/scoreboard.py
+
+calibration-page: ## free: the blind rating page for the owner (local only) -> lab/calibration/index.html
+	$(PY) lab/evals/calibrate.py --page
+
+calibrate:        ## free: every judge against the owner's ratings (lab/data/owner_ratings.json) -> lab/results/CALIBRATION.md
+	$(PY) lab/evals/calibrate.py

@@ -766,6 +766,55 @@
   "spikes": []
  },
  {
+  "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-program-people~h2@decide2.jsonl",
+  "items": 22,
+  "rows": 22,
+  "missing_traces": 0,
+  "manifests": 1,
+  "model_calls": 58,
+  "tool_calls": 36,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": 1.0,
+  "model_s_p50": 3.0,
+  "model_s_p90": 8.1,
+  "tool_s_p50": 0,
+  "tool_s_p90": 0.01,
+  "tool_chars_per_item": 2218,
+  "largest_tool_output": 3615,
+  "finish": {
+   "tool_calls": 36,
+   "stop": 20,
+   "length": 2
+  },
+  "spikes": []
+ },
+ {
+  "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-program-people~h2@fellowship.jsonl",
+  "items": 32,
+  "rows": 32,
+  "missing_traces": 0,
+  "manifests": 1,
+  "model_calls": 85,
+  "tool_calls": 53,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": 1.0,
+  "model_s_p50": 3.8,
+  "model_s_p90": 7.4,
+  "tool_s_p50": 0.01,
+  "tool_s_p90": 0.01,
+  "tool_chars_per_item": 3447,
+  "largest_tool_output": 4388,
+  "finish": {
+   "tool_calls": 53,
+   "stop": 32
+  },
+  "spikes": []
+ },
+ {
   "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-program@decide.jsonl",
   "items": 22,
   "rows": 22,
@@ -2161,31 +2210,55 @@
   ]
  },
  {
-  "file": "openrouter__qwen_qwen4-35b-a3b__decide-graph@decide.jsonl",
-  "items": 21,
-  "rows": 21,
+  "file": "openrouter__qwen_qwen4-35b-a3b__decide-analyst@decide.jsonl",
+  "items": 3,
+  "rows": 3,
   "missing_traces": 0,
-  "manifests": 2,
-  "model_calls": 162,
-  "tool_calls": 787,
+  "manifests": 1,
+  "model_calls": 42,
+  "tool_calls": 80,
   "usage_share": 1.0,
   "cost_share": 1.0,
   "reasoning_text_share": 1.0,
   "tool_output_share": 1.0,
-  "model_s_p50": 8.3,
-  "model_s_p90": 28.7,
+  "model_s_p50": 6.9,
+  "model_s_p90": 16.8,
+  "tool_s_p50": 0.02,
+  "tool_s_p90": 0.42,
+  "tool_chars_per_item": 17020,
+  "largest_tool_output": 3660,
+  "finish": {
+   "tool_calls": 42
+  },
+  "spikes": []
+ },
+ {
+  "file": "openrouter__qwen_qwen4-35b-a3b__decide-graph@decide.jsonl",
+  "items": 22,
+  "rows": 22,
+  "missing_traces": 0,
+  "manifests": 3,
+  "model_calls": 175,
+  "tool_calls": 806,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": 1.0,
+  "model_s_p50": 8.8,
+  "model_s_p90": 25.2,
   "tool_s_p50": 0.01,
   "tool_s_p90": 0.02,
-  "tool_chars_per_item": 51328,
+  "tool_chars_per_item": 70006,
   "largest_tool_output": 40898,
   "finish": {
-   "tool_calls": 148,
-   "stop": 14
+   "tool_calls": 157,
+   "stop": 15,
+   "length": 3
   },
   "spikes": [
    "decide-p1-live_frontier",
-   "decide-p3-live_frontier",
-   "decide-p5-live_frontier"
+   "decide-p2-live_frontier",
+   "decide-p3-live_frontier"
   ]
  },
  {
@@ -2265,6 +2338,32 @@
    "length": 3
   },
   "spikes": []
+ },
+ {
+  "file": "openrouter__qwen_qwen4-35b-a3b__decide-program@decide.jsonl",
+  "items": 22,
+  "rows": 22,
+  "missing_traces": 0,
+  "manifests": 2,
+  "model_calls": 126,
+  "tool_calls": 154,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": 1.0,
+  "model_s_p50": 8.6,
+  "model_s_p90": 18.0,
+  "tool_s_p50": 0.01,
+  "tool_s_p90": 0.01,
+  "tool_chars_per_item": 13632,
+  "largest_tool_output": 5296,
+  "finish": {
+   "tool_calls": 104,
+   "stop": 22
+  },
+  "spikes": [
+   "decide-p1-live_frontier"
+  ]
  },
  {
   "file": "openrouter__qwen_qwen4-35b-a3b__decide-search@decide.jsonl",

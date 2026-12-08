@@ -84,5 +84,5 @@ Every toolset a setup uses is served.
 
 ## Budget
 
-Ledger $8.7840; OpenRouter key usage $8.9213 of 10 (difference $0.1373: calls in flight when a run was stopped, and calls outside the Lab, are not in the ledger).
+Ledger $9.0107; OpenRouter key usage $9.1521 of 10 (difference $0.1414: calls in flight when a run was stopped, and calls outside the Lab, are not in the ledger).
 

@@ -112,3 +112,62 @@ OpenRouter key usage before: {'usage': 7.488356753, 'limit': 10, 'limit_remainin
 OpenRouter key usage after: {'usage': 7.626841107, 'limit': 10, 'limit_remaining': 2.3731588930000003, 'is_free_tier': False}
 
 ### 2026-12-08T07:53:18 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-graph --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300
+
+### 2026-12-08T12:17:51 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-graph --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 8.925377107, 'limit': 10, 'limit_remaining': 1.0746228930000008, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · decide-graph · 6 items to run (16 done) · ledger $8.7840 of $10.00
+  decide-p5-live_frontier ✗ None                           gold={'frontier': ['12th St length     calls=14 turns=4 $0.01201 94.4s
+  decide-p6-meet         ✗ None                           gold={'frontier': ['12th St length     calls=0 turns=1 $0.00244 28.6s
+  decide-p6-live         ✓ {'choice': 'Ashby BART', 'trad gold={'frontier': ['12th St answer     calls=18 turns=7 $0.00899 130.9s
+  decide-p6-live_frontier ✗ None                           gold={'frontier': ['12th St length     calls=13 turns=7 $0.00628 150.4s
+  decide-p8-live_frontier ✗ None                           gold={'frontier': ['Menlo P turn_limit calls=28 turns=14 $0.01151 131.3s
+  decide-p2-live_frontier ✗ None                           gold={'frontier': ['12th St turn_limit calls=169 turns=14 $0.01736 288.2s
+  run spend $0.05859 · ledger $8.9086
+OpenRouter key usage after: {'usage': 9.045170435, 'limit': 10, 'limit_remaining': 0.9548295650000007, 'is_free_tier': False}
+
+### 2026-12-08T12:22:45 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-analyst --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300 --limit 3
+OpenRouter key usage before: {'usage': 9.047396411, 'limit': 10, 'limit_remaining': 0.9526035890000006, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · decide-analyst · 3 items to run (0 done) · ledger $8.9086 of $10.00
+  decide-p0-meet         ✗ None                           gold={'frontier': ['12th St turn_limit calls=19 turns=14 $0.00594 95.0s
+  decide-p1-live         ✗ None                           gold={'frontier': ['12th St turn_limit calls=27 turns=14 $0.00464 161.1s
+  decide-p1-live_frontier ✗ None                           gold={'frontier': ['12th St turn_limit calls=34 turns=14 $0.00525 179.0s
+  run spend $0.01583 · ledger $8.9245
+OpenRouter key usage after: {'usage': 9.063176075, 'limit': 10, 'limit_remaining': 0.9368239250000006, 'is_free_tier': False}
+
+### 2026-12-08T12:25:49 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-program --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300 --limit 3
+OpenRouter key usage before: {'usage': 9.063973679, 'limit': 10, 'limit_remaining': 0.9360263209999999, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · decide-program · 3 items to run (0 done) · ledger $8.9245 of $10.00
+  decide-p1-live         ✓ {'choice': '12th Street / Oakl gold={'frontier': ['12th St answer     calls=2 turns=3 $0.00211 20.0s
+  decide-p0-meet         ✓ {'choice': 'Embarcadero BART', gold={'frontier': ['12th St answer     calls=9 turns=5 $0.00243 55.6s
+  decide-p1-live_frontier ✗ {'options': ['Fruitvale BART', gold={'frontier': ['12th St answer     calls=13 turns=10 $0.01485 141.4s
+  run spend $0.01939 · ledger $8.9438
+OpenRouter key usage after: {'usage': 9.079668279, 'limit': 10, 'limit_remaining': 0.9203317210000002, 'is_free_tier': False}
+
+### 2026-12-08T12:28:15 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-program --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 9.083417619, 'limit': 10, 'limit_remaining': 0.9165823809999996, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · decide-program · 19 items to run (3 done) · ledger $8.9438 of $10.00
+  decide-p2-meet         ✓ {'choice': 'Embarcadero BART', gold={'frontier': ['Embarca answer     calls=4 turns=4 $0.00131 32.1s
+  decide-p1-meet         ✓ {'choice': '12th Street / Oakl gold={'frontier': ['12th St answer     calls=4 turns=5 $0.00147 38.2s
+  decide-p2-live_frontier ✓ {'options': ['24th Street / Mi gold={'frontier': ['12th St answer     calls=4 turns=5 $0.00308 67.4s
+  decide-p3-live         ✗ {'choice': 'Menlo Park Caltrai gold={'frontier': ['Redwood answer     calls=8 turns=7 $0.00509 42.8s
+  decide-p3-live_frontier ✗ {'options': ['Palo Alto Caltra gold={'frontier': ['Redwood answer     calls=3 turns=4 $0.00458 43.6s
+  decide-p4-live         ✓ {'choice': 'Mountain View Calt gold={'frontier': ['Menlo P answer     calls=7 turns=6 $0.00352 27.3s
+  decide-p2-live         ✗ {'choice': 'Civic Center / UN  gold={'frontier': ['12th St answer     calls=26 turns=8 $0.00559 103.7s
+  decide-p4-live_frontier ✓ {'options': ['Mountain View Ca gold={'frontier': ['Menlo P answer     calls=2 turns=3 $0.00204 26.0s
+  decide-p3-meet         ✓ {'choice': 'San Francisco Inte gold={'frontier': ['Daly Ci answer     calls=10 turns=7 $0.00339 71.7s
+  decide-p4-meet         ✓ {'choice': 'Mountain View Calt gold={'frontier': ['Califor answer     calls=5 turns=4 $0.00256 42.3s
+  decide-p6-live         ✓ {'choice': '12th Street / Oakl gold={'frontier': ['12th St answer     calls=1 turns=2 $0.00147 26.1s
+  decide-p5-meet         ✓ {'choice': '24th Street / Miss gold={'frontier': ['24th St answer     calls=5 turns=4 $0.00265 38.7s
+  decide-p5-live_frontier ✓ {'options': ['Montgomery Stree gold={'frontier': ['12th St answer     calls=14 turns=10 $0.00611 108.3s
+  decide-p6-meet         ✓ {'choice': '12th Street / Oakl gold={'frontier': ['12th St answer     calls=5 turns=4 $0.00284 44.8s
+  decide-p6-live_frontier ✓ {'options': ['Ashby BART', 'Do gold={'frontier': ['12th St answer     calls=6 turns=6 $0.00605 64.3s
+  decide-p5-live         ✓ {'choice': '24th Street / Miss gold={'frontier': ['12th St answer     calls=11 turns=12 $0.00569 132.9s
+  decide-p7-meet         ✓ {'choice': 'Palo Alto Caltrain gold={'frontier': ['Califor answer     calls=4 turns=5 $0.00279 24.9s
+  decide-p8-live         ✓ {'choice': 'Palo Alto Caltrain gold={'frontier': ['Menlo P answer     calls=5 turns=6 $0.00331 51.3s
+  decide-p8-live_frontier ✓ {'options': ['Mountain View Ca gold={'frontier': ['Menlo P answer     calls=6 turns=6 $0.00333 64.1s
+  run spend $0.06687 · ledger $9.0107
+OpenRouter key usage after: {'usage': 9.150659675, 'limit': 10, 'limit_remaining': 0.849340325, 'is_free_tier': False}
