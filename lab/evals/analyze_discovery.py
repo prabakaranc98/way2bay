@@ -476,6 +476,14 @@ def search_diagnostics(model, arm, items):
                 if s_:
                     seen.add(s_["id"])
                 seen |= {x["id"] for x in (D.station(r.get("nearest_station") or r.get("station")) for r in o.get("results", []) if isinstance(r, dict)) if x}
+            elif name == "spatial_rag":  # the region the agent stated: every station in it was searched
+                calls_n += 1
+                zero += not o.get("results")
+                seen |= {x["id"] for x in (D.station(n) for n in (o.get("region") or [])) if x}
+                seen |= {x["id"] for x in (D.station(r.get("station")) for r in o.get("results", []) if isinstance(r, dict)) if x}
+            elif name == "place_facts":  # a check, not a search; counts as a call
+                calls_n += 1
+                zero += not o.get("found")
             elif name == "discover":
                 calls_n += 1
                 ex = D.execute(a.get("steps") or [])

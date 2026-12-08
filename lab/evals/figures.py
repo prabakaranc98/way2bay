@@ -1652,6 +1652,83 @@ def fig_why_search():
                  body, "The search box sees one place at a time and checks the person's limits in its head; a program states them once.")
 
 
+# ------------------------------------------------------------------ the systems ladder and the realistic-task test
+TIERS = [("No tools", ["discover-memory"]),
+         ("Retrieval", ["discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag"]),
+         ("Retrieval patterns", ["discover-spatialrag", "discover-agenticrag"]),
+         ("Structure", ["discover-graph", "discover-program", "discover-loop"])]
+MODCOL = {"openrouter:qwen/qwen4-35b-a3b": S1, "openrouter:nvidia/nemotron-3.5-lightning": S2,
+          "openrouter:thinkingmachines/inkling-2-mini": S3}
+
+
+def fig_systems_ladder():
+    """Every discovery setup, grouped by how much of the search it hands to structure: share of requests passed per model
+    (dots); only cells that ran at least 20 of 25 requests."""
+    from agents.baygeo.agent import system_of
+    sb = json.loads((LAB / "results" / "scoreboard.json").read_text())["discovery"]
+    val = {(r["model"], r["setup"]): r for r in sb if r["ran"] >= 20}
+    x0, x1, top, rowh = 210, W - 40, 128, 24
+    body = legend([(ml, MODCOL[mid], False) for mid, ml in DMODELS], 24, 92)
+    y = top
+    for tick in (0, 0.25, 0.5, 0.75, 1.0):
+        xx = x0 + (x1 - x0) * tick
+        body += f'<text x="{xx:.1f}" y="{top - 12}" {FONT} font-size="11.5" fill="{INK2}" text-anchor="middle">{tick:.0%}</text>'
+    rows_y = []
+    for tier, arms in TIERS:
+        body += f'<text x="24" y="{y + 14}" {FONT} font-size="13" font-weight="600" fill="{FOREST}">{esc(tier)}</text>'
+        y += 22
+        for a in arms:
+            body += f'<text x="{x0 - 10}" y="{y + 12}" {FONT} font-size="13" fill="{INK}" text-anchor="end">{esc(system_of(a)[0])}</text>'
+            body += f'<line x1="{x0}" y1="{y + 8}" x2="{x1}" y2="{y + 8}" stroke="{LINE}" stroke-width="1"/>'
+            for k, (mid, ml) in enumerate(DMODELS):
+                r = val.get((mid, a))
+                if r:
+                    xx = x0 + (x1 - x0) * r["pass"] / r["ran"]
+                    body += (f'<circle cx="{xx:.1f}" cy="{y + 3 + 5 * k}" r="6" fill="{MODCOL[mid]}" stroke="{PAGE}" stroke-width="2">'
+                             f'<title>{esc(ml)} · {esc(system_of(a)[0])}: {r["pass"]}/{r["ran"]} requests passed</title></circle>')
+            rows_y.append(y)
+            y += rowh
+        y += 8
+    for tick in (0, 0.25, 0.5, 0.75, 1.0):
+        xx = x0 + (x1 - x0) * tick
+        body = f'<line x1="{xx:.1f}" y1="{top - 4}" x2="{xx:.1f}" y2="{y - 6}" stroke="{LINE}" stroke-width="1" stroke-dasharray="2 4"/>' + body
+    h = y + 34
+    return frame(h, "Discovery: from memory to structure", "Share of 25 persona requests passed (3+ picks fit, 2+ new to the person), by setup and model",
+                 body, "Dots offset slightly by model. Cells with under 20 requests run are left out. Original tasks, harness v1.")
+
+
+def fig_realism():
+    """Nemotron: each setup on the original tasks, on the realistic three-part tasks, and on those with harness v2."""
+    from agents.baygeo.agent import system_of
+    fc = json.loads((LAB / "results" / "format_compare.json").read_text())
+    arms = ["discover-program", "discover-agenticrag", "discover-spatialrag", "discover-dense"]
+    cond = [("original tasks", GRAY), ("realistic tasks, harness v1", S2), ("realistic tasks, harness v2", S1)]
+    x0, x1, top, rowh = 190, W - 40, 128, 40
+    body = legend([(c, col, False) for c, col in cond], 24, 92)
+    for tick in (0, 0.25, 0.5, 0.75, 1.0):
+        xx = x0 + (x1 - x0) * tick
+        body += (f'<line x1="{xx:.1f}" y1="{top - 4}" x2="{xx:.1f}" y2="{top + rowh * len(arms) - 10}" stroke="{LINE}" stroke-width="1" stroke-dasharray="2 4"/>'
+                 f'<text x="{xx:.1f}" y="{top - 12}" {FONT} font-size="11.5" fill="{INK2}" text-anchor="middle">{tick:.0%}</text>')
+    y = top
+    for a in arms:
+        v1 = fc.get(f"discovery|nemotron|{a}")
+        v2 = fc.get(f"discovery|nemotron|{a}~h2")
+        if not v1:
+            continue
+        pts = [v1["v1"]["pass"] / v1["v1"]["ran"], v1["v2"]["pass"] / v1["v2"]["ran"]] + ([v2["v2"]["pass"] / v2["v2"]["ran"]] if v2 else [])
+        xs = [x0 + (x1 - x0) * q for q in pts]
+        body += f'<text x="{x0 - 10}" y="{y + 12}" {FONT} font-size="13" fill="{INK}" text-anchor="end">{esc(system_of(a)[0])}</text>'
+        body += f'<line x1="{min(xs):.1f}" y1="{y + 8}" x2="{max(xs):.1f}" y2="{y + 8}" stroke="{LINE}" stroke-width="2"/>'
+        for (label, col), q, xx in zip(cond, pts, xs):
+            body += (f'<circle cx="{xx:.1f}" cy="{y + 8}" r="7" fill="{col}" stroke="{PAGE}" stroke-width="2">'
+                     f'<title>{esc(system_of(a)[0])}, {esc(label)}: {q:.0%}</title></circle>')
+        y += rowh
+    h = y + 40
+    return frame(h, "Realistic tasks expose the agents; a better harness recovers half",
+                 "Nemotron, share of discovery requests passed: same tasks, checker and gold in two formats",
+                 body, "Realistic: profile in context, request in the person's words. v2: answer step at the limit + working rules.")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     items, runs = life_rows()
@@ -1682,6 +1759,10 @@ def main():
             figs["discovery_standing.svg"] = fig_discovery_standing()
             figs["discovery_profile.svg"] = fig_discovery_profile()
     figs["qa_skills.svg"] = fig_qa_skills()
+    if (LAB / "results" / "scoreboard.json").exists():
+        figs["systems_ladder.svg"] = fig_systems_ladder()
+    if (LAB / "results" / "format_compare.json").exists():
+        figs["realism.svg"] = fig_realism()
     for name, svg in figs.items():
         (OUT / name).write_text(svg)
     print("figures:", ", ".join(f"docs/figures/{n}" for n in figs))

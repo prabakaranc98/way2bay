@@ -64,6 +64,36 @@ SYSTEMS = {
     "loop2": ("loop + match + request check", "evaluator-optimizer"),
 }
 _FULL = {"graph": ("analyst + graph tools", "agent with tools")}  # the C06 QA setup, not the discovery one
+# How each system works, for every report: how it finds places · what the agent has to state · who keeps the region the
+# request allows (stations, rides) and its limits (kinds, walk, what the person already knows).
+HOW = {
+    "memory": ("no tools: the model answers from what it learned in training", "nothing", "the model, unaided"),
+    "search": ("the map's search box: kind words and name fragments near one named place, ranked by fame",
+               "words and one place per call", "the agent, one place at a time"),
+    "bm25": ("keyword relevance (BM25) over a written description of every place: name, kind, Wikidata text, neighborhood, "
+             "nearest station", "words, optionally one place and a walk", "the agent, one place at a time"),
+    "dense": ("meaning, not exact words: neural embeddings (bge-small) of the same descriptions",
+              "words, optionally one place and a walk", "the agent, one place at a time"),
+    "vector": ("hybrid: BM25 and embeddings fused by reciprocal rank", "words, optionally one place and a walk",
+               "the agent, one place at a time"),
+    "kgrag": ("knowledge-graph RAG: link the words to places, expand along rides and walks in the Bay graph, rank by meaning "
+              "then distance, return each place with its path", "words and a starting station",
+              "a radius in riding minutes around one station; limits are the agent's"),
+    "spatialrag": ("Spatial-RAG-style: the agent states the region (the route between two stations, or everything within N "
+                   "minutes); places near those stations come back in Pareto layers of relevance and distance",
+                   "words and the region", "the region: the tool; the limits: the agent"),
+    "agenticrag": ("a retrieval pattern, not a retriever: break the request into facets and stations, retrieve per facet, check "
+                   "each candidate's facts (kind, walk, fame) against the limits, revise", "facets, stations, checks",
+                   "the agent, candidate by candidate"),
+    "graph": ("graph tools: the agent walks the Bay graph one hop per call (neighbors, routes, what is reachable)",
+              "one hop per call", "the agent, hop by hop"),
+    "program": ("a graph program: the agent writes the whole request once (route or reach, places of these kinds within this "
+                "walk, not what they know, long tail, diverse); the engine enumerates and checks every station",
+                "the whole request, once", "the engine, for every station at once"),
+    "loop": ("a program loop: programs as hypotheses; write, run, critique against the request, expand or prune, repeat",
+             "a hypothesis per program", "the engine, plus the agent's critique"),
+}
+
 
 
 def system_of(arm: str) -> tuple[str, str]:

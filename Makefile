@@ -154,7 +154,8 @@ exp-run:          ## paid: run the missing cells of experiments (models in paral
 exp-analyze:      ## free: every family's analysis from the stored runs (discovery, decisions, analytics) and the status matrix
 	$(PY) lab/evals/analyze_discovery.py && $(PY) lab/evals/analyze_decide.py && \
 	  ( [ -f lab/data/baygeobench_analytics_candidates.json ] && $(PY) lab/evals/analyze_analytics.py || true ) && \
-	  $(PY) lab/evals/scoreboard.py && $(PY) lab/evals/trace_health.py && $(PY) lab/evals/experiment.py status
+	  $(PY) lab/evals/scoreboard.py && $(PY) lab/evals/format_compare.py && $(PY) lab/evals/trace_health.py && \
+	  $(PY) lab/evals/ladder.py && $(PY) lab/evals/experiment.py status
 
 traces:           ## free: export the traces for the local trace explorer -> http://localhost:8001/lab/trace_explorer/ (with `make lab-serve`)
 	$(PY) lab/evals/trace_view.py

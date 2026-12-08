@@ -13,9 +13,13 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 3 ✓ | 3 ✓ | 0 (length) |
+| keyword search | 3 ✓ | 3 ✓ | 0 (length) |
+| BM25 search | 2 ✓ | 4 ✓ | 0 (turn_limit) |
+| dense search | 4 ✓ | 2 ✓ | 0 (turn_limit) |
+| hybrid search | 3 ✓ | 2 ✓ | 0 (turn_limit) |
+| knowledge-graph RAG | 4 ✓ | 0 | 0 (turn_limit) |
 | graph tools | 0 (turn_limit) | 4 ✓ | 0 (turn_limit) |
-| program | 4 ✓ | 3 ✓ | 5 ✓ |
+| program | 3 ✓ | 1 | 4 ✓ |
 | program loop | 3 ✓ | 2 ✓ | 0 (turn_limit) |
 
 ## disc-p1-meet · meet
@@ -27,7 +31,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 5 ✓ | 5 ✓ | 0 (length) |
+| keyword search | 5 ✓ | 5 ✓ | 0 (length) |
+| BM25 search | 5 ✓ | 3 ✓ | — |
+| dense search | 5 ✓ | 4 ✓ | — |
+| hybrid search | 4 ✓ | 5 ✓ | 4 ✓ |
+| knowledge-graph RAG | 5 ✓ | 5 ✓ | 0 (error) |
 | graph tools | 5 ✓ | 3 ✓ | 0 (length) |
 | program | 5 ✓ | 5 ✓ | 4 ✓ |
 | program loop | 5 ✓ | 4 ✓ | 0 (length) |
@@ -41,7 +49,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 3 ✓ | 0 (turn_limit) | 0 (length) |
+| keyword search | 3 ✓ | 0 (turn_limit) | 0 (length) |
+| BM25 search | 4 ✓ | 4 ✓ | — |
+| dense search | 4 ✓ | 4 ✓ | — |
+| hybrid search | 4 ✓ | 5 ✓ | 0 (turn_limit) |
+| knowledge-graph RAG | 5 ✓ | 3 ✓ | 0 (turn_limit) |
 | graph tools | 5 ✓ | 3 ✓ | 5 ✓ |
 | program | 4 ✓ | 5 ✓ | 5 ✓ |
 | program loop | 4 ✓ | 3 ✓ | 0 (length) |
@@ -55,10 +67,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 1 | 1 | 0 (turn_limit) |
+| keyword search | 1 | 1 | 0 (turn_limit) |
+| BM25 search | 0 | 0 | — |
+| dense search | 0 | 1 | — |
+| hybrid search | 0 | 1 | 0 (turn_limit) |
+| knowledge-graph RAG | 1 | 1 | 0 |
 | graph tools | 2 | 0 (turn_limit) | 0 (turn_limit) |
 | program | 1 | 0 (format) | 0 (length) |
-| program loop | 1 | 0 | 0 (turn_limit) |
+| program loop | 0 | 0 | 0 (turn_limit) |
 
 ## disc-p4-meet · meet
 
@@ -69,10 +85,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 3 ✓ | 0 | 0 (turn_limit) |
+| keyword search | 3 ✓ | 0 | 0 (turn_limit) |
+| BM25 search | 5 ✓ | 0 | — |
+| dense search | 3 ✓ | 0 | — |
+| hybrid search | 4 ✓ | 0 (format) | 0 |
+| knowledge-graph RAG | 4 ✓ | 0 | 0 (turn_limit) |
 | graph tools | 5 ✓ | 3 ✓ | 0 (turn_limit) |
-| program | 4 ✓ | 4 ✓ | 5 ✓ |
-| program loop | 4 ✓ | 3 ✓ | 4 ✓ |
+| program | 4 ✓ | 3 ✓ | 5 ✓ |
+| program loop | 3 ✓ | 3 ✓ | 4 ✓ |
 
 ## disc-p5-meet · meet
 
@@ -83,7 +103,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 2 ✓ | 0 (turn_limit) | 0 (turn_limit) |
+| keyword search | 2 ✓ | 0 (turn_limit) | 0 (turn_limit) |
+| BM25 search | 4 ✓ | 1 | — |
+| dense search | 4 ✓ | 1 | — |
+| hybrid search | 4 ✓ | 2 | 0 (turn_limit) |
+| knowledge-graph RAG | 4 ✓ | 3 ✓ | 0 (length) |
 | graph tools | 0 (turn_limit) | 0 (turn_limit) | 0 (turn_limit) |
 | program | 4 ✓ | 5 ✓ | 0 (length) |
 | program loop | 3 ✓ | 4 ✓ | 0 (length) |
@@ -97,10 +121,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 0 (turn_limit) | 2 ✓ | 0 (length) |
+| keyword search | 0 (turn_limit) | 2 ✓ | 0 (length) |
+| BM25 search | 0 (turn_limit) | 0 (turn_limit) | — |
+| dense search | 0 (turn_limit) | 2 ✓ | — |
+| hybrid search | 0 (turn_limit) | 4 ✓ | 0 (length) |
+| knowledge-graph RAG | 5 ✓ | 1 | 0 (turn_limit) |
 | graph tools | 4 ✓ | 1 | 0 (turn_limit) |
-| program | 5 ✓ | 5 ✓ | 0 (turn_limit) |
-| program loop | 4 ✓ | 0 | 0 (format) |
+| program | 4 ✓ | 5 ✓ | 0 (turn_limit) |
+| program loop | 2 | 0 | 0 (format) |
 
 ## disc-p7-meet · meet
 
@@ -111,10 +139,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 5 ✓ | 4 ✓ | 0 (turn_limit) |
-| graph tools | 4 ✓ | 4 ✓ | 0 (turn_limit) |
+| keyword search | 5 ✓ | 3 ✓ | 0 (turn_limit) |
+| BM25 search | 5 ✓ | 3 ✓ | — |
+| dense search | 5 ✓ | 2 ✓ | — |
+| hybrid search | 4 ✓ | 4 ✓ | 0 (turn_limit) |
+| knowledge-graph RAG | 4 ✓ | 3 ✓ | 0 (turn_limit) |
+| graph tools | 4 ✓ | 2 ✓ | 0 (turn_limit) |
 | program | 5 ✓ | 4 ✓ | 5 ✓ |
-| program loop | 5 ✓ | 2 | 5 ✓ |
+| program loop | 5 ✓ | 2 | 4 ✓ |
 
 ## disc-p8-meet · meet
 
@@ -125,7 +157,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (format) |
-| search | 1 | 0 (turn_limit) | 0 (length) |
+| keyword search | 1 | 0 (turn_limit) | 0 (length) |
+| BM25 search | 4 ✓ | 2 | — |
+| dense search | 0 (turn_limit) | 3 ✓ | — |
+| hybrid search | 0 (length) | 1 | 0 (turn_limit) |
+| knowledge-graph RAG | 2 | 0 | 0 (turn_limit) |
 | graph tools | 2 ✓ | 0 (turn_limit) | 0 (turn_limit) |
 | program | 3 ✓ | 4 ✓ | 0 (turn_limit) |
 | program loop | 4 ✓ | 2 ✓ | 0 (format) |
@@ -139,10 +175,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 |
-| search | 3 ✓ | 4 ✓ | 0 (turn_limit) |
+| keyword search | 3 ✓ | 4 ✓ | 0 (turn_limit) |
+| BM25 search | 2 | 4 ✓ | 0 (turn_limit) |
+| dense search | 4 ✓ | 2 ✓ | 0 (turn_limit) |
+| hybrid search | 5 ✓ | 0 | 0 (turn_limit) |
+| knowledge-graph RAG | 3 ✓ | 3 ✓ | 0 (turn_limit) |
 | graph tools | 0 (length) | 0 (turn_limit) | 0 (turn_limit) |
-| program | 5 ✓ | 5 ✓ | 0 (length) |
-| program loop | 5 ✓ | 4 ✓ | 2 |
+| program | 5 ✓ | 3 ✓ | 0 (length) |
+| program loop | 5 ✓ | 3 ✓ | 2 |
 
 ## disc-p1-outing · outing
 
@@ -153,7 +193,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 1 |
-| search | 4 ✓ | 4 ✓ | 0 (turn_limit) |
+| keyword search | 4 ✓ | 4 ✓ | 0 (turn_limit) |
+| BM25 search | 5 ✓ | 1 | 0 (turn_limit) |
+| dense search | 5 ✓ | 4 ✓ | 0 (turn_limit) |
+| hybrid search | 4 ✓ | 4 ✓ | 0 (format) |
+| knowledge-graph RAG | 5 ✓ | 4 ✓ | 5 ✓ |
 | graph tools | 4 ✓ | 4 ✓ | 0 (turn_limit) |
 | program | 5 ✓ | 4 ✓ | 5 ✓ |
 | program loop | 5 ✓ | 0 | 5 ✓ |
@@ -167,7 +211,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 0 (length) | 3 ✓ | 0 (turn_limit) |
+| keyword search | 0 (length) | 3 ✓ | 0 (turn_limit) |
+| BM25 search | 4 ✓ | 3 ✓ | — |
+| dense search | 5 ✓ | 2 | — |
+| hybrid search | 0 (length) | 3 ✓ | 0 (turn_limit) |
+| knowledge-graph RAG | 5 ✓ | 0 (format) | 0 (turn_limit) |
 | graph tools | 4 ✓ | 4 ✓ | 0 (turn_limit) |
 | program | 4 ✓ | 4 ✓ | 0 (length) |
 | program loop | 4 ✓ | 3 ✓ | 0 (length) |
@@ -181,9 +229,13 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 | 0 (format) |
-| search | 3 ✓ | 5 ✓ | 0 (turn_limit) |
+| keyword search | 3 ✓ | 5 ✓ | 0 (turn_limit) |
+| BM25 search | 5 ✓ | 4 ✓ | — |
+| dense search | 3 ✓ | 1 | — |
+| hybrid search | 2 | 3 ✓ | 0 (turn_limit) |
+| knowledge-graph RAG | 4 ✓ | 3 ✓ | 1 |
 | graph tools | 4 ✓ | 2 | 0 (turn_limit) |
-| program | 4 ✓ | 5 ✓ | 5 ✓ |
+| program | 4 ✓ | 4 ✓ | 5 ✓ |
 | program loop | 4 ✓ | 5 ✓ | 4 ✓ |
 
 ## disc-p4-outing · outing
@@ -195,10 +247,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 3 ✓ | 0 (turn_limit) | 0 (turn_limit) |
+| keyword search | 3 ✓ | 0 (turn_limit) | 0 (turn_limit) |
+| BM25 search | 0 (turn_limit) | 0 (turn_limit) | — |
+| dense search | 3 ✓ | 3 ✓ | — |
+| hybrid search | 3 ✓ | 2 | 0 (turn_limit) |
+| knowledge-graph RAG | 4 ✓ | 3 ✓ | 0 (turn_limit) |
 | graph tools | 4 ✓ | 4 ✓ | 0 (turn_limit) |
-| program | 4 ✓ | 5 ✓ | 0 (turn_limit) |
-| program loop | 5 ✓ | 3 ✓ | 0 (turn_limit) |
+| program | 4 ✓ | 3 ✓ | 0 (turn_limit) |
+| program loop | 4 ✓ | 3 ✓ | 0 (turn_limit) |
 
 ## disc-p5-outing · outing
 
@@ -209,9 +265,13 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 3 ✓ | 3 ✓ | 0 (turn_limit) |
+| keyword search | 3 ✓ | 2 ✓ | 0 (turn_limit) |
+| BM25 search | 0 (turn_limit) | 3 ✓ | — |
+| dense search | 4 ✓ | 1 | — |
+| hybrid search | 4 ✓ | 2 | 0 (turn_limit) |
+| knowledge-graph RAG | 3 ✓ | 0 (format) | 4 ✓ |
 | graph tools | 5 ✓ | 3 ✓ | 4 ✓ |
-| program | 5 ✓ | 4 ✓ | 5 ✓ |
+| program | 5 ✓ | 4 ✓ | 4 ✓ |
 | program loop | 4 ✓ | 4 ✓ | 4 ✓ |
 
 ## disc-p6-outing · outing
@@ -223,10 +283,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 |
-| search | 4 ✓ | 3 ✓ | 0 (turn_limit) |
-| graph tools | 5 ✓ | 0 (turn_limit) | 0 (turn_limit) |
-| program | 5 ✓ | 4 ✓ | 0 (turn_limit) |
-| program loop | 4 ✓ | 4 ✓ | 0 (turn_limit) |
+| keyword search | 3 ✓ | 2 | 0 (turn_limit) |
+| BM25 search | 0 (turn_limit) | 3 ✓ | — |
+| dense search | 0 (turn_limit) | 3 ✓ | — |
+| hybrid search | 3 ✓ | 3 ✓ | 0 (length) |
+| knowledge-graph RAG | 4 ✓ | 2 | 0 (turn_limit) |
+| graph tools | 4 ✓ | 0 (turn_limit) | 0 (turn_limit) |
+| program | 4 ✓ | 3 ✓ | 0 (turn_limit) |
+| program loop | 3 ✓ | 3 ✓ | 0 (turn_limit) |
 
 ## disc-p7-outing · outing
 
@@ -237,10 +301,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 5 ✓ | 3 ✓ | 0 (turn_limit) |
-| graph tools | 5 ✓ | 0 (turn_limit) | 0 (turn_limit) |
-| program | 5 ✓ | 3 ✓ | 4 ✓ |
-| program loop | 4 ✓ | 4 ✓ | 5 ✓ |
+| keyword search | 3 ✓ | 3 ✓ | 0 (turn_limit) |
+| BM25 search | 0 (turn_limit) | 3 ✓ | — |
+| dense search | 3 ✓ | 3 ✓ | — |
+| hybrid search | 4 ✓ | 3 ✓ | 0 (turn_limit) |
+| knowledge-graph RAG | 4 ✓ | 3 ✓ | 4 ✓ |
+| graph tools | 4 ✓ | 0 (turn_limit) | 0 (turn_limit) |
+| program | 4 ✓ | 3 ✓ | 4 ✓ |
+| program loop | 3 ✓ | 4 ✓ | 5 ✓ |
 
 ## disc-p8-outing · outing
 
@@ -251,7 +319,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 0 (turn_limit) | 2 | 0 (length) |
+| keyword search | 0 (turn_limit) | 2 | 0 (length) |
+| BM25 search | 0 (turn_limit) | 3 ✓ | — |
+| dense search | 3 ✓ | 3 ✓ | — |
+| hybrid search | 3 ✓ | 0 (turn_limit) | 0 (length) |
+| knowledge-graph RAG | 4 ✓ | 3 ✓ | 0 (turn_limit) |
 | graph tools | 4 ✓ | 0 (turn_limit) | 0 (turn_limit) |
 | program | 4 ✓ | 4 ✓ | 0 (turn_limit) |
 | program loop | 5 ✓ | 3 ✓ | 0 (turn_limit) |
@@ -265,7 +337,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 0 | 1 | 0 (turn_limit) |
+| keyword search | 0 | 1 | 0 (turn_limit) |
+| BM25 search | 2 | 0 | 0 (turn_limit) |
+| dense search | 1 | 0 (turn_limit) | 0 (turn_limit) |
+| hybrid search | 0 | 1 | 0 (turn_limit) |
+| knowledge-graph RAG | 0 | 0 | 0 (turn_limit) |
 | graph tools | 3 ✓ | 0 (turn_limit) | 0 (turn_limit) |
 | program | 4 ✓ | 4 ✓ | 5 ✓ |
 | program loop | 3 ✓ | 3 ✓ | 5 ✓ |
@@ -279,7 +355,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 3 ✓ | 5 ✓ | 0 (length) |
+| keyword search | 3 ✓ | 5 ✓ | 0 (length) |
+| BM25 search | 4 ✓ | 3 ✓ | 0 (turn_limit) |
+| dense search | 3 ✓ | 2 | 0 (turn_limit) |
+| hybrid search | 5 ✓ | 1 | 0 (turn_limit) |
+| knowledge-graph RAG | 3 ✓ | 3 ✓ | 3 ✓ |
 | graph tools | 5 ✓ | 4 ✓ | 0 (turn_limit) |
 | program | 5 ✓ | 3 ✓ | 0 (length) |
 | program loop | 4 ✓ | 3 ✓ | 5 ✓ |
@@ -293,7 +373,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 0 | 0 | 0 (turn_limit) |
+| keyword search | 0 | 0 | 0 (turn_limit) |
+| BM25 search | 1 | 0 (turn_limit) | — |
+| dense search | 0 | 0 | — |
+| hybrid search | 0 | 0 | 5 ✓ |
+| knowledge-graph RAG | 0 | 0 | 3 ✓ |
 | graph tools | 2 ✓ | 0 | 0 (turn_limit) |
 | program | 3 ✓ | 0 | 0 (length) |
 | program loop | 2 ✓ | 2 ✓ | 1 |
@@ -307,7 +391,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 1 |
-| search | 0 | 0 | 0 (turn_limit) |
+| keyword search | 0 | 0 | 0 (turn_limit) |
+| BM25 search | 1 | 0 | — |
+| dense search | 1 | 1 | — |
+| hybrid search | 0 | 0 | 0 (turn_limit) |
+| knowledge-graph RAG | 1 | 0 | 0 (turn_limit) |
 | graph tools | 2 | 0 | 0 (turn_limit) |
 | program | 0 | 1 | 0 (turn_limit) |
 | program loop | 1 | 2 ✓ | 3 ✓ |
@@ -321,10 +409,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 0 | 0 (turn_limit) | 0 (turn_limit) |
-| graph tools | 3 ✓ | 2 ✓ | 0 (turn_limit) |
+| keyword search | 0 | 0 (turn_limit) | 0 (turn_limit) |
+| BM25 search | 0 | 0 | — |
+| dense search | 1 | 0 | — |
+| hybrid search | 0 | 0 | 0 (turn_limit) |
+| knowledge-graph RAG | 1 | 0 | 1 |
+| graph tools | 3 ✓ | 1 | 0 (turn_limit) |
 | program | 1 | 0 | 2 ✓ |
-| program loop | 0 | 1 | 1 |
+| program loop | 0 | 0 | 1 |
 
 ## disc-p5-way_home · way home
 
@@ -335,10 +427,14 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 5 ✓ | 3 ✓ | 0 (turn_limit) |
+| keyword search | 4 ✓ | 2 ✓ | 0 (turn_limit) |
+| BM25 search | 5 ✓ | 2 ✓ | — |
+| dense search | 0 (turn_limit) | 3 ✓ | — |
+| hybrid search | 0 (error) | 0 (format) | 0 (turn_limit) |
+| knowledge-graph RAG | 4 ✓ | 4 ✓ | 3 ✓ |
 | graph tools | 3 ✓ | 3 ✓ | 0 (turn_limit) |
-| program | 4 ✓ | 3 ✓ | 0 (length) |
-| program loop | 4 ✓ | 2 ✓ | 4 ✓ |
+| program | 3 ✓ | 3 ✓ | 0 (length) |
+| program loop | 3 ✓ | 2 ✓ | 4 ✓ |
 
 ## disc-p6-way_home · way home
 
@@ -349,7 +445,11 @@ Discovered picks per request (passed ✓), per arm, for Qwen 4 35B · Nemotron 3
 | arm | Qwen | Nemotron | Inkling |
 |---|---|---|---|
 | memory | 0 (length) | 0 (length) | 0 (length) |
-| search | 0 | 2 ✓ | 0 (turn_limit) |
+| keyword search | 0 | 2 ✓ | 0 (turn_limit) |
+| BM25 search | 0 | 4 ✓ | — |
+| dense search | 0 | 3 ✓ | — |
+| hybrid search | 0 (length) | 2 ✓ | 0 (turn_limit) |
+| knowledge-graph RAG | 0 | 0 | 0 (error) |
 | graph tools | 5 ✓ | 2 ✓ | 4 ✓ |
 | program | 4 ✓ | 0 | 5 ✓ |
 | program loop | 1 | 1 | 4 ✓ |

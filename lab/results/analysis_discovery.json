@@ -5592,9 +5592,9 @@
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-spatialrag": {
-   "coverage": 0.0,
-   "empty_calls": null,
-   "calls": 0,
+   "coverage": 0.754,
+   "empty_calls": 0.04,
+   "calls": 50,
    "picks": {
     "discovered": 0.645,
     "off_request": 0.075,
@@ -5607,8 +5607,8 @@
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-agenticrag": {
    "coverage": 0.305,
-   "empty_calls": 0.232,
-   "calls": 138,
+   "empty_calls": 0.133,
+   "calls": 240,
    "picks": {
     "wrong_kind": 0.034,
     "known": 0.011,
@@ -5722,9 +5722,9 @@
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-spatialrag": {
-   "coverage": 0.0,
-   "empty_calls": null,
-   "calls": 0,
+   "coverage": 0.862,
+   "empty_calls": 0.004,
+   "calls": 234,
    "picks": {
     "off_request": 0.083,
     "wrong_kind": 0.25,
@@ -5736,8 +5736,8 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-agenticrag": {
    "coverage": 0.43,
-   "empty_calls": 0.086,
-   "calls": 314,
+   "empty_calls": 0.053,
+   "calls": 562,
    "picks": {
     "discovered": 0.627,
     "wrong_kind": 0.145,

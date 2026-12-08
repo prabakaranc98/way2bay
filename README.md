@@ -57,42 +57,73 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
 |---|---|---|---|
 | **look up** a fact about the Bay? (148 checkable questions) | 39-64% right | **98-99%** with the 8 map tools | grounded tools; 5-6× fewer output tokens |
 | **plan** a day, a routine, a move? (51 life tasks) | 0-16% | **98%** (Qwen 4 35B) with a symbolic planner | the planner does the search: $0.00043 instead of $0.0011 per pass |
-| **discover** what a person didn't know to ask for? (25 persona tasks) | 0 places | **3.9 new places** per request (Qwen) with graph programs | the engine does the search: 5 calls instead of 22 with a search box |
+| **discover** what a person didn't know to ask for? (25 persona tasks) | 0 places | **3.7 new places** per request (Qwen) with graph programs, 22/25 requests passed | the engine does the search: 5 calls instead of 22 with a search box |
 
-### Latest (2026-12-08): realistic tasks, a better harness, and corrected claims
+### Key takeaways (2026-12-08)
 
-- **Realistic tasks expose the agents.** We rewrote the discovery tasks the way a person talks to an assistant that knows
-  them: the profile and limits sit in context, and the request is in the person's own words.
-  - Same checker and gold; Nemotron, harness v1. Every setup drops: program 19 → 8 of 25, Spatial-RAG-style 16 → 7,
-    dense 14 → 4.
-  - The agents follow the request's words and ignore the profile: picks of the wrong kind 10 → 25, already-known places
-    3 → 9.
-  - The spec-sheet tasks had handed them the constraints. Decisions are not affected the same way.
-  - [Format comparison](lab/results/FORMAT_COMPARE.md).
-- **Harness v2 recovers much of it.** v2 adds a final answer step at the call limit (v1 cut off 293 runs mid-search) and
-  plain working rules (what you know about the person applies).
-  - Realistic discovery: program 8 → 15, agentic RAG 1 → 12, Spatial-RAG-style 7 → 12.
-  - Old tasks: dense 14 → 18.
-- **Claims corrected by our own eval audit.**
-  - The repeats compared two versions of the program; same-setup repeats show program 14/25 vs dense 10/25, **not
-    significant** (p = 0.29).
-  - Nemotron's p = 0.02 results do not survive a correction over all 52 tests.
-  - The LLM judges agree with the checker only through the fit verdicts they are shown (0.00 holding fit fixed).
-  - The discovery checker no longer accepts generic names; stored answers were re-scored (about −1 pass per setup).
-- **Judges chosen by a panel of nine models.**
-  - GPT-6 Luna audits tasks; Solar Pro 4 judges the process ($0.0003 a trajectory).
-  - TypeSafe's Jev, a typed decision model with a probability for every rubric level, is the cheapest second rater.
-  - [Judge panel](lab/results/JUDGE_PANEL.md).
-- **Everything is measured the same way.** A [scoreboard](lab/results/SCOREBOARD.md) for every family (pass over the
-  items run, pass^k from same-setup repeats, endings, calls, tokens, cost per pass). Also a
-  [task audit](lab/results/TASK_AUDIT.md), [process evaluation](lab/results/PROCESS_EVAL.md),
-  [trace health](lab/results/TRACE_HEALTH.md), the [experiment registry](lab/results/EXPERIMENTS.md), and the field's
-  [practices](lab/PRACTICES.md) that our development agents audit against.
-- **Open datasets on Hugging Face:**
-  - [way2bay-bench](https://huggingface.co/datasets/prabakaranchandran/way2bay-bench): 295 tasks with checkers and golds.
-  - [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces): 4,186 agent runs in
-    chat format with outcomes, for distillation and process supervision.
-  - Both are development results; dev/test split by persona.
+1. **Tools turn guessing into answers for look-ups and plans.**
+   - 148 checkable questions: 39-64% right from memory, 98-99% with the map tools.
+   - Life plans: 0-16% from memory, 98% (Qwen) with a symbolic planner.
+2. **For discovery, structure beats retrieval, because of where it looks.**
+   - Graph programs pass 19-22 of 25 requests and find 3.0-3.7 new places per request in 3-5 calls.
+   - Plain retrieval passes 11-15 of 25 and finds about 2 new places in 7-23 calls.
+   - One search with the request's words returns places that fit the request 8-12% of the time. The same hybrid search
+     run near every station the request allows returns places that fit 100% of the time.
+   - Retrieval does not lack meaning; it lacks the region and the limits.
+3. **The retrieval pattern matters more than the retriever.**
+   - Keyword, BM25, dense and hybrid search all land at 11-15 of 25.
+   - Stating the region (Spatial-RAG-style, 16-18) or checking each candidate against the limits (agentic RAG, 17-18)
+     closes most of the gap to programs.
+4. **Small models need structure most.** Inkling 2 Mini passes 0/25 with the search box and 2/25 with hybrid search (it
+   loops until it runs out of calls), but 12/25 with a graph program.
+5. **Trade-off decisions are hard for everyone.**
+   - The best setups pass 7-10 of 22 Pareto tasks; luck alone gives about 2.5 of the 15 one-choice tasks.
+   - Only programs ever list the whole frontier.
+   - The process judge finds many of hybrid search's passes lucky.
+6. **Realistic tasks expose the agents.**
+   - We kept the same checker and moved the person's profile into context, with the request in their own words. Nemotron's
+     program dropped from 19 to 8 of 25.
+   - The agents follow the words and ignore the profile. The old spec-sheet tasks had handed them the constraints.
+7. **The harness matters as much as the setup.**
+   - A final answer step at the call limit plus plain working rules (harness v2) brings the program back to 15 and agentic
+     RAG from 1 to 12.
+   - On the original tasks, v2 lifts dense search from 14 to 18.
+8. **Measure the measurer.** Our own audit overturned three claims:
+   - The repeats compared two versions of the program. Same-setup repeats: 14 vs 10 of 25, p = 0.29, not significant.
+   - Nemotron's p = 0.02 results do not survive 52 tests.
+   - The LLM judges agree with the checker only through the verdicts they are shown.
+
+   The checker was tightened (a generic name no longer passes) and everything was re-scored.
+9. **Judges: cheap, current, still uncalibrated.**
+   - A nine-model panel picked GPT-6 Luna for the task audit and Solar Pro 4 for the process ($0.0003 a run).
+   - TypeSafe's Jev scores rubrics with a confidence for $0.0001, but reads long trajectories weakly.
+   - The owner's blind ratings decide.
+
+<p align="center"><img src="docs/figures/systems_ladder.svg" alt="Dot plot: share of 25 discovery requests passed by setup and model. Memory 0% for all; retrieval (keyword, BM25, dense, hybrid) 44-60% for Qwen and Nemotron and near 0% for Inkling; knowledge-graph RAG 48-72%; Spatial-RAG-style and agentic RAG 64-72%; graph tools 48-80%; graph program 76-88% (Inkling 48%); program loop 76-80%" width="100%"></p>
+<p align="center"><img src="docs/figures/realism.svg" alt="Nemotron, discovery pass rate on original tasks, realistic tasks with harness v1, and realistic tasks with harness v2: graph program 76% to 32% to 60%; agentic RAG 67% to 6% to 48%; Spatial-RAG-style 64% to 28% to 48%; dense search 56% to 16% to 30%" width="100%"></p>
+
+**How the setups differ, in one line each** (full table and every number in [LADDER.md](lab/results/LADDER.md)):
+
+| Setup | How it finds places | Who keeps the region and the limits |
+|---|---|---|
+| keyword search | the map's search box: words and kinds near one place, ranked by fame | the agent, one place at a time |
+| BM25 · dense · hybrid (semantic search) | words and meaning matched against a written description of every place | the agent, one place at a time |
+| knowledge-graph RAG | link words to places, then expand along rides and walks in the Bay graph | a radius around one station |
+| Spatial-RAG-style | the agent states the region; relevance and distance are ranked inside it | the tool (region), the agent (limits) |
+| agentic RAG | break the request into parts, retrieve per part, check each candidate's facts, revise | the agent, candidate by candidate |
+| graph tools | walk the graph one hop per call | the agent, hop by hop |
+| graph program | write the whole request once; the engine checks every station | the engine, everywhere at once |
+| program loop | programs as hypotheses: run, critique, expand or prune | the engine, plus the agent's critique |
+
+**Open datasets:**
+- [way2bay-bench](https://huggingface.co/datasets/prabakaranchandran/way2bay-bench): 295 tasks.
+- [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces): 4,186 agent runs, for
+  distillation and process supervision.
+- All results are development results.
+
+**Every measure:** [scoreboard](lab/results/SCOREBOARD.md) · [task audit](lab/results/TASK_AUDIT.md) ·
+[process](lab/results/PROCESS_EVAL.md) · [format](lab/results/FORMAT_COMPARE.md) · [judges](lab/results/JUDGE_PANEL.md) ·
+[trace health](lab/results/TRACE_HEALTH.md) · [experiments](lab/results/EXPERIMENTS.md).
 
 <p align="center"><a href="https://pracha.me/way2bay/site/discovery/?task=disc-p0-way_home"><img src="docs/figures/replay/p0-way_home.png" alt="One request, two setups, on the map: a persona's way home from Stanford, curious about buried creeks; the graph program's picks (4 of 5 discovered) and the program loop's (3 of 5), with each judge's scores and critique" width="100%"></a></p>
 <p align="center"><i>One persona request, answered by a graph program and by a program loop, with the checker's verdict and both judges' critiques.
@@ -142,10 +173,13 @@ the runs):
 
 | | memory | search box | graph tools | **graph program** | program loop |
 |---|---|---|---|---|---|
-| Qwen 4 35B | 0 (0) | 2.2 (15) | 3.4 (20) | **3.9 (22)** | 3.5 (21) |
-| Nemotron 3.5 Lightning | 0 (0) | 2.1 (14) | 1.8 (13); 2.8 (17) with 2× calls | **3.4 (20)** | 2.6 (19) |
-| Inkling 2 Mini | 0.1 (0) | 0 (0) | 0.5 (3) | **2.2 (12)** | 2.1 (11) |
+| Qwen 4 35B | 0 (0) | 2.1 (15) | 3.3 (20) | **3.7 (22)** | 3.2 (20) |
+| Nemotron 3.5 Lightning | 0 (0) | 2.0 (13) | 1.7 (12); 2.6 (16) with 2× calls | **3.0 (19)** | 2.4 (19) |
+| Inkling 2 Mini | 0.1 (0) | 0 (0) | 0.5 (3) | **2.1 (12)** | 2.0 (11) |
 | calls per task (Qwen) | 0 | 21.8 | 28.7 | **5.3** | 6.1 |
+
+*Re-scored 2026-12-08 with the stricter checker (a generic or chain name no longer counts as a discovery): about one pass
+less per setup. Every retrieval rung, Spatial-RAG-style and agentic RAG are in [LADDER.md](lab/results/LADDER.md).*
 
 Program vs search on the same tasks (sign test on discovered places): Qwen p < 0.001 and Inkling p < 0.001 hold after a
 Bonferroni correction over all 52 paired p-values (p < 0.00096); Nemotron p = 0.02 vs search and vs graph tools is
