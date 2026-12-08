@@ -1175,6 +1175,379 @@ def fig_discovery_picking():
                  body, "Ring: share of the places shown that count as discovered. Dot: share among the places picked.")
 
 
+def _arm_calls(model, arm, task):
+    """Every discover call of one task: steps, places shown (with checker status), count, error; and the final picks."""
+    from evals.analyze_discovery import _places_in
+    from evals.verify_discover import _pick_status
+    import discover as D
+    it = next(i for i in json.loads((LAB / "data" / "baygeobench_discovery_candidates.json").read_text())["items"] if i["id"] == task)
+    v = it["verify"]
+    allowed = [x for x in (D.station(n) for n in v["stations"]) if x]
+    tf, rf = LAB / "traces" / f"openrouter__{model}__{arm}@discovery.jsonl", LAB / "results" / f"openrouter__{model}__{arm}@discovery.jsonl"
+    t = next(t for t in map(json.loads, tf.read_text().splitlines()) if t.get("type") == "item" and t.get("id") == task)
+    r = next(r for r in map(json.loads, rf.read_text().splitlines()) if r["id"] == task)
+    calls = []
+    for e in t["events"]:
+        if e.get("type") == "tool" and e.get("name") == "discover":
+            try:
+                o = json.loads(e.get("output") or "{}")
+            except json.JSONDecodeError:
+                o = {}
+            shown = _places_in("discover", e.get("output"))
+            st = [_pick_status({"name": n, "station": s_}, v, allowed, set()).get("status") for n, s_ in shown]
+            calls.append({"steps": (e.get("args") or {}).get("steps") or [], "count": o.get("count"), "error": o.get("error"),
+                          "names": [n for n, _ in shown], "quality": (sum(x == "discovered" for x in st) / len(st)) if st else 0.0})
+    det = next((c.get("detail") for c in r.get("checks") or [] if c.get("check") == "picks"), []) or []
+    picks = (r.get("answer") or {}).get("picks", []) if isinstance(r.get("answer"), dict) else []
+    src = []
+    for p_ in picks:
+        nm = p_.get("name") if isinstance(p_, dict) else str(p_)
+        src.append(next((i for i, c in enumerate(calls) if nm in c["names"]), None))
+    return it, calls, [d.get("status") for d in det], src
+
+
+def _head_text(steps):
+    import discover as D  # noqa: F401
+    from evals.programs_discovery import fmt
+    head = next((fmt(s_) for s_ in steps if isinstance(s_, dict) and s_.get("op") in ("route", "reach", "from")), "?")
+    kinds = [k for s_ in steps if isinstance(s_, dict) and s_.get("op") == "near" for k in (s_.get("kinds") or [])]
+    filt = [s_.get("op").replace("_", " ") for s_ in steps if isinstance(s_, dict) and s_.get("op") in ("exclude", "long_tail", "match")]
+    return head, ", ".join(k.replace("_", " ") for k in kinds), " · ".join(filt)
+
+
+def fig_program_vs_loop(model="qwen_qwen4-35b-a3b", task="disc-p0-meet"):
+    """Program vs program loop, drawn from one task: a chain that tightens vs a tree of hypotheses."""
+    stcol = {"discovered": S3, "lookup": S1, "known": S1, "off_request": S2, "wrong_kind": S2}
+    GOOD, REST = S3, "#d9dbd2"
+    bx0, bmax = 330, W - 70  # bars: from bx0, up to bmax
+    blen = lambda n: max(6, (bmax - bx0) * min(n or 0, 60) / 60)  # noqa: E731
+    def bar(x, y, n, q, faded=False):
+        L_ = blen(n)
+        op = ' opacity=".45"' if faded else ""
+        out = f'<rect x="{x}" y="{y}" width="{L_:.1f}" height="12" rx="3" fill="{REST}"{op}/>'
+        out += f'<rect x="{x}" y="{y}" width="{L_ * q:.1f}" height="12" rx="3" fill="{GOOD}"{op}/>'
+        out += f'<text x="{x + L_ + 6:.1f}" y="{y + 10.5}" {FONT} font-size="11.5" fill="{INK}">{n if n is not None else "✗"}</text>'
+        return out
+    it, pc, pst, psrc = _arm_calls(model, "discover-program", task)
+    _, lc, lst, lsrc = _arm_calls(model, "discover-loop", task)
+    persona = next(p_ for p_ in json.loads((LAB / "data" / "discovery_personas.json").read_text())["personas"] if p_["id"] == it["persona"])
+    req = next((r_["text"] for r_ in persona.get("requests", []) if r_["intent"] == it["skill"]), "")
+    body = legend([("places worth discovering", GOOD, False), ("the rest (known, famous, outside)", REST, False)], 24, 86)
+    body += f'<text x="24" y="114" {FONT} font-size="12" fill="{INK2}">Bar: places a program returned (to 60) · green share: of those shown, the discoverable ones</text>'
+    y = 132
+    body += f'<rect x="24" y="{y}" width="{W - 48}" height="46" rx="10" fill="{SURF}" stroke="{LINE}"/>'
+    body += f'<text x="36" y="{y + 19}" {FONT} font-size="12.5" font-weight="600" fill="{FOREST}">The request ({esc(it["persona"])} · {esc(it["skill"].replace("_", " "))})</text>'
+    body += f'<text x="36" y="{y + 36}" {FONT} font-size="11.5" fill="{INK}">{esc(req[:96])}{"…" if len(req) > 96 else ""}</text>'
+    y += 62
+    # --- program: a chain that tightens
+    body += f'<rect x="24" y="{y}" width="5" height="22" rx="2" fill="{ARMCOL["discover-program"]}"/>'
+    body += f'<text x="36" y="{y + 16}" {FONT} font-size="15" font-weight="700" fill="{FOREST}">Program: one program for the whole request, then tightened</text>'
+    y += 34
+    prev = None
+    for i, c in enumerate(pc[:8]):
+        head, kinds, filt = _head_text(c["steps"])
+        if prev is not None:
+            body += f'<line x1="44" y1="{y - 18}" x2="44" y2="{y - 2}" stroke="{ARMCOL["discover-program"]}" stroke-width="2" marker-end="url(#arr)"/>'
+            body += f'<text x="56" y="{y - 6}" {FONT} font-size="10.5" fill="{OLIVE}">{esc(_prog_diff(prev, c["steps"])[:58])}</text>'
+        body += f'<circle cx="44" cy="{y + 12}" r="9" fill="{ARMCOL["discover-program"]}"/><text x="44" y="{y + 16}" {FONT} font-size="11" fill="#fff" text-anchor="middle">{i + 1}</text>'
+        body += f'<text x="60" y="{y + 9}" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10" fill="{INK}">{esc(head[:43])}</text>'
+        body += f'<text x="60" y="{y + 23}" {FONT} font-size="10.5" fill="{INK2}">{esc((kinds + ("  ·  " + filt if filt else ""))[:52])}</text>'
+        body += bar(bx0, y + 5, c["count"], c["quality"]) if not c["error"] else f'<text x="{bx0}" y="{y + 15}" {FONT} font-size="11" fill="{S2}">✗ rejected by the engine</text>'
+        n_p = sum(1 for s_ in psrc if s_ == i)
+        if n_p:
+            body += f'<text x="{bmax + 30}" y="{y + 15}" {FONT} font-size="11" font-weight="600" fill="{FOREST}">→{n_p}</text>'
+        y += 46
+        if not c["error"]:
+            prev = c["steps"]
+    if len(pc) > 8:
+        body += f'<text x="60" y="{y}" {FONT} font-size="11" fill="{INK2}">+{len(pc) - 8} more programs</text>'
+        y += 14
+    body += f'<line x1="44" y1="{y - 18}" x2="44" y2="{y + 2}" stroke="{ARMCOL["discover-program"]}" stroke-width="2" marker-end="url(#arr)"/>'
+    for k, stt in enumerate(pst):
+        body += f'<rect x="{36 + k * 22}" y="{y + 6}" width="18" height="18" rx="4" fill="{stcol.get(stt, GRAY)}"><title>{stt}</title></rect>'
+    body += f'<text x="{44 + len(pst) * 22}" y="{y + 20}" {FONT} font-size="12.5" font-weight="600" fill="{INK}">picks: {sum(1 for x in pst if x == "discovered")} of {len(pst)} discovered</text>'
+    y += 56
+    # --- loop: a tree of hypotheses
+    body += f'<rect x="24" y="{y}" width="5" height="22" rx="2" fill="{ARMCOL["discover-loop"]}"/>'
+    body += f'<text x="36" y="{y + 16}" {FONT} font-size="15" font-weight="700" fill="{FOREST}">Program loop: a short program per hypothesis, then compared</text>'
+    y += 30
+    root_y = y
+    body += f'<circle cx="{W / 2}" cy="{root_y + 8}" r="8" fill="{ARMCOL["discover-loop"]}"/>'
+    body += f'<text x="{W / 2 + 14}" y="{root_y + 12}" {FONT} font-size="11.5" fill="{INK2}">the curiosity, split into hypotheses</text>'
+    cw_ = W / 2 - 40
+    nodes = []
+    y += 30
+    for i, c in enumerate(lc[:10]):
+        left = i % 2 == 0
+        cx_ = 24 if left else W / 2 + 16
+        cy_ = y + (i // 2) * 76
+        nodes.append((cx_, cy_, i, c, left))
+    spine_end = (nodes[-1][2] + 64 if False else nodes[-1][1] + 64) if nodes else y
+    body += f'<line x1="{W / 2}" y1="{root_y + 16}" x2="{W / 2}" y2="{spine_end + 22}" stroke="{ARMCOL["discover-loop"]}" stroke-width="2.4"/>'
+    for cx_, cy_, i, c, left in nodes:
+        n_p = sum(1 for s_ in lsrc if s_ == i)
+        x_edge = cx_ + cw_ if left else cx_
+        body += (f'<line x1="{W / 2}" y1="{cy_ + 32}" x2="{x_edge:.1f}" y2="{cy_ + 32}" stroke="{ARMCOL["discover-loop"]}" '
+                 f'stroke-width="{2.4 if n_p else 1.2}" opacity="{1 if n_p else 0.45}"/>')
+        body += f'<circle cx="{W / 2}" cy="{cy_ + 32}" r="{4 if n_p else 2.5}" fill="{ARMCOL["discover-loop"]}"/>'
+    for cx_, cy_, i, c, left in nodes:
+        n_p = sum(1 for s_ in lsrc if s_ == i)
+        head, kinds, filt = _head_text(c["steps"])
+        op = "1" if n_p else "0.5"
+        body += f'<rect x="{cx_:.1f}" y="{cy_}" width="{cw_:.1f}" height="64" rx="9" fill="{SURF}" stroke="{ARMCOL["discover-loop"]}" stroke-width="{2.4 if n_p else 1}"/>'
+        body += f'<g opacity="{op}">'
+        body += f'<text x="{cx_ + 10:.1f}" y="{cy_ + 16}" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10" fill="{INK}">{i + 1}. {esc(head[:33])}</text>'
+        body += f'<text x="{cx_ + 10:.1f}" y="{cy_ + 30}" {FONT} font-size="10.5" fill="{INK2}">{esc((kinds or "no kinds")[:40])}</text>'
+        body += f'<text x="{cx_ + 10:.1f}" y="{cy_ + 43}" {FONT} font-size="10" fill="{S2 if not filt else INK2}">{esc(filt or "no filters: known and famous stay in")}</text>'
+        L_ = max(6, (cw_ - 60) * min(c["count"] or 0, 60) / 60)
+        if c["error"]:
+            body += f'<text x="{cx_ + 10:.1f}" y="{cy_ + 58}" {FONT} font-size="10.5" fill="{S2}">✗ rejected</text>'
+        else:
+            body += f'<rect x="{cx_ + 10:.1f}" y="{cy_ + 49}" width="{L_:.1f}" height="9" rx="3" fill="{REST}"/><rect x="{cx_ + 10:.1f}" y="{cy_ + 49}" width="{L_ * c["quality"]:.1f}" height="9" rx="3" fill="{GOOD}"/>'
+            body += f'<text x="{cx_ + 16 + L_:.1f}" y="{cy_ + 57.5}" {FONT} font-size="10.5" fill="{INK}">{c["count"]}</text>'
+        body += "</g>"
+        if n_p:
+            body += f'<text x="{cx_ + cw_ - 10:.1f}" y="{cy_ + 58}" {FONT} font-size="11" font-weight="600" fill="{FOREST}" text-anchor="end">→ {n_p} pick{"s" * (n_p > 1)}</text>'
+    y = spine_end + 10
+    if len(lc) > 10:
+        body += f'<text x="24" y="{y}" {FONT} font-size="11" fill="{INK2}">+{len(lc) - 10} more programs</text>'
+    y += 16
+    body += f'<text x="{W / 2}" y="{y + 8}" {FONT} font-size="11.5" fill="{INK2}" text-anchor="middle">the model compares, filters by hand, and picks</text>'
+    y += 16
+    x_ = W / 2 - len(lst) * 11
+    for k, stt in enumerate(lst):
+        body += f'<rect x="{x_ + k * 22:.1f}" y="{y}" width="18" height="18" rx="4" fill="{stcol.get(stt, GRAY)}"><title>{stt}</title></rect>'
+    body += f'<text x="{x_ + len(lst) * 22 + 8:.1f}" y="{y + 14}" {FONT} font-size="12.5" font-weight="600" fill="{INK}">picks: {sum(1 for x in lst if x == "discovered")} of {len(lst)} discovered</text>'
+    y += 40
+    defs = f'<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="{ARMCOL["discover-program"]}"/></marker></defs>'
+    return frame(int(y + 20), "Program vs program loop, drawn", f"Qwen 4 35B on one request: a chain that tightens, and a tree of hypotheses",
+                 defs + body, "Squares: green discovered · blue known or searchable · orange outside. Faded: no pick came from it.")
+
+
+def _plain_head(steps):
+    """A program's start, in plain words."""
+    import discover as D
+    sh = lambda n: str(D.station(n)["name"] if D.station(n) else n).replace(" BART", "").replace(" Caltrain", "").replace("Street", "St").split(" / ")[0]  # noqa: E731
+    for st in steps:
+        if not isinstance(st, dict):
+            continue
+        if st.get("op") == "route":
+            return f"on the way {sh(st.get('from'))} → {sh(st.get('to'))}"
+        if st.get("op") == "reach":
+            f = st.get("from")
+            f = f if isinstance(f, list) else [f]
+            return "where both can reach" if len(f) > 1 else f"within reach of {sh(f[0])}"
+        if st.get("op") == "from":
+            return f"around {sh(st.get('station'))}"
+    return "?"
+
+
+def _head_label(steps):
+    """Two short lines for a branch: what kind of start, and where."""
+    import discover as D
+    def sh(n):
+        st_ = D.station(n)
+        name = (st_["name"] if st_ else str(n)).replace(" BART", "").replace(" Caltrain", "").replace("Street", "St").split(" / ")[0]
+        return name
+    for st in steps:
+        if not isinstance(st, dict):
+            continue
+        if st.get("op") == "route":
+            a_, b_ = sh(st.get("from")), sh(st.get("to"))
+            return ("on the way", f"{a_[:9].strip()}–{b_[:8].strip()}")
+        if st.get("op") == "reach":
+            f = st.get("from")
+            f = f if isinstance(f, list) else [f]
+            return ("where both", "can reach") if len(f) > 1 else ("within reach of", sh(f[0]))
+        if st.get("op") == "from":
+            return ("around", sh(st.get("station")))
+    return ("", "?")
+
+
+def fig_program_vs_loop2(model="qwen_qwen4-35b-a3b", task="disc-p0-meet"):
+    """Program vs program loop as two designed shapes: a funnel (one request, tightened) and a tree (hypotheses, compared)."""
+    import discover as D
+    from evals.verify_discover import _pick_status
+    it, pc, pst, psrc = _arm_calls(model, "discover-program", task)
+    _, lc, lst, lsrc = _arm_calls(model, "discover-loop", task)
+    persona = next(p_ for p_ in json.loads((LAB / "data" / "discovery_personas.json").read_text())["personas"] if p_["id"] == it["persona"])
+    req = next((r_["text"] for r_ in persona.get("requests", []) if r_["intent"] == it["skill"]), "")
+    stcol = {"discovered": S3, "lookup": S1, "known": S1, "off_request": S2, "wrong_kind": S2}
+    PC, LC_, GOOD, REST, ZONE = ARMCOL["discover-program"], ARMCOL["discover-loop"], S3, "#e4e6dd", "#f6f5ef"
+    v = it["verify"]
+    allowed = [x for x in (D.station(n) for n in v["stations"]) if x]
+    Gs = D.G.G()["stations"]
+    cx = W / 2
+
+    def dots(y, statuses):
+        out, x0 = "", cx - (len(statuses) - 1) * 13
+        for k, stt in enumerate(statuses):
+            out += f'<circle cx="{x0 + k * 26:.1f}" cy="{y}" r="9" fill="{stcol.get(stt, GRAY)}" stroke="#ffffff" stroke-width="2"><title>{stt}</title></circle>'
+        return out
+
+    def section(y, h, color, title, idea):
+        return (f'<rect x="16" y="{y}" width="{W - 32}" height="{h}" rx="14" fill="{ZONE}"/>'
+                f'<rect x="16" y="{y}" width="6" height="{h}" rx="3" fill="{color}"/>'
+                f'<text x="36" y="{y + 28}" {FONT} font-size="16.5" font-weight="700" fill="{FOREST}">{esc(title)}</text>'
+                f'<text x="36" y="{y + 48}" {FONT} font-size="12.5" fill="{INK2}">{esc(idea)}</text>')
+
+    body = ""
+    # the request
+    y = 84
+    lines, cur = [], ""
+    for w_ in req.split():
+        if len(cur) + len(w_) > 86:
+            lines.append(cur); cur = ""
+        cur += (" " if cur else "") + w_
+    lines.append(cur)
+    lines = lines[:2]
+    body += f'<text x="24" y="{y}" {FONT} font-size="12" font-weight="600" fill="{OLIVE}" letter-spacing=".06em">THE REQUEST · {esc(persona["id"].upper())} · {esc(it["skill"].replace("_", " ").upper())}</text>'
+    for k, line in enumerate(lines):
+        body += f'<text x="24" y="{y + 20 + k * 18}" {FONT} font-size="13" font-style="italic" fill="{INK}">{"“" if k == 0 else ""}{esc(line)}{"…”" if k == len(lines) - 1 else ""}</text>'
+    y += 20 + 18 * len(lines) + 16
+
+    # ---------------- program: the funnel (its first program, step by step)
+    prog = next((c["steps"] for c in pc if not c["error"]), [])
+    words = {"route": "stations on the way", "reach": "stations both can reach", "from": "one station",
+             "near": "the kinds they like, within the walk", "exclude": "minus what they already know", "long_tail": "minus the famous",
+             "match": "keep the curiosity's words", "diversify": "spread across stations", "rank": "order by trip time", "limit": "keep the best"}
+    stages = []
+    for k in range(1, len(prog) + 1):
+        ex = D.execute(prog[:k])
+        if "error" in ex:
+            continue
+        op = prog[k - 1].get("op")
+        if ex["frame"] == "places":
+            sts = [_pick_status({"name": q["t"]["name"], "station": Gs[q["sid"]]["name"]}, v, allowed, set()).get("status") for q in ex["places"]]
+            stages.append((words.get(op, op), len(ex["places"]), "places", sum(x == "discovered" for x in sts) / len(sts) if sts else 0))
+        else:
+            stages.append((words.get(op, op), len(ex["stations"]), "stations", None))
+    bh, gap = 40, 5
+    fh = 64 + len(stages) * (bh + gap) + 116
+    body += section(y, fh, PC, "Program: one funnel for the whole request",
+                    "It states where, what, minus what they know and minus the famous. The engine does the search.")
+    fy = y + 66
+    maxw, minw = W - 120, 250
+    pmax = max([n for _, n, kind, _ in stages if kind == "places"] or [1])
+    wd = lambda n, kind: maxw if kind == "stations" else minw + (maxw - minw) * math.sqrt(n / pmax)  # noqa: E731
+    prev = maxw
+    for i, (label, n, kind, good) in enumerate(stages):
+        wt, wb = prev, wd(n, kind)
+        if i == 0:
+            wt = wb = maxw
+        tint = 0.06 if good is None else 0.10 + 0.22 * good
+        body += (f'<path d="M{cx - wt / 2:.1f},{fy} L{cx + wt / 2:.1f},{fy} L{cx + wb / 2:.1f},{fy + bh} L{cx - wb / 2:.1f},{fy + bh} Z" '
+                 f'fill="{GOOD}" fill-opacity="{tint:.2f}" stroke="{PC}" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"/>')
+        body += f'<text x="{cx}" y="{fy + 17}" {FONT} font-size="12.5" fill="{INK}" text-anchor="middle">{esc(label)}</text>'
+        q = f"  ·  {good:.0%} worth discovering" if good is not None else ""
+        body += f'<text x="{cx}" y="{fy + 33}" {FONT} font-size="12.5" font-weight="700" fill="{FOREST}" text-anchor="middle">{n} {kind}{q}</text>'
+        fy += bh + gap
+        prev = wb
+    body += f'<path d="M{cx - 24},{fy} L{cx + 24},{fy} L{cx + 7},{fy + 22} L{cx - 7},{fy + 22} Z" fill="{PC}"/>'
+    fy += 40
+    body += dots(fy, pst)
+    nd_p = sum(1 for x in pst if x == "discovered")
+    body += f'<text x="{cx}" y="{fy + 32}" {FONT} font-size="14" font-weight="700" fill="{INK}" text-anchor="middle">{nd_p} of {len(pst)} picks discovered</text>'
+    body += f'<text x="{cx}" y="{fy + 50}" {FONT} font-size="11.5" fill="{INK2}" text-anchor="middle">The funnel is its first program; it then tightened it {len(pc) - 1} more times.</text>'
+    y += fh + 18
+
+    # ---------------- loop: the tree (its programs grouped by where they start)
+    groups = {}
+    valid = [c for c in lc if not c["error"]]
+    same_start = len({_plain_head(c["steps"]) for c in valid}) <= 1
+    def kinds_of(steps):
+        ks = [k for st in steps if isinstance(st, dict) and st.get("op") == "near" for k in (st.get("kinds") or [])]
+        return tuple(sorted({(D.cat_of(k) or k).replace("_", " ").replace("public bookcase", "bookcases").replace("community garden", "gardens") for k in ks}))
+    for i, c in enumerate(lc):
+        if c["error"]:
+            continue
+        ks = kinds_of(c["steps"])
+        key = (_plain_head(c["steps"]), ks) if same_start else _plain_head(c["steps"])
+        label = (("kinds", ", ".join(ks[:2]) + ("…" if len(ks) > 2 else "")) if ks else ("no kinds yet", "stations only")) if same_start else _head_label(c["steps"])
+        g = groups.setdefault(key, {"count": 0, "q": [], "picks": 0, "filters": False, "label": label})
+        g["count"] = max(g["count"], c["count"] or 0)
+        g["q"].append(c["quality"])
+        g["picks"] += sum(1 for s_ in lsrc if s_ == i)
+        g["filters"] = g["filters"] or any(isinstance(st, dict) and st.get("op") in ("exclude", "long_tail", "match") for st in c["steps"])
+    br = list(groups.items())[:6]
+    cup_h = 92
+    th = 64 + 40 + 34 + cup_h + 82 + 60 + 36
+    body += section(y, th, LC_, "Program loop: a tree of hypotheses",
+                    "Each hypothesis is a short program, often without filters. The model sorts the results by hand.")
+    ty = y + 70
+    body += f'<rect x="{cx - 62}" y="{ty}" width="124" height="28" rx="14" fill="{LC_}"/>'
+    body += f'<text x="{cx}" y="{ty + 19}" {FONT} font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">the curiosity</text>'
+    n_ = len(br)
+    slot = (W - 72) / max(n_, 1)
+    centers = [36 + slot * (j + 0.5) for j in range(n_)]
+    bus = ty + 52
+    cup_top = bus + 30
+    strong_x = [centers[j] for j, (_, g) in enumerate(br) if g["picks"]]
+    body += f'<line x1="{cx}" y1="{ty + 28}" x2="{cx}" y2="{bus}" stroke="{LC_}" stroke-width="2.4"/>'
+    body += f'<line x1="{centers[0]:.1f}" y1="{bus}" x2="{centers[-1]:.1f}" y2="{bus}" stroke="#c9ccc2" stroke-width="1.4"/>'
+    if strong_x:
+        body += f'<line x1="{min(strong_x + [cx]):.1f}" y1="{bus}" x2="{max(strong_x + [cx]):.1f}" y2="{bus}" stroke="{LC_}" stroke-width="2.4"/>'
+    cmax = max([g["count"] for _, g in br] or [1])
+    cw = min(58, slot - 22)
+    for j, (key, g) in enumerate(br):
+        bx, strong = centers[j], g["picks"] > 0
+        col, wdt = (LC_, 2.4) if strong else ("#c9ccc2", 1.4)
+        body += f'<line x1="{bx:.1f}" y1="{bus}" x2="{bx:.1f}" y2="{cup_top - 4}" stroke="{col}" stroke-width="{wdt}"/>'
+        ch = 22 + (cup_h - 22) * g["count"] / cmax
+        q = sum(g["q"]) / len(g["q"]) if g["q"] else 0
+        top_ = cup_top + cup_h - ch
+        op = "1" if strong else "0.5"
+        body += f'<g opacity="{op}">'
+        body += f'<rect x="{bx - cw / 2:.1f}" y="{top_:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="9" fill="{REST}"/>'
+        body += f'<rect x="{bx - cw / 2:.1f}" y="{top_ + ch * (1 - q):.1f}" width="{cw:.1f}" height="{ch * q:.1f}" rx="9" fill="{GOOD}"/>'
+        body += f'<rect x="{bx - cw / 2:.1f}" y="{top_:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="9" fill="none" stroke="{col}" stroke-width="{wdt}"/>'
+        l1, l2 = g["label"]
+        yy = cup_top + cup_h + 18
+        body += f'<text x="{bx:.1f}" y="{yy}" {FONT} font-size="11" fill="{INK2}" text-anchor="middle">{esc(l1)}</text>'
+        body += f'<text x="{bx:.1f}" y="{yy + 14}" {FONT} font-size="10.5" font-weight="600" fill="{INK}" text-anchor="middle">{esc(l2[:17])}</text>'
+        body += f'<text x="{bx:.1f}" y="{yy + 32}" {FONT} font-size="12" font-weight="700" fill="{INK}" text-anchor="middle">{g["count"]} places</text>'
+        body += f'<text x="{bx:.1f}" y="{yy + 46}" {FONT} font-size="11" fill="{S2 if not g["filters"] else INK2}" text-anchor="middle">{"filtered" if g["filters"] else "unfiltered"}</text>'
+        body += "</g>"
+    jy = cup_top + cup_h + 76
+    py = jy + 44
+    for j, (key, g) in enumerate(br):
+        if g["picks"]:
+            bx = centers[j]
+            body += f'<line x1="{bx:.1f}" y1="{jy - 8}" x2="{bx:.1f}" y2="{jy + 10}" stroke="{LC_}" stroke-width="2.4"/>'
+            body += f'<text x="{bx + 6:.1f}" y="{jy + 4}" {FONT} font-size="11" font-weight="700" fill="{FOREST}">{g["picks"]}</text>'
+    if strong_x:
+        body += f'<line x1="{min(strong_x + [cx]):.1f}" y1="{jy + 10}" x2="{max(strong_x + [cx]):.1f}" y2="{jy + 10}" stroke="{LC_}" stroke-width="2.4"/>'
+        body += f'<line x1="{cx}" y1="{jy + 10}" x2="{cx}" y2="{py - 13}" stroke="{LC_}" stroke-width="2.4"/>'
+    body += dots(py, lst)
+    nd_l = sum(1 for x in lst if x == "discovered")
+    body += f'<text x="{cx}" y="{py + 32}" {FONT} font-size="14" font-weight="700" fill="{INK}" text-anchor="middle">{nd_l} of {len(lst)} picks discovered</text>'
+    y += th + 18
+
+    # ---------------- the comparison strip
+    q_p = sum(c["quality"] for c in pc if not c["error"]) / max(1, sum(1 for c in pc if not c["error"]))
+    q_l = sum(c["quality"] for c in lc if not c["error"]) / max(1, sum(1 for c in lc if not c["error"]))
+    has_f = lambda c: any(isinstance(st, dict) and st.get("op") in ("exclude", "long_tail", "match") for st in c["steps"])  # noqa: E731
+    fp = sum(1 for c in pc if not c["error"] and has_f(c)), sum(1 for c in pc if not c["error"])
+    fl = sum(1 for c in lc if not c["error"] and has_f(c)), sum(1 for c in lc if not c["error"])
+    tiles = [("programs written", f"{len(pc)}", f"{len(lc)}"), ("lists worth discovering", f"{q_p:.0%}", f"{q_l:.0%}"),
+             ("programs with filters", f"{fp[0]} of {fp[1]}", f"{fl[0]} of {fl[1]}"), ("picks discovered", f"{nd_p} of {len(pst)}", f"{nd_l} of {len(lst)}")]
+    tw = (W - 32 - 3 * 10) / 4
+    for k, (lab, a_, b_) in enumerate(tiles):
+        x = 16 + k * (tw + 10)
+        body += f'<rect x="{x:.1f}" y="{y}" width="{tw:.1f}" height="86" rx="12" fill="#ffffff" stroke="{LINE}"/>'
+        body += f'<text x="{x + 12:.1f}" y="{y + 20}" {FONT} font-size="11" fill="{INK2}">{esc(lab)}</text>'
+        body += f'<circle cx="{x + 17:.1f}" cy="{y + 41}" r="5" fill="{PC}"/><text x="{x + 28:.1f}" y="{y + 46}" {FONT} font-size="15" font-weight="700" fill="{INK}">{esc(a_)}</text>'
+        body += f'<circle cx="{x + 17:.1f}" cy="{y + 66}" r="5" fill="{LC_}"/><text x="{x + 28:.1f}" y="{y + 71}" {FONT} font-size="15" font-weight="700" fill="{INK}">{esc(b_)}</text>'
+    y += 104
+    # legend: round, like the picks
+    lx = 24
+    for lab, col in (("program", PC), ("loop", LC_), ("discovered", S3), ("known or searchable", S1), ("outside the request", S2)):
+        body += f'<circle cx="{lx + 6}" cy="{y - 4}" r="6" fill="{col}"/><text x="{lx + 17}" y="{y}" {FONT} font-size="12" fill="{INK}">{esc(lab)}</text>'
+        lx += 30 + 7 * len(lab)
+    y += 20
+    body += f'<text x="24" y="{y}" {FONT} font-size="11.5" fill="{INK2}">Funnel width and cup height: places in play. More green: more of them worth discovering.</text>'
+    return frame(int(y + 22), "Program vs program loop", "Same model, same request: a funnel that tightens, and a tree of hypotheses", body)
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     items, runs = life_rows()
@@ -1192,6 +1565,9 @@ def main():
         figs["discovery_questions.svg"] = fig_discovery_questions()
         figs["discovery_iterations.svg"] = fig_discovery_iterations()
         figs["discovery_picking.svg"] = fig_discovery_picking()
+        figs["program_vs_loop_meet.svg"] = fig_program_vs_loop2(task="disc-p0-meet")
+        figs["program_vs_loop_way_home.svg"] = fig_program_vs_loop2(task="disc-p0-way_home")
+        figs["program_vs_loop_detail.svg"] = fig_program_vs_loop(task="disc-p0-meet")
         questions_md()
         figs["discovery_calls.svg"] = fig_discovery_calls()
         jq = fig_discovery_judging()

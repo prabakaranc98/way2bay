@@ -15,25 +15,17 @@ Every number on the map is sourced and dated.
 It is a static site (GitHub Pages) plus a Python pipeline that precomputes the data, with no
 server and no API key. The map follows the owner's fern palette, where each green has one job.
 
-## At a glance
+## Results at a glance
 
-**way2bay** is three things over one set of sourced, dated open data: a **field-guide map** of San Francisco and the Bay
-Area for people; the same data as **17 read-only tools for any AI agent** (an MCP server the site serves); and a **Lab**
-that measures how agents retrieve, plan, decide and *discover* in a real place, with deterministic checks and full traces.
+Three questions, one real place (the San Francisco Bay Area), three open models, deterministic checks and full traces.
 
-**What the Lab has found so far** (pilot, 2026-12-07; details and intervals below and in [lab/](lab/README.md)):
+| Can an agent... | From its own memory | With the best setup | What made the difference |
+|---|---|---|---|
+| **look up** a fact about the Bay? (148 checkable questions) | 39-64% right | **98-99%** with the 8 map tools | grounded tools; 5-6× fewer output tokens |
+| **plan** a day, a routine, a move? (51 life tasks) | 0-16% | **98%** (Qwen 4 35B) with a symbolic planner | the planner does the search: $0.00043 instead of $0.0011 per pass |
+| **discover** what a person didn't know to ask for? (25 persona tasks) | 0 places | **3.9 new places** per request (Qwen) with graph programs | the engine does the search: 5 calls instead of 22 with a search box |
 
-1. **Look-ups.** From memory, models get 39-64% of BayGeoBench v0.1.1 right; with the map tools, 98-99%, using 5-6× fewer
-   output tokens.
-2. **Plans.** A symbolic planner (`solve`) lifts Qwen 4 35B on life tasks from 88% to 98%, at $0.00043 instead of
-   $0.0011 per pass. It helps every model, but does not let the smallest ones plan.
-3. **Discovery** (new; [lab/DISCOVERY.md](lab/DISCOVERY.md)). For a person with a curiosity, handing the whole search to a
-   **graph program** finds the most places that are new to them: Qwen 4 35B 3.9 per task (search box 2.2, memory 0;
-   paired sign test p < 0.001). The smallest model cannot discover with a search box or graph tools (it runs out of
-   calls exploring) but can with programs. LLM judges, though, rate the search box's picks as closer to the curiosity:
-   programs serve the person's limits; words still serve their curiosity.
-
-<p align="center"><img src="docs/figures/discovery_one_task.svg" alt="One request, five processes: memory gives no picks; the search box makes 21 guesses and none of its picks are discovered; graph tools hop 30 times; the program states the request in 3 calls and 4 of 5 picks are discovered" width="100%"></p>
+<p align="center"><img src="docs/figures/program_vs_loop_meet.svg" alt="Program vs program loop on one request: the program is a funnel that narrows from 26 stations to 12 places, 4 of 4 picks discovered; the loop is a tree of hypotheses, each starting from one station, mostly unfiltered, 3 of 5 picks discovered" width="100%"></p>
 
 | Go to | What it is |
 |---|---|
@@ -43,358 +35,186 @@ that measures how agents retrieve, plan, decide and *discover* in a real place, 
 | [the Lab page](https://pracha.me/way2bay/lab/) · [lab/README.md](lab/README.md) | benchmarks, results, and how the code is laid out |
 | [lab/DISCOVERY.md](lab/DISCOVERY.md) · [lab/RESULTS.md](lab/RESULTS.md) | the studies: discovery (C08); retrieval, plans, the solver and the graph (C01-C07) |
 
-## System
+## Discovery: retrieval or discovery? (C08, pilot 2026-12-07: 3 models × 5 setups × 25 tasks, plus round 2)
 
-<p align="center"><img src="docs/system.svg" alt="way2bay system: open data is built and checked into one data contract; the map, the tool server (MCP) and a data API read it; in the Lab, agents use the tools, the evaluation checks and traces them, the analysis finds patterns and gaps, and a steward fixes data and re-measures" width="100%"></p>
+### The problem
 
-Four parts. Each works on its own, and each part's output is the next one's input.
+A person with a life of their own (home station, weekly trips, tastes, how far they walk) and a
+**curiosity**, a gap in what they know ("which buried creeks still show above ground?"). They cannot name what would
+answer it, so a search for their request cannot either. **Discovery** = picks that are real, within their limits, new to
+them (neither what they already know nor what a search for their request returns), and explained by a path.
 
-| Part | What it is | Where |
-|---|---|---|
-| **Map (GIS + UX)** | The field guide: 17 lenses, My Bay, compare, plan and a tour. Static files, no server, no key. | `site/` |
-| **Data contract** | Every layer as GeoJSON, JSON and Parquet, with a field dictionary and dated sources. `llms.txt` is the guide for agents. | `site/data/`, `site/llms.txt` |
-| **MCP server** | 17 read-only tools: 8 map tools, two SQL tools, a constraint planner (`solve`), 4 graph-traversal tools, a place search box and `discover` (small graph programs). Pages serves it as one file; it runs on the user's machine. | `lab/mcp/` → `site/mcp/way2bay_mcp.py` |
-| **Agents and evals** | `baygeo`, the agent under test, and `evaluator`, which writes and curates tasks and analyzes runs. The eval harness runs one on the other's tasks. | `lab/agents/`, `lab/evals/` |
+### The setup
 
-### The site as an MCP server
+Personas are written by the evaluator agent (p0 from the owner's brief) and compiled into 25 checkable
+tasks: the way home from a weekly place, a free afternoon within a ride, meeting a friend halfway. The same model answers
+each task five ways. They share one base prompt and answer format and differ only in how much of the work is handed to
+symbols:
 
-```bash
-claude mcp add way2bay -- uv run https://pracha.me/way2bay/site/mcp/way2bay_mcp.py
-uv run https://pracha.me/way2bay/site/mcp/way2bay_mcp.py --list      # the tools, as JSON
-```
+<p align="center"><img src="docs/discovery_setups.svg" alt="How each setup splits the work: memory recalls and checks in its head; the search box matches words near one place while the model guesses where to look and checks results; graph tools take one hop per call while the model keeps the frontier; a graph program states the whole request and the engine returns every place that fits; the program loop tests one program per hypothesis" width="100%"></p>
 
-For Claude Desktop, Cursor or any MCP client:
+### Results
 
-```json
-{ "mcpServers": { "way2bay": { "command": "uv", "args": ["run", "https://pracha.me/way2bay/site/mcp/way2bay_mcp.py"] } } }
-```
+Discovered places per task, and tasks passed of 25 (pass = 3+ picks fit and 2+ are discovered, stated before
+the runs):
 
-- **Why the server runs on your machine.**
-  - GitHub Pages answers GET only; a POST returns 405 (checked 2026-12-07).
-  - MCP's remote transport needs POST, so a remote endpoint would need a host.
-  - Instead, Pages serves the server's code and its data, and `uv` runs it locally over stdio.
-  - The first start takes about 25 s: dependencies, plus 12 MB of data cached in `~/.cache/way2bay/`.
-  - It refreshes when the site's build date changes.
-- **The tools:**
-  - `find_place`, `geo_relation` (distance, walking minutes, compass direction), `nearest_station`
-  - `transit_minutes` (to Stanford, Berkeley, FiDi or Mountain View)
-  - `area_profile` (an SF neighborhood's rent, slope, incidents, liveliness and type)
-  - `count_nearby`, `place_fame`, `mobility_status` (robotaxi operators)
-  - `sql`: read-only DuckDB over places, stations, neighborhoods, tracts, creeks, trails and mobility notes
-  - `atlas_sql`: read-only DuckDB over all 13 published tables, plus `rail_edges` (the rail graph)
-  - `solve`: a constraint planner. Give it a JSON spec (a walk, things nearby, a weekend, companies near transit,
-    a home city), and it returns plans that satisfy the constraints, with walking minutes.
-  - `graph_node`, `graph_neighbors`, `graph_route`, `graph_reach`: traverse the Bay as a graph (rides, transfers,
-    walks, neighborhoods)
-- **One source of truth.** The served file is generated from `lab/geo.py` and `lab/sqltool.py` (`make mcp`;
-  `make mcp-check` catches drift). BayGeoBench's gold answers come from the same functions.
-- **Not yet:**
-  - WebMCP: the page registering its tools for in-browser agents. Chrome origin trial only.
-  - An MCP server card for discovery: the spec is still moving.
+| | memory | search box | graph tools | **graph program** | program loop |
+|---|---|---|---|---|---|
+| Qwen 4 35B | 0 (0) | 2.2 (15) | 3.4 (20) | **3.9 (22)** | 3.5 (21) |
+| Nemotron 3.5 Lightning | 0 (0) | 2.1 (14) | 1.8 (13); 2.8 (17) with 2× calls | **3.4 (20)** | 2.6 (19) |
+| Inkling 2 Mini | 0.1 (0) | 0 (0) | 0.5 (3) | **2.2 (12)** | 2.1 (11) |
+| calls per task (Qwen) | 0 | 21.8 | 28.7 | **5.3** | 6.1 |
 
-### Run the whole stack locally: map, data, MCP and REST in one server
+Program vs search on the same tasks (sign test on discovered places): Qwen p < 0.001, Nemotron p = 0.02, Inkling
+p < 0.001; program vs graph tools: Inkling p = 0.001, Nemotron p = 0.02, Qwen level.
 
-<p align="center"><img src="docs/local_stack.svg" alt="way2bay on your machine: one server serving the map, the Lab, the data contract, MCP over HTTP and a REST API from the same read-only tool modules; people, agents, scripts and the eval harness all use it" width="100%"></p>
+- **The program arm discovers the most, with the fewest calls,** on all three models.
+- **Structure matters most for the small model.** Inkling cannot discover with a search box (0 of 25) or graph tools (3);
+  with programs it passes half the tasks.
+- **Memory never passes.** Models deliberate until the output budget runs out; with 4× the tokens they answer, but almost
+  nothing they name fits.
 
-GitHub Pages is one presentation. The same stack runs on your machine as a server, giving agents an environment with
-the same tools, the same data and the same map a person sees.
+### Where each setup looked
 
-```bash
-make setup                      # once: Python 3.12 venv with the pipeline, agents and server dependencies
-make server                     # http://127.0.0.1:8780
-claude mcp add --transport http way2bay http://127.0.0.1:8780/mcp     # connect any MCP client over HTTP
-curl -s -X POST http://127.0.0.1:8780/api/tools/graph_route \
-     -H 'Content-Type: application/json' -d '{"from_station":"Glen Park BART","to_station":"Downtown Berkeley BART"}'
-.venv/bin/python lab/evals/run.py --model oracle --arms solver --bench lab/data/baygeobench_life_candidates.json --server http
-```
+One request (the owner's persona, the way home from Stanford), on the rail graph:
 
-| Path | What it serves |
-|---|---|
-| `/site/` | the map (GIS + UX) |
-| `/lab/` | the Lab: tasks and results |
-| `/site/data/` | the data contract: GeoJSON, Parquet, `meta.json`, `llms.txt` |
-| `/mcp` | all 17 tools over MCP's streamable HTTP transport |
-| `/api/tools`, `/api/tools/{name}` | the same tools as JSON over REST, for scripts and notebooks |
-| `/api/health` | the tool count and the data build date |
+<p align="center"><img src="docs/figures/discovery_traversal.svg" alt="Where each setup looked: the search box touched stations south of Palo Alto, the wrong way home, and all five picks fall outside the request; graph tools and the loop stay mostly on the route; the program touches exactly the stations on the way home and four of five picks are discovered" width="100%"></p>
+<p align="center"><img src="docs/figures/discovery_one_task.svg" alt="One request, five processes: the calls each setup made and its picks by the checker's status" width="100%"></p>
 
-The server binds to 127.0.0.1 by default, and every tool is read-only. The eval harness can run against it
-(`--server http`), so agents are measured against exactly what the server gives anyone.
+### How a graph program works, step by step
 
-## What it does
+The agent's own program for that request, run one step at a time: the way
+home gives 14 stations; places of the kinds the person likes within their walk, 83; without famous places, 80; without
+what they know around home, 62; the agent narrows to 15 and picks 5, 4 of them discovered.
 
-**Seventeen lenses in five groups** (Live, Move, Explore, Work, Tools), each a different reading of the same map:
+<p align="center"><img src="docs/figures/discovery_program_steps.svg" alt="How a graph program works, step by step: route gives 14 stations on the way home; near gives 83 places of the liked kinds within the walk; long tail 80; exclude around home 62; the agent narrows to 15; 4 of 5 picks discovered" width="100%"></p>
 
-| Lens | What it shows |
-|---|---|
-| Live | Census rent with transit and SF neighborhoods |
-| Rooms | HUD 2027 studio / 1BR fair-market rents by ZIP, plus a target-city table: HUD vs Census vs your Zumper reads |
-| Move | Transit minutes to Stanford, Berkeley, FiDi or Mountain View; Bay Wheels; ferries; robotaxi notes (Waymo, Zoox, Nuro, Tesla, Cruise) with sources and dates; Zoox's own trip flows from CPUC filings |
-| Types | Every lived-in tract grouped into 6 neighborhood types by k-means over 9 traits |
-| Famous | Places sized by how many Wikipedia languages cover them; Wikipedia summaries on click |
-| Culture | Bookshops, libraries, galleries, stages, cafés, and 16 culture corridors found by DBSCAN |
-| Everyday | Groceries, bakeries, markets, notable grocers and independent bookshops |
-| Ecosystem | Tech jobs per km² (LODES 2023); investors, big tech, AI labs, hubs, hackerspaces; 150 AI companies filterable by stage and AI segment, with sourced, dated funding |
-| Kindness | Libraries, 700+ little free libraries, community gardens, food banks |
-| Curiosity | Murals and public art, historic sites, landmarks, observatories |
-| Outdoors | Slope, contour lines (feet), viewpoints, summits, trailheads; Topo, Satellite and 3D terrain |
-| Nature | Land cover from ESA WorldCover (tree cover, chaparral, grassland/meadow, wetland/marsh), 574 named creeks (seasonal and culverted shown differently), 1,932 named trails; % tree cover per area |
-| Care | SF police incident density, carefully framed |
-| Ground | USGS liquefaction susceptibility and artificial fill, active fault traces, historic M5.5+ earthquakes, where the ground failed in 1906 and 1989, tsunami zones |
-| Waymo | The 20 cities on Waymo's own service-area map, tracts where a Waymo drove (CPUC collision reports, Q3 2026), and pickup points at SFO, SJC and Berryessa BART |
-| Getaways | Parks, beaches, lakes, peaks, reserves and towns 25–350 km away, ranked by how many people read about them, with travel-guide links |
-| Scale | Manhattan dragged over SF at true scale |
+### Two examples
 
-**My Bay** is the personal layer:
-- **Home base.** Type `home` and a place, or use "Set as home" on any card. The card shows:
-  - HUD studio and 1-bedroom rent
-  - your week on transit (one Stanford and one Berkeley trip, there and back)
-  - the nearest grocery, pharmacy, laundry, gym, hardware store, post office and shopping, in walking minutes
-  - cafés, bookshops and restaurants within 10 minutes
-  - whether Waymo serves your city
-- **Compare.** A second home can be compared side by side.
-- **Journal.** Mark any place or getaway as "Want to go" or "Been there", with a note and a date.
-  The marks form your own map layer and suggest a next discovery nearby. They stay in this browser;
-  Export and Import move them.
+Qwen 4 35B; more in [EXAMPLES_DISCOVERY.md](lab/results/EXAMPLES_DISCOVERY.md).
 
-**First visit:** a short intro with six ways in, and a 60-second tour of eight findings computed from the
-data, each with its sources.
+- *The owner's persona, on the way home from Stanford, curious which buried creeks still show.* The search box made 21
+  searches and none of its 5 picks fit: two museums (not a kind they like), three places outside the way home. The
+  program `route(Palo Alto → 24th St Mission) | near(community gardens, historic; ≤12 min) | long_tail | exclude(near home)`
+  found Morse's Corners (ride 16 min to San Mateo, walk 3), Historic El Camino Real (Colma), Tanforan Memorial
+  (San Bruno) and Geneva Community Garden (Balboa Park): 4 of 5 discovered.
+- *p6, meeting a friend across the bay for "something green, then a view".* The search box made 46 searches and gave no
+  answer; the program found Grove Shafter Park, the 43rd and 44th Street Community Garden, Webb Block, the Ohlone Greenway
+  and Fox Square, each a few stops and a short walk away: 5 of 5 discovered.
 
-**Compare** any four cities, San Francisco neighborhoods or homes side by side. Each value shows where it sits
-among the Bay's census tracts, and the comparison is a shareable link.
+### Question by question
 
-**Plan** opens with a rent-vs-commute chart for every tract, with the frontier marked: the tracts where nothing
-is both cheaper and closer.
+All 25 requests, five setups, three models. Outings are the easiest request for every setup.
+The way home is the hardest for the search box (0.9 discovered per task, against 1.9 on outings: it must guess which
+stations lie on the way), for graph tools and for programs (2.1 against 3.6); for the loop, meeting a friend is the
+hardest (2.3), the request where it drops the friend's station.
+Every question with its full text and results: [QUESTIONS_DISCOVERY.md](lab/results/QUESTIONS_DISCOVERY.md).
 
-**Cards:**
-- Station cards show trains per hour and the last train.
-- Area cards show ground, building age and the 15-minute score.
+<p align="center"><img src="docs/figures/discovery_questions.svg" alt="Question by question: discovered picks for each of the 25 requests, per setup and model; memory answers none; programs are darkest; way-home rows are lightest, especially for search" width="100%"></p>
 
-**One box for everything (⌘K or /):** places, lenses, actions (`home Glen Park`, `compare Downtown
-Berkeley`, `share`) and questions, which still go to the rule-based parser.
+### Why many calls find little
 
-**The other tabs:**
-- **Ask the map** in plain English. A rule-based parser shows how it read your question, and
-  when nothing matches every filter it shows the closest misses.
-- **Plan** ranks home bases with transparent weights. **Compare** sets areas side by side.
-- **Stories** holds 25 sourced facts, Wikipedia summaries for neighborhoods and cities, and your
-  own notes.
-- **For agents:**
-  - Every view is a URL (`#lens=getaways&trip=day`, `#home=lon,lat`).
-  - The page writes each view as text (the ¶ button, `#view-text`).
-  - Agents that run JavaScript can use `way2bay.describe()` and `way2bay.go({...})`.
-  - Every table is also Parquet, which DuckDB can query over HTTPS without downloading whole files.
-  - `site/llms.txt` documents all of it, and `site/data/tools.json` gives 7 tools with JSON Schemas.
-  - An MCP server for any agent: see [The site as an MCP server](#the-site-as-an-mcp-server).
+Every tool call, classified from the traces:
 
-## Run it
+<p align="center"><img src="docs/figures/discovery_calls.svg" alt="What each tool call achieved: for Qwen, 24% of search calls found a new place and 31% looked outside the request; graph tools spent 36% of calls planning hops; 80% of program calls found new places" width="100%"></p>
 
-```bash
-make serve        # the map at http://localhost:8000 (site/data is already built)
-make lab-serve    # the Lab at http://localhost:8001/lab/
-```
+- **The search box makes the model carry the request.** It must guess which stations are on the way, which words to use,
+  and check every result in its head. Qwen searched outside the request's stations on 31% of its calls (Inkling 43%,
+  including stations south of Palo Alto on the way *home* from Palo Alto), and 40% of its calls found nothing new.
+- **Graph tools make the model run the search by hand.** One hop per call, the frontier kept in context: a third of the
+  calls go to planning (route, reach, node lookups), and a small model runs out of calls before it finishes (Inkling 21 of 25).
+- **A program hands the whole search to the engine.** The model states where (route or reach), what (near: kinds and
+  walk), minus what they know (exclude), minus what is famous (long tail), and spread (diversify); the engine returns every
+  place that fits, with its path. 80% of Qwen's program calls found new places, and 98% of its picks come from what the
+  engine returned.
 
-Rebuild everything (Python 3.12 via `uv`; downloads about 1 GB once, cached in `data/raw/`):
+### Discovery as a process, and the programs themselves
 
-```bash
-make setup && make data     # fetch every source, build site/data/
-make test                   # data-correctness tests + Node checks of the pure modules
-make eval && make eval-v1 && make eval-v1-1   # frozen questions, scored against raw-source references
-make smoke                  # headless browser walk of every lens (needs `make serve`)
-make eval-v2                # the 9 v2 tasks in a browser, agent-access checks, data references (needs `make serve`)
-make eval-v2-baseline       # the same tasks on v1 (commit c0b49d8)
-python3 tests/ux_tasks_v3.py http://127.0.0.1:8000/ v3 eval/results/ux_v3.json && .venv/bin/python eval/reference_v3.py eval/results/ux_v3.json
-```
 
-## The Lab: how well does an agent reason about a real place?
+<p align="center"><img src="docs/figures/discovery_process.svg" alt="Discovery as a process: discoverable places the agent has been shown after each tool call; programs reach their plateau in a few calls, search and graph tools climb slowly" width="100%"></p>
+<p align="center"><img src="docs/figures/discovery_programs.svg" alt="The graph programs the agents wrote: the program arm writes full pipelines; the loop arm writes short exploratory ones and filters by hand" width="100%"></p>
 
-> **Results report:** [lab/RESULTS.md](lab/RESULTS.md) covers how well models retrieve, plan, decide, remember and
-> traverse, the neurosymbolic hypotheses with verdicts, the setup and the limits. Method and references:
-> [lab/METHOD.md](lab/METHOD.md).
+<p align="center"><img src="docs/figures/discovery_iterations.svg" alt="How the program and the loop iterate: on the meet task the program keeps reaching from both homes and adjusts kinds and filters; the loop jumps between single stations (Downtown Berkeley, 19th Street Oakland, Lake Merritt), losing the both-can-reach constraint" width="100%"></p>
 
-`lab/` measures an agent's geospatial reasoning on one metro, the Bay Area, with deterministic grading.
+- **The loop is not a better program, yet.** Its hypotheses are about kinds of place, so its programs are short (route ›
+  near) and the request's structure drops out: on *meet* tasks Nemotron's loop never reached from both people's stations
+  (0 of 9). The trace analyst agent's reading agrees: iterations "retry with a different vocabulary or kind set" rather
+  than test hypotheses ([its 9 findings](lab/results/TRACE_FINDINGS_DISCOVERY.md), each with task ids as evidence).
+- **Round 2 (Qwen): words for the curiosity, and a check on the request.** `match` lets a program filter by words in
+  names and Wikidata descriptions; the engine warns when a program does not encode the request. The agents used `match`
+  in 28-34% of programs (creek, mural, depot, slough, estuary) and the check fired 16-21 times. The checker counts
+  slightly fewer discoveries for programs (3.9 → 3.3 per task: matching narrows the pool); the judge (DeepSeek, blind,
+  both orders) scores them higher on every dimension (program: curiosity 3.76 → 4.14, fit 3.42 → 3.91), better on 21
+  tasks and worse on 9 for fit (sign test p = 0.04, not significant after correction). Suggestive, not settled.
 
-**The question.** For one real metro:
-- Where does a model's own knowledge fail?
-- How much of that do grounded map tools, reached through MCP, fix?
-- Does the model know when it doesn't know?
-- Next, beyond recall: can it plan and combine layers? That means multi-step spatial analysis, inference from
-  evidence, and decisions under constraints (where to live, what to do, where the opportunities are).
+<p align="center"><img src="docs/figures/program_vs_loop_way_home.svg" alt="Program vs program loop on the way home from Stanford: a funnel from 14 stations to 62 places, 4 of 5 discovered; a tree of four hypotheses by kinds of place, 3 of 5 discovered" width="100%"></p>
 
-**What's known, what's open, what's ours** (the papers are cited from memory and not yet re-read):
-- **Known:** models hold coarse geography and miss precise, local and fresh facts (Gurnee & Tegmark 2023;
-  GeoLLM; MapEval). Retrieval helps most on less-known entities (Mallen et al. 2023).
-- **Open:** when to trust memory and when to look up, and whether tool-heavy scaffolding still helps strong
-  models (the FreeHand claim).
-- **Ours:** one metro, dated public sources, a freshness slice no training set can hold, and tasks a person
-  moving here actually has.
+### Program vs program loop: how a place gets from the map to a pick
 
-### Setup
 
-**`baygeo`, the agent under test** (`lab/agents/baygeo/`):
-- Built with LangChain's `create_agent`.
-- Tools come from the way2bay MCP server (`langchain.mcp.MCPAdapter`, stdio).
-- Middleware: `TraceMiddleware` records every model call and tool call; `ModelCallLimitMiddleware` caps the
-  number of model calls.
-- An **arm** is a system prompt plus a tool set; nothing else varies.
+1. *The model writes a program*: where (the route home, or what both people can reach), what (the kinds they like, within
+   their walk), minus what they know (around home), minus what is famous (long tail), spread (one per station).
+2. *The engine enumerates* every place in the graph that satisfies it, with the path to each, and shows the agent at most
+   15 per call.
+3. *The model refines or chooses.* Most picks come from a refined, later program (Qwen 67%), from near the top of its list
+   (median rank 3-6); almost none come from memory (1-8%).
+4. *The checker verifies* each pick against the data, independently of the path the agent claims.
 
-| Arm | Tools (through MCP) | Model calls | System prompt |
+The two arms differ in step 1. **The program arm** writes one program that encodes the whole request, then tightens it,
+so the engine's list is mostly discoverable already (71-82% of what it shows) and the model's picks are 81-95%
+discovered. **The loop** writes a short, broad program per hypothesis (route › near, without the "what they know" and
+"famous" filters), so it is shown more places (41-45 per task) of which fewer are discoverable (55-65%); the model has to
+filter by hand, and its picks are 67-77% discovered. Its hypotheses are about places, so the request's structure can drop
+out (on *meet* tasks it reached from one station at a time). In both arms the model chooses better than the list it is
+shown: the discovered share rises from what was shown to what was picked.
+
+<p align="center"><img src="docs/figures/discovery_picking.svg" alt="How places get picked: most picks come from a later, refined program and almost none from memory; the discovered share rises from what the engine showed to what the model picked, from a higher starting point in the program arm than in the loop" width="100%"></p>
+
+### How good is the judging?
+
+What the checker cannot decide (does a pick speak to the curiosity, would it surprise this
+person) goes to two LLM judges from other model families, blind, each comparison in two orders:
+
+<p align="center"><img src="docs/figures/discovery_judging.svg" alt="How good is the judging: Claude Haiku 5.5 names the same best list in both orders 28% of the time and never picks the first list shown; DeepSeek V4.1 Flash is more consistent (68%) and unbiased; both judges' surprise scores track the checker weakly to moderately" width="100%"></p>
+
+| judge | same best list in both orders | picks the first · last list (chance 20%) | surprise vs checker (r, without memory) |
 |---|---|---|---|
-| `closed` | none | 1 | answer from your own knowledge |
-| `bespoke` | the 8 map tools | 10 | use the tools to check facts |
-| `sql` | one read-only SQL tool + a cost meter | 12 | FreeHand-style: a data description, no workflow |
-| `guided` | the 8 map tools + SQL | 12 | a full geospatial-analyst method: resolve, plan, compute, check |
-| `analyst` | map tools + `atlas_sql` (all 13 published tables) | 14 | the guided method with the full data description |
-| `solver` | analyst tools + `solve` (constraint planner) | 10 | translate the request into a spec, let the solver search, check, answer |
-| `graph` | analyst tools + 4 graph traversal tools | 12 | Think-on-Graph traversal: start at the node, follow one relation, prune |
+| Claude Haiku 5.5 | 14 of 50 | 0% · 37% | 0.28 |
+| DeepSeek V4.1 Flash | 13 of 19 | 20% · 25% | 0.43 |
 
-**Models** (small and open, through OpenRouter; prices per million tokens, in / out):
-- `qwen/qwen4-35b-a3b`: $0.06 / $0.36
-- `nvidia/nemotron-3.5-lightning`: $0.06 / $0.16
-- `thinkingmachines/inkling-2-mini`: $0.06 / $0.24
-- `deepseek/deepseek-v4.1-flash-1017` is reserved for the evaluator: $0.02 / $0.20
-- **The size ladder for the life tasks:** `liquid/lfm-3-1.7b` (1.7B), `mistralai/ministral-3b-2512` (3B) and
-  `qwen/qwen3.5-9b` (9B), at $0.06-0.15 per million tokens in.
+- A single "best list" verdict is not reliable (Haiku prefers whatever it reads last); **scores averaged over both orders
+  are**: the two judges agree within one point on 89% of surprise scores.
+- The judges rate the search box's and the loop's picks as closer to the curiosity than the program's, while the checker
+  counts more discoveries for the program. Search can match curiosity words in names; programs, until round 2, only knew
+  kinds of place.
+- The judges are uncalibrated until the owner judges their own persona's lists blind.
 
-**BayGeoBench** (`lab/data/baygeobench.json`):
-- **v0.1:** 148 items in 10 skills, frozen 2026-12-03.
-  - The skills: containment, walking time, nearest station, transit time, rent and hills comparisons,
-    counting nearby, fame, compass direction, and freshness (robotaxi status as of Dec 2026).
-  - Gold answers come from `lab/geo.py`.
-- **v0.2 (next):** task families written by the evaluator agent:
-  - spatial data science: aggregation, density, correlation across tracts
-  - inference from evidence
-  - decisions under constraints
-  - urban living: essentials, the 15-minute score, ground
-  - culture
-  - exploration: getaways
-  - opportunities: AI companies near transit
-  - Each gold answer is the output of a query the evaluator writes and the harness executes, never an LLM's
-    say-so. The owner reviews v0.2 before it is frozen.
+<p align="center"><img src="docs/figures/discovery_standing.svg" alt="Verifiable vs judged: discovered places per task against the judge's curiosity score, one point per arm" width="100%"></p>
 
-**`evaluator`, the eval agent** (`lab/agents/evaluator/`; protocol C02 in EVAL.md):
-- **Write:** `create_agent` with structured output (`TaskBatch`), run on DeepSeek V4.1 Flash, which is not
-  one of the models under test.
-  - It explores the data through the same MCP server: the 8 map tools plus `atlas_sql`, a read-only SQL tool
-    over all 13 published tables.
-  - It proposes tasks per family. Each task states its definitions, the steps it needs, and a `gold_sql`
-    that returns the answer.
-- **Curate** (`curate.py`, deterministic, no LLM):
-  - Each gold query runs twice.
-  - A task is dropped for an error, an empty result, non-determinism, a tie at the top, the answer in the
-    question, a choice gold missing from its options, or duplicating a kept task.
-  - What survives are candidates for the owner's review: `lab/data/baygeobench_v0.2_candidates.json` and
-    `…_review.md`.
-- **Analyze:** reads the traces and writes the failure analysis.
+### How it is validated
 
-**The eval harness** (`lab/evals/`):
-- `run.py` runs a model × arm × benchmark, resumably, and writes for each:
-  - a scored row per item: `lab/results/<provider>__<model>__<arm>.jsonl`
-  - full traces: `lab/traces/…`, a manifest per session, then every call with tokens, cost and seconds, and
-    every tool call with its arguments and full output. The manifest holds the git commit, package versions,
-    data build date, the MCP file's sha256, the exact system prompt and the tool schemas.
-- Traces record **the model's reasoning** for every call, and the **full transcript** of every item. The schema
-  and uses are in [`lab/traces/README.md`](lab/traces/README.md).
-  - `make lab-export` flattens them into `items.parquet` and `steps.parquet` for DuckDB or pandas.
-  - Uses: failure mining, reasoning against outcome, tool-use patterns, benchmark validity, and correct
-    trajectories as training data.
-- `ledger.jsonl` records every paid call. Runs stop before the owner's **$2.00 total budget**.
-- **The traces already found a benchmark bug.**
-  - Five v0.1 freshness items ask about the "autonomous service" of Caltrain, BART, Clipper, Bay Ferry and
-    Lyft. The template's gold says "yes", and a model reading the tool output correctly says "no".
-  - They are flagged in `lab/data/baygeobench_flags.json` and not edited. The analysis reports accuracy with
-    and without them.
-- **Free checks** go through the real agent and MCP server (`make lab-check`): a scripted oracle must score
-  148 / 148, and a mock must score 0 / 148. Both pass.
+(1) *Tasks:* compiled from the data; kept only if every station and kind resolves, 5+ places are
+discoverable, nothing leaks, and a reference program passes the checker; the free oracle passes every task through the
+real agent and MCP. (2) *Picks:* the checker recomputes everything from the data and does not trust the agent's stated
+path. (3) *Baselines:* "unexpected" = outside what the same model's memory and search arms returned (Ge et al. 2010);
+paired McNemar and sign tests. (4) *Traversals:* the engine rejects invalid programs with typed errors; the analysis
+checks whether each program encodes the request; limits were raised to see whether a conclusion depends on them.
+(5) *Judgments:* two judges, both orders, biases measured, owner calibration to come.
 
-### Life tasks: plans, routines and memory (C03 candidates)
+### Next
 
-v0.1 measures look-ups, and every model reaches its ceiling with tools. The life tasks measure what a person moving
-here actually needs, following the planning and agent benchmarks that came before:
-- TravelPlanner and NaturalPlan: constraints checked by programs.
-- GeoBenchX: unsolvable tasks.
-- LongMemEval: memory updates and declining when unsure.
-- τ-bench: reliability over repeated runs.
+The owner judges p0's lists blind (the judges' calibration); repeats for the key comparisons and for round 2;
+Muni and walking routes in the graph. Study, hypotheses, sources: [lab/DISCOVERY.md](lab/DISCOVERY.md) · all numbers:
+[ANALYSIS_DISCOVERY.md](lab/results/ANALYSIS_DISCOVERY.md) · every program: [PROGRAMS_DISCOVERY.md](lab/results/PROGRAMS_DISCOVERY.md) ·
+personas: [PERSONA_PROFILE.md](lab/results/PERSONA_PROFILE.md).
 
-- **51 tasks in 7 families:**
-  - **explore:** a walk from a station through given kinds of places, under walking limits.
-  - **routine:** a home city for a weekly Stanford/Berkeley schedule under a rent cap.
-  - **living:** essentials within a walk.
-  - **opportunities:** AI companies at a stage, near transit.
-  - **experience:** a first weekend across neighborhoods.
-  - **memory:** the user moved and has been to some places; suggest something new.
-  - **abstain:** questions the data cannot answer.
-- **Graded by 19 deterministic checks** (`lab/evals/verify.py`). A task passes only if all its checks pass,
-  and any plan that passes is right.
-- **Generated from the data with a fixed seed** (`lab/evals/life_tasks.py`) and **curated**:
-  - each task has a reference plan that passes every check;
-  - duplicates are dropped;
-  - names a person couldn't look up are excluded;
-  - weekend plans use places to visit, not offices.
-  - 214 candidates were dropped, each with its reason.
-- **The eval set:** [`lab/data/BAYGEOBENCH_LIFE.md`](lab/data/BAYGEOBENCH_LIFE.md), and on the Lab page.
-- **Free checks:** the oracle passes 51 / 51. The mock passes only the 8 abstain tasks and is recorded
-  declining all solvable ones.
+## Earlier studies: look-ups, plans and the graph (C01-C07, pilot 2026-12-07)
 
-**Small models can drive the tools.** On a v0.1 smoke (3 items), LFM-3 1.7B and Qwen 3.5 9B scored 3/3 with
-the map tools over MCP, and Ministral 3B scored 1/3, at about $0.0003 per item.
+<p align="center"><img src="docs/figures/ladder.svg" alt="Planning by model: life tasks passed from memory, with tools, and with the solver" width="100%"></p>
+<p align="center"><img src="docs/figures/capabilities.svg" alt="Qwen 4 35B by capability: retrieve, plan, decide, remember, traverse" width="100%"></p>
+<p align="center"><img src="docs/figures/efficiency.svg" alt="Look-ups: output tokens and cost per correct answer, from memory vs with map tools" width="100%"></p>
+<p align="center"><img src="docs/figures/behaviour.svg" alt="How tool-using runs end, by model: small models run out of calls exploring" width="100%"></p>
 
-**Neurosymbolic (C04, built and piloted; results below).**
-- **The idea:** add a `solve` tool that takes a constraint spec and returns verified plans. The LLM only
-  translates the request into the spec.
-- **Why:** in Hao et al. 2024, translating to a solver took TravelPlanner from 0.6% to 93.9%.
-- **The question:** does that flatten the model-size curve here?
-- **Evidence already in hand:** grounding in symbolic tools cut tokens and cost.
-
-| Model | Closed-book → 8 map tools: accuracy | Output tokens per item | Seconds | Cost per 1,000 correct |
-|---|---|---|---|---|
-| Qwen 4 35B | 61% → 96% | 1,192 → 222 | 7.9 → 2.6 | $0.71 → $0.22 |
-| Nemotron 3.5 | 59% → 95% | 1,593 → 276 | 7.5 → 3.3 | $0.48 → $0.16 |
-| Inkling 2 Mini | 38% → 97% | 3,193 → 640 | 22.6 → 6.1 | $1.62 → $0.30 |
-
-### A self-improving GIS loop (Claude Code)
-
-`.claude/agents/gis-steward.md` and the `/improve-gis` skill run **one measured improvement per cycle**:
-
-1. Mine the backlog from the traces (`lab/evals/gaps.py` → `lab/results/GAPS.md`): names agents use that the
-   tools miss, places the data lacks, flagged golds, and known data gaps.
-2. Pick one gap, and write the expected effect in DECISIONS.md *before* changing anything.
-3. Fix it: an alias, a new source (registered in the catalog as unverified, with a recorded download), or a
-   tool field.
-4. Rebuild, then run the free checks and a held-out seed.
-5. Re-measure the evidence items under a $0.05 cap.
-6. Record whether the change was kept or reverted.
-
-It never pushes or deploys, and never edits a frozen eval. Run it with `/improve-gis`, or daily with
-`/loop 1d /improve-gis`.
-- **First backlog:** tool look-ups fail on "Montgomery St BART", "Civic Center BART" and "SFO". These are
-  missing aliases, the cheapest first cycle.
-
-### What we measure
-
-1. **Accuracy:** per skill and overall, strict and lenient, with 95% Wilson intervals.
-2. **Gap map:** closed-book accuracy per skill. This is what the model gets wrong from memory.
-3. **Paired outcomes:** closed vs each tools arm, per item: fixed, broken, both right, both wrong (McNemar).
-4. **Knows it doesn't know:** closed-book confidence on right vs wrong answers (Brier, AUROC), and the
-   look-up rate per arm.
-5. **Trajectory:** did the agent call the tools the task needs (agentevals superset match against the
-   reference calls)?
-6. **Failure taxonomy**, decided by rules from each trace:
-   - no look-up
-   - tool errors only
-   - had the evidence and still answered wrong
-   - never got the evidence
-   - format, turn limit, provider error
-7. **Popularity:** closed-book accuracy by how famous the named places are (0, 1–4, 5+ Wikipedia languages).
-8. **Effort:** model calls, tool calls, tokens, seconds, and **cost per correct answer**.
-
-**Predictions** (written before the first paid run, in EVAL.md, C01):
-- Closed-book is weakest on counts, transit times, walking times and fame.
-- `bespoke` scores ≥ 90%.
-- `sql` scores below `bespoke`.
-- Most tool-arm misses are look-up errors, not misreads.
-- Famous places are easier from memory.
-
-### Findings so far (pilot, 2026-12-07)
 
 These are measured, not projected. Life tasks are **candidates** (owner review pending), n = 51 per run, with 95%
 Wilson intervals. Full tables: [`lab/results/ANALYSIS.md`](lab/results/ANALYSIS.md) and
@@ -490,152 +310,360 @@ correctly and was marked wrong. These items are flagged, not edited.
 - WebMCP on the live map.
 - Steward cycles on the 125 failed look-ups now in the backlog.
 
-### Discovery (C08): retrieval or discovery? *(pilot, 2026-12-07: 3 models × 5 arms × 25 tasks, plus round 2 on Qwen)*
+## How it works
 
-**The problem.** A person with a life of their own (home station, weekly trips, tastes, how far they walk) and a
-**curiosity**, a gap in what they know ("which buried creeks still show above ground?"). They cannot name what would
-answer it, so a search for their request cannot either. **Discovery** = picks that are real, within their limits, new to
-them (neither what they already know nor what a search for their request returns), and explained by a path.
+One data contract, three ways in: a map for people, a tool server for agents, and a Lab that measures them.
 
-**The setup.** Personas are written by the evaluator agent (p0 from the owner's brief) and compiled into 25 checkable
-tasks: the way home from a weekly place, a free afternoon within a ride, meeting a friend halfway. The same model answers
-each task five ways. They share one base prompt and answer format and differ only in how much of the work is handed to
-symbols:
+### The system
 
-<p align="center"><img src="docs/discovery_setups.svg" alt="How each setup splits the work: memory recalls and checks in its head; the search box matches words near one place while the model guesses where to look and checks results; graph tools take one hop per call while the model keeps the frontier; a graph program states the whole request and the engine returns every place that fits; the program loop tests one program per hypothesis" width="100%"></p>
+<p align="center"><img src="docs/system.svg" alt="way2bay system: open data is built and checked into one data contract; the map, the tool server (MCP) and a data API read it; in the Lab, agents use the tools, the evaluation checks and traces them, the analysis finds patterns and gaps, and a steward fixes data and re-measures" width="100%"></p>
 
-**Results.** Discovered places per task, and tasks passed of 25 (pass = 3+ picks fit and 2+ are discovered, stated before
-the runs):
+Four parts. Each works on its own, and each part's output is the next one's input.
 
-| | memory | search box | graph tools | **graph program** | program loop |
-|---|---|---|---|---|---|
-| Qwen 4 35B | 0 (0) | 2.2 (15) | 3.4 (20) | **3.9 (22)** | 3.5 (21) |
-| Nemotron 3.5 Lightning | 0 (0) | 2.1 (14) | 1.8 (13); 2.8 (17) with 2× calls | **3.4 (20)** | 2.6 (19) |
-| Inkling 2 Mini | 0.1 (0) | 0 (0) | 0.5 (3) | **2.2 (12)** | 2.1 (11) |
-| calls per task (Qwen) | 0 | 21.8 | 28.7 | **5.3** | 6.1 |
+| Part | What it is | Where |
+|---|---|---|
+| **Map (GIS + UX)** | The field guide: 17 lenses, My Bay, compare, plan and a tour. Static files, no server, no key. | `site/` |
+| **Data contract** | Every layer as GeoJSON, JSON and Parquet, with a field dictionary and dated sources. `llms.txt` is the guide for agents. | `site/data/`, `site/llms.txt` |
+| **MCP server** | 17 read-only tools: 8 map tools, two SQL tools, a constraint planner (`solve`), 4 graph-traversal tools, a place search box and `discover` (small graph programs). Pages serves it as one file; it runs on the user's machine. | `lab/mcp/` → `site/mcp/way2bay_mcp.py` |
+| **Agents and evals** | `baygeo`, the agent under test, and `evaluator`, which writes and curates tasks and analyzes runs. The eval harness runs one on the other's tasks. | `lab/agents/`, `lab/evals/` |
 
-Program vs search on the same tasks (sign test on discovered places): Qwen p < 0.001, Nemotron p = 0.02, Inkling
-p < 0.001; program vs graph tools: Inkling p = 0.001, Nemotron p = 0.02, Qwen level.
+### The site as an MCP server
 
-- **The program arm discovers the most, with the fewest calls,** on all three models.
-- **Structure matters most for the small model.** Inkling cannot discover with a search box (0 of 25) or graph tools (3);
-  with programs it passes half the tasks.
-- **Memory never passes.** Models deliberate until the output budget runs out; with 4× the tokens they answer, but almost
-  nothing they name fits.
+```bash
+claude mcp add way2bay -- uv run https://pracha.me/way2bay/site/mcp/way2bay_mcp.py
+uv run https://pracha.me/way2bay/site/mcp/way2bay_mcp.py --list      # the tools, as JSON
+```
 
-**Where each setup looked.** One request (the owner's persona, the way home from Stanford), on the rail graph:
+For Claude Desktop, Cursor or any MCP client:
 
-<p align="center"><img src="docs/figures/discovery_traversal.svg" alt="Where each setup looked: the search box touched stations south of Palo Alto, the wrong way home, and all five picks fall outside the request; graph tools and the loop stay mostly on the route; the program touches exactly the stations on the way home and four of five picks are discovered" width="100%"></p>
-<p align="center"><img src="docs/figures/discovery_one_task.svg" alt="One request, five processes: the calls each setup made and its picks by the checker's status" width="100%"></p>
+```json
+{ "mcpServers": { "way2bay": { "command": "uv", "args": ["run", "https://pracha.me/way2bay/site/mcp/way2bay_mcp.py"] } } }
+```
 
-**How a graph program works, step by step.** The agent's own program for that request, run one step at a time: the way
-home gives 14 stations; places of the kinds the person likes within their walk, 83; without famous places, 80; without
-what they know around home, 62; the agent narrows to 15 and picks 5, 4 of them discovered.
+- **Why the server runs on your machine.**
+  - GitHub Pages answers GET only; a POST returns 405 (checked 2026-12-07).
+  - MCP's remote transport needs POST, so a remote endpoint would need a host.
+  - Instead, Pages serves the server's code and its data, and `uv` runs it locally over stdio.
+  - The first start takes about 25 s: dependencies, plus 12 MB of data cached in `~/.cache/way2bay/`.
+  - It refreshes when the site's build date changes.
+- **The tools:**
+  - `find_place`, `geo_relation` (distance, walking minutes, compass direction), `nearest_station`
+  - `transit_minutes` (to Stanford, Berkeley, FiDi or Mountain View)
+  - `area_profile` (an SF neighborhood's rent, slope, incidents, liveliness and type)
+  - `count_nearby`, `place_fame`, `mobility_status` (robotaxi operators)
+  - `sql`: read-only DuckDB over places, stations, neighborhoods, tracts, creeks, trails and mobility notes
+  - `atlas_sql`: read-only DuckDB over all 13 published tables, plus `rail_edges` (the rail graph)
+  - `solve`: a constraint planner. Give it a JSON spec (a walk, things nearby, a weekend, companies near transit,
+    a home city), and it returns plans that satisfy the constraints, with walking minutes.
+  - `graph_node`, `graph_neighbors`, `graph_route`, `graph_reach`: traverse the Bay as a graph (rides, transfers,
+    walks, neighborhoods)
+- **One source of truth.** The served file is generated from `lab/geo.py` and `lab/sqltool.py` (`make mcp`;
+  `make mcp-check` catches drift). BayGeoBench's gold answers come from the same functions.
+- **Not yet:**
+  - WebMCP: the page registering its tools for in-browser agents. Chrome origin trial only.
+  - An MCP server card for discovery: the spec is still moving.
 
-<p align="center"><img src="docs/figures/discovery_program_steps.svg" alt="How a graph program works, step by step: route gives 14 stations on the way home; near gives 83 places of the liked kinds within the walk; long tail 80; exclude around home 62; the agent narrows to 15; 4 of 5 picks discovered" width="100%"></p>
+### Run the whole stack locally: map, data, MCP and REST in one server
 
-**Two examples** (Qwen 4 35B; more in [EXAMPLES_DISCOVERY.md](lab/results/EXAMPLES_DISCOVERY.md)):
+<p align="center"><img src="docs/local_stack.svg" alt="way2bay on your machine: one server serving the map, the Lab, the data contract, MCP over HTTP and a REST API from the same read-only tool modules; people, agents, scripts and the eval harness all use it" width="100%"></p>
 
-- *The owner's persona, on the way home from Stanford, curious which buried creeks still show.* The search box made 21
-  searches and none of its 5 picks fit: two museums (not a kind they like), three places outside the way home. The
-  program `route(Palo Alto → 24th St Mission) | near(community gardens, historic; ≤12 min) | long_tail | exclude(near home)`
-  found Morse's Corners (ride 16 min to San Mateo, walk 3), Historic El Camino Real (Colma), Tanforan Memorial
-  (San Bruno) and Geneva Community Garden (Balboa Park): 4 of 5 discovered.
-- *p6, meeting a friend across the bay for "something green, then a view".* The search box made 46 searches and gave no
-  answer; the program found Grove Shafter Park, the 43rd and 44th Street Community Garden, Webb Block, the Ohlone Greenway
-  and Fox Square, each a few stops and a short walk away: 5 of 5 discovered.
+GitHub Pages is one presentation. The same stack runs on your machine as a server, giving agents an environment with
+the same tools, the same data and the same map a person sees.
 
-**Question by question.** All 25 requests, five setups, three models. Outings are the easiest request for every setup.
-The way home is the hardest for the search box (0.9 discovered per task, against 1.9 on outings: it must guess which
-stations lie on the way), for graph tools and for programs (2.1 against 3.6); for the loop, meeting a friend is the
-hardest (2.3), the request where it drops the friend's station.
-Every question with its full text and results: [QUESTIONS_DISCOVERY.md](lab/results/QUESTIONS_DISCOVERY.md).
+```bash
+make setup                      # once: Python 3.12 venv with the pipeline, agents and server dependencies
+make server                     # http://127.0.0.1:8780
+claude mcp add --transport http way2bay http://127.0.0.1:8780/mcp     # connect any MCP client over HTTP
+curl -s -X POST http://127.0.0.1:8780/api/tools/graph_route \
+     -H 'Content-Type: application/json' -d '{"from_station":"Glen Park BART","to_station":"Downtown Berkeley BART"}'
+.venv/bin/python lab/evals/run.py --model oracle --arms solver --bench lab/data/baygeobench_life_candidates.json --server http
+```
 
-<p align="center"><img src="docs/figures/discovery_questions.svg" alt="Question by question: discovered picks for each of the 25 requests, per setup and model; memory answers none; programs are darkest; way-home rows are lightest, especially for search" width="100%"></p>
+| Path | What it serves |
+|---|---|
+| `/site/` | the map (GIS + UX) |
+| `/lab/` | the Lab: tasks and results |
+| `/site/data/` | the data contract: GeoJSON, Parquet, `meta.json`, `llms.txt` |
+| `/mcp` | all 17 tools over MCP's streamable HTTP transport |
+| `/api/tools`, `/api/tools/{name}` | the same tools as JSON over REST, for scripts and notebooks |
+| `/api/health` | the tool count and the data build date |
 
-**Why many calls find little.** Every tool call, classified from the traces:
+The server binds to 127.0.0.1 by default, and every tool is read-only. The eval harness can run against it
+(`--server http`), so agents are measured against exactly what the server gives anyone.
 
-<p align="center"><img src="docs/figures/discovery_calls.svg" alt="What each tool call achieved: for Qwen, 24% of search calls found a new place and 31% looked outside the request; graph tools spent 36% of calls planning hops; 80% of program calls found new places" width="100%"></p>
+### The map: what it does
 
-- **The search box makes the model carry the request.** It must guess which stations are on the way, which words to use,
-  and check every result in its head. Qwen searched outside the request's stations on 31% of its calls (Inkling 43%,
-  including stations south of Palo Alto on the way *home* from Palo Alto), and 40% of its calls found nothing new.
-- **Graph tools make the model run the search by hand.** One hop per call, the frontier kept in context: a third of the
-  calls go to planning (route, reach, node lookups), and a small model runs out of calls before it finishes (Inkling 21 of 25).
-- **A program hands the whole search to the engine.** The model states where (route or reach), what (near: kinds and
-  walk), minus what they know (exclude), minus what is famous (long tail), and spread (diversify); the engine returns every
-  place that fits, with its path. 80% of Qwen's program calls found new places, and 98% of its picks come from what the
-  engine returned.
+**Seventeen lenses in five groups** (Live, Move, Explore, Work, Tools), each a different reading of the same map:
 
-**Discovery as a process, and the programs themselves.**
+| Lens | What it shows |
+|---|---|
+| Live | Census rent with transit and SF neighborhoods |
+| Rooms | HUD 2027 studio / 1BR fair-market rents by ZIP, plus a target-city table: HUD vs Census vs your Zumper reads |
+| Move | Transit minutes to Stanford, Berkeley, FiDi or Mountain View; Bay Wheels; ferries; robotaxi notes (Waymo, Zoox, Nuro, Tesla, Cruise) with sources and dates; Zoox's own trip flows from CPUC filings |
+| Types | Every lived-in tract grouped into 6 neighborhood types by k-means over 9 traits |
+| Famous | Places sized by how many Wikipedia languages cover them; Wikipedia summaries on click |
+| Culture | Bookshops, libraries, galleries, stages, cafés, and 16 culture corridors found by DBSCAN |
+| Everyday | Groceries, bakeries, markets, notable grocers and independent bookshops |
+| Ecosystem | Tech jobs per km² (LODES 2023); investors, big tech, AI labs, hubs, hackerspaces; 150 AI companies filterable by stage and AI segment, with sourced, dated funding |
+| Kindness | Libraries, 700+ little free libraries, community gardens, food banks |
+| Curiosity | Murals and public art, historic sites, landmarks, observatories |
+| Outdoors | Slope, contour lines (feet), viewpoints, summits, trailheads; Topo, Satellite and 3D terrain |
+| Nature | Land cover from ESA WorldCover (tree cover, chaparral, grassland/meadow, wetland/marsh), 574 named creeks (seasonal and culverted shown differently), 1,932 named trails; % tree cover per area |
+| Care | SF police incident density, carefully framed |
+| Ground | USGS liquefaction susceptibility and artificial fill, active fault traces, historic M5.5+ earthquakes, where the ground failed in 1906 and 1989, tsunami zones |
+| Waymo | The 20 cities on Waymo's own service-area map, tracts where a Waymo drove (CPUC collision reports, Q3 2026), and pickup points at SFO, SJC and Berryessa BART |
+| Getaways | Parks, beaches, lakes, peaks, reserves and towns 25–350 km away, ranked by how many people read about them, with travel-guide links |
+| Scale | Manhattan dragged over SF at true scale |
 
-<p align="center"><img src="docs/figures/discovery_process.svg" alt="Discovery as a process: discoverable places the agent has been shown after each tool call; programs reach their plateau in a few calls, search and graph tools climb slowly" width="100%"></p>
-<p align="center"><img src="docs/figures/discovery_programs.svg" alt="The graph programs the agents wrote: the program arm writes full pipelines; the loop arm writes short exploratory ones and filters by hand" width="100%"></p>
+**My Bay** is the personal layer:
+- **Home base.** Type `home` and a place, or use "Set as home" on any card. The card shows:
+  - HUD studio and 1-bedroom rent
+  - your week on transit (one Stanford and one Berkeley trip, there and back)
+  - the nearest grocery, pharmacy, laundry, gym, hardware store, post office and shopping, in walking minutes
+  - cafés, bookshops and restaurants within 10 minutes
+  - whether Waymo serves your city
+- **Compare.** A second home can be compared side by side.
+- **Journal.** Mark any place or getaway as "Want to go" or "Been there", with a note and a date.
+  The marks form your own map layer and suggest a next discovery nearby. They stay in this browser;
+  Export and Import move them.
 
-<p align="center"><img src="docs/figures/discovery_iterations.svg" alt="How the program and the loop iterate: on the meet task the program keeps reaching from both homes and adjusts kinds and filters; the loop jumps between single stations (Downtown Berkeley, 19th Street Oakland, Lake Merritt), losing the both-can-reach constraint" width="100%"></p>
+**First visit:** a short intro with six ways in, and a 60-second tour of eight findings computed from the
+data, each with its sources.
 
-- **The loop is not a better program, yet.** Its hypotheses are about kinds of place, so its programs are short (route ›
-  near) and the request's structure drops out: on *meet* tasks Nemotron's loop never reached from both people's stations
-  (0 of 9). The trace analyst agent's reading agrees: iterations "retry with a different vocabulary or kind set" rather
-  than test hypotheses ([its 9 findings](lab/results/TRACE_FINDINGS_DISCOVERY.md), each with task ids as evidence).
-- **Round 2 (Qwen): words for the curiosity, and a check on the request.** `match` lets a program filter by words in
-  names and Wikidata descriptions; the engine warns when a program does not encode the request. The agents used `match`
-  in 28-34% of programs (creek, mural, depot, slough, estuary) and the check fired 16-21 times. The checker counts
-  slightly fewer discoveries for programs (3.9 → 3.3 per task: matching narrows the pool); the judge (DeepSeek, blind,
-  both orders) scores them higher on every dimension (program: curiosity 3.76 → 4.14, fit 3.42 → 3.91), better on 21
-  tasks and worse on 9 for fit (sign test p = 0.04, not significant after correction). Suggestive, not settled.
+**Compare** any four cities, San Francisco neighborhoods or homes side by side. Each value shows where it sits
+among the Bay's census tracts, and the comparison is a shareable link.
 
-**Program vs program loop: how a place gets from the map to a pick.**
+**Plan** opens with a rent-vs-commute chart for every tract, with the frontier marked: the tracts where nothing
+is both cheaper and closer.
 
-1. *The model writes a program*: where (the route home, or what both people can reach), what (the kinds they like, within
-   their walk), minus what they know (around home), minus what is famous (long tail), spread (one per station).
-2. *The engine enumerates* every place in the graph that satisfies it, with the path to each, and shows the agent at most
-   15 per call.
-3. *The model refines or chooses.* Most picks come from a refined, later program (Qwen 67%), from near the top of its list
-   (median rank 3-6); almost none come from memory (1-8%).
-4. *The checker verifies* each pick against the data, independently of the path the agent claims.
+**Cards:**
+- Station cards show trains per hour and the last train.
+- Area cards show ground, building age and the 15-minute score.
 
-The two arms differ in step 1. **The program arm** writes one program that encodes the whole request, then tightens it,
-so the engine's list is mostly discoverable already (71-82% of what it shows) and the model's picks are 81-95%
-discovered. **The loop** writes a short, broad program per hypothesis (route › near, without the "what they know" and
-"famous" filters), so it is shown more places (41-45 per task) of which fewer are discoverable (55-65%); the model has to
-filter by hand, and its picks are 67-77% discovered. Its hypotheses are about places, so the request's structure can drop
-out (on *meet* tasks it reached from one station at a time). In both arms the model chooses better than the list it is
-shown: the discovered share rises from what was shown to what was picked.
+**One box for everything (⌘K or /):** places, lenses, actions (`home Glen Park`, `compare Downtown
+Berkeley`, `share`) and questions, which still go to the rule-based parser.
 
-<p align="center"><img src="docs/figures/discovery_picking.svg" alt="How places get picked: most picks come from a later, refined program and almost none from memory; the discovered share rises from what the engine showed to what the model picked, from a higher starting point in the program arm than in the loop" width="100%"></p>
+**The other tabs:**
+- **Ask the map** in plain English. A rule-based parser shows how it read your question, and
+  when nothing matches every filter it shows the closest misses.
+- **Plan** ranks home bases with transparent weights. **Compare** sets areas side by side.
+- **Stories** holds 25 sourced facts, Wikipedia summaries for neighborhoods and cities, and your
+  own notes.
+- **For agents:**
+  - Every view is a URL (`#lens=getaways&trip=day`, `#home=lon,lat`).
+  - The page writes each view as text (the ¶ button, `#view-text`).
+  - Agents that run JavaScript can use `way2bay.describe()` and `way2bay.go({...})`.
+  - Every table is also Parquet, which DuckDB can query over HTTPS without downloading whole files.
+  - `site/llms.txt` documents all of it, and `site/data/tools.json` gives 7 tools with JSON Schemas.
+  - An MCP server for any agent: see [The site as an MCP server](#the-site-as-an-mcp-server).
 
-**How good is the judging?** What the checker cannot decide (does a pick speak to the curiosity, would it surprise this
-person) goes to two LLM judges from other model families, blind, each comparison in two orders:
+### The Lab: how it is set up
 
-<p align="center"><img src="docs/figures/discovery_judging.svg" alt="How good is the judging: Claude Haiku 5.5 names the same best list in both orders 28% of the time and never picks the first list shown; DeepSeek V4.1 Flash is more consistent (68%) and unbiased; both judges' surprise scores track the checker weakly to moderately" width="100%"></p>
+> **Results report:** [lab/RESULTS.md](lab/RESULTS.md) covers how well models retrieve, plan, decide, remember and
+> traverse, the neurosymbolic hypotheses with verdicts, the setup and the limits. Method and references:
+> [lab/METHOD.md](lab/METHOD.md).
 
-| judge | same best list in both orders | picks the first · last list (chance 20%) | surprise vs checker (r, without memory) |
+`lab/` measures an agent's geospatial reasoning on one metro, the Bay Area, with deterministic grading.
+
+**The question.** For one real metro:
+- Where does a model's own knowledge fail?
+- How much of that do grounded map tools, reached through MCP, fix?
+- Does the model know when it doesn't know?
+- Next, beyond recall: can it plan and combine layers? That means multi-step spatial analysis, inference from
+  evidence, and decisions under constraints (where to live, what to do, where the opportunities are).
+
+**What's known, what's open, what's ours** (the papers are cited from memory and not yet re-read):
+- **Known:** models hold coarse geography and miss precise, local and fresh facts (Gurnee & Tegmark 2023;
+  GeoLLM; MapEval). Retrieval helps most on less-known entities (Mallen et al. 2023).
+- **Open:** when to trust memory and when to look up, and whether tool-heavy scaffolding still helps strong
+  models (the FreeHand claim).
+- **Ours:** one metro, dated public sources, a freshness slice no training set can hold, and tasks a person
+  moving here actually has.
+
+#### Setup
+
+**`baygeo`, the agent under test** (`lab/agents/baygeo/`):
+- Built with LangChain's `create_agent`.
+- Tools come from the way2bay MCP server (`langchain.mcp.MCPAdapter`, stdio).
+- Middleware: `TraceMiddleware` records every model call and tool call; `ModelCallLimitMiddleware` caps the
+  number of model calls.
+- An **arm** is a system prompt plus a tool set; nothing else varies.
+
+| Arm | Tools (through MCP) | Model calls | System prompt |
 |---|---|---|---|
-| Claude Haiku 5.5 | 14 of 50 | 0% · 37% | 0.28 |
-| DeepSeek V4.1 Flash | 13 of 19 | 20% · 25% | 0.43 |
+| `closed` | none | 1 | answer from your own knowledge |
+| `bespoke` | the 8 map tools | 10 | use the tools to check facts |
+| `sql` | one read-only SQL tool + a cost meter | 12 | FreeHand-style: a data description, no workflow |
+| `guided` | the 8 map tools + SQL | 12 | a full geospatial-analyst method: resolve, plan, compute, check |
+| `analyst` | map tools + `atlas_sql` (all 13 published tables) | 14 | the guided method with the full data description |
+| `solver` | analyst tools + `solve` (constraint planner) | 10 | translate the request into a spec, let the solver search, check, answer |
+| `graph` | analyst tools + 4 graph traversal tools | 12 | Think-on-Graph traversal: start at the node, follow one relation, prune |
 
-- A single "best list" verdict is not reliable (Haiku prefers whatever it reads last); **scores averaged over both orders
-  are**: the two judges agree within one point on 89% of surprise scores.
-- The judges rate the search box's and the loop's picks as closer to the curiosity than the program's, while the checker
-  counts more discoveries for the program. Search can match curiosity words in names; programs, until round 2, only knew
-  kinds of place.
-- The judges are uncalibrated until the owner judges their own persona's lists blind.
+**Models** (small and open, through OpenRouter; prices per million tokens, in / out):
+- `qwen/qwen4-35b-a3b`: $0.06 / $0.36
+- `nvidia/nemotron-3.5-lightning`: $0.06 / $0.16
+- `thinkingmachines/inkling-2-mini`: $0.06 / $0.24
+- `deepseek/deepseek-v4.1-flash-1017` is reserved for the evaluator: $0.02 / $0.20
+- **The size ladder for the life tasks:** `liquid/lfm-3-1.7b` (1.7B), `mistralai/ministral-3b-2512` (3B) and
+  `qwen/qwen3.5-9b` (9B), at $0.06-0.15 per million tokens in.
 
-<p align="center"><img src="docs/figures/discovery_standing.svg" alt="Verifiable vs judged: discovered places per task against the judge's curiosity score, one point per arm" width="100%"></p>
+**BayGeoBench** (`lab/data/baygeobench.json`):
+- **v0.1:** 148 items in 10 skills, frozen 2026-12-03.
+  - The skills: containment, walking time, nearest station, transit time, rent and hills comparisons,
+    counting nearby, fame, compass direction, and freshness (robotaxi status as of Dec 2026).
+  - Gold answers come from `lab/geo.py`.
+- **v0.2 (next):** task families written by the evaluator agent:
+  - spatial data science: aggregation, density, correlation across tracts
+  - inference from evidence
+  - decisions under constraints
+  - urban living: essentials, the 15-minute score, ground
+  - culture
+  - exploration: getaways
+  - opportunities: AI companies near transit
+  - Each gold answer is the output of a query the evaluator writes and the harness executes, never an LLM's
+    say-so. The owner reviews v0.2 before it is frozen.
 
-**How it is validated.** (1) *Tasks:* compiled from the data; kept only if every station and kind resolves, 5+ places are
-discoverable, nothing leaks, and a reference program passes the checker; the free oracle passes every task through the
-real agent and MCP. (2) *Picks:* the checker recomputes everything from the data and does not trust the agent's stated
-path. (3) *Baselines:* "unexpected" = outside what the same model's memory and search arms returned (Ge et al. 2010);
-paired McNemar and sign tests. (4) *Traversals:* the engine rejects invalid programs with typed errors; the analysis
-checks whether each program encodes the request; limits were raised to see whether a conclusion depends on them.
-(5) *Judgments:* two judges, both orders, biases measured, owner calibration to come.
+**`evaluator`, the eval agent** (`lab/agents/evaluator/`; protocol C02 in EVAL.md):
+- **Write:** `create_agent` with structured output (`TaskBatch`), run on DeepSeek V4.1 Flash, which is not
+  one of the models under test.
+  - It explores the data through the same MCP server: the 8 map tools plus `atlas_sql`, a read-only SQL tool
+    over all 13 published tables.
+  - It proposes tasks per family. Each task states its definitions, the steps it needs, and a `gold_sql`
+    that returns the answer.
+- **Curate** (`curate.py`, deterministic, no LLM):
+  - Each gold query runs twice.
+  - A task is dropped for an error, an empty result, non-determinism, a tie at the top, the answer in the
+    question, a choice gold missing from its options, or duplicating a kept task.
+  - What survives are candidates for the owner's review: `lab/data/baygeobench_v0.2_candidates.json` and
+    `…_review.md`.
+- **Analyze:** reads the traces and writes the failure analysis.
 
-**Next:** the owner judges p0's lists blind (the judges' calibration); repeats for the key comparisons and for round 2;
-Muni and walking routes in the graph. Study, hypotheses, sources: [lab/DISCOVERY.md](lab/DISCOVERY.md) · all numbers:
-[ANALYSIS_DISCOVERY.md](lab/results/ANALYSIS_DISCOVERY.md) · every program: [PROGRAMS_DISCOVERY.md](lab/results/PROGRAMS_DISCOVERY.md) ·
-personas: [PERSONA_PROFILE.md](lab/results/PERSONA_PROFILE.md).
+**The eval harness** (`lab/evals/`):
+- `run.py` runs a model × arm × benchmark, resumably, and writes for each:
+  - a scored row per item: `lab/results/<provider>__<model>__<arm>.jsonl`
+  - full traces: `lab/traces/…`, a manifest per session, then every call with tokens, cost and seconds, and
+    every tool call with its arguments and full output. The manifest holds the git commit, package versions,
+    data build date, the MCP file's sha256, the exact system prompt and the tool schemas.
+- Traces record **the model's reasoning** for every call, and the **full transcript** of every item. The schema
+  and uses are in [`lab/traces/README.md`](lab/traces/README.md).
+  - `make lab-export` flattens them into `items.parquet` and `steps.parquet` for DuckDB or pandas.
+  - Uses: failure mining, reasoning against outcome, tool-use patterns, benchmark validity, and correct
+    trajectories as training data.
+- `ledger.jsonl` records every paid call. Runs stop before the owner's **$2.00 total budget**.
+- **The traces already found a benchmark bug.**
+  - Five v0.1 freshness items ask about the "autonomous service" of Caltrain, BART, Clipper, Bay Ferry and
+    Lyft. The template's gold says "yes", and a model reading the tool output correctly says "no".
+  - They are flagged in `lab/data/baygeobench_flags.json` and not edited. The analysis reports accuracy with
+    and without them.
+- **Free checks** go through the real agent and MCP server (`make lab-check`): a scripted oracle must score
+  148 / 148, and a mock must score 0 / 148. Both pass.
+
+#### Life tasks: plans, routines and memory (C03 candidates)
+
+v0.1 measures look-ups, and every model reaches its ceiling with tools. The life tasks measure what a person moving
+here actually needs, following the planning and agent benchmarks that came before:
+- TravelPlanner and NaturalPlan: constraints checked by programs.
+- GeoBenchX: unsolvable tasks.
+- LongMemEval: memory updates and declining when unsure.
+- τ-bench: reliability over repeated runs.
+
+- **51 tasks in 7 families:**
+  - **explore:** a walk from a station through given kinds of places, under walking limits.
+  - **routine:** a home city for a weekly Stanford/Berkeley schedule under a rent cap.
+  - **living:** essentials within a walk.
+  - **opportunities:** AI companies at a stage, near transit.
+  - **experience:** a first weekend across neighborhoods.
+  - **memory:** the user moved and has been to some places; suggest something new.
+  - **abstain:** questions the data cannot answer.
+- **Graded by 19 deterministic checks** (`lab/evals/verify.py`). A task passes only if all its checks pass,
+  and any plan that passes is right.
+- **Generated from the data with a fixed seed** (`lab/evals/life_tasks.py`) and **curated**:
+  - each task has a reference plan that passes every check;
+  - duplicates are dropped;
+  - names a person couldn't look up are excluded;
+  - weekend plans use places to visit, not offices.
+  - 214 candidates were dropped, each with its reason.
+- **The eval set:** [`lab/data/BAYGEOBENCH_LIFE.md`](lab/data/BAYGEOBENCH_LIFE.md), and on the Lab page.
+- **Free checks:** the oracle passes 51 / 51. The mock passes only the 8 abstain tasks and is recorded
+  declining all solvable ones.
+
+**Small models can drive the tools.** On a v0.1 smoke (3 items), LFM-3 1.7B and Qwen 3.5 9B scored 3/3 with
+the map tools over MCP, and Ministral 3B scored 1/3, at about $0.0003 per item.
+
+**Neurosymbolic (C04, built and piloted; results below).**
+- **The idea:** add a `solve` tool that takes a constraint spec and returns verified plans. The LLM only
+  translates the request into the spec.
+- **Why:** in Hao et al. 2024, translating to a solver took TravelPlanner from 0.6% to 93.9%.
+- **The question:** does that flatten the model-size curve here?
+- **Evidence already in hand:** grounding in symbolic tools cut tokens and cost.
+
+| Model | Closed-book → 8 map tools: accuracy | Output tokens per item | Seconds | Cost per 1,000 correct |
+|---|---|---|---|---|
+| Qwen 4 35B | 61% → 96% | 1,192 → 222 | 7.9 → 2.6 | $0.71 → $0.22 |
+| Nemotron 3.5 | 59% → 95% | 1,593 → 276 | 7.5 → 3.3 | $0.48 → $0.16 |
+| Inkling 2 Mini | 38% → 97% | 3,193 → 640 | 22.6 → 6.1 | $1.62 → $0.30 |
+
+#### A self-improving GIS loop (Claude Code)
+
+`.claude/agents/gis-steward.md` and the `/improve-gis` skill run **one measured improvement per cycle**:
+
+1. Mine the backlog from the traces (`lab/evals/gaps.py` → `lab/results/GAPS.md`): names agents use that the
+   tools miss, places the data lacks, flagged golds, and known data gaps.
+2. Pick one gap, and write the expected effect in DECISIONS.md *before* changing anything.
+3. Fix it: an alias, a new source (registered in the catalog as unverified, with a recorded download), or a
+   tool field.
+4. Rebuild, then run the free checks and a held-out seed.
+5. Re-measure the evidence items under a $0.05 cap.
+6. Record whether the change was kept or reverted.
+
+It never pushes or deploys, and never edits a frozen eval. Run it with `/improve-gis`, or daily with
+`/loop 1d /improve-gis`.
+- **First backlog:** tool look-ups fail on "Montgomery St BART", "Civic Center BART" and "SFO". These are
+  missing aliases, the cheapest first cycle.
+
+#### What we measure
+
+1. **Accuracy:** per skill and overall, strict and lenient, with 95% Wilson intervals.
+2. **Gap map:** closed-book accuracy per skill. This is what the model gets wrong from memory.
+3. **Paired outcomes:** closed vs each tools arm, per item: fixed, broken, both right, both wrong (McNemar).
+4. **Knows it doesn't know:** closed-book confidence on right vs wrong answers (Brier, AUROC), and the
+   look-up rate per arm.
+5. **Trajectory:** did the agent call the tools the task needs (agentevals superset match against the
+   reference calls)?
+6. **Failure taxonomy**, decided by rules from each trace:
+   - no look-up
+   - tool errors only
+   - had the evidence and still answered wrong
+   - never got the evidence
+   - format, turn limit, provider error
+7. **Popularity:** closed-book accuracy by how famous the named places are (0, 1–4, 5+ Wikipedia languages).
+8. **Effort:** model calls, tool calls, tokens, seconds, and **cost per correct answer**.
+
+**Predictions** (written before the first paid run, in EVAL.md, C01):
+- Closed-book is weakest on counts, transit times, walking times and fame.
+- `bespoke` scores ≥ 90%.
+- `sql` scores below `bespoke`.
+- Most tool-arm misses are look-up errors, not misreads.
+- Famous places are easier from memory.
+
+## Run it
+
+```bash
+make serve        # the map at http://localhost:8000 (site/data is already built)
+make lab-serve    # the Lab at http://localhost:8001/lab/
+```
+
+Rebuild everything (Python 3.12 via `uv`; downloads about 1 GB once, cached in `data/raw/`):
+
+```bash
+make setup && make data     # fetch every source, build site/data/
+make test                   # data-correctness tests + Node checks of the pure modules
+make eval && make eval-v1 && make eval-v1-1   # frozen questions, scored against raw-source references
+make smoke                  # headless browser walk of every lens (needs `make serve`)
+make eval-v2                # the 9 v2 tasks in a browser, agent-access checks, data references (needs `make serve`)
+make eval-v2-baseline       # the same tasks on v1 (commit c0b49d8)
+python3 tests/ux_tasks_v3.py http://127.0.0.1:8000/ v3 eval/results/ux_v3.json && .venv/bin/python eval/reference_v3.py eval/results/ux_v3.json
+```
 
 ### Reproduce
 
@@ -658,7 +686,7 @@ make lab-analyze && make lab-summary             # analysis + the Lab page
 
 Design and extension points: [ARCHITECTURE.md](ARCHITECTURE.md). Protocols: [EVAL.md](EVAL.md) (C01).
 
-## Deploy (GitHub Pages)
+### Deploy (GitHub Pages)
 
 Push this folder as a repository and enable Pages with "GitHub Actions" as the source.
 `.github/workflows/pages.yml` publishes the map at `/site/`, the Lab at `/lab/` and a root
