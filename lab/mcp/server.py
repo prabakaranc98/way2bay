@@ -25,7 +25,7 @@ DATA_FILES = ["meta.json", "neighborhoods.geojson", "places.geojson", "stations.
               "creeks.geojson", "trails.geojson", "mobility.json"] + [f"parquet/{t}.parquet" for t in (
               "tracts", "neighborhoods", "cities", "stations", "places", "living", "getaways", "ai_companies", "rooms",
               "quakes", "waymo_cities", "waymo_evidence", "waymo_hubs", "rail_edges")]
-TOOLSETS = {"bespoke", "sql", "atlas", "solver", "graph"}
+TOOLSETS = {"bespoke", "sql", "atlas", "solver", "graph", "search", "discover"}
 INSTRUCTIONS = (
     "way2bay: open data for people moving to San Francisco and the Bay Area (Census ACS, DataSF, OpenStreetMap, "
     "Wikidata, BART/Caltrain/Muni/VTA timetables). Tools are read-only. Transit minutes are weekday arrivals "
@@ -69,7 +69,7 @@ def import_tools():
     emb = globals().get("_EMBEDDED")
     if emb:
         import types
-        for name in ("geo", "sqltool", "solver", "graph"):
+        for name in ("geo", "sqltool", "solver", "graph", "discover"):
             mod = types.ModuleType(name)
             mod.__file__ = f"way2bay/lab/{name}.py"
             sys.modules[name] = mod
@@ -119,6 +119,12 @@ def build_server(toolsets):
         for sch in graph.TOOL_SCHEMAS:
             specs.append((sch["name"], sch["description"], sch["input_schema"]))
             fns[sch["name"]] = graph.TOOLS[sch["name"]]
+    if toolsets & {"search", "discover"}:  # C08: the search-box baseline and the graph-program tool
+        import discover
+        for sch in discover.TOOL_SCHEMAS:
+            if (sch["name"] == "search_places" and "search" in toolsets) or (sch["name"] == "discover" and "discover" in toolsets):
+                specs.append((sch["name"], sch["description"], sch["input_schema"]))
+                fns[sch["name"]] = discover.TOOLS[sch["name"]]
     schemas = {n: sch for n, _, sch in specs}
     tools = [types.Tool(name=n, description=d, input_schema=sch,
                         annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False))
@@ -157,7 +163,7 @@ async def serve(toolsets):
 
 def main():
     ap = argparse.ArgumentParser(description="way2bay MCP server (stdio)")
-    ap.add_argument("--tools", default="all", help="all, or a comma list of: bespoke (8 map tools), sql (v0.1 SQL tool), atlas (SQL over every published table), solver (constraint planner), graph (Bay graph traversal)")
+    ap.add_argument("--tools", default="all", help="all, or a comma list of: bespoke (8 map tools), sql (v0.1 SQL tool), atlas (SQL over every published table), solver (constraint planner), graph (Bay graph traversal), search (place search box), discover (graph programs)")
     ap.add_argument("--data", default=None, help="a local copy of site/data (default: the repository's, or a download)")
     ap.add_argument("--site", default=SITE_DATA, help="where the standalone copy downloads data from")
     ap.add_argument("--list", action="store_true", help="print the tool list as JSON and exit (no protocol)")

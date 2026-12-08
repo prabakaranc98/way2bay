@@ -1,91 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 590" width="1100" height="590" role="img" aria-labelledby="t d">
-  <title id="t">way2bay running locally as a server</title>
-  <desc id="d">One local process serves the map, the Lab, the data contract, MCP over HTTP and a REST API from the same read-only tool modules. People use the map in a browser; agents connect over MCP; scripts use REST; the eval harness runs agents against the same endpoint and records traces.</desc>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#666c3a"/></marker>
-    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2f6b2e"/></marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 557" width="680" height="557" role="img" aria-labelledby="t d">
+  <title id="t">way2bay on your own machine</title>
+  <desc id="d">People open the map and the Lab in a browser; agents connect to the tool server over MCP; scripts call the data API. One local server serves all three. The tool server and the data API run the same tool logic, which reads the same data contract the map reads.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#666c3a"/></marker></defs>
   <style>
-    text { font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; fill: #2b2f28; font-size: 12.5px; }
-    .h { fill: #1d4a32; font-size: 15px; font-weight: 600; }
-    .b { font-size: 13.5px; font-weight: 600; }
-    .l { fill: #666c3a; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; }
-    .n { fill: #5d6557; font-size: 11.5px; }
-    .m { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; }
-    .mark { fill: #2f6b2e; }
-    .card { fill: #fbfaf6; stroke: #dcdccf; }
-    .zone { fill: #efeee6; stroke: #dcdccf; }
-    .flow { stroke: #666c3a; stroke-width: 1.6; fill: none; }
-    .key { stroke: #2f6b2e; stroke-width: 2.6; fill: none; }
+    text { font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; fill: #2b2f28; }
+    .t { fill: #1d4a32; font-size: 19px; font-weight: 700; }
+    .s { fill: #5d6557; font-size: 13.5px; }
+    .l { fill: #666c3a; font-size: 12px; font-weight: 700; letter-spacing: .06em; paint-order: stroke; stroke: #f6f5ef; stroke-width: 6px; }
+    .b { font-size: 15px; font-weight: 650; fill: #1d4a32; }
+    .x { font-size: 13.5px; }
+    .n { font-size: 12.5px; fill: #5d6557; }
+    .e { font-size: 12px; fill: #666c3a; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; }
+    .m { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #2f6b2e; }
+    .card { fill: #ffffff; stroke: #dcdccf; stroke-width: 1.2; }
+    .hl { stroke: #2f6b2e; stroke-width: 1.6; }
+    .zone { fill: #f6f5ef; stroke: #dcdccf; }
+    .flow { stroke: #666c3a; stroke-width: 1.6; }
+    .loop { stroke-dasharray: 5 4; }
   </style>
-  <rect width="1100" height="590" fill="#f6f5ef"/>
-  <text x="20" y="30" class="h" style="font-size:17px">way2bay on your machine: one server, the whole stack, the same tools for people and agents</text>
-  <text x="20" y="50" class="n">make server  →  http://127.0.0.1:8780   (GitHub Pages is the static presentation of the same map and data)</text>
-
-  <!-- the server -->
-  <rect class="zone" x="300" y="70" width="500" height="440" rx="14"/>
-  <text x="316" y="96" class="h">server/way2bay_server.py</text>
-  <text x="560" y="96" class="l">ONE PROCESS · READ-ONLY</text>
-
-  <rect class="card" x="316" y="110" width="226" height="64" rx="10"/>
-  <text x="330" y="132" class="b">Map: GIS + UX</text><text x="330" y="152" class="m">/site/</text>
-  <rect class="card" x="558" y="110" width="226" height="64" rx="10"/>
-  <text x="572" y="132" class="b">Lab: tasks and results</text><text x="572" y="152" class="m">/lab/</text>
-  <rect class="card" x="316" y="184" width="468" height="64" rx="10"/>
-  <text x="330" y="206" class="b">Data contract</text>
-  <text x="330" y="226" class="m">/site/data/  GeoJSON · Parquet · meta.json · llms.txt</text>
-
-  <rect class="card" x="316" y="258" width="226" height="76" rx="10" style="stroke:#2f6b2e;stroke-width:2"/>
-  <text x="330" y="280" class="b mark">MCP over HTTP</text><text x="330" y="300" class="m">/mcp</text>
-  <text x="330" y="320" class="n">15 tools, streamable HTTP</text>
-  <rect class="card" x="558" y="258" width="226" height="76" rx="10"/>
-  <text x="572" y="280" class="b">REST API</text><text x="572" y="300" class="m">/api/tools/{name}</text>
-  <text x="572" y="320" class="n">POST JSON → JSON</text>
-
-  <rect class="card" x="316" y="350" width="468" height="146" rx="10"/>
-  <text x="330" y="372" class="b">Tool modules (deterministic, one resolver)</text>
-  <text x="330" y="396">geo.py · 8 map tools</text>
-  <text x="560" y="396">sqltool.py · sql, atlas_sql</text>
-  <text x="330" y="420">solver.py · solve (constraint plans)</text>
-  <text x="330" y="444">graph.py · node, neighbors, route, reach</text>
-  <text x="330" y="472" class="n">every endpoint calls these; the same modules are built into the MCP file Pages serves</text>
-
-  <!-- left: users -->
-  <rect class="card" x="20" y="110" width="250" height="90" rx="12"/>
-  <text x="36" y="134" class="h">People</text>
-  <text x="36" y="158">a browser: lenses, My Bay,</text><text x="36" y="178">compare, plan, the Lab</text>
-  <path class="flow" d="M270,150 L314,142" marker-end="url(#a)"/>
-
-  <rect class="card" x="20" y="226" width="250" height="110" rx="12"/>
-  <text x="36" y="250" class="h">Agents</text>
-  <text x="36" y="274">Claude Code · Desktop · Cursor</text>
-  <text x="36" y="294">baygeo (LangChain), any MCP client</text>
-  <text x="36" y="318" class="m">--transport http …/mcp</text>
-  <path class="key" d="M270,290 L314,290" marker-end="url(#f)"/>
-
-  <rect class="card" x="20" y="362" width="250" height="80" rx="12"/>
-  <text x="36" y="386" class="h">Scripts and notebooks</text>
-  <text x="36" y="410">curl · Python · DuckDB on Parquet</text>
-  <path class="flow" d="M270,402 L290,402 L290,342 L700,342 L700,338" marker-end="url(#a)"/>
-
-  <!-- right: eval harness -->
-  <rect class="card" x="830" y="110" width="250" height="230" rx="12"/>
-  <text x="846" y="134" class="h">Eval harness</text>
-  <text x="846" y="160">lab/evals/run.py --server http</text>
-  <text x="846" y="182">arms × models × tasks</text>
-  <text x="846" y="204">deterministic checks</text>
-  <text x="846" y="226">traces with reasoning</text>
-  <text x="846" y="248">repeated runs (pass^k)</text>
-  <text x="846" y="270">$ ledger · Parquet export</text>
-  <text x="846" y="300" class="l">RETRIEVE · PLAN · DECIDE</text>
-  <text x="846" y="318" class="l">REMEMBER · TRAVERSE · DECLINE</text>
-  <path class="key" d="M830,300 L814,300 L814,253 L470,253 L470,257" marker-end="url(#f)"/>
-
-  <rect class="card" x="830" y="362" width="250" height="80" rx="12"/>
-  <text x="846" y="386" class="h">gis-steward loop</text>
-  <text x="846" y="410">backlog from traces → one fix</text>
-  <text x="846" y="430">→ re-measure → keep or revert</text>
-  <path class="flow" d="M955,362 L955,342" marker-end="url(#a)"/>
-  <text x="20" y="544" class="n">Every endpoint serves the same read-only tools over the same published data. The map is for people, MCP for agents, REST for scripts;</text>
-  <text x="20" y="562" class="n">the eval harness measures agents against exactly what a person sees. Bound to 127.0.0.1 by default.</text>
+  <rect x="0" y="0" width="680" height="557" rx="16" fill="#ffffff"/>
+  <text x="22" y="34" class="t">way2bay on your own machine</text>
+  <text x="22" y="54" class="s">One local, read-only server runs the whole stack; the website is its static copy</text>
+  <rect x="22" y="78" width="636" height="138" rx="14" class="zone"/>
+  <rect x="22" y="252" width="636" height="283" rx="14" class="zone"/>
+  <path d="M127.3,198 V231.0 H184.4 V283" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M340.0,198 V283" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M552.7,198 V283" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M127.3,372 V389.0 H180.5 V409" class="flow" fill="none" marker-end="url(#a)"/>
+  <text x="134.3" y="387" class="e">reads</text>
+  <path d="M340.0,372 V395.5 H486.5 V409" class="flow" fill="none" marker-end="url(#a)"/>
+  <text x="347.0" y="387" class="e">calls</text>
+  <path d="M552.7,372 V402.5 H512.5 V409" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M351.0,464.5 H330.0" class="flow" fill="none" marker-end="url(#a)"/>
+  <rect x="34.0" y="112" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="112" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="138" class="b">People</text>
+  <text x="50.0" y="160" class="x">a browser</text>
+  <rect x="246.7" y="112" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="246.7" y="112" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="262.7" y="138" class="b">Agents</text>
+  <text x="262.7" y="160" class="x">any MCP client</text>
+  <text x="262.7" y="179" class="x">and our evals</text>
+  <rect x="459.3" y="112" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="459.3" y="112" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="475.3" y="138" class="b">Scripts</text>
+  <text x="475.3" y="160" class="x">plain HTTP</text>
+  <rect x="34.0" y="286" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="286" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="312" class="b">Map and Lab</text>
+  <text x="50.0" y="334" class="x">the pages</text>
+  <text x="50.0" y="353" class="x">people use</text>
+  <rect x="246.7" y="286" width="186.7" height="86" rx="10" class="card hl"/>
+  <rect x="246.7" y="286" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="262.7" y="312" class="b">Tool server</text>
+  <text x="262.7" y="334" class="x">MCP over HTTP</text>
+  <text x="262.7" y="353" class="x">17 tools</text>
+  <rect x="459.3" y="286" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="459.3" y="286" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="475.3" y="312" class="b">Data API</text>
+  <text x="475.3" y="334" class="x">tools as JSON</text>
+  <text x="475.3" y="353" class="x">over HTTP</text>
+  <rect x="34.0" y="412" width="293.0" height="105" rx="10" class="card"/>
+  <rect x="34.0" y="412" width="5" height="105" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="438" class="b">Data contract</text>
+  <text x="50.0" y="460" class="x">tables and layers</text>
+  <text x="50.0" y="479" class="x">a guide for agents</text>
+  <rect x="353.0" y="412" width="293.0" height="105" rx="10" class="card"/>
+  <rect x="353.0" y="412" width="5" height="105" rx="2.5" fill="#2f6b2e"/>
+  <text x="369.0" y="438" class="b">Tool logic</text>
+  <text x="369.0" y="460" class="x">lookups · SQL · planner</text>
+  <text x="369.0" y="479" class="x">graph · discovery</text>
+  <text x="369.0" y="498" class="n">the same logic as the web file</text>
+  <text x="36" y="100" class="l">WHO CONNECTS</text>
+  <text x="36" y="274" class="l">ONE LOCAL SERVER</text>
 </svg>

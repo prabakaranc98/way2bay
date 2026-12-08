@@ -1,0 +1,533 @@
+{
+ "summary": {
+  "personas": 9,
+  "regions": {
+   "San Francisco": 3,
+   "East Bay": 2,
+   "Peninsula": 2,
+   "South Bay": 2
+  },
+  "distinct_homes": 9,
+  "kinds_covered": 17,
+  "kinds_available": 58,
+  "kind_counts": {
+   "historic": 4,
+   "cafe": 4,
+   "park": 4,
+   "books": 3,
+   "public_bookcase": 3,
+   "viewpoint": 3,
+   "library": 3,
+   "market": 3,
+   "community_garden": 2,
+   "bakery": 2,
+   "art_shop": 2,
+   "artwork": 2,
+   "bike_shop": 2,
+   "gallery": 1,
+   "cinema": 1,
+   "stage": 1,
+   "trailhead": 1
+  },
+  "likes_jaccard_mean": 0.141,
+  "curiosity_word_jaccard_mean": 0.039,
+  "first_batch_curiosity_word_jaccard_mean": 0.076,
+  "first_batch_likes_jaccard_mean": 0.166,
+  "tasks": 25,
+  "tasks_by_intent": {
+   "way_home": 7,
+   "outing": 9,
+   "meet": 9
+  }
+ },
+ "personas": [
+  {
+   "id": "p0",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017 from owner brief: public facts from the README (one Stanford and one Berkeley trip a week; moving to San Francisco in January 2027)",
+   "home": "24th Street / Mission BART",
+   "region": "San Francisco",
+   "lon": -122.418468,
+   "lat": 37.752419,
+   "weekly": [
+    {
+     "place": "Stanford, for lab meeting and the library",
+     "station": "Palo Alto Caltrain",
+     "day": "Tuesdays",
+     "lon": -122.16429,
+     "lat": 37.44322
+    },
+    {
+     "place": "Berkeley, for a seminar and office hours",
+     "station": "Downtown Berkeley BART",
+     "day": "Thursdays",
+     "lon": -122.268109,
+     "lat": 37.87011
+    }
+   ],
+   "likes": [
+    "books",
+    "public_bookcase",
+    "community_garden",
+    "historic",
+    "bakery"
+   ],
+   "walk_max": 12,
+   "ride_max": 35,
+   "friend": "Rockridge BART",
+   "curiosity": "The city buried most of its creeks before anyone mapped them properly, and I keep wondering which ones still show above ground \u2014 in a garden's damp corner, in the dip of a street, in a name over a shop door.",
+   "about_words": 86,
+   "tasks": {
+    "way_home": {
+     "stations": 14,
+     "known": 17,
+     "lookup": 45,
+     "pool": 42
+    },
+    "outing": {
+     "stations": 33,
+     "known": 17,
+     "lookup": 26,
+     "pool": 344
+    },
+    "meet": {
+     "stations": 26,
+     "known": 17,
+     "lookup": 45,
+     "pool": 298
+    }
+   }
+  },
+  {
+   "id": "p1",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017",
+   "home": "Rockridge BART",
+   "region": "East Bay",
+   "lon": -122.251235,
+   "lat": 37.844755,
+   "weekly": [
+    {
+     "place": "the hospital ward in Oakland",
+     "station": "Fruitvale BART",
+     "day": "Mondays, Wednesdays and Fridays, nights",
+     "lon": -122.224081,
+     "lat": 37.774841
+    },
+    {
+     "place": "a shared print shop's Saturday open studio",
+     "station": "Ashby BART",
+     "day": "Saturdays",
+     "lon": -122.269771,
+     "lat": 37.853072
+    }
+   ],
+   "likes": [
+    "art_shop",
+    "gallery",
+    "artwork",
+    "cafe"
+   ],
+   "walk_max": 10,
+   "ride_max": 30,
+   "friend": "Embarcadero BART",
+   "curiosity": "New murals keep appearing on walls I walk past twice a week and I have never once seen one being made \u2014 I wonder how a wall gets chosen, who pays for it, and how long it takes from first sketch to the last coat of varnish.",
+   "about_words": 84,
+   "tasks": {
+    "way_home": {
+     "stations": 6,
+     "known": 11,
+     "lookup": 21,
+     "pool": 126
+    },
+    "outing": {
+     "stations": 32,
+     "known": 11,
+     "lookup": 14,
+     "pool": 623
+    },
+    "meet": {
+     "stations": 28,
+     "known": 11,
+     "lookup": 38,
+     "pool": 594
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017",
+   "home": "Glen Park BART",
+   "region": "San Francisco",
+   "lon": -122.433515,
+   "lat": 37.733235,
+   "weekly": [
+    {
+     "place": "the box office of the repertory cinema in the Mission",
+     "station": "16th Street / Mission BART",
+     "day": "Tuesdays through Fridays, evenings",
+     "lon": -122.419704,
+     "lat": 37.765173
+    },
+    {
+     "place": "an ushering shift at a downtown theatre",
+     "station": "Powell Street BART",
+     "day": "Saturdays",
+     "lon": -122.407331,
+     "lat": 37.784606
+    }
+   ],
+   "likes": [
+    "cinema",
+    "stage",
+    "park",
+    "viewpoint"
+   ],
+   "walk_max": 12,
+   "ride_max": 35,
+   "friend": "MacArthur BART",
+   "curiosity": "Every place I love has a mood that belongs to an hour \u2014 a theatre at eleven in the morning, a pocket park at seven, a rooftop after the last show \u2014 and I wonder what the places near me are like in the hours I never get to see them.",
+   "about_words": 72,
+   "tasks": {
+    "way_home": {
+     "stations": 3,
+     "known": 3,
+     "lookup": 23,
+     "pool": 7
+    },
+    "outing": {
+     "stations": 34,
+     "known": 3,
+     "lookup": 10,
+     "pool": 209
+    },
+    "meet": {
+     "stations": 25,
+     "known": 3,
+     "lookup": 13,
+     "pool": 183
+    }
+   }
+  },
+  {
+   "id": "p3",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017",
+   "home": "San Mateo Caltrain",
+   "region": "Peninsula",
+   "lon": -122.3239,
+   "lat": 37.56824,
+   "weekly": [
+    {
+     "place": "the lab bench on campus",
+     "station": "Palo Alto Caltrain",
+     "day": "Tuesdays and Thursdays",
+     "lon": -122.16429,
+     "lat": 37.44322
+    },
+    {
+     "place": "a Saturday shift at the neighbourhood library",
+     "station": "Burlingame Caltrain",
+     "day": "Saturdays",
+     "lon": -122.34418,
+     "lat": 37.57985
+    }
+   ],
+   "likes": [
+    "library",
+    "cafe",
+    "market",
+    "artwork"
+   ],
+   "walk_max": 10,
+   "ride_max": 25,
+   "friend": "Daly City BART",
+   "curiosity": "Two years on the same line and every month there is a new chain-link fence and one fewer shop; I want to know what is actually going up behind those fences and who decided it, because from the window I honestly can't tell.",
+   "about_words": 79,
+   "tasks": {
+    "way_home": {
+     "stations": 4,
+     "known": 17,
+     "lookup": 29,
+     "pool": 38
+    },
+    "outing": {
+     "stations": 23,
+     "known": 17,
+     "lookup": 15,
+     "pool": 203
+    },
+    "meet": {
+     "stations": 8,
+     "known": 17,
+     "lookup": 19,
+     "pool": 35
+    }
+   }
+  },
+  {
+   "id": "p4",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017",
+   "home": "San Jose Diridon Caltrain",
+   "region": "South Bay",
+   "lon": -121.903208,
+   "lat": 37.329694,
+   "weekly": [
+    {
+     "place": "the workshop where we rebuild donated bikes",
+     "station": "Mountain View Caltrain",
+     "day": "Tuesdays",
+     "lon": -122.07722,
+     "lat": 37.395067
+    },
+    {
+     "place": "the Sunday morning market near home",
+     "station": "San Jose Diridon Caltrain",
+     "day": "Sundays",
+     "lon": -121.903208,
+     "lat": 37.329694
+    }
+   ],
+   "likes": [
+    "market",
+    "cafe",
+    "bike_shop",
+    "park"
+   ],
+   "walk_max": 12,
+   "ride_max": 40,
+   "friend": "California Avenue Caltrain",
+   "curiosity": "The same plaza is packed at eight on a Sunday and empty by eleven, while a corner a block over gets the same six people every single morning \u2014 I want to know who decides where people gather, and why one spot works and the next one just sits there.",
+   "about_words": 67,
+   "tasks": {
+    "way_home": {
+     "stations": 3,
+     "known": 5,
+     "lookup": 24,
+     "pool": 13
+    },
+    "outing": {
+     "stations": 17,
+     "known": 5,
+     "lookup": 7,
+     "pool": 204
+    },
+    "meet": {
+     "stations": 18,
+     "known": 5,
+     "lookup": 26,
+     "pool": 189
+    }
+   }
+  },
+  {
+   "id": "p5",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017",
+   "home": "Balboa Park BART",
+   "region": "San Francisco",
+   "lon": -122.447457,
+   "lat": 37.721747,
+   "weekly": [
+    {
+     "place": "the bakery counter in North Beach",
+     "station": "Montgomery Street BART",
+     "day": "Tuesday, Wednesday, Thursday and Friday mornings",
+     "lon": -122.401587,
+     "lat": 37.789173
+    },
+    {
+     "place": "the bike-repair co-op near 16th and Mission",
+     "station": "16th Street / Mission BART",
+     "day": "Saturdays",
+     "lon": -122.419704,
+     "lat": 37.765173
+    }
+   ],
+   "likes": [
+    "books",
+    "public_bookcase",
+    "library",
+    "art_shop",
+    "viewpoint"
+   ],
+   "walk_max": 10,
+   "ride_max": 30,
+   "friend": "Lake Merritt BART",
+   "curiosity": "My ride home passes two branch libraries that look like they were built from the same drawing, but one is packed every time I go by and the other is half empty. I keep wondering what an honest side-by-side of them would actually show, the same books on the shelves or two different ideas of what a library is for.",
+   "about_words": 82,
+   "tasks": {
+    "way_home": {
+     "stations": 7,
+     "known": 0,
+     "lookup": 13,
+     "pool": 36
+    },
+    "outing": {
+     "stations": 25,
+     "known": 0,
+     "lookup": 0,
+     "pool": 116
+    },
+    "meet": {
+     "stations": 18,
+     "known": 0,
+     "lookup": 8,
+     "pool": 103
+    }
+   }
+  },
+  {
+   "id": "p6",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017",
+   "home": "Downtown Berkeley BART",
+   "region": "East Bay",
+   "lon": -122.268109,
+   "lat": 37.87011,
+   "weekly": [
+    {
+     "place": "the hardware store in Temescal",
+     "station": "MacArthur BART",
+     "day": "weekday mornings",
+     "lon": -122.267105,
+     "lat": 37.828803
+    },
+    {
+     "place": "my community-garden plot near Ashby",
+     "station": "Ashby BART",
+     "day": "Thursday evenings",
+     "lon": -122.269771,
+     "lat": 37.853072
+    }
+   ],
+   "likes": [
+    "park",
+    "community_garden",
+    "trailhead",
+    "viewpoint",
+    "historic"
+   ],
+   "walk_max": 12,
+   "ride_max": 30,
+   "friend": "Montgomery Street BART",
+   "curiosity": "From the train between my two stops I can see slivers of green wedged behind warehouses and between fences, a weed-choked lot, a row of trees along a wall. I keep wondering which of those were never built on and which were simply left behind, and what actually lives in them.",
+   "about_words": 75,
+   "tasks": {
+    "way_home": {
+     "stations": 3,
+     "known": 19,
+     "lookup": 20,
+     "pool": 11
+    },
+    "outing": {
+     "stations": 30,
+     "known": 19,
+     "lookup": 15,
+     "pool": 244
+    },
+    "meet": {
+     "stations": 27,
+     "known": 19,
+     "lookup": 42,
+     "pool": 220
+    }
+   }
+  },
+  {
+   "id": "p7",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017",
+   "home": "Redwood City Caltrain",
+   "region": "Peninsula",
+   "lon": -122.2315,
+   "lat": 37.485865,
+   "weekly": [
+    {
+     "place": "the bakery counter in Menlo Park",
+     "station": "Menlo Park Caltrain",
+     "day": "weekday mornings",
+     "lon": -122.18245,
+     "lat": 37.4548
+    },
+    {
+     "place": "the farm stall at the market near California Avenue",
+     "station": "California Avenue Caltrain",
+     "day": "Saturdays",
+     "lon": -122.14113,
+     "lat": 37.428834
+    }
+   ],
+   "likes": [
+    "market",
+    "bakery",
+    "cafe",
+    "historic",
+    "public_bookcase"
+   ],
+   "walk_max": 10,
+   "ride_max": 35,
+   "friend": "Sunnyvale Caltrain",
+   "curiosity": "Every week the same parking lot turns into a market and then stops being one, and I have never once seen it go up or come down. I keep wondering who is first to arrive, where the trucks come from at that hour, and where all of it goes once the lot is empty again.",
+   "about_words": 78,
+   "tasks": {
+    "outing": {
+     "stations": 29,
+     "known": 23,
+     "lookup": 21,
+     "pool": 267
+    },
+    "meet": {
+     "stations": 21,
+     "known": 23,
+     "lookup": 33,
+     "pool": 183
+    }
+   }
+  },
+  {
+   "id": "p8",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017",
+   "home": "Mountain View Caltrain",
+   "region": "South Bay",
+   "lon": -122.07722,
+   "lat": 37.395067,
+   "weekly": [
+    {
+     "place": "the repair bench in Palo Alto",
+     "station": "Palo Alto Caltrain",
+     "day": "weekdays",
+     "lon": -122.16429,
+     "lat": 37.44322
+    },
+    {
+     "place": "the bike shop in Sunnyvale",
+     "station": "Sunnyvale Caltrain",
+     "day": "Saturday mornings",
+     "lon": -122.0315,
+     "lat": 37.378934
+    }
+   ],
+   "likes": [
+    "park",
+    "historic",
+    "library",
+    "bike_shop",
+    "books"
+   ],
+   "walk_max": 12,
+   "ride_max": 35,
+   "friend": "Redwood City Caltrain",
+   "curiosity": "I only ever see the bay edge in the dry months, cracked mud and gold grass and the same few birds, and I have no idea what it turns into once the water comes up in winter. I want to know where the water actually sits then, and what a place I think I already know looks like in a season I've never stood in.",
+   "about_words": 67,
+   "tasks": {
+    "outing": {
+     "stations": 22,
+     "known": 5,
+     "lookup": 11,
+     "pool": 150
+    },
+    "meet": {
+     "stations": 23,
+     "known": 5,
+     "lookup": 23,
+     "pool": 138
+    }
+   }
+  }
+ ]
+}

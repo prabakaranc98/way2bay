@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 PORT ?= 8000
 
-.PHONY: server setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
+.PHONY: figures diagrams disc-personas disc-check disc-run disc-judge disc-analyze disc-traces server setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
 
 setup:            ## create the Python environment
 	uv venv .venv --python 3.12
@@ -58,7 +58,7 @@ eval-v2-baseline: ## the same tasks on v1 (commit c0b49d8), served from a tempor
 	 python3 tests/ux_tasks.py http://127.0.0.1:8803/ v1 eval/results/ux_v1.json; kill `cat /tmp/way2bay-v1/pid`)
 
 test:             ## data-correctness tests
-	$(PY) -m pytest -q tests/test_data.py tests/test_graph.py
+	$(PY) -m pytest -q tests/test_data.py tests/test_graph.py tests/test_discover.py
 
 server:           ## the whole stack locally: map + Lab + data + MCP over HTTP (/mcp) + REST (/api/tools) on :8780
 	$(PY) server/way2bay_server.py
@@ -110,3 +110,30 @@ a05:              ## A05: SQL over HTTP on the deployed site (DuckDB httpfs)
 b01-check:        ## B01 plumbing, free: mock must pass 0/9, oracle 8/9 (needs `make serve`)
 	python3 eval/browser_agent.py --site http://127.0.0.1:$(PORT)/ --label v3 --provider mock --out eval/results/b01_check_mock.json
 	python3 eval/browser_agent.py --site http://127.0.0.1:$(PORT)/ --label v3 --provider oracle --out eval/results/b01_check_oracle.json
+
+figures:          ## result figures from the stored runs -> docs/figures/*.svg (no model calls)
+	$(PY) lab/evals/figures.py
+
+diagrams:         ## README diagrams from specs -> docs/stack.svg, docs/discovery_study.svg
+	python3 docs/diagrams.py
+
+# ---- C08 discovery study (lab/DISCOVERY.md) ----
+disc-personas:    ## paid: the persona designer agent writes personas; the compiler builds tasks (ARGS="--personas 8 --max-usd 0.10")
+	$(PY) lab/evals/author_discovery.py $(ARGS)
+
+disc-check:       ## free: recompile tasks, test the engine + checker, oracle through the real agent + MCP
+	$(PY) lab/evals/author_discovery.py --personas 0 && $(PY) -m pytest -q tests/test_discover.py && \
+	$(PY) lab/evals/run.py --model oracle --arms discover-program --bench lab/data/baygeobench_discovery_candidates.json
+
+disc-run:         ## paid: make disc-run MODEL=qwen/qwen4-35b-a3b (five arms, the $$5 ledger cap applies)
+	$(PY) lab/evals/run.py --model openrouter:$(MODEL) --arms discover-memory,discover-search,discover-graph,discover-program,discover-loop \
+	  --bench lab/data/baygeobench_discovery_candidates.json $(ARGS)
+
+disc-judge:       ## paid: blind LLM judge in both orders: make disc-judge MODEL=qwen/qwen4-35b-a3b
+	$(PY) lab/evals/judge_discovery.py --agent-model openrouter:$(MODEL) $(ARGS)
+
+disc-analyze:     ## free: checker measures, unexpectedness, judge, programs -> lab/results/ANALYSIS_DISCOVERY.md; persona profile
+	$(PY) lab/evals/analyze_discovery.py && $(PY) lab/evals/profile_personas.py
+
+disc-traces:      ## paid: the trace analyst agent reads the traces -> lab/results/TRACE_FINDINGS_DISCOVERY.md
+	$(PY) lab/evals/trace_findings.py $(ARGS)

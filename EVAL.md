@@ -753,3 +753,29 @@ discovery and other downstream tasks?" This is a proposal; the owner decides whe
     "reported" rounds, unstated valuations, pages that would not load).
   - Valuations must be stated on the page, and their basis (pre- or post-money) is recorded.
 - **Not applied yet:** a gis-steward refresh with web search was editing the same CSV at the time.
+
+# C08: retrieval or discovery? A persona with a curiosity (built 2026-12-07)
+
+Full study: [lab/DISCOVERY.md](lab/DISCOVERY.md) (question, definitions with sources, hypotheses, setup, results, limits).
+
+- **Question.** When a person with a curiosity asks for what they cannot name, does handing more of the work to symbols
+  turn retrieval into discovery, and at what cost? Arms, same model and answer format: memory · search box · graph tools
+  (one hop per call) · graph program (`discover`, run and checked by an engine) · program loop (hypothesize → program →
+  compare → expand or prune).
+- **Tasks.** Personas written by the evaluator's persona designer (LangChain `create_agent` + MCP tools + structured
+  output; p0 from the owner's brief), compiled deterministically into 25 tasks (way home 7, outing 9, meet 9). A task is
+  kept only if every station and kind resolves, ≥3 stations are allowed, ≥5 places are discoverable, nothing leaks, and
+  an existence-proof program passes the checker. Protocol parameters live in the bench file (`protocol`).
+- **Checker (deterministic).** Each pick: invented · ambiguous · wrong kind · off the request · known · lookup ·
+  **discovered** · duplicate. Pass = ≥3 picks fit and ≥2 are discovered (stated before runs). Unexpected (Ge et al. 2010)
+  = fitting picks outside what the same model's memory and search arms returned.
+- **Judge (LLM, uncalibrated).** Curiosity, fit, surprise, explanation (1-5); blind; both orders (Zheng et al. 2023);
+  facts per pick but not the checker's known/lookup labels; DeepSeek V4.1 Flash, a different family from every agent.
+  Calibration: the owner's blind judgments on p0.
+- **Traces.** Programs (steps, operators, errors, repairs, constraints encoded) by `analyze_discovery.py`; process
+  patterns by the trace analyst agent, findings kept only with task ids as evidence.
+- **Hypotheses H1-H7** in lab/DISCOVERY.md §6, written before the full runs (a 2-task smoke run had been seen).
+- **Harness fixes after the smoke run, before the full runs** (applied to every arm): the shared prompt asks for the
+  JSON answer on its own line; the memory prompt says "give your best picks even when unsure" (as v0.1's closed-book
+  prompt does); the parser accepts a well-formed `{"picks": [...]}` inside a malformed outer object (marked `recovered`).
+  The smoke rows are kept in `lab/results/smoke/`, not analysed.

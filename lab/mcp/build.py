@@ -24,7 +24,8 @@ OUT = ROOT / "site" / "mcp" / "way2bay_mcp.py"
 CARD = ROOT / "site" / "mcp" / "server.json"
 PAGE = ROOT / "site" / "mcp" / "index.html"
 URL = "https://pracha.me/way2bay/site/mcp/way2bay_mcp.py"
-MODULES = {"geo": ROOT / "lab" / "geo.py", "sqltool": ROOT / "lab" / "sqltool.py", "solver": ROOT / "lab" / "solver.py", "graph": ROOT / "lab" / "graph.py"}
+MODULES = {"geo": ROOT / "lab" / "geo.py", "sqltool": ROOT / "lab" / "sqltool.py", "solver": ROOT / "lab" / "solver.py", "graph": ROOT / "lab" / "graph.py",
+           "discover": ROOT / "lab" / "discover.py"}
 MARKER = "# --- build.py inserts the embedded modules here ---\n"
 HEADER = '''# /// script
 # requires-python = ">=3.10"
@@ -68,6 +69,9 @@ def tool_defs() -> list[dict]:
         [{"name": sv["name"], "description": sv["description"], "inputSchema": sv["input_schema"]}] + \
         [{"name": g["name"], "description": g["description"], "inputSchema": g["input_schema"]} for g in next(
             ast.literal_eval(n.value) for n in ast.parse((ROOT / "lab" / "graph.py").read_text()).body
+            if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "TOOL_SCHEMAS")] + \
+        [{"name": d["name"], "description": d["description"], "inputSchema": d["input_schema"]} for d in next(
+            ast.literal_eval(n.value) for n in ast.parse((ROOT / "lab" / "discover.py").read_text()).body
             if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "TOOL_SCHEMAS")]
 
 

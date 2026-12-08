@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>way2bay · the Bay as a graph</title>
+<link rel="icon" href="../favicon.svg">
+<style>
+  :root { color-scheme: light; --forest:#1d4a32; --deep-fern:#23502a; --olive:#666c3a; --page:#f6f5ef; --surface:#fbfaf6; --ink:#2b2f28; --ink-2:#5d6557;
+    --line:#dcdccf; --s1:#3567b0; --s2:#c2602a; --s3:#0f8f76; --dim:.18; --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --forest:#d2e2c8; --deep-fern:#8fa588; --olive:#bfc38a; --page:#121712; --surface:#181e18;
+    --ink:#e6ebe3; --ink-2:#a3ad9c; --line:#2c352c; --s1:#6a9ae6; --s2:#dc7a3e; --s3:#22a88d; --dim:.22; } }
+  body { margin:0; background:var(--page); color:var(--ink); font:14px/1.5 var(--sans); }
+  main { max-width:1180px; margin:0 auto; padding:22px 18px 50px; }
+  h1 { color:var(--forest); font-size:24px; margin:0 0 2px; } .lede { color:var(--ink-2); margin:0 0 14px; max-width:860px; }
+  .label { color:var(--olive); font-size:11.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+  .bar { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:end; margin:0 0 10px; }
+  .bar label { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--ink-2); }
+  select, input[type=range] { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:5px 8px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 320px; gap:14px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  svg { width:100%; height:auto; display:block; }
+  .edge { stroke-width:2; fill:none; stroke-linecap:round; }
+  .edge.transfer { stroke-dasharray:5 4; }
+  .node { stroke:var(--surface); stroke-width:2; cursor:pointer; }
+  .node.sel { stroke:var(--ink); stroke-width:2.5; }
+  .lbl { font-size:11px; fill:var(--ink); paint-order:stroke; stroke:var(--surface); stroke-width:3px; pointer-events:none; }
+  .dim { opacity:var(--dim); }
+  .route { stroke:var(--ink); stroke-width:4; fill:none; stroke-linecap:round; opacity:.55; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--ink-2); margin:6px 2px 0; }
+  .sw { display:inline-block; width:22px; height:0; border-top:2px solid; vertical-align:middle; margin-right:6px; }
+  .sw.dash { border-top-style:dashed; }
+  #tip { position:fixed; pointer-events:none; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 9px; font-size:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12); display:none; max-width:260px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; } td, th { text-align:left; padding:4px 4px; border-top:1px solid var(--line); }
+  th { color:var(--ink-2); font-weight:600; } td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .muted { color:var(--ink-2); } a { color:var(--deep-fern); }
+</style>
+</head>
+<body><main>
+<div class="label">way2bay · the Bay as a graph</div>
+<h1>Rides, transfers and what is near each station</h1>
+<p class="lede">This is the graph the agents traverse with <code>graph_reach</code>, <code>graph_route</code> and <code>graph_neighbors</code>. Stations sit at their real positions; lines are timetable rides (weekday 07:00–10:00 median riding minutes) and the walking change at Millbrae. Node size counts places of the chosen kind within a 10-minute walk. Pick a station to see what you can reach; pick a second to see the fastest route.</p>
+<div class="bar">
+  <label>From station <select id="from"></select></label>
+  <label>Within <span><b id="mv">10</b> riding minutes</span> <input id="mins" type="range" min="2" max="60" step="1" value="10"></label>
+  <label>Route to <select id="to"><option value="">(none)</option></select></label>
+  <label>Node size: what is within a 10-minute walk <select id="kind"></select></label>
+</div>
+<div class="wrap">
+  <div class="card"><svg id="g" role="img" aria-label="The Bay rail graph"></svg>
+    <div class="legend"><span><i class="sw" style="border-color:var(--s1)"></i>BART ride</span><span><i class="sw" style="border-color:var(--s2)"></i>Caltrain ride</span>
+      <span><i class="sw dash" style="border-color:var(--s3)"></i>walking change (+2 min)</span><span>● size = places of the chosen kind within a 10-minute walk</span></div></div>
+  <div class="card"><div class="label" id="ptitle">Reachable</div><div id="psum" class="muted" style="margin:4px 0 8px"></div><div id="ptab"></div></div>
+</div>
+<p class="muted" style="margin-top:14px">Data: <a href="../data/rail_edges.json">rail_edges.json</a> and <a href="../data/graph_nodes.json">graph_nodes.json</a> (BART and Caltrain GTFS, OpenStreetMap). Limits: rail only (no VTA or Muni), directed by the morning timetable (the Gilroy branch runs north before 10:00). Agents reach the same graph through the <a href="../mcp/">MCP server</a>. <a href="../">Back to the map</a> · <a href="../../lab/">the Lab</a>.</p>
+<div id="tip"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const KIND = { cafe: "cafés", books: "bookshops", park: "parks", grocery: "grocery stores", pharmacy: "pharmacies", bakery: "bakeries", gallery: "galleries",
+  museum: "museums", library: "libraries", restaurant: "restaurants", gym: "gyms", laundry: "laundromats" };
+const HUBS = new Set(["Embarcadero BART", "Montgomery Street BART", "San Francisco Caltrain", "Millbrae BART", "Downtown Berkeley BART", "12th Street / Oakland City Center BART",
+  "Palo Alto Caltrain", "San Jose Diridon Caltrain", "Richmond BART", "Berryessa / North San Jose BART", "Gilroy Caltrain", "Daly City BART", "Dublin / Pleasanton BART", "Antioch BART"]);
+Promise.all([fetch("../data/graph_nodes.json").then((r) => r.json()), fetch("../data/rail_edges.json").then((r) => r.json())]).then(([N, E]) => {
+  const nodes = N.nodes, byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+  const adj = {}; for (const e of E.edges) { if (byId[e.u] && byId[e.v]) (adj[e.u] ||= []).push(e); }
+  // projection: equirectangular around the network's centre, fitted to the viewBox
+  const lat0 = nodes.reduce((s, n) => s + n.lat, 0) / nodes.length, k = Math.cos(lat0 * Math.PI / 180);
+  const xs = nodes.map((n) => n.lon * k), ys = nodes.map((n) => -n.lat), pad = 30, W = 760;
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], s = (W - 2 * pad) / (x1 - x0), H = (y1 - y0) * s + 2 * pad;
+  const P = (n) => [pad + (n.lon * k - x0) * s, pad + (-n.lat - y0) * s];
+  const svg = $("g"); svg.setAttribute("viewBox", `0 0 ${W} ${H.toFixed(0)}`);
+  for (const [sel, list] of [["from", nodes], ["to", nodes]]) for (const n of [...list].sort((a, b) => a.name.localeCompare(b.name))) $(sel).insertAdjacentHTML("beforeend", `<option value="${n.id}">${h(n.name)}</option>`);
+  for (const kd of N.kinds) $("kind").insertAdjacentHTML("beforeend", `<option value="${kd}">${KIND[kd] || kd}</option>`);
+  const q = new URLSearchParams(location.search);  // shareable views: ?from=<station id>&to=<station id>&mins=<n>&kind=<kind>
+  $("from").value = byId[q.get("from")] ? q.get("from") : "bart:GLEN"; $("kind").value = N.kinds.includes(q.get("kind")) ? q.get("kind") : "cafe";
+  if (byId[q.get("to")]) $("to").value = q.get("to");
+  if (+q.get("mins")) $("mins").value = +q.get("mins");
+  const dijkstra = (src) => { const d = { [src]: 0 }, prev = {}, todo = new Set([src]);
+    while (todo.size) { let u = null; for (const x of todo) if (u === null || d[x] < d[u]) u = x; todo.delete(u);
+      for (const e of adj[u] || []) { const nd = d[u] + e.minutes; if (nd < (d[e.v] ?? Infinity)) { d[e.v] = nd; prev[e.v] = u; todo.add(e.v); } } }
+    return { d, prev }; };
+  const color = (e) => e.kind === "transfer" ? "var(--s3)" : e.system === "caltrain" ? "var(--s2)" : "var(--s1)";
+  const tip = $("tip"), show = (ev, html) => { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (ev.clientX + 14) + "px"; tip.style.top = (ev.clientY + 12) + "px"; };
+  function draw() {
+    const from = $("from").value, to = $("to").value, mins = +$("mins").value, kind = $("kind").value; $("mv").textContent = mins;
+    const { d, prev } = dijkstra(from), inReach = (id) => (d[id] ?? Infinity) <= mins;
+    let route = []; if (to && d[to] != null) { let x = to; route = [x]; while (x !== from) { x = prev[x]; route.push(x); } route.reverse(); }
+    const onRoute = new Set(route.map((x, i) => i && `${route[i - 1]}|${x}`).filter(Boolean));
+    const seen = new Set(); let out = "";
+    for (const e of E.edges) { const a = byId[e.u], b = byId[e.v]; if (!a || !b) continue; const key = [e.u, e.v].sort().join("|"); if (seen.has(key)) continue; seen.add(key);
+      const [ax, ay] = P(a), [bx, by] = P(b), lit = inReach(e.u) && inReach(e.v) || onRoute.has(`${e.u}|${e.v}`) || onRoute.has(`${e.v}|${e.u}`);
+      out += `<line class="edge ${e.kind === "transfer" ? "transfer" : ""} ${lit ? "" : "dim"}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${color(e)}" data-e="${h(a.name)} → ${h(b.name)}: ${e.minutes} min${e.trips ? ` · ${e.trips} trips 07–10` : ""}"/>`;
+      out += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="transparent" stroke-width="10" data-e="${h(a.name)} → ${h(b.name)}: ${e.minutes} min"/>`; }
+    if (route.length > 1) out += `<polyline class="route" points="${route.map((x) => P(byId[x]).join(",")).join(" ")}"/>`;
+    for (const n of nodes) { const [x, y] = P(n), c = n.near[kind] || 0, r = Math.min(13, 4 + Math.sqrt(c) * 1.3), lit = n.id === from || inReach(n.id) || route.includes(n.id);
+      out += `<circle class="node ${n.id === from || n.id === to ? "sel" : ""} ${lit ? "" : "dim"}" cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${n.system === "caltrain" ? "var(--s2)" : "var(--s1)"}" data-id="${n.id}"/>`; }
+    for (const n of nodes) { const show = n.id === from || n.id === to || route.includes(n.id) && (route[0] === n.id || route.at(-1) === n.id) || HUBS.has(n.name) && !route.length;
+      if (show) { const [x, y] = P(n); out += `<text class="lbl" x="${x + 9}" y="${y + 4}">${h(n.name.replace(/ (BART|Caltrain)$/, ""))}</text>`; } }
+    svg.innerHTML = out;
+    svg.querySelectorAll("circle[data-id]").forEach((el) => { const n = byId[el.dataset.id];
+      el.onmousemove = (ev) => show(ev, `<b>${h(n.name)}</b><br>${n.system === "bart" ? "BART" : "Caltrain"}${n.neighborhood ? " · " + h(n.neighborhood) : ""}<br>${d[n.id] != null ? `${d[n.id].toFixed(1)} riding min from ${h(byId[from].name)}` : "not reachable from the selected station in the morning"}<br>within 10 min walk: ${N.kinds.filter((x) => n.near[x]).slice(0, 6).map((x) => `${n.near[x]} ${KIND[x]}`).join(", ") || "—"}`);
+      el.onmouseleave = () => (tip.style.display = "none"); el.onclick = (ev) => { if (ev.shiftKey || ev.altKey) $("to").value = n.id; else $("from").value = n.id; draw(); }; });
+    svg.querySelectorAll("line[data-e]").forEach((el) => { el.onmousemove = (ev) => show(ev, el.dataset.e); el.onmouseleave = () => (tip.style.display = "none"); });
+    if (route.length > 1) {
+      const legs = route.slice(1).map((x, i) => { const a = route[i], e = (adj[a] || []).find((q) => q.v === x); return { a: byId[a].name, b: byId[x].name, m: e.minutes, t: e.kind }; });
+      const changes = legs.filter((l) => l.t === "transfer").map((l) => l.b);
+      $("ptitle").textContent = "Fastest route";
+      $("psum").innerHTML = `${h(byId[from].name)} → ${h(byId[to].name)}: <b>${d[to].toFixed(1)} riding minutes</b>, ${legs.length} legs${changes.length ? `, change at ${h(changes.join(", "))}` : ", no change"}.`;
+      $("ptab").innerHTML = `<table><tr><th>Leg</th><th class="num">min</th></tr>${legs.map((l) => `<tr><td>${h(l.a)} → ${h(l.b)}${l.t === "transfer" ? " (walk)" : ""}</td><td class="num">${l.m}</td></tr>`).join("")}</table>`;
+    } else {
+      const rows = nodes.filter((n) => n.id !== from && inReach(n.id)).sort((a, b) => d[a.id] - d[b.id]);
+      $("ptitle").textContent = `Reachable within ${mins} riding minutes`;
+      $("psum").innerHTML = `${rows.length} stations from ${h(byId[from].name)}. Shift-click a station (or pick “Route to”) for the fastest route.`;
+      $("ptab").innerHTML = `<table><tr><th>Station</th><th class="num">min</th><th class="num">${h(KIND[kind] || kind)}</th></tr>${rows.map((n) => `<tr><td>${h(n.name)}</td><td class="num">${d[n.id].toFixed(1)}</td><td class="num">${n.near[kind]}</td></tr>`).join("")}</table>`;
+    }
+  }
+  for (const id of ["from", "to", "mins", "kind"]) $(id).addEventListener("input", () => {
+    draw(); history.replaceState(null, "", `?from=${$("from").value}${$("to").value ? "&to=" + $("to").value : ""}&mins=${$("mins").value}&kind=${$("kind").value}`); });
+  draw();
+}).catch((e) => { document.querySelector("main").insertAdjacentHTML("beforeend", `<p>Could not load the graph data (${h(e.message)}). Serve the site over HTTP.</p>`); });
+</script>
+</body></html>

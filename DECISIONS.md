@@ -2,6 +2,24 @@
 
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
+## 2026-12-07 — C08: discovery as a study, built into the harness (owner: "a persona and a curiosity … retrieval vs discovery … nothing hard-coded")
+- **Decision.** Discovery is a study with five arms that differ only in how much is handed to symbols (memory, search
+  box, graph tools, graph programs, a hypothesis loop over programs), graded by a deterministic checker, an
+  uncalibrated LLM judge, and trace analysis. Write-up: `lab/DISCOVERY.md`; protocol: EVAL.md C08.
+- **Everything is a harness module**, per the owner: the engine and the search box are MCP tools (`discover`,
+  `search_places`; 17 tools now); personas come from the evaluator's persona designer agent (structured output,
+  grounded with the MCP tools), including p0 from the owner's brief (public facts only), not from hand-written tables;
+  tasks come from a deterministic compiler; the judge and the trace analyst are evaluator agents; protocol parameters
+  are data in the bench file. A hand-written generator (taste tables, a hand-written p0) was deleted before any run.
+- **Set aside:** the first persona batch (7 of 9 curiosities copied the prompt's one example). The prompt now asks for
+  a spread of curiosity kinds with no example; curiosity word overlap fell from 0.076 to 0.039 (mean pairwise Jaccard).
+  Kept as `lab/data/discovery_personas_v0_homogeneous.json`.
+- **Grounding:** a literature pass (WebSearch/WebFetch, no Firecrawl) with read levels recorded in `lab/DISCOVERY.md`
+  §11; Marchionini 2006 and Kaminskas & Bridge 2016 could not be opened and are marked unverified.
+- **Spend:** personas $0.06 (incl. the set-aside batch), smoke run $0.04; full runs capped per model and arm.
+- **Revisit if:** the judge's surprise does not move with the checker's discovered count (H6), or the owner's
+  judgments on p0 disagree with both.
+
 ## 2026-12-07 — Steward cycle: AI company funding and valuation refresh (drafted by the gis-steward)
 - **Gap (data quality, owner: "companies and valuation, and fundings are not up to date").** From
   `lab/results/DATA_QUALITY.md` (2026-12-07, `lab/evals/data_quality.py` over `site/data/ai_companies.json`):

@@ -31,7 +31,7 @@ sys.path.insert(0, str(LAB))
 from agents.baygeo.agent import ARMS, build_agent  # noqa: E402
 from agents.mcp_client import mcp_tools  # noqa: E402
 from agents.middleware import transcript  # noqa: E402
-from agents.models import make_model, openrouter_key_usage  # noqa: E402
+from agents.models import MAX_TOKENS, make_model, openrouter_key_usage  # noqa: E402
 from evals import ledger  # noqa: E402
 from evals.scripted import ScriptedChat  # noqa: E402
 from score import correct  # noqa: E402
@@ -64,6 +64,13 @@ def parse_answer(text):
             continue
         if isinstance(obj, dict) and "answer" in obj:
             return obj
+    for a, b in sorted(spans, key=lambda s: (-s[1], s[0])):  # C08: a malformed outer object around a well-formed {"picks": [...]}
+        try:
+            obj = json.loads(text[a:b])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and isinstance(obj.get("picks"), list):
+            return {"answer": obj, "confidence": None, "recovered": True}
     return None
 
 
@@ -93,7 +100,7 @@ def manifest(a, arm, tools, bench):
             "bench": {"name": bench["name"], "version": bench["version"], "frozen": bench.get("frozen")},
             "data_build_date": json.loads((ROOT / "site" / "data" / "meta.json").read_text()).get("build_date"),
             "served_mcp_sha256": hashlib.sha256(served.read_bytes()).hexdigest() if served.exists() else None,
-            "limits": {"model_calls": cfg["turns"], "meter": cfg["meter"], "timeout_s": a.timeout},
+            "limits": {"model_calls": a.turns or cfg["turns"], "max_tokens_per_call": a.max_tokens, "meter": cfg["meter"], "timeout_s": a.timeout},
             "system_prompt": cfg["prompt"], "system_prompt_sha256": hashlib.sha256(cfg["prompt"].encode()).hexdigest(),
             "tools": [{"name": t.name, "description": t.description, "schema": getattr(t, "args_schema", None)
                        if isinstance(getattr(t, "args_schema", None), dict) else None} for t in tools],
@@ -104,12 +111,13 @@ def manifest(a, arm, tools, bench):
 
 async def run_item(a, arm, model, model_id, tools, item):
     m = ScriptedChat(policy=a.model, item=item) if a.model in FREE else model
-    tracer, agent = build_agent(arm, m, model_id, tools)
+    tracer, agent = build_agent(arm, m, model_id, tools, a.turns)
+    turns = a.turns or ARMS[arm]["turns"]
     t0, err = time.time(), None
     messages = []
     try:
         out = await asyncio.wait_for(agent.ainvoke({"messages": [{"role": "user", "content": prompt(item)}]},
-                                                   config={"recursion_limit": 4 * ARMS[arm]["turns"] + 6}), a.timeout)
+                                                   config={"recursion_limit": 4 * turns + 6}), a.timeout)
         messages = transcript(out["messages"])
     except Exception as e:  # noqa: BLE001  recorded, not retried (the model client retries itself)
         err = f"{type(e).__name__}: {e}"[:400]
@@ -117,7 +125,7 @@ async def run_item(a, arm, model, model_id, tools, item):
     tools_ev = [e for e in tracer.events if e["type"] == "tool"]
     last = models[-1] if models else {}
     parsed = parse_answer(last.get("text")) if not err else None
-    hit_limit = bool(models) and len(models) >= ARMS[arm]["turns"] and bool(last.get("tool_calls"))
+    hit_limit = bool(models) and len(models) >= turns and bool(last.get("tool_calls"))
     ran_out = parsed is None and last.get("finish_reason") == "length"  # reasoning used the whole output budget
     stop = "error" if err else "turn_limit" if hit_limit else "length" if ran_out else "format" if parsed is None else "answer"
     answer = (parsed or {}).get("answer")
@@ -145,6 +153,10 @@ async def run_arm(a, arm, model, bench, items):
     model_id = a.model.split(":", 1)[1] if ":" in a.model else a.model
     provider, safe = (a.model.split(":", 1)[0], model_id.replace("/", "_").replace(":", "_")) if ":" in a.model else (a.model, a.model)
     rep = f"~r{a.rep}" if a.rep > 1 else ""  # repeated runs (pass^k) get their own files: arm~r2, arm~r3, ...
+    if a.max_tokens != MAX_TOKENS:  # non-default limits get their own files too: arm~t32k, arm~c28
+        rep += f"~t{a.max_tokens // 1000}k"
+    if a.turns:
+        rep += f"~c{a.turns}"
     label = f"{arm}{rep}" if bench["version"] == "0.1" else f"{arm}{rep}@{bench['name'].split('-')[-1].lower() if '-' in bench['name'] else bench['version']}"
     res_path = LAB / "results" / f"{provider}__{safe}__{label}.jsonl"
     tr_path = LAB / "traces" / f"{provider}__{safe}__{label}.jsonl"
@@ -207,10 +219,12 @@ def main():
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--rep", type=int, default=1, help="repetition number for reliability (pass^k); run 1 is the default files")
     ap.add_argument("--timeout", type=float, default=240)
+    ap.add_argument("--max-tokens", type=int, default=MAX_TOKENS, help="output budget per model call (reasoning + answer); non-default runs get a ~tNk file")
+    ap.add_argument("--turns", type=int, default=None, help="model-call limit per item (default: the arm's); non-default runs get a ~cN file")
     a = ap.parse_args()
     bench = json.loads(Path(a.bench).read_text())
     items = select(bench["items"], a)
-    model = make_model(a.model)
+    model = make_model(a.model, a.max_tokens) if a.model not in FREE else make_model(a.model)
     if a.model not in FREE:
         print("OpenRouter key usage before:", openrouter_key_usage())
     async def all_arms():  # one event loop for every arm: the model's HTTP client is bound to it

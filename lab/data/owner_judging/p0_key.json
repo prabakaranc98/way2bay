@@ -1,0 +1,28 @@
+{
+ "model": "qwen_qwen4-35b-a3b",
+ "seed": 20261207,
+ "note": "list label -> arm, per task; do not open before judging",
+ "key": {
+  "disc-p0-way_home": {
+   "A": "discover-loop",
+   "B": "discover-program",
+   "C": "discover-graph",
+   "D": "discover-memory",
+   "E": "discover-search"
+  },
+  "disc-p0-outing": {
+   "A": "discover-memory",
+   "B": "discover-program",
+   "C": "discover-loop",
+   "D": "discover-graph",
+   "E": "discover-search"
+  },
+  "disc-p0-meet": {
+   "A": "discover-graph",
+   "B": "discover-search",
+   "C": "discover-program",
+   "D": "discover-loop",
+   "E": "discover-memory"
+  }
+ }
+}

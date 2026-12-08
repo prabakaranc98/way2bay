@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 972" width="680" height="972" role="img" aria-labelledby="t d">
+  <title id="t">How each setup splits the work</title>
+  <desc id="d">Memory: the model recalls places and checks them in its head. Search box: the model guesses where to look and what words to use, the box matches words near one place, the model checks each result. Graph tools: the model walks the graph one hop at a time and keeps the frontier in mind. Graph program: the model writes the whole request as a program, the engine returns every place that meets it with its path, the model chooses and refines. Program loop: the model states hypotheses about the curiosity, tests each as a program, compares, then chooses.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#666c3a"/></marker></defs>
+  <style>
+    text { font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; fill: #2b2f28; }
+    .t { fill: #1d4a32; font-size: 19px; font-weight: 700; }
+    .s { fill: #5d6557; font-size: 13.5px; }
+    .l { fill: #666c3a; font-size: 12px; font-weight: 700; letter-spacing: .06em; paint-order: stroke; stroke: #f6f5ef; stroke-width: 6px; }
+    .b { font-size: 15px; font-weight: 650; fill: #1d4a32; }
+    .x { font-size: 13.5px; }
+    .n { font-size: 12.5px; fill: #5d6557; }
+    .e { font-size: 12px; fill: #666c3a; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; }
+    .m { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #2f6b2e; }
+    .card { fill: #ffffff; stroke: #dcdccf; stroke-width: 1.2; }
+    .hl { stroke: #2f6b2e; stroke-width: 1.6; }
+    .zone { fill: #f6f5ef; stroke: #dcdccf; }
+    .flow { stroke: #666c3a; stroke-width: 1.6; }
+    .loop { stroke-dasharray: 5 4; }
+  </style>
+  <rect x="0" y="0" width="680" height="972" rx="16" fill="#ffffff"/>
+  <text x="22" y="34" class="t">How each setup splits the work</text>
+  <text x="22" y="54" class="s">Same person, request and model; what changes is who carries the request: the model, or the symbols</text>
+  <rect x="22" y="78" width="636" height="157" rx="14" class="zone"/>
+  <rect x="22" y="271" width="636" height="138" rx="14" class="zone"/>
+  <rect x="22" y="445" width="636" height="138" rx="14" class="zone"/>
+  <rect x="22" y="619" width="636" height="157" rx="14" class="zone"/>
+  <rect x="22" y="812" width="636" height="138" rx="14" class="zone"/>
+  <path d="M222.7,164.5 H243.7" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M435.3,164.5 H456.3" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M222.7,348.0 H243.7" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M435.3,348.0 H456.3" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M222.7,522.0 H243.7" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M435.3,522.0 H456.3" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M222.7,705.5 H243.7" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M435.3,705.5 H456.3" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M222.7,889.0 H243.7" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M435.3,889.0 H456.3" class="flow" fill="none" marker-end="url(#a)"/>
+  <rect x="34.0" y="112" width="186.7" height="105" rx="10" class="card"/>
+  <rect x="34.0" y="112" width="5" height="105" rx="2.5" fill="#a7b8a0"/>
+  <text x="50.0" y="138" class="b">Model recalls</text>
+  <text x="50.0" y="160" class="x">places it remembers</text>
+  <text x="50.0" y="179" class="x">checks the limits</text>
+  <text x="50.0" y="198" class="x">in its head</text>
+  <rect x="246.7" y="112" width="186.7" height="105" rx="10" class="card"/>
+  <rect x="246.7" y="112" width="5" height="105" rx="2.5" fill="#a7b8a0"/>
+  <text x="262.7" y="138" class="b">No tools</text>
+  <text x="262.7" y="160" class="x">nothing to check</text>
+  <text x="262.7" y="179" class="x">against</text>
+  <rect x="459.3" y="112" width="186.7" height="105" rx="10" class="card"/>
+  <rect x="459.3" y="112" width="5" height="105" rx="2.5" fill="#a7b8a0"/>
+  <text x="475.3" y="138" class="b">Comes back</text>
+  <text x="475.3" y="160" class="x">famous or invented;</text>
+  <text x="475.3" y="179" class="x">often runs out of tokens</text>
+  <rect x="34.0" y="305" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="305" width="5" height="86" rx="2.5" fill="#666c3a"/>
+  <text x="50.0" y="331" class="b">Model guesses</text>
+  <text x="50.0" y="353" class="x">where to look</text>
+  <text x="50.0" y="372" class="x">which words</text>
+  <rect x="246.7" y="305" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="246.7" y="305" width="5" height="86" rx="2.5" fill="#666c3a"/>
+  <text x="262.7" y="331" class="b">Search box</text>
+  <text x="262.7" y="353" class="x">words near one place</text>
+  <text x="262.7" y="372" class="x">ranked by fame</text>
+  <rect x="459.3" y="305" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="459.3" y="305" width="5" height="86" rx="2.5" fill="#666c3a"/>
+  <text x="475.3" y="331" class="b">Model checks</text>
+  <text x="475.3" y="353" class="x">each result, in its head</text>
+  <text x="475.3" y="372" class="x">↺ next guess</text>
+  <rect x="34.0" y="479" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="479" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="505" class="b">Model picks</text>
+  <text x="50.0" y="527" class="x">the next node</text>
+  <text x="50.0" y="546" class="x">and relation</text>
+  <rect x="246.7" y="479" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="246.7" y="479" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="262.7" y="505" class="b">Graph</text>
+  <text x="262.7" y="527" class="x">one hop: route,</text>
+  <text x="262.7" y="546" class="x">reach, neighbors</text>
+  <rect x="459.3" y="479" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="459.3" y="479" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="475.3" y="505" class="b">Model keeps</text>
+  <text x="475.3" y="527" class="x">the frontier in mind</text>
+  <text x="475.3" y="546" class="x">↺ until out of calls</text>
+  <rect x="34.0" y="653" width="186.7" height="105" rx="10" class="card hl"/>
+  <rect x="34.0" y="653" width="5" height="105" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="679" class="b">Model writes</text>
+  <text x="50.0" y="701" class="x">where · what</text>
+  <text x="50.0" y="720" class="x">minus known, famous</text>
+  <text x="50.0" y="739" class="x">spread</text>
+  <rect x="246.7" y="653" width="186.7" height="105" rx="10" class="card hl"/>
+  <rect x="246.7" y="653" width="5" height="105" rx="2.5" fill="#2f6b2e"/>
+  <text x="262.7" y="679" class="b">Engine runs</text>
+  <text x="262.7" y="701" class="x">every place that fits</text>
+  <text x="262.7" y="720" class="x">with its path;</text>
+  <text x="262.7" y="739" class="x">typed errors</text>
+  <rect x="459.3" y="653" width="186.7" height="105" rx="10" class="card hl"/>
+  <rect x="459.3" y="653" width="5" height="105" rx="2.5" fill="#2f6b2e"/>
+  <text x="475.3" y="679" class="b">Model chooses</text>
+  <text x="475.3" y="701" class="x">from a valid, new set</text>
+  <text x="475.3" y="720" class="x">↺ refines the program</text>
+  <rect x="34.0" y="846" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="846" width="5" height="86" rx="2.5" fill="#1d4a32"/>
+  <text x="50.0" y="872" class="b">Model hypothesizes</text>
+  <text x="50.0" y="894" class="x">2-3 ideas about</text>
+  <text x="50.0" y="913" class="x">the curiosity</text>
+  <rect x="246.7" y="846" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="246.7" y="846" width="5" height="86" rx="2.5" fill="#1d4a32"/>
+  <text x="262.7" y="872" class="b">Engine tests</text>
+  <text x="262.7" y="894" class="x">one program</text>
+  <text x="262.7" y="913" class="x">per idea</text>
+  <rect x="459.3" y="846" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="459.3" y="846" width="5" height="86" rx="2.5" fill="#1d4a32"/>
+  <text x="475.3" y="872" class="b">Model compares</text>
+  <text x="475.3" y="894" class="x">keeps the best idea</text>
+  <text x="475.3" y="913" class="x">↺ then chooses</text>
+  <text x="36" y="100" class="l">1 · MEMORY</text>
+  <text x="36" y="293" class="l">2 · SEARCH BOX: RETRIEVAL</text>
+  <text x="36" y="467" class="l">3 · GRAPH TOOLS: ONE HOP AT A TIME</text>
+  <text x="36" y="641" class="l">4 · GRAPH PROGRAM: THE WHOLE SEARCH</text>
+  <text x="36" y="834" class="l">5 · PROGRAM LOOP: HYPOTHESES</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 926" width="680" height="926" role="img" aria-labelledby="t d">
+  <title id="t">C08 · Retrieval or discovery?</title>
+  <desc id="d">The persona designer agent writes people with a curiosity and three requests; a deterministic compiler turns them into checkable tasks. The baygeo agent answers each task in five arms that differ only in how much of the work is handed to a symbolic engine: none (memory), a lookup (search box), one hop at a time (graph tools), a whole program (discover), or programs inside a hypothesize-test-revise loop. A deterministic checker grades every pick, an LLM judge rates curiosity, fit, surprise and explanation blind in both orders, and the traces show the programs.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#666c3a"/></marker></defs>
+  <style>
+    text { font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; fill: #2b2f28; }
+    .t { fill: #1d4a32; font-size: 19px; font-weight: 700; }
+    .s { fill: #5d6557; font-size: 13.5px; }
+    .l { fill: #666c3a; font-size: 12px; font-weight: 700; letter-spacing: .06em; paint-order: stroke; stroke: #f6f5ef; stroke-width: 6px; }
+    .b { font-size: 15px; font-weight: 650; fill: #1d4a32; }
+    .x { font-size: 13.5px; }
+    .n { font-size: 12.5px; fill: #5d6557; }
+    .e { font-size: 12px; fill: #666c3a; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; }
+    .m { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #2f6b2e; }
+    .card { fill: #ffffff; stroke: #dcdccf; stroke-width: 1.2; }
+    .hl { stroke: #2f6b2e; stroke-width: 1.6; }
+    .zone { fill: #f6f5ef; stroke: #dcdccf; }
+    .flow { stroke: #666c3a; stroke-width: 1.6; }
+    .loop { stroke-dasharray: 5 4; }
+  </style>
+  <rect x="0" y="0" width="680" height="926" rx="16" fill="#ffffff"/>
+  <text x="22" y="34" class="t">C08 · Retrieval or discovery?</text>
+  <text x="22" y="54" class="s">A person with a curiosity; five setups that hand more of the work to symbols</text>
+  <rect x="22" y="78" width="636" height="340" rx="14" class="zone"/>
+  <rect x="22" y="454" width="636" height="238" rx="14" class="zone"/>
+  <rect x="22" y="728" width="636" height="176" rx="14" class="zone"/>
+  <line x1="340.0" y1="419" x2="340.0" y2="451" class="flow" marker-end="url(#a)"/>
+  <text x="350.0" y="437" class="e">25 tasks</text>
+  <line x1="340.0" y1="693" x2="340.0" y2="725" class="flow" marker-end="url(#a)"/>
+  <text x="350.0" y="711" class="e">every pick, graded</text>
+  <path d="M340.0,236 V273" class="flow" fill="none" marker-end="url(#a)"/>
+  <text x="347.0" y="251" class="e">personas</text>
+  <rect x="34.0" y="112" width="612.0" height="124" rx="10" class="card"/>
+  <rect x="34.0" y="112" width="5" height="124" rx="2.5" fill="#666c3a"/>
+  <text x="50.0" y="138" class="b">Persona designer (evaluator agent)</text>
+  <text x="50.0" y="160" class="x">home · weekly trips · tastes · walk and ride limits</text>
+  <text x="50.0" y="179" class="x">a curiosity: a gap in what they know (Loewenstein)</text>
+  <text x="50.0" y="198" class="x">requests: way home · outing · meet a friend</text>
+  <text x="50.0" y="217" class="n">grounds each persona with the same MCP tools</text>
+  <rect x="34.0" y="276" width="612.0" height="124" rx="10" class="card"/>
+  <rect x="34.0" y="276" width="5" height="124" rx="2.5" fill="#666c3a"/>
+  <text x="50.0" y="302" class="b">Compiler (deterministic)</text>
+  <text x="50.0" y="324" class="x">stations the request allows: route or reach</text>
+  <text x="50.0" y="343" class="x">known: their kinds within 10 min of home</text>
+  <text x="50.0" y="362" class="x">lookup: what a search box returns for the request</text>
+  <text x="50.0" y="381" class="x">kept only if a reference program passes</text>
+  <rect x="34.0" y="488" width="293.0" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="488" width="5" height="86" rx="2.5" fill="#a7b8a0"/>
+  <text x="50.0" y="514" class="b">1 · Memory</text>
+  <text x="50.0" y="536" class="x">parametric only</text>
+  <text x="50.0" y="555" class="x">no tools</text>
+  <rect x="353.0" y="488" width="293.0" height="86" rx="10" class="card"/>
+  <rect x="353.0" y="488" width="5" height="86" rx="2.5" fill="#a7b8a0"/>
+  <text x="369.0" y="514" class="b">2 · Search</text>
+  <text x="369.0" y="536" class="x">a search box</text>
+  <text x="369.0" y="555" class="x">symbols: a lookup</text>
+  <rect x="34.0" y="588" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="588" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="614" class="b">3 · Graph tools</text>
+  <text x="50.0" y="636" class="x">walk the graph</text>
+  <text x="50.0" y="655" class="x">symbols: one hop</text>
+  <rect x="246.7" y="588" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="246.7" y="588" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="262.7" y="614" class="b">4 · Program</text>
+  <text x="262.7" y="636" class="x">write a program</text>
+  <text x="262.7" y="655" class="x">symbols: the search</text>
+  <rect x="459.3" y="588" width="186.7" height="86" rx="10" class="card hl"/>
+  <rect x="459.3" y="588" width="5" height="86" rx="2.5" fill="#1d4a32"/>
+  <text x="475.3" y="614" class="b">5 · Program loop</text>
+  <text x="475.3" y="636" class="x">hypothesize → run</text>
+  <text x="475.3" y="655" class="x">compare → revise</text>
+  <rect x="34.0" y="762" width="186.7" height="124" rx="10" class="card"/>
+  <rect x="34.0" y="762" width="5" height="124" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="788" class="b">Checker</text>
+  <text x="50.0" y="810" class="x">real · fits · known?</text>
+  <text x="50.0" y="829" class="x">search result?</text>
+  <text x="50.0" y="848" class="x">→ discovered</text>
+  <text x="50.0" y="867" class="x">unexpected vs 1+2</text>
+  <rect x="246.7" y="762" width="186.7" height="124" rx="10" class="card"/>
+  <rect x="246.7" y="762" width="5" height="124" rx="2.5" fill="#2f6b2e"/>
+  <text x="262.7" y="788" class="b">Judge (LLM)</text>
+  <text x="262.7" y="810" class="x">curiosity · fit</text>
+  <text x="262.7" y="829" class="x">surprise · reasons</text>
+  <text x="262.7" y="848" class="x">blind, both orders</text>
+  <text x="262.7" y="867" class="n">uncalibrated</text>
+  <rect x="459.3" y="762" width="186.7" height="124" rx="10" class="card"/>
+  <rect x="459.3" y="762" width="5" height="124" rx="2.5" fill="#2f6b2e"/>
+  <text x="475.3" y="788" class="b">Traces</text>
+  <text x="475.3" y="810" class="x">programs, steps</text>
+  <text x="475.3" y="829" class="x">errors, repairs</text>
+  <text x="475.3" y="848" class="x">trace analyst agent</text>
+  <text x="475.3" y="867" class="x">cost · tokens</text>
+  <text x="36" y="100" class="l">WHO ASKS</text>
+  <text x="36" y="476" class="l">FIVE ARMS · MORE OF THE WORK HANDED TO SYMBOLS →</text>
+  <text x="36" y="750" class="l">HOW IT IS GRADED</text>
+</svg>

@@ -1,0 +1,404 @@
+{
+ "note": "Personas for C08 discovery tasks, all written by the persona designer agent (lab/agents/evaluator/personas.py): p0 from the owner's brief below (public facts only), the rest free. Kept only if the compiler can verify them.",
+ "personas": [
+  {
+   "about": "I'm arriving in San Francisco in January for a research postdoc that splits my week: Tuesdays at Stanford, Thursdays at Berkeley, and the other three days at my desk at home. I chose to live down by 24th Street because I'd rather have a bakery, a produce stall and a shelf of used books within a few blocks than live anywhere sleek. I keep a notebook of street names, old water lines and creek references, and I read local history the way other people read novels.",
+   "home_station": "24th Street / Mission BART",
+   "weekly": [
+    {
+     "place": "Stanford, for lab meeting and the library",
+     "station": "Palo Alto Caltrain",
+     "day": "Tuesdays"
+    },
+    {
+     "place": "Berkeley, for a seminar and office hours",
+     "station": "Downtown Berkeley BART",
+     "day": "Thursdays"
+    }
+   ],
+   "likes": [
+    "books",
+    "public_bookcase",
+    "community_garden",
+    "historic",
+    "bakery"
+   ],
+   "walk_max": 12,
+   "ride_max": 35,
+   "friend_station": "Rockridge BART",
+   "curiosity": "The city buried most of its creeks before anyone mapped them properly, and I keep wondering which ones still show above ground \u2014 in a garden's damp corner, in the dip of a street, in a name over a shop door.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "On Tuesdays I ride back from Stanford and pass a dozen stations I've never set foot in. Is there somewhere along the way I could get off and, within about ten minutes' walk, end up at something that shows what this part of the Bay was before it was paved \u2014 a garden, an old marker, a shelf of local history \u2014 without turning the trip home into an expedition?"
+    },
+    {
+     "intent": "outing",
+     "text": "On a free Friday I want to ride maybe half an hour in a direction I haven't tried yet and spend the afternoon where the older layer of a neighborhood still shows: community gardens, old storefronts, a bakery to sit in with a book. I don't know which line or which end of the Bay to pick."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives out by Rockridge and I'm down at 24th; for a Saturday we want somewhere neither of us has to ride far to, where we can get off and drift between used books, a garden, and something still warm from an oven."
+    }
+   ],
+   "grounding": "Chosen by me: home station 24th Street / Mission BART (San Francisco), Tuesdays at Stanford via Palo Alto Caltrain, Thursdays at Berkeley via Downtown Berkeley BART, friend at Rockridge BART, walk_max 12 and ride_max 35, likes books/public_bookcase/community_garden/historic/bakery, and the buried-creeks curiosity. From the brief: moving in January, one day a week each at Stanford and Berkeley, home the rest. Tool checks: `from` resolved each station exactly (24th Street / Mission BART, Palo Alto Caltrain, Downtown Berkeley BART, Rockridge BART); the route Palo Alto Caltrain -> 24th Street / Mission BART runs 48 min through Redwood City, Hillsdale, San Mateo, Millbrae, SFO, Glen Park; `near` those five like kinds with max_walk 12 around the Tuesday route returned 12 places (e.g. Fireside Books & More, Marvel Cake, Palo Alto's First Community House, La Baguette); a 35-minute reach from home returned 14 places (La Victoria Panader\u00eda, Kid Power Park Community Garden, Orpheum Building, Arsicault Bakery, Geneva Community Garden, The First Dynamite Factory In America); a 20-minute reach from both 24th Street / Mission and Rockridge returned 12 shared places (Bibliomania, Little Free Library at 19th Street Oakland, Oakland Tribune Tower, community garden at West Oakland), so the meet request has options for both sides.",
+   "id": "p0",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017 from owner brief: public facts from the README (one Stanford and one Berkeley trip a week; moving to San Francisco in January 2027)"
+  },
+  {
+   "about": "I live between the Rockridge and Ashby platforms and work three nights a week as a radiology tech at a hospital down the line, so I'm usually on the train when it's mostly empty. The rest of my week is printmaking and looking at walls: I keep a sketchbook of the murals I pass and go to openings even when the show is one room. My patience for detours is short, so anything past a ten-minute walk from a platform has to earn it.",
+   "home_station": "Rockridge BART",
+   "weekly": [
+    {
+     "place": "the hospital ward in Oakland",
+     "station": "Fruitvale BART",
+     "day": "Mondays, Wednesdays and Fridays, nights"
+    },
+    {
+     "place": "a shared print shop's Saturday open studio",
+     "station": "Ashby BART",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "art_shop",
+    "gallery",
+    "artwork",
+    "cafe"
+   ],
+   "walk_max": 10,
+   "ride_max": 30,
+   "friend_station": "Embarcadero BART",
+   "curiosity": "New murals keep appearing on walls I walk past twice a week and I have never once seen one being made \u2014 I wonder how a wall gets chosen, who pays for it, and how long it takes from first sketch to the last coat of varnish.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "I come off a night shift at the hospital and ride back up the line at dawn; I'd like one stop between there and home where I can get out and watch someone actually making something \u2014 printing, painting, framing \u2014 for half an hour before I go to bed."
+    },
+    {
+     "intent": "outing",
+     "text": "Give me a free afternoon within half an hour of home where I can end up somewhere I can see how a show or a wall was really put together \u2014 the room, the paint, the order things are hung \u2014 and I don't mind walking a bit."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives out near the Embarcadero end of the line and I'm up in Rockridge; find us somewhere in between where we can both step off the train and spend an hour looking at things on walls and working out how they got there."
+    }
+   ],
+   "grounding": "Rockridge BART, Fruitvale BART, Ashby BART and Embarcadero BART all resolve exactly. way_home program (route Fruitvale BART \u2192 Rockridge BART, then near art_shop/gallery/artwork/cafe within 10 min walk) returned 12 places across Fruitvale, Lake Merritt, 12th Street and Rockridge. outing program (reach 30 min from Rockridge, same kinds, walk 10, diversified by kind) returned 12 places including gallery, art_shop and artwork stops in Oakland and Berkeley. meet program (reach 30 min from Rockridge BART and Embarcadero BART, same kinds, walk 10, one per station) returned 10 places at 10 different stations.",
+   "id": "p1",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I run the box office at a small repertory cinema in the Mission four evenings a week and usher at a downtown theatre on Saturdays. My days are my own, which means I'm outside before the city is properly awake and I know which park bench is good at which hour. I keep a notebook of when places fill up and empty out; the times are half the character of a place.",
+   "home_station": "Glen Park BART",
+   "weekly": [
+    {
+     "place": "the box office of the repertory cinema in the Mission",
+     "station": "16th Street / Mission BART",
+     "day": "Tuesdays through Fridays, evenings"
+    },
+    {
+     "place": "an ushering shift at a downtown theatre",
+     "station": "Powell Street BART",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "cinema",
+    "stage",
+    "park",
+    "viewpoint"
+   ],
+   "walk_max": 12,
+   "ride_max": 35,
+   "friend_station": "MacArthur BART",
+   "curiosity": "Every place I love has a mood that belongs to an hour \u2014 a theatre at eleven in the morning, a pocket park at seven, a rooftop after the last show \u2014 and I wonder what the places near me are like in the hours I never get to see them.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "When I lock up the box office and ride the two stops home, I want a place to step off where I can watch a block change over from the dinner crowd to the late crowd, outside if the weather allows."
+    },
+    {
+     "intent": "outing",
+     "text": "I want an afternoon out within my usual ride somewhere that's only interesting because of the hour \u2014 a courtyard at closing, a park before anyone else is up, a stage before the curtain \u2014 with a decent walk on either end."
+    },
+    {
+     "intent": "meet",
+     "text": "A friend lives up near MacArthur and I'm down by Glen Park; we'd like to meet in the middle somewhere we can be outdoors at dusk and then sit inside and watch something."
+    }
+   ],
+   "grounding": "Glen Park BART, 16th Street / Mission BART, Powell Street BART and MacArthur BART all resolve. way_home program (route 16th Street / Mission BART \u2192 Glen Park BART, then near cinema/stage/park/viewpoint within 12 min walk) returned 12 places in the Mission. outing program (reach 35 min from Glen Park, same kinds, walk 12, diversified by kind) returned 11 places including a cinema at Powell Street, a viewpoint at Embarcadero and parks in the Mission and Balboa Park. meet program (reach 35 min from Glen Park BART and MacArthur BART, cinema/stage/park, one per station) returned 10 places across 10 stations.",
+   "id": "p2",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I'm at a lab bench in Palo Alto three days a week and I ride the same stretch of track so often that I can tell which fences are new. My nights are quiet: I read on the train, I return library books late, and I keep a running list of what has closed and what is being built on each block. A market and a wall someone painted are my favourite excuses to get off a train early.",
+   "home_station": "San Mateo Caltrain",
+   "weekly": [
+    {
+     "place": "the lab bench on campus",
+     "station": "Palo Alto Caltrain",
+     "day": "Tuesdays and Thursdays"
+    },
+    {
+     "place": "a Saturday shift at the neighbourhood library",
+     "station": "Burlingame Caltrain",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "library",
+    "cafe",
+    "market",
+    "artwork"
+   ],
+   "walk_max": 10,
+   "ride_max": 25,
+   "friend_station": "Daly City BART",
+   "curiosity": "Two years on the same line and every month there is a new chain-link fence and one fewer shop; I want to know what is actually going up behind those fences and who decided it, because from the window I honestly can't tell.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "On the ride back from the lab I'd like one stop where I can get off and see what's going into a spot that used to be something else \u2014 a fence, a bare lot, a whole corner \u2014 and then read up on it afterwards."
+    },
+    {
+     "intent": "outing",
+     "text": "Give me a free afternoon inside my usual ride where I can walk a mile or two of one street and come home actually understanding what has changed on it lately."
+    },
+    {
+     "intent": "meet",
+     "text": "A friend lives near Daly City; find us a place we can both reach easily where we can get a coffee and then walk past the parts of the neighbourhood that are being knocked down or put up."
+    }
+   ],
+   "grounding": "San Mateo Caltrain, Palo Alto Caltrain, Burlingame Caltrain and Daly City BART all resolve. way_home program (route Palo Alto Caltrain \u2192 San Mateo Caltrain, then near library/cafe/market/artwork within 10 min walk, diversified by kind) returned 10 places in Palo Alto and Redwood City. outing program (reach 25 min from San Mateo, same kinds, walk 10) returned 16 places covering San Mateo, Hillsdale, Burlingame, Hayward Park, Belmont, San Carlos and Redwood City. meet program (reach 30 min from San Mateo Caltrain and Daly City BART, same kinds, one per station) returned 10 places including stops at SFO, San Bruno, Burlingame and Glen Park.",
+   "id": "p3",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I work at a bike shop a few blocks from the Diridon platforms and spend Tuesdays at a workshop up the line rebuilding donated bikes. Sunday mornings I'm up early for the market, and I'm the person who notices which corner of a park has a crowd and which one is empty. I ride most weekends, so a hill or ten flat miles is fine by me.",
+   "home_station": "San Jose Diridon Caltrain",
+   "weekly": [
+    {
+     "place": "the workshop where we rebuild donated bikes",
+     "station": "Mountain View Caltrain",
+     "day": "Tuesdays"
+    },
+    {
+     "place": "the Sunday morning market near home",
+     "station": "San Jose Diridon Caltrain",
+     "day": "Sundays"
+    }
+   ],
+   "likes": [
+    "market",
+    "cafe",
+    "bike_shop",
+    "park"
+   ],
+   "walk_max": 12,
+   "ride_max": 40,
+   "friend_station": "California Avenue Caltrain",
+   "curiosity": "The same plaza is packed at eight on a Sunday and empty by eleven, while a corner a block over gets the same six people every single morning \u2014 I want to know who decides where people gather, and why one spot works and the next one just sits there.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "Coming home from the workshop with my hands still dirty, I want a stop where I can lock up a bike and watch a crowd form for a reason I haven't figured out yet."
+    },
+    {
+     "intent": "outing",
+     "text": "On a free Sunday within my ride I want a long path or a bit of a climb, and at the end of it somewhere that people have clearly decided to spend their whole morning."
+    },
+    {
+     "intent": "meet",
+     "text": "A friend lives near California Avenue and I'm by Diridon; find a spot we can both get to where we can eat something, then sit where the neighbourhood actually gathers."
+    }
+   ],
+   "grounding": "San Jose Diridon Caltrain, Mountain View Caltrain and California Avenue Caltrain all resolve. way_home program (route Mountain View Caltrain \u2192 San Jose Diridon Caltrain, then near market/cafe/bike_shop/park within 12 min walk) returned 10 places including two bike shops, three parks and a farmers' market. outing program (reach 40 min from San Jose Diridon, same kinds, walk 12, diversified by kind) returned 12 places from San Jose up to Palo Alto. meet program (reach 40 min from San Jose Diridon Caltrain and California Avenue Caltrain, same kinds, one per station) returned 10 places across 10 different stations.",
+   "id": "p4",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I live a few blocks from the Balboa Park stop and run the early counter at a bakery up in North Beach four mornings a week, so the ride home is the slow, unhurried part of my day. On Saturdays I volunteer at a bike-repair co-op near 16th and Mission, mostly truing wheels and talking to people learning to fix their own brakes. My idea of a good afternoon is a shelf of used books and a bench, ideally in that order.",
+   "home_station": "Balboa Park BART",
+   "weekly": [
+    {
+     "place": "the bakery counter in North Beach",
+     "station": "Montgomery Street BART",
+     "day": "Tuesday, Wednesday, Thursday and Friday mornings"
+    },
+    {
+     "place": "the bike-repair co-op near 16th and Mission",
+     "station": "16th Street / Mission BART",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "books",
+    "public_bookcase",
+    "library",
+    "art_shop",
+    "viewpoint"
+   ],
+   "walk_max": 10,
+   "ride_max": 30,
+   "friend_station": "Lake Merritt BART",
+   "curiosity": "My ride home passes two branch libraries that look like they were built from the same drawing, but one is packed every time I go by and the other is half empty. I keep wondering what an honest side-by-side of them would actually show, the same books on the shelves or two different ideas of what a library is for.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "On the way home from the bakery I'd like to step off somewhere and see how that neighborhood lends things out, a shelf or a reading room or a noticeboard, so I can hold it up against the one near my own stop."
+    },
+    {
+     "intent": "outing",
+     "text": "I have a free weekday afternoon: send me to two places of the same kind, far enough apart that they feel like different towns, where I can walk in and see what each keeps and who is using it."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives over in Oakland and we both have an hour to spare; find us something in between where we can browse a couple of shelves and secondhand art and then argue about which side of the bay does it better."
+    }
+   ],
+   "grounding": "Ran from on Balboa Park BART, Montgomery Street BART, 16th Street / Mission BART and Lake Merritt BART; all returned those exact names. Likes books, public_bookcase, library, art_shop and viewpoint are all accepted kinds. Way-home program (route Montgomery Street -> Balboa Park, then near those kinds, walk <= 10) returned 25 places including Glen Park Branch Library, Mechanics' Institute Library and several little free libraries. Outing program (reach 30 min from home, same kinds, walk <= 10) returned 12 places spread one per station. Meet program (reach 30 min from both Balboa Park and Lake Merritt, walk <= 10) returned 12 places from Montgomery Street to 24th Street / Mission.",
+   "id": "p5",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I work the counter at a hardware store up in Temescal and take BART two stops to get there; after a shift I would much rather be on a path than a sidewalk, so I know every scrap of green between my stop and home. Thursday evenings I put in hours at my community-garden plot, and Saturday mornings I'm usually at the edge of the marina with binoculars I only half know how to use.",
+   "home_station": "Downtown Berkeley BART",
+   "weekly": [
+    {
+     "place": "the hardware store in Temescal",
+     "station": "MacArthur BART",
+     "day": "weekday mornings"
+    },
+    {
+     "place": "my community-garden plot near Ashby",
+     "station": "Ashby BART",
+     "day": "Thursday evenings"
+    }
+   ],
+   "likes": [
+    "park",
+    "community_garden",
+    "trailhead",
+    "viewpoint",
+    "historic"
+   ],
+   "walk_max": 12,
+   "ride_max": 30,
+   "friend_station": "Montgomery Street BART",
+   "curiosity": "From the train between my two stops I can see slivers of green wedged behind warehouses and between fences, a weed-choked lot, a row of trees along a wall. I keep wondering which of those were never built on and which were simply left behind, and what actually lives in them.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "Stepping off early on the way home from the hardware store, I want a green edge I can walk into within a few minutes, a slope or a path or a weedy corner, where it's obvious nobody planted it on purpose."
+    },
+    {
+     "intent": "outing",
+     "text": "On a free afternoon I want to ride a long way in some direction and find the least-kept green place near a station, with a path long enough that it feels like I left the city."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend works downtown on the other side of the bay; we want somewhere between us to meet where we can take a walk on something green and then sit with a view of what we just walked through."
+    }
+   ],
+   "grounding": "Ran from on Downtown Berkeley BART, MacArthur BART, Ashby BART and Montgomery Street BART; all resolved to those exact names. Likes park, community_garden, trailhead, viewpoint and historic are accepted kinds. Way-home program (route MacArthur -> Downtown Berkeley, walk <= 12) returned 6 places: Webb Block, Grove Shafter Park, 43rd and 44th Street Community Garden, the Richard Register monument, the S.H. Kress Building and Greg Brown Mini-Park. Outing program (reach 30 min, walk <= 12) returned 12 places at Downtown Berkeley, North Berkeley, Ashby, El Cerrito Plaza, 19th Street Oakland and 12th Street; a wider 35-minute check also surfaced De La Veaga Trailhead off Orinda BART. Meet program (reach 30 min from both Downtown Berkeley and Montgomery Street) returned 12 places across Berkeley, Oakland and downtown SF.",
+   "id": "p6",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I open the bakery counter in Menlo Park on weekday mornings, up at four and on the train just after five, and on Saturdays I work a farm stall at the market near California Avenue. My whole week is built around things that appear early and vanish by noon. I like a coffee I can drink standing up, a loaf still warm enough to feel through the paper, and buildings that still have their old signs on them.",
+   "home_station": "Redwood City Caltrain",
+   "weekly": [
+    {
+     "place": "the bakery counter in Menlo Park",
+     "station": "Menlo Park Caltrain",
+     "day": "weekday mornings"
+    },
+    {
+     "place": "the farm stall at the market near California Avenue",
+     "station": "California Avenue Caltrain",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "market",
+    "bakery",
+    "cafe",
+    "historic",
+    "public_bookcase"
+   ],
+   "walk_max": 10,
+   "ride_max": 35,
+   "friend_station": "Sunnyvale Caltrain",
+   "curiosity": "Every week the same parking lot turns into a market and then stops being one, and I have never once seen it go up or come down. I keep wondering who is first to arrive, where the trucks come from at that hour, and where all of it goes once the lot is empty again.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "After a shift I'd like to get off a stop before home and find a place loud with early-morning work, an oven or a counter or a stall going up, where I can just stand and watch the thing being made ready."
+    },
+    {
+     "intent": "outing",
+     "text": "Give me a free morning to follow one of these markets from before it opens to after it is swept, in a town along the line I've never gotten off at, and let me see what the street is doing at each end of it."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives down the line toward the south end; find us a middle ground where there's a market or an old storefront to poke through and a good cup to sit with while we catch up."
+    }
+   ],
+   "grounding": "Ran from on Redwood City Caltrain, Menlo Park Caltrain, California Avenue Caltrain and Sunnyvale Caltrain; all names match. Likes market, bakery, cafe, historic and public_bookcase are accepted kinds. Way-home program (route Menlo Park -> Redwood City, walk <= 10) returned 25 places (Menlo Park Train Station, Little Sky Bakery, Mademoiselle Colette, First Train and more). Outing program (reach 35 min, walk <= 10) returned 12 places across Redwood City, Menlo Park, Belmont, San Carlos, Palo Alto, California Avenue, San Mateo and Sunnyvale. A market-only check within 35 minutes found Menlo Park, Belmont, Palo Alto, California Avenue, Burlingame and Mountain View farmers' markets. Meet program (reach 30 min from both Redwood City and Sunnyvale, walk <= 10) returned 12 places.",
+   "id": "p7",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I fix small electronics for a living, at a bench in a repair shop in Palo Alto, and most evenings I bike the last stretch to the train. Saturday mornings I help out at a bike shop in Sunnyvale. Any other free hour I'm out on the flat paths at the edge of the bay, where I keep a badly scribbled list of what I've seen there.",
+   "home_station": "Mountain View Caltrain",
+   "weekly": [
+    {
+     "place": "the repair bench in Palo Alto",
+     "station": "Palo Alto Caltrain",
+     "day": "weekdays"
+    },
+    {
+     "place": "the bike shop in Sunnyvale",
+     "station": "Sunnyvale Caltrain",
+     "day": "Saturday mornings"
+    }
+   ],
+   "likes": [
+    "park",
+    "historic",
+    "library",
+    "bike_shop",
+    "books"
+   ],
+   "walk_max": 12,
+   "ride_max": 35,
+   "friend_station": "Redwood City Caltrain",
+   "curiosity": "I only ever see the bay edge in the dry months, cracked mud and gold grass and the same few birds, and I have no idea what it turns into once the water comes up in winter. I want to know where the water actually sits then, and what a place I think I already know looks like in a season I've never stood in.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "On the ride home I'd like to get off somewhere with a scrap of unbuilt ground near the platform, so I can walk to its edge and see what this month has done to it."
+    },
+    {
+     "intent": "outing",
+     "text": "Give me a free afternoon, a train ride, and a walk out to the water's edge somewhere I haven't been, at a place that looks different depending on when you show up to it."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend is up the line toward the city; put us somewhere between our two stops with a park to walk through and a shelf of used books to duck into, in case the weather turns."
+    }
+   ],
+   "grounding": "Ran from on Mountain View Caltrain, Palo Alto Caltrain, Sunnyvale Caltrain and Redwood City Caltrain; all resolved to those names. Likes park, historic, library, bike_shop and books are accepted kinds. Way-home program (route Palo Alto -> Mountain View, walk <= 12) returned 10 places (Palo Alto's First Community House, Fraternal Hall Building, Palo Alto Bicycles, Lytton Plaza, Cogswell Plaza, Palo Alto Downtown Library and others). Outing program (reach 35 min, walk <= 12) returned 12 places across Mountain View, California Avenue, Sunnyvale, Palo Alto, San Antonio, Menlo Park, San Carlos and Redwood City. Meet program (reach 30 min from both Mountain View and Redwood City, walk <= 12) returned 12 places. Checks on climbing, hackerspace and trailhead near South Bay stations returned nothing within the ride limits, so those kinds were left out of this persona's tastes.",
+   "id": "p8",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  }
+ ],
+ "briefs": [
+  {
+   "id": "p0",
+   "source": "owner brief: public facts from the README (one Stanford and one Berkeley trip a week; moving to San Francisco in January 2027)",
+   "brief": "A researcher moving to San Francisco in January who will spend one day a week at Stanford and one day a week at Berkeley, working from home the rest of the week. Everything else (home station, tastes, limits, curiosity, friend) is yours to choose so that it fits."
+  }
+ ]
+}

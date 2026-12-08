@@ -28,7 +28,10 @@ def load_env(path: Path = ROOT / ".env") -> None:
             os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-def make_model(spec: str):
+MAX_TOKENS = 8000  # default output budget per model call (reasoning + answer); runs may override it (run.py --max-tokens)
+
+
+def make_model(spec: str, max_tokens: int = MAX_TOKENS):
     if spec.startswith("openrouter:"):
         load_env()
         if not os.environ.get("OPENROUTER_API_KEY"):
@@ -36,7 +39,7 @@ def make_model(spec: str):
         from langchain_openrouter import ChatOpenRouter
         # request_timeout goes to the OpenRouter SDK as `timeout_ms` (langchain-openrouter 0.3.0), so it is in
         # milliseconds here: 180 (meant as seconds) made every call time out and retry for minutes.
-        return ChatOpenRouter(model=spec.split(":", 1)[1], max_tokens=8000, app_title="way2bay lab",
+        return ChatOpenRouter(model=spec.split(":", 1)[1], max_tokens=max_tokens, app_title="way2bay lab",
                               max_retries=2, request_timeout=180_000)
     if spec in ("oracle", "mock"):
         return None  # built per item by lab/evals/scripted.py

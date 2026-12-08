@@ -9,7 +9,7 @@
 > 1. SQL over HTTP: query `data/parquet/*.parquet` in place with DuckDB (range requests and CORS are on).
 > 2. The URL: every view is a link (grammar below); set it and read the page's text, no clicks needed.
 > 3. The page API, for agents that run JavaScript: `way2bay.describe()`, `way2bay.go({...})`.
-> 4. An MCP server (8 map tools + read-only SQL): `uv run https://pracha.me/way2bay/site/mcp/way2bay_mcp.py`. Runs on your machine over stdio,
+> 4. An MCP server (17 read-only tools: 8 map tools, two SQL tools, a constraint planner, 4 Bay-graph tools, a place search box and `discover`, which runs small graph programs): `uv run https://pracha.me/way2bay/site/mcp/way2bay_mcp.py`. Runs on your machine over stdio,
 >    reads this site's data. Setup, tools and card: [mcp/](mcp/) · [mcp/server.json](mcp/server.json). In WebMCP browsers the map page registers its tools too.
 
 ## Files
@@ -36,6 +36,7 @@
 - [data/ground_effects.geojson](data/ground_effects.geojson): observed ground failure in historic earthquakes (USGS OFR 00-444 part 5): `eqk` (1906, 1989, ...), `effects` (BOIL sand boils, LATSP lateral spread, SETL settlement, CRK cracks, PIPE pipe breaks), `what`, `src`.
 - [data/liquefaction.geojson](data/liquefaction.geojson) (lazy, 1 MB compressed): liquefaction susceptibility `liq` = M, H, VH (USGS OFR 2006-1037; OFR 00-444 where the 2006 map has no coverage, e.g. northern San Francisco), plus features with `fill: true` = artificial fill (units af, afem, afbm). NAD27 converted to WGS84 (~10 m). [data/tsunami.geojson](data/tsunami.geojson): CGS tsunami hazard areas.
 - [data/rail_edges.json](data/rail_edges.json): the rail graph. `u`, `v` = station ids (as in stations.geojson), `minutes` = median timetable riding minutes between consecutive stops on weekday trips leaving 07:00-10:00, `trips`, `kind` (`ride`, or `transfer` = BART<->Caltrain within 500 m, walking + 2 min). BART and Caltrain only; directed (the Gilroy branch runs north in the morning).
+- [data/graph_nodes.json](data/graph_nodes.json): the rail graph's stations for drawing it (the graph page, [graph/](graph/)). Per station: `id`, `name`, `system`, `lon`, `lat`, `neighborhood` (SF only), `rides_out`, and `near`: how many places of each of 12 kinds lie within a 10-minute walk (straight line x 1.3 at 80 m/min). `rules` states both definitions; `kinds` lists the 12 kinds.
 - `data/parquet/`: the same tables as Parquet for SQL: `places`, `tracts`, `neighborhoods`, `stations`, `rooms`, `living`, `getaways`, `ai_companies`, `waymo_cities`, `waymo_evidence`, `waymo_hubs`, `cities` (percentiles as `pctile_*`), `quakes`, `rail_edges`. Attributes plus `lon`/`lat`; polygons stay in GeoJSON.
 - [data/meta.json](data/meta.json): field dictionary (`fields`: label, fmt, src, better, note), sources with retrieval dates, owner's hand-read Zumper studio rents, and published-vs-computed trip times.
 

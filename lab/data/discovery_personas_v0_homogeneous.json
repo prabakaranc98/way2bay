@@ -1,0 +1,399 @@
+{
+ "note": "first agent batch (2026-12-07), set aside: 7 of 9 curiosities copied the prompt's one example ('what is left of the old ...'); kept as a record",
+ "personas": [
+  {
+   "about": "I'm a researcher moving to San Francisco in January, and I'll work from home most of the week, with one day a week at Stanford and one at Berkeley. I'm setting up a small home office near the Caltrain line and like to mark the week with used-book browsing, local-history detours, community gardens, and a good bakery.",
+   "home_station": "22nd Street Caltrain",
+   "weekly": [
+    {
+     "place": "Stanford campus, for my research group day",
+     "station": "Palo Alto Caltrain",
+     "day": "Tuesdays"
+    },
+    {
+     "place": "Berkeley campus, for the department seminar",
+     "station": "Downtown Berkeley BART",
+     "day": "Thursdays"
+    }
+   ],
+   "likes": [
+    "books",
+    "library",
+    "historic",
+    "community_garden",
+    "bakery"
+   ],
+   "walk_max": 10,
+   "ride_max": 35,
+   "friend_station": "San Bruno BART",
+   "curiosity": "I keep wondering what is left of the old market gardens, laundries, and small factories that the Caltrain line once served\u2014the working landscape underneath today's campuses and office parks.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "On my ride home from Stanford, where could I step off the train for a little while and find something that shows how one of these Peninsula towns used to live and work?"
+    },
+    {
+     "intent": "outing",
+     "text": "On a free afternoon, where within about a half-hour ride could I wander through a neighborhood and find traces of that older Bay\u2014a small history collection, an old storefront, a garden, or a bakery?"
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives near the San Bruno BART station; where could we meet that is an easy ride for both of us and has something to browse, a bit of old neighborhood, or a good bakery?"
+    }
+   ],
+   "grounding": "Brief-fixed: moving to San Francisco in January, one weekly day at Stanford, one at Berkeley, and working from home otherwise. I chose the SF home station 22nd Street Caltrain; Tuesday at Palo Alto Caltrain for Stanford; Thursday at Downtown Berkeley BART for Berkeley; likes books/library/historic/community_garden/bakery; walk_max 10; ride_max 35; friend at San Bruno BART; and the curiosity and requests. Tool checks: all four station names resolved exactly; all five like kinds were accepted by discover. The way_home program route Palo Alto Caltrain -> 22nd Street Caltrain, then near those kinds within 10 minutes, returned 20 places. The outing program from 22nd Street Caltrain reaching stations within 35 minutes, then near those kinds within 10 minutes, returned 20 places. The meet program reaching stations within 35 minutes from both 22nd Street Caltrain and San Bruno BART, then near those kinds within 10 minutes, returned 20 places (e.g. Rolling Pin Donuts, Burlingame Railroad Station, B Street Books).",
+   "id": "p0",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017 from owner brief: public facts from the README (one Stanford and one Berkeley trip a week; moving to San Francisco in January 2027)"
+  },
+  {
+   "about": "I live a few minutes from the Rockridge station and ride BART most days. Wednesday nights I'm at a ceramics studio up in Berkeley, and Thursday nights I help out at a bike co-op downtown, so my week is mostly clay, grease and a backpack. Weekends I wander toward garden plots, repair swaps and markets where people sell what they've fixed rather than what they bought.",
+   "home_station": "Rockridge BART",
+   "weekly": [
+    {
+     "place": "a ceramics studio near the campus",
+     "station": "Downtown Berkeley BART",
+     "day": "Wednesdays"
+    },
+    {
+     "place": "the bike co-op repair night",
+     "station": "12th Street / Oakland City Center BART",
+     "day": "Thursdays"
+    }
+   ],
+   "likes": [
+    "community_garden",
+    "bike_shop",
+    "hackerspace",
+    "market",
+    "bakery"
+   ],
+   "walk_max": 12,
+   "ride_max": 30,
+   "friend_station": "16th Street / Mission BART",
+   "curiosity": "Whether any of the small workshops that used to line the Oakland flats are still going, and who is making things by hand in them now.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "On the ride home from the studio I'd like a reason to get off a stop early \u2014 somewhere I can watch people fixing or making something by hand, a short walk from the platform, so I don't just go straight up the hill."
+    },
+    {
+     "intent": "outing",
+     "text": "With a free afternoon I want to get off at a stop on this line I've never used and walk between garden plots, a workshop or two and a market, the kind of wandering that isn't shopping."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives down in the Mission and we want somewhere in the middle to meet: a market or a garden to walk through and a bakery, reachable from both our stations without either of us riding half the afternoon."
+    }
+   ],
+   "grounding": "Ran `from` on Rockridge BART, Downtown Berkeley BART, 12th Street / Oakland City Center BART and 16th Street / Mission BART \u2014 all resolved to those exact names. All five likes are accepted kinds. way_home program (route Downtown Berkeley BART \u2192 Rockridge BART, near those kinds, walk \u226412) returned 12 places, e.g. Market Hall Bakery, Market Hall, Ecology Center Farmer's Market, Berkeley Flea Market, BikeLink Berkeley BART Bike Station, GOAT Space. Outing program (reach 30 min from Rockridge, same kinds, walk \u226412, one per station) returned 10 places out to Orinda, Lafayette and Fruitvale. Meet program (reach 20 min from Rockridge and 16th Street / Mission) returned 12 places.",
+   "id": "p1",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I work in an office park a few minutes from the California Avenue stop and go in four days a week; the train time is my reading time. Saturday mornings I sort donations in a used-book room up the line, which is how I've come to know the inside of every little downtown along this corridor. I like old cinemas, print and frame shops, and any park bench that faces a main street.",
+   "home_station": "San Mateo Caltrain",
+   "weekly": [
+    {
+     "place": "the office",
+     "station": "California Avenue Caltrain",
+     "day": "Mondays through Thursdays"
+    },
+    {
+     "place": "the used-book room I volunteer at",
+     "station": "Burlingame Caltrain",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "library",
+    "cinema",
+    "art_shop",
+    "bakery",
+    "park"
+   ],
+   "walk_max": 10,
+   "ride_max": 25,
+   "friend_station": "Millbrae Caltrain",
+   "curiosity": "Whether each of these Peninsula downtowns grew up around something different, and what each one was known for before the trains made them all look alike.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "Coming back from the office I'd like to break the trip at a stop where there's a park or a little picture house to duck into, so the commute isn't just the same street over and over."
+    },
+    {
+     "intent": "outing",
+     "text": "On a free afternoon I want to ride to one of these downtowns I've never actually walked and find out what's on its main street \u2014 something to look at, somewhere to sit, a bakery to end up in."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives a couple of stops north of me and we want a station between us with a cinema or a park and somewhere to sit, where neither of us rides more than twenty minutes."
+    }
+   ],
+   "grounding": "Ran `from` on San Mateo Caltrain, California Avenue Caltrain, Burlingame Caltrain and Millbrae Caltrain \u2014 all resolved. All five likes are accepted kinds. way_home program (route California Avenue Caltrain \u2192 San Mateo Caltrain, near those kinds, walk \u226410) returned 10 places, e.g. Jerry Bowden Park, GK Pastry, Aquarius Theatre, Stanford Theater, Qualia Contemporary Art, Marvel Cake. Outing program (reach 25 min from San Mateo, walk \u226410, one per station) returned 10 places from South San Francisco to Redwood City. Meet program (reach 20 min from San Mateo and Millbrae) returned 10 places, e.g. Backhaus Burlingame Outpost, JM Asian Art, Washington Park, Cinemark 12 Downtown San Mateo.",
+   "id": "p2",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I'm at a lab near the Palo Alto station on Mondays, Wednesdays and Fridays, and the rest of the week I'm reading or out walking. Twice a week I take the train a few stops south for a woodworking class, and most weekends I pick a station I've never used and walk until I find something with a plaque on it. Small museums, old depot buildings and ordinary city parks hold my attention much longer than big attractions do.",
+   "home_station": "Mountain View Caltrain",
+   "weekly": [
+    {
+     "place": "the lab",
+     "station": "Palo Alto Caltrain",
+     "day": "Mondays, Wednesdays and Fridays"
+    },
+    {
+     "place": "a woodworking class",
+     "station": "San Antonio Caltrain",
+     "day": "Tuesdays and Thursdays"
+    }
+   ],
+   "likes": [
+    "museum",
+    "park",
+    "bakery",
+    "library"
+   ],
+   "walk_max": 15,
+   "ride_max": 30,
+   "friend_station": "San Mateo Caltrain",
+   "curiosity": "What the orchard and cannery towns that used to be all along here left behind, and whether any of it is still standing between the stations.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "On the way home from the lab I'd like to step off somewhere with a small museum or an old depot sort of building I could look at for twenty minutes before getting back on."
+    },
+    {
+     "intent": "outing",
+     "text": "A free Saturday: I want to ride past my usual stops, north or south, and find a bit of the old valley \u2014 a park with a story, a room full of local history \u2014 without planning it out first."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend is up in San Mateo and we want to meet halfway, somewhere with a park to walk and a bakery, easy for both of us to get to from our own stations."
+    }
+   ],
+   "grounding": "Ran `from` on Mountain View Caltrain, Palo Alto Caltrain, San Antonio Caltrain and San Mateo Caltrain \u2014 all resolved. All four likes are accepted kinds; I tested trailhead and peak from Mountain View within 30 minutes and got zero results, so I dropped them. way_home program (route Palo Alto Caltrain \u2192 Mountain View Caltrain, near those kinds, walk \u226415) returned 10 places, e.g. Lytton Plaza, Palo Alto History Museum, Museum of American Heritage, Palo Alto Downtown Library, Heritage Park. Outing program (reach 30 min from Mountain View, walk \u226415) returned 10 places out to Santa Clara, Menlo Park, Redwood City and San Carlos. Meet program (reach 30 min from Mountain View and San Mateo) returned 10 places, e.g. San Mateo County History Museum, West Bay Model Railroad Association, Little Sky Bakery, Memorial Square Park.",
+   "id": "p3",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I live up the hill from the Glen Park station and work mostly in the evenings, so my days start slow. Friday nights I'm at a small theater near Civic Center for rehearsal, and Saturday mornings I teach a bookbinding class in the shop near my own station. I like tiny stages, places selling things people actually made, and libraries that stay open late.",
+   "home_station": "Glen Park BART",
+   "weekly": [
+    {
+     "place": "rehearsal at a small theater",
+     "station": "Civic Center / UN Plaza BART",
+     "day": "Fridays"
+    },
+    {
+     "place": "the bindery where I teach",
+     "station": "Glen Park BART",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "stage",
+    "art_shop",
+    "library",
+    "bakery"
+   ],
+   "walk_max": 8,
+   "ride_max": 25,
+   "friend_station": "Rockridge BART",
+   "curiosity": "How many of the little stages and back rooms around the Mission are still running shows, and who keeps them going.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "After rehearsal I'd like to get off a stop or two early on the way home and find a tiny stage or a shop selling things people made, instead of just riding straight in."
+    },
+    {
+     "intent": "outing",
+     "text": "One free afternoon I want to ride a stretch of the line I never use and see whether the neighborhood still has a hall, a little theater, or a workshop that lets people look in."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives across the bay and we want a station we can both reach in about twenty minutes, with a theater or a library nearby to sit in while we decide what to do."
+    }
+   ],
+   "grounding": "Ran `from` on Glen Park BART, Civic Center / UN Plaza BART, 16th Street / Mission BART and Rockridge BART \u2014 all resolved to those exact names. All four likes are accepted kinds; climbing was tested within 25 minutes and yielded only one place, so I left it out. way_home program (route Civic Center / UN Plaza BART \u2192 Glen Park BART, near those kinds, walk \u22648) returned 10 places, e.g. Orpheum Theatre, Strand Theatre, Arsicault Bakery, SF Public Library Main, General Bead. Outing program (reach 25 min from Glen Park, walk \u22648, one per station) returned 10 places from 24th Street / Mission out to Colma and 19th Street Oakland. Meet program (reach 25 min from Glen Park and Rockridge) returned 10 places, e.g. Mechanics' Institute Library, Orpheum Theatre, Victoria Theatre, Paris Baguette.",
+   "id": "p4",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I share a flat a few blocks from the Berkeley campus and spend my mornings in a print studio over in Oakland, so most of my week is a short BART hop and ink under my nails. Saturday mornings I put in a shift at a garden up toward Richmond, and on days off I like to walk until I hit something growing or something high enough to see the water.",
+   "home_station": "Downtown Berkeley BART",
+   "weekly": [
+    {
+     "place": "the print studio in Oakland",
+     "station": "19th Street Oakland BART",
+     "day": "Thursdays"
+    },
+    {
+     "place": "the garden shift up toward Richmond",
+     "station": "Richmond BART",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "community_garden",
+    "market",
+    "bakery",
+    "trailhead",
+    "viewpoint"
+   ],
+   "walk_max": 12,
+   "ride_max": 30,
+   "friend_station": "MacArthur BART",
+   "curiosity": "I keep wondering what happened to the orchards and truck farms that supposedly covered this flatland before all the houses \u2014 whether any old rows, windbreaks or packing sheds are still around, hiding in plain sight between the blocks.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "On Thursday afternoons I ride back from the print studio in Oakland to Berkeley. Is there a stop along the way where I could step off and find something small \u2014 a garden plot, a produce stall, a bakery counter \u2014 before I finish the trip home?"
+    },
+    {
+     "intent": "outing",
+     "text": "On a free Saturday I'd like to ride somewhere on the line I haven't really walked, and end up at something green and growing or a high spot with a view. I've got about half an hour of train in me and I don't mind a walk."
+    },
+    {
+     "intent": "meet",
+     "text": "A friend lives up near MacArthur and we want a Saturday morning spot we can both get to without much hassle, where we can wander a market or a garden and then sit down with a pastry and catch up."
+    }
+   ],
+   "grounding": "Checked with discover: 'Downtown Berkeley BART', '19th Street Oakland BART' (returned with that exact spelling), 'Richmond BART', 'MacArthur BART' all resolve. Ran route 19th Street Oakland -> Downtown Berkeley then near [community_garden, market, bakery, trailhead, viewpoint] walk<=12: 16 places (Uptown Market, Real Cutie Pies, 43rd and 44th Street Community Garden, Berkeley Flea Market...). Outing reach 30 min from Downtown Berkeley: 135 places; meet reach from [Downtown Berkeley, MacArthur] 30 min: 135 places. Also confirmed the Richmond -> Downtown Berkeley ride works and returns 11 places of these kinds. All five kinds are accepted by the tool.",
+   "id": "p5",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I work early shifts at a vet clinic downtown and spend Tuesday evenings in a letterpress studio near the waterfront, so my week is mostly trains, animals and ink. On days off I walk a neighborhood slowly \u2014 the walls, the little shelves on the sidewalk, whatever's playing in an old room somewhere.",
+   "home_station": "Balboa Park BART",
+   "weekly": [
+    {
+     "place": "the vet clinic downtown",
+     "station": "Civic Center / UN Plaza BART",
+     "day": "Mondays, Wednesdays and Fridays"
+    },
+    {
+     "place": "the letterpress studio near the waterfront",
+     "station": "Embarcadero BART",
+     "day": "Tuesdays"
+    }
+   ],
+   "likes": [
+    "books",
+    "cinema",
+    "public_bookcase",
+    "artwork",
+    "library"
+   ],
+   "walk_max": 10,
+   "ride_max": 25,
+   "friend_station": "Daly City BART",
+   "curiosity": "I keep wondering where the neighborhood movie houses went \u2014 the ones that must have sat on the old streetcar corners \u2014 and whether any of those buildings are still doing something with stories inside them.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "Coming home from the clinic downtown, I'd like to get off a stop or two early and find something to read or something to look at on the walk back to my place, without turning it into a whole expedition."
+    },
+    {
+     "intent": "outing",
+     "text": "I have a free afternoon and want to end up somewhere with a screen or a shelf that isn't the one I already go to \u2014 somewhere within about half an hour of riding and a short walk, in a part of the city I don't know well."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives south of me near Daly City and we want somewhere roughly between us where we can both step off the train, browse or catch something, and then sit and argue about it afterward."
+    }
+   ],
+   "grounding": "discover confirmed 'Balboa Park BART', 'Civic Center / UN Plaza BART' (exact name it returns for Civic Center), 'Embarcadero BART', 'Daly City BART'. Route Embarcadero -> Balboa Park then near [books, cinema, public_bookcase, artwork, library] walk<=10: 115 places (Green Apple Books, Mechanics' Institute Library and Chess Room, Roxie cinema, several little free libraries and murals). Outing reach 25 min from Balboa Park: 198 places; meet reach from [Balboa Park, Daly City] 25 min: 138 places. All five kinds accepted.",
+   "id": "p6",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I fix things for a living, mostly appliances and the occasional bike, and there's a half-built frame in the hallway of my place near the tracks. Two mornings a week I ride up to a repair workshop in San Carlos and Saturdays I'm at a bike kitchen, so my week is a string of short hops on the same line.",
+   "home_station": "Redwood City Caltrain",
+   "weekly": [
+    {
+     "place": "the repair workshop in San Carlos",
+     "station": "San Carlos Caltrain",
+     "day": "Tuesdays and Thursdays"
+    },
+    {
+     "place": "the bike kitchen in Palo Alto",
+     "station": "Palo Alto Caltrain",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "hackerspace",
+    "bike_shop",
+    "climbing",
+    "market",
+    "park"
+   ],
+   "walk_max": 15,
+   "ride_max": 35,
+   "friend_station": "Sunnyvale Caltrain",
+   "curiosity": "I keep wondering where all the machine shops and small factories that used to sit along this line went, and which of the old workshop buildings are still standing and still being used for something.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "Riding home from San Carlos in the afternoon, I'd like to break the trip at a stop where I can poke around something practical \u2014 a shop counter, a market stall, a patch of green \u2014 before I get home and start dinner."
+    },
+    {
+     "intent": "outing",
+     "text": "With a free afternoon and about half an hour of train, I want to land somewhere I can climb, or ride, or wander a market, instead of another stretch of the same road."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend lives down near Sunnyvale; we want a weekend spot we can both reach on the line where there's something to do outdoors and maybe a market, and somewhere to sit afterward."
+    }
+   ],
+   "grounding": "discover confirmed 'Redwood City Caltrain', 'San Carlos Caltrain', 'Palo Alto Caltrain', 'Sunnyvale Caltrain'. Route San Carlos -> Redwood City then near [hackerspace, bike_shop, climbing, market, park] walk<=15: 11 places (Little River Park, Memorial Square Park, V\u00e9loro Bicycles, Chain Reaction Bicycles...). Outing reach 35 min from Redwood City: 151 places; meet reach from [Redwood City, Sunnyvale] 35 min: 111 places. Also checked climbing/hackerspace reach 35 min: Dogpatch Boulders, Humanmade, Sequoia Fabrica, so those likes are attainable on a longer outing. All kinds accepted.",
+   "id": "p7",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "about": "I do exhibition prep and framing at a design studio down in Sunnyvale two days a week, and Saturday afternoons I help out at a small gallery up in Palo Alto. Otherwise I'm walking some downtown looking at old buildings and whatever is hanging on the walls that month.",
+   "home_station": "San Jose Diridon Caltrain",
+   "weekly": [
+    {
+     "place": "the design studio in Sunnyvale",
+     "station": "Sunnyvale Caltrain",
+     "day": "Tuesdays and Thursdays"
+    },
+    {
+     "place": "the gallery shift in Palo Alto",
+     "station": "Palo Alto Caltrain",
+     "day": "Saturdays"
+    }
+   ],
+   "likes": [
+    "gallery",
+    "art_shop",
+    "museum",
+    "stage",
+    "historic"
+   ],
+   "walk_max": 12,
+   "ride_max": 40,
+   "friend_station": "Mountain View Caltrain",
+   "curiosity": "I keep wondering what's left of the older downtowns along this line \u2014 the fraternal halls, the little theaters, the buildings that were once the center of a town \u2014 and which of them still have something going on inside.",
+   "requests": [
+    {
+     "intent": "way_home",
+     "text": "Coming back from Sunnyvale in the evening, I'd like a stop where I can step off and look at something \u2014 a storefront gallery, an old building, a bit of local history \u2014 and still get home at a decent hour."
+    },
+    {
+     "intent": "outing",
+     "text": "I have a free afternoon and can ride a good while: I want to land somewhere with an exhibition, or a stage, or a building worth walking around, in a town I haven't spent any time in."
+    },
+    {
+     "intent": "meet",
+     "text": "My friend is near Mountain View; we want somewhere we can both reach where we can see something and then argue about it over lunch."
+    }
+   ],
+   "grounding": "discover confirmed 'San Jose Diridon Caltrain', 'Sunnyvale Caltrain', 'Palo Alto Caltrain', 'Mountain View Caltrain'. Route Sunnyvale -> San Jose Diridon then near [gallery, art_shop, museum, stage, historic] walk<=12: 8 places (Hendy's 'California' Stamp Mill, Martin Murphy Home and Estate, Joshua Hendy Iron Works Museum, The Alameda ArtWorks...). Outing reach 40 min from San Jose Diridon: 91 places; meet reach from [San Jose Diridon, Mountain View] 40 min: 91 places. Also checked the Sunnyvale and Palo Alto weekly rides: 8 and 32 places respectively. All five kinds accepted.",
+   "id": "p8",
+   "source": "agent:deepseek/deepseek-v4.1-flash-1017"
+  }
+ ]
+}

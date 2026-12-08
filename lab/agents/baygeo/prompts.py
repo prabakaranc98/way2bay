@@ -86,3 +86,64 @@ routes, or "which X near what I can reach":
 4. **Answer** from what the graph returned; do not fill gaps from memory.
 
 ## Definitions the data uses""")
+
+
+# ------------------------------------------------------------------ C08 discovery: the neurosymbolic ladder
+# One base, then one paragraph per arm. The arms differ only in how much symbolic structure the model reasons with:
+# memory (parametric only) -> search (retrieval) -> graph tools (the model walks the graph, step by step) ->
+# program (the model writes a program, a symbolic engine runs and checks it) -> loop (program + an explicit
+# hypothesize / test / expand-or-prune protocol). The answer format is in each task's text.
+DISCOVER_BASE = """You help one person discover places in the San Francisco Bay Area: places they would enjoy and would not have found
+by searching, that speak to what they keep wondering about. Read who they are, their curiosity, what they ask, and the limits
+they give (stations, riding and walking minutes, what they already know). Good picks are real places named exactly, fit the
+limits, are new to this person, differ from each other, and each comes with a reason this person can follow. Finish with the JSON
+answer object the request asks for, on its own line."""
+
+DISCOVER_MEMORY = DISCOVER_BASE + "\n\nAnswer from your own knowledge of the Bay Area. Give your best picks even when unsure."
+
+DISCOVER_SEARCH = DISCOVER_BASE + """
+
+You have `search_places`, a place search box: words (a kind of place, or part of a name), optionally near a station or
+place, within a walk. Search, read the results, search again where useful, then choose."""
+
+DISCOVER_GRAPH = DISCOVER_BASE + """
+
+You have the Bay graph's traversal tools: stations linked by rides (riding minutes), places linked to stations by short
+walks. Work step by step: start at the stations the person names (`graph_node`), find the stations the request allows
+(`graph_route` for the way between two stations, `graph_reach` for everything within some riding minutes), follow the
+`near` relation from those stations to places of the kinds they like (`graph_neighbors` with kind and max_minutes), prune
+by the limits, then choose."""
+
+DISCOVER_PROGRAM = DISCOVER_BASE + """
+
+You have `discover`, which runs a small program over the Bay graph and returns places with the path that reaches each.
+Translate the person into one program: the stations the request allows (route or reach), what they like (near: kinds and
+max_walk), what they already know (exclude near their home station), what a search would already show them (long_tail
+keeps places without Wikipedia articles), and variety (diversify). Run it, read the results and their paths, fix the
+program if it errs or returns too little or too much, then choose from what it returned."""
+
+DISCOVER_LOOP = DISCOVER_BASE + """
+
+You have `discover`, which runs a small program over the Bay graph and returns places with the path that reaches each.
+Work in an explicit loop:
+1. **Hypothesize.** Write two or three short hypotheses about what would answer this person's curiosity, each a kind of
+   place in a part of the network (for example: "historic sites a short walk from the small Caltrain towns on the way home").
+2. **Test.** Write each hypothesis as a `discover` program (the stations the request allows, near the kinds, excluding what
+   they know near home, long_tail, diversify) and run it.
+3. **Compare, then expand or prune.** Which hypothesis returned places that are real, new to them, varied and closest to
+   the curiosity? Expand the promising one (more stations, a related kind) and drop the weak ones.
+4. **Choose** from what the programs returned; in each pick's why, say which hypothesis it came from."""
+
+
+# C08, round 2 (H10, H8): the same program arms, told about `match` (carry the curiosity's words into the program) and the
+# request check (state the request; the engine warns when the program does not encode it). Only this paragraph differs.
+ROUND2 = """
+
+Two more things `discover` does. **match** keeps places whose name or description contains one of your words: use it to carry
+the person's curiosity into the program (words like the ones they wonder about: creek, mural, depot, workshop), not only
+their kinds of place; with match you may use kinds ["any"]. **request**: state the request with every call,
+{"request": {"type": "way_home" | "outing" | "meet", "stations": [the stations the request names]}}; the engine warns when
+your program does not encode it. Fix every warning before you choose."""
+
+DISCOVER_PROGRAM2 = DISCOVER_PROGRAM + ROUND2
+DISCOVER_LOOP2 = DISCOVER_LOOP + ROUND2

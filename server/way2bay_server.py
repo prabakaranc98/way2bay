@@ -5,7 +5,7 @@
 
     /site/                the map (as on GitHub Pages)            /lab/        the Lab page and results
     /site/data/...        the data contract (GeoJSON, Parquet, llms.txt, meta.json)
-    /mcp                  MCP over streamable HTTP: all 15 tools (map, SQL, atlas SQL, solve, Bay graph)
+    /mcp                  MCP over streamable HTTP: all 17 tools (map, SQL, atlas SQL, solve, Bay graph, search, discover)
     /api/tools            GET: the tools with their JSON Schemas
     /api/tools/{name}     POST a JSON object of arguments: the tool's result as JSON
     /api/health           tools, data build date, endpoints

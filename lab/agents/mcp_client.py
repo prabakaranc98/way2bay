@@ -60,4 +60,8 @@ def _toolset_of(name: str) -> str:
         return "solver"
     if name.startswith("graph_"):
         return "graph"
+    if name == "search_places":
+        return "search"
+    if name == "discover":
+        return "discover"
     return "bespoke"
