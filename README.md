@@ -545,6 +545,14 @@ what they know around home, 62; the agent narrows to 15 and picks 5, 4 of them d
   answer; the program found Grove Shafter Park, the 43rd and 44th Street Community Garden, Webb Block, the Ohlone Greenway
   and Fox Square, each a few stops and a short walk away: 5 of 5 discovered.
 
+**Question by question.** All 25 requests, five setups, three models. Outings are the easiest request for every setup.
+The way home is the hardest for the search box (0.9 discovered per task, against 1.9 on outings: it must guess which
+stations lie on the way), for graph tools and for programs (2.1 against 3.6); for the loop, meeting a friend is the
+hardest (2.3), the request where it drops the friend's station.
+Every question with its full text and results: [QUESTIONS_DISCOVERY.md](lab/results/QUESTIONS_DISCOVERY.md).
+
+<p align="center"><img src="docs/figures/discovery_questions.svg" alt="Question by question: discovered picks for each of the 25 requests, per setup and model; memory answers none; programs are darkest; way-home rows are lightest, especially for search" width="100%"></p>
+
 **Why many calls find little.** Every tool call, classified from the traces:
 
 <p align="center"><img src="docs/figures/discovery_calls.svg" alt="What each tool call achieved: for Qwen, 24% of search calls found a new place and 31% looked outside the request; graph tools spent 36% of calls planning hops; 80% of program calls found new places" width="100%"></p>
