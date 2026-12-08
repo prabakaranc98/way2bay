@@ -4,6 +4,9 @@
 
 
 
+
+
+
 Written by the trace analyst agent (deepseek/deepseek-v4.1-flash-1017, LangChain create_agent with local read-only tools over the traces) after 35 tool calls; $0.0389, 75 s. Every finding cites task ids; 0 finding(s) without evidence in the runs were dropped. The numbers are in ANALYSIS_DISCOVERY.md; these are the agent's reading of the process, to be checked against it.
 
 ## 1. The memory arm does not answer at default budget, and when it is given room it answers fluently from priors: it emits no tool calls, reasons until the length stop, and returns nothing (or, with t32k, a full set of picks that are mostly invented real-world-sounding landmarks). The invented picks carry the richest 'why' prose of any arm — hour-by-hour stories about plazas that do not exist in the graph.

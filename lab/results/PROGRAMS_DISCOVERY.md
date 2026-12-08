@@ -3,6 +3,9 @@
 [← way2bay](../../README.md) · [Lab](../README.md) · [All results](../RESULTS.md) · [Discovery study](../DISCOVERY.md) <!-- nav -->
 
 
+
+
+
 Every `discover` call, as written, from the traces (`lab/evals/programs_discovery.py`; no model calls). Notation: route(A → B) · reach(A + B; ≤ ride min) · near(kinds; ≤ walk min) · exclude(near S) · long_tail · diversify(by, per) · limit(n). ✗ = the engine returned an error. Picks: the checker's status.
 
 ## nvidia/nemotron-3.5-lightning · discover-loop

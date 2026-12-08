@@ -4,6 +4,9 @@
 
 
 
+
+
+
 Written 2026-12-03 before building. Changes after Phase 1 go in DECISIONS.md with a reason.
 
 ## Objective (copied from PROBLEM.md)

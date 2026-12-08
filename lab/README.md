@@ -4,6 +4,9 @@
 
 
 
+
+
+
 How well does an agent reason about, plan in, and discover a real place? Everything here is one of five layers; each
 layer only calls the ones above it. Studies and their results are at the bottom.
 
@@ -66,6 +69,7 @@ tools (the world, read-only)  →  MCP server  →  agents (LangChain)  →  eva
 | C03-C06 | life tasks: plans, routines, memory; the solver (C04) and the graph (C06) | [RESULTS.md](RESULTS.md) | [results/ANALYSIS_LIFE.md](results/ANALYSIS_LIFE.md) |
 | C07 | data quality and procurement | [../EVAL.md](../EVAL.md) | [results/DATA_QUALITY.md](results/DATA_QUALITY.md) |
 | **C08** | **retrieval or discovery: a persona with a curiosity, five setups** | **[DISCOVERY.md](DISCOVERY.md)** | [results/ANALYSIS_DISCOVERY.md](results/ANALYSIS_DISCOVERY.md) |
+| — | the evaluators themselves: what the runs showed, how to tune them (a note) | [EVALUATORS.md](EVALUATORS.md) | — |
 
 ## Data, results, traces
 

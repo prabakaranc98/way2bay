@@ -246,7 +246,8 @@ checks whether each program encodes the request; limits were raised to see wheth
 
 ### Next
 
-The owner judges p0's lists blind (the judges' calibration); repeats for the key comparisons and for round 2;
+The evaluators need tuning before their verdicts carry weight: what the runs showed and the plan are in
+[lab/EVALUATORS.md](lab/EVALUATORS.md). The owner judges p0's lists blind (the judges' calibration); repeats for the key comparisons and for round 2;
 Muni and walking routes in the graph. Study, hypotheses, sources: [lab/DISCOVERY.md](lab/DISCOVERY.md) · all numbers:
 [ANALYSIS_DISCOVERY.md](lab/results/ANALYSIS_DISCOVERY.md) · every program: [PROGRAMS_DISCOVERY.md](lab/results/PROGRAMS_DISCOVERY.md) ·
 personas: [PERSONA_PROFILE.md](lab/results/PERSONA_PROFILE.md).
@@ -266,6 +267,20 @@ Wilson intervals. Full tables: [`lab/results/ANALYSIS.md`](lab/results/ANALYSIS.
 [`lab/results/ANALYSIS_LIFE.md`](lab/results/ANALYSIS_LIFE.md).
 
 **1. Look-ups (v0.1, 148 items): memory fails, map tools fix it, and they make it cheaper.**
+
+<p align="center"><img src="docs/figures/qa_skills.svg" alt="Look-ups by kind of question, from memory vs with the map tools: walk time 18% to 100%, nearest station 29% to 96%, transit time 40% to 100%, containment 38% to 100%; rent and fame comparisons are already 78-80% from memory" width="100%"></p>
+
+The 148 questions are ten kinds of look-up, 15 each: which neighborhood a place is in, walking minutes, the nearest
+station, transit minutes with the wait, rent and hill comparisons between neighborhoods, cafés within a walk, fame,
+compass direction, and whether a fact is still true. Memory is weakest exactly where geometry is involved (walk time,
+nearest station, transit time, containment); the tools fix those. With SQL instead of map tools, the agents write the
+spatial joins themselves (stations, places, a walking radius) and reach the same 96-97%.
+
+**Not covered yet: GIS analytics.** These are single-step look-ups. Questions that need analysis across layers
+(aggregation and density by neighborhood, correlations such as rent against transit time, ranking under several
+constraints, spatial joins and buffers) are not in any benchmark yet. The evaluator agent already has the families for
+them (spatial data science, inference, decisions, multi-step geospatial), each with a SQL gold computed from the data and
+curated deterministically; running it is the next study.
 
 Scored on **BayGeoBench v0.1.1**: the five wrong freshness golds are corrected to "no", and the ambiguous WeRide
 item is removed. The stored answers were re-graded, so no new runs were needed.

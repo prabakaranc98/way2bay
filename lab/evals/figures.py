@@ -1548,6 +1548,47 @@ def fig_program_vs_loop2(model="qwen_qwen4-35b-a3b", task="disc-p0-meet"):
     body += f'<text x="24" y="{y}" {FONT} font-size="11.5" fill="{INK2}">Funnel width and cup height: places in play. More green: more of them worth discovering.</text>'
     return frame(int(y + 22), "Program vs program loop", "Same model, same request: a funnel that tightens, and a tree of hypotheses", body)
 
+def fig_qa_skills():
+    """Look-ups by kind of question: from memory vs with the map tools (mean of three models, BayGeoBench v0.1 as frozen)."""
+    A = json.loads((LAB / "results" / "analysis.json").read_text())["runs"]
+    kinds = [("walk_time", "walk time between two places"), ("nearest_station", "nearest BART or Caltrain station"),
+             ("transit_time", "transit minutes, with the wait"), ("containment", "which neighborhood a place is in"),
+             ("direction", "compass direction between places"), ("count_nearby", "how many cafés within a walk"),
+             ("hills_compare", "which neighborhood is hillier"), ("fame_compare", "which place is better known"),
+             ("rent_compare", "which neighborhood has higher rent"), ("freshness", "is a fact still true (Dec 2026)")]
+    def mean(arm):
+        out = {}
+        rows = [r for r in A if r["arm"] == arm and int(r["n"]) >= 100]
+        for k, _ in kinds:
+            vals = []
+            for r in rows:
+                bs = r["by_skill"] if isinstance(r["by_skill"], dict) else eval(r["by_skill"])  # noqa: S307 (our own file)
+                if bs.get(k, {}).get("acc") is not None:
+                    vals.append(bs[k]["acc"])
+            out[k] = sum(vals) / len(vals) if vals else None
+        return out
+    mem, tools = mean("closed"), mean("bespoke")
+    top, x0, x1, rowh = 112, 262, W - 96, 30
+    X = lambda v: x0 + (x1 - x0) * v  # noqa: E731
+    body = legend([("from memory", GRAY, False), ("with the 8 map tools", S3, False)], 24, 86)
+    for g in (0, 0.25, 0.5, 0.75, 1):
+        body += f'<line x1="{X(g):.1f}" y1="{top - 6}" x2="{X(g):.1f}" y2="{top + rowh * len(kinds)}" stroke="{LINE}"/>'
+        body += f'<text x="{X(g):.1f}" y="{top - 10}" {FONT} font-size="11" fill="{INK2}" text-anchor="middle">{g:.0%}</text>'
+    for i, (k, label) in enumerate(kinds):
+        y = top + i * rowh + 14
+        body += f'<text x="24" y="{y + 4}" {FONT} font-size="12.5" fill="{INK}">{esc(label)}</text>'
+        a, b = mem[k], tools[k]
+        if a is None or b is None:
+            continue
+        body += f'<line x1="{X(a):.1f}" y1="{y}" x2="{X(b):.1f}" y2="{y}" stroke="{S3}" stroke-width="2.5" opacity=".5"/>'
+        body += f'<circle cx="{X(a):.1f}" cy="{y}" r="6" fill="{GRAY}"><title>from memory: {a:.0%}</title></circle>'
+        body += f'<circle cx="{X(b):.1f}" cy="{y}" r="7" fill="{S3}" stroke="{PAGE}" stroke-width="1.5"><title>with tools: {b:.0%}</title></circle>'
+        body += f'<text x="{x1 + 14:.1f}" y="{y + 4}" {FONT} font-size="11.5" fill="{INK2}">{a:.0%} → {b:.0%}</text>'
+    h = top + rowh * len(kinds) + 40
+    return frame(h, "Look-ups by kind of question", "148 questions, 10 kinds; mean of Qwen 4 35B, Nemotron 3.5 and Inkling 2 Mini",
+                 body, "Freshness stays low with tools because 5 golds were wrong (v0.1 as frozen); fixed in v0.1.1, tools reach 98-99%.")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     items, runs = life_rows()
@@ -1576,6 +1617,7 @@ def main():
         if any(r.get("judge_n") for r in _disc().values()):
             figs["discovery_standing.svg"] = fig_discovery_standing()
             figs["discovery_profile.svg"] = fig_discovery_profile()
+    figs["qa_skills.svg"] = fig_qa_skills()
     for name, svg in figs.items():
         (OUT / name).write_text(svg)
     print("figures:", ", ".join(f"docs/figures/{n}" for n in figs))

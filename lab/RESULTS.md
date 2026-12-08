@@ -4,6 +4,9 @@
 
 
 
+
+
+
 All numbers are measured. They come from `lab/results/` (one scored row per item) and `lab/traces/` (every call, with the model's
 reasoning). Task sets beyond v0.1 are **candidates** for the owner's review, so treat this as a pilot. Protocols are in
 [EVAL.md](../EVAL.md) (C01-C07), the method and references in [METHOD.md](METHOD.md), and the full tables in

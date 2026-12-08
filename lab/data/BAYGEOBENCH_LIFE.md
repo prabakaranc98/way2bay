@@ -4,6 +4,9 @@
 
 
 
+
+
+
 51 tasks in 7 families, generated from way2bay's data with seed 20261207 by `lab/evals/life_tasks.py` and graded by `lab/evals/verify.py`. **Status: candidates, curated by Claude, owner review pending.**
 
 **How a task is graded:** the agent answers with a JSON plan; every check listed under the task must pass. Any plan that passes is right; the reference is one passing plan, shown so a reviewer can see the task is solvable.

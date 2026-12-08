@@ -4,6 +4,9 @@
 
 
 
+
+
+
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
 ## 2026-12-07 — C08: discovery as a study, built into the harness (owner: "a persona and a curiosity … retrieval vs discovery … nothing hard-coded")

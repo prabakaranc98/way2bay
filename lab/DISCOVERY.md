@@ -4,6 +4,9 @@
 
 
 
+
+
+
 *Status: pilot, 2026-12-07. Tasks are candidates (owner review pending). Hypotheses below were written before any
 full-run result was read (only a 2-task smoke run on one model had been seen). Results: [§8](#8-results).*
 
@@ -228,6 +231,8 @@ within one point on 89% of surprise scores, and track the checker weakly to mode
 The judges prefer the search box's and the loop's picks on curiosity; the checker counts more discoveries for programs.
 
 ## 9. Limits
+
+*The evaluators' own problems, and the tuning plan, are collected in [EVALUATORS.md](EVALUATORS.md).*
 
 - 25 tasks per model and arm: intervals are wide; differences of a few tasks are not findings.
 - *Lookup* is defined by our search box; a better search engine would move the line between lookup and discovered.

@@ -4,6 +4,9 @@
 
 
 
+
+
+
 Deterministic checks over the published data: freshness, completeness, provenance, consistency. The gis-steward fixes records in the order below and re-scores.
 
 ## AI companies
