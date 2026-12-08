@@ -149,17 +149,29 @@ async def run_item(a, arm, model, model_id, tools, item):
     return row, trace
 
 
+def label_of(arm, bench, rep=1, max_tokens=MAX_TOKENS, turns=None, tag=None):
+    """The file label of a run: the arm, its variant marks, and the bench (also used by lab/evals/experiment.py)."""
+    var = f"~r{rep}" if rep > 1 else ""  # repeated runs (pass^k) get their own files: arm~r2, arm~r3, ...
+    if max_tokens != MAX_TOKENS:  # non-default limits get their own files too: arm~t32k, arm~c28
+        var += f"~t{max_tokens // 1000}k"
+    if turns:
+        var += f"~c{turns}"
+    if tag:  # a named variant (e.g. ~idx2 for the enriched retrieval index), kept in its own files
+        var += f"~{tag}"
+    return f"{arm}{var}" if bench["version"] == "0.1" else f"{arm}{var}@{bench['name'].split('-')[-1].lower() if '-' in bench['name'] else bench['version']}"
+
+
+def file_of(model, label, kind="results"):
+    model_id = model.split(":", 1)[1] if ":" in model else model
+    provider, safe = (model.split(":", 1)[0], model_id.replace("/", "_").replace(":", "_")) if ":" in model else (model, model)
+    return LAB / kind / f"{provider}__{safe}__{label}.jsonl"
+
+
 async def run_arm(a, arm, model, bench, items):
     model_id = a.model.split(":", 1)[1] if ":" in a.model else a.model
-    provider, safe = (a.model.split(":", 1)[0], model_id.replace("/", "_").replace(":", "_")) if ":" in a.model else (a.model, a.model)
-    rep = f"~r{a.rep}" if a.rep > 1 else ""  # repeated runs (pass^k) get their own files: arm~r2, arm~r3, ...
-    if a.max_tokens != MAX_TOKENS:  # non-default limits get their own files too: arm~t32k, arm~c28
-        rep += f"~t{a.max_tokens // 1000}k"
-    if a.turns:
-        rep += f"~c{a.turns}"
-    label = f"{arm}{rep}" if bench["version"] == "0.1" else f"{arm}{rep}@{bench['name'].split('-')[-1].lower() if '-' in bench['name'] else bench['version']}"
-    res_path = LAB / "results" / f"{provider}__{safe}__{label}.jsonl"
-    tr_path = LAB / "traces" / f"{provider}__{safe}__{label}.jsonl"
+    provider = a.model.split(":", 1)[0] if ":" in a.model else a.model
+    label = label_of(arm, bench, a.rep, a.max_tokens, a.turns, a.tag)
+    res_path, tr_path = file_of(a.model, label), file_of(a.model, label, "traces")
     res_path.parent.mkdir(exist_ok=True)
     tr_path.parent.mkdir(exist_ok=True)
     rows = [json.loads(l) for l in res_path.read_text().splitlines() if l.strip()] if res_path.exists() else []
@@ -220,6 +232,7 @@ def main():
     ap.add_argument("--rep", type=int, default=1, help="repetition number for reliability (pass^k); run 1 is the default files")
     ap.add_argument("--timeout", type=float, default=240)
     ap.add_argument("--max-tokens", type=int, default=MAX_TOKENS, help="output budget per model call (reasoning + answer); non-default runs get a ~tNk file")
+    ap.add_argument("--tag", default=None, help="a variant name appended to the result files (e.g. idx2), for runs under a changed environment")
     ap.add_argument("--turns", type=int, default=None, help="model-call limit per item (default: the arm's); non-default runs get a ~cN file")
     a = ap.parse_args()
     bench = json.loads(Path(a.bench).read_text())

@@ -31,8 +31,8 @@ sys.path.insert(0, str(LAB))
 import discover as D  # noqa: E402
 
 BENCH = LAB / "data" / "baygeobench_discovery_candidates.json"
-ARMS = ["discover-memory", "discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-program", "discover-loop", "discover-program2", "discover-loop2"]
-SHORT = {"discover-vector": "hybrid search", "discover-bm25": "BM25 search", "discover-dense": "dense search", "discover-kgrag": "knowledge-graph RAG", "discover-program2": "program + match + request check", "discover-loop2": "loop + match + request check", "discover-memory": "memory", "discover-search": "search", "discover-graph": "graph tools",
+ARMS = ["discover-memory", "discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-spatialrag", "discover-agenticrag", "discover-graph", "discover-program", "discover-loop", "discover-program2", "discover-loop2"]
+SHORT = {"discover-spatialrag": "Spatial-RAG-style", "discover-agenticrag": "agentic RAG", "discover-vector": "hybrid search", "discover-bm25": "BM25 search", "discover-dense": "dense search", "discover-kgrag": "knowledge-graph RAG", "discover-program2": "program + match + request check", "discover-loop2": "loop + match + request check", "discover-memory": "memory", "discover-search": "search", "discover-graph": "graph tools",
          "discover-program": "program", "discover-loop": "program loop"}
 STATUSES = ["discovered", "lookup", "known", "off_request", "wrong_kind", "ambiguous", "invented", "duplicate"]
 OPS = list(D.OPS)
@@ -210,8 +210,10 @@ def _places_in(name, out):
         return [(r.get("name"), o.get("near")) for r in o.get("results", []) if isinstance(r, dict) and r.get("name")]
     if name in ("semantic_search", "bm25_search", "dense_search"):
         return [(r.get("name"), r.get("nearest_station") or o.get("near")) for r in o.get("results", []) if isinstance(r, dict) and r.get("name")]
-    if name == "kg_retrieve":
+    if name in ("kg_retrieve", "spatial_rag"):
         return [(r.get("name"), r.get("station")) for r in o.get("results", []) if isinstance(r, dict) and r.get("name")]
+    if name == "place_facts":
+        return [(r.get("name"), r.get("nearest_station")) for r in o.get("matches", []) if isinstance(r, dict) and r.get("name")]
     if name == "graph_neighbors":
         return [(r.get("name"), o.get("node")) for r in o.get("neighbors", []) if isinstance(r, dict) and r.get("kind") not in ("station", "neighborhood", "city")]
     return []
@@ -260,7 +262,7 @@ def paired(runs):
     out = []
     for m in sorted(runs):
         P = runs[m].get("discover-program", {})
-        for other in ("discover-memory", "discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-loop"):
+        for other in ("discover-memory", "discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-spatialrag", "discover-agenticrag", "discover-graph", "discover-loop"):
             O = runs[m].get(other, {})
             ids = [i for i in P if i in O]
             if len(ids) < 20:
@@ -556,7 +558,8 @@ def md(bench, rows, sit, progs, tools, judge, pairs=(), calls=None, jq=None):
             L.append(f"| {jn} | {q['verdicts']} | {q['order_consistent']} | {q['first_list_chosen']:.0%} · {q['last_list_chosen']:.0%} ({q['chance']:.0%}) | "
                      f"{q['surprise_vs_discovered_r']} ({q['surprise_vs_discovered_r_tool_arms']}) · n={q['pairs_scored']} |")
         L.append("")
-    lim = [r for r in rows if "~" in r["arm"]]
+    LIMIT = lambda a: any(v[:1] in "tc" and v[1:2].isdigit() for v in a.split("~")[1:])  # noqa: E731  ~t32k, ~c28
+    lim = [r for r in rows if "~" in r["arm"] and LIMIT(r["arm"])]
     if lim:
         L += ["## Limits: do the conclusions depend on the token and call budgets?", "",
               "The arms that hit a limit, run again with it raised (same model, tasks and prompts; files `arm~tNk` = output tokens "
@@ -570,6 +573,36 @@ def md(bench, rows, sit, progs, tools, judge, pairs=(), calls=None, jq=None):
                 if x:
                     L.append(f"| {r['model'].split('/')[-1]} | {SHORT.get(base_arm, base_arm)} | {tag} | {x['pass']}/{x['n']} | "
                              f"{x['answered']} ({x['out_of_tokens']} · {x['out_of_calls']}) | {x['discovered_per_task']} | {x['cost_per_task']:.5f} | {x['reasoning_tokens_per_task']} |")
+        L.append("")
+    v2 = [r for r in rows if r["arm"].endswith("~idx2")]
+    if v2:
+        L += ["## Index v2: does richer text help retrieval discover?", "",
+              "The same retrieval setups, model and requests, with every place's text also saying which creek it sits beside (and "
+              "whether it runs underground there), which trail it is on, its street and where it is; chain stores removed.", "",
+              "| model | setup | index | pass | answered | fit / task | discovered / task | $ / task |", "|---|---|---|---|---|---|---|---|"]
+        for r in v2:
+            base_arm = r["arm"].split("~")[0]
+            b = next((x for x in rows if x["model"] == r["model"] and x["arm"] == base_arm), None)
+            for tag, x in (("v1", b), ("v2", r)):
+                if x:
+                    L.append(f"| {r['model'].split('/')[-1]} | {SHORT.get(base_arm, base_arm)} | {tag} | {x['pass']}/{x['n']} | {x['answered']} | "
+                             f"{x['fit_per_task']} | {x['discovered_per_task']} | {x['cost_per_task']:.5f} |")
+        L.append("")
+    reps = [r for r in rows if "~r" in r["arm"]]
+    if reps:
+        L += ["## Repeats: how reliable is one run?", "",
+              "The same setup, model and requests run again (files `arm~r2`, `arm~r3`). pass^k = share of requests that pass in all "
+              "k runs (τ-bench); discovered / task per run.", "",
+              "| model | setup | runs | pass per run | pass^k | discovered / task per run |", "|---|---|---|---|---|---|"]
+        for m in sorted({r["model"] for r in reps}):
+            for base_arm in sorted({r["arm"].split("~")[0] for r in reps if r["model"] == m}):
+                xs = [x for x in rows if x["model"] == m and (x["arm"] == base_arm or x["arm"].startswith(base_arm + "~r"))]
+                xs.sort(key=lambda x: x["arm"])
+                R = [runs_cache.get((m, x["arm"]), {}) for x in xs]
+                ids = set.intersection(*(set(r_) for r_ in R)) if R else set()
+                allp = sum(1 for i in ids if all(r_[i].get("correct") for r_ in R))
+                L.append(f"| {m.split('/')[-1]} | {SHORT.get(base_arm, base_arm)} | {len(xs)} | " + " · ".join(f"{x['pass']}/{x['n']}" for x in xs) +
+                         f" | {allp}/{len(ids)} | " + " · ".join(str(x["discovered_per_task"]) for x in xs) + " |")
         L.append("")
     if judge:
         L += ["## The judges", ""]
@@ -605,6 +638,7 @@ def main():
     bench, items, runs, judge_all = load()
     judge = [j for j in judge_all if j.get("set", "main") == "main"]
     judge_r2 = [j for j in judge_all if j.get("set") == "round2"]
+    judge_ladder = [j for j in judge_all if j.get("set") == "ladder" and not j.get("error")]
     rows, sit, progs, tools, prog_curves = [], {}, {}, {}, {}
     for m in sorted(runs):
         variants = sorted(a for a in runs[m] if "~" in a and a.split("~")[0] in ARMS)
@@ -626,8 +660,8 @@ def main():
     for m_ in runs:
         for a_ in runs[m_]:
             runs_cache[(m_, a_)] = runs[m_][a_]
-    diag = {(m, a): search_diagnostics(m, a, items) for m in sorted(runs) for a in ("discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-program", "discover-loop") if a in runs[m]}
-    calls = {(m, a): call_breakdown(m, a, items) for m in sorted(runs) for a in ("discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-graph", "discover-program",
+    diag = {(m, a): search_diagnostics(m, a, items) for m in sorted(runs) for a in ("discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-spatialrag", "discover-agenticrag", "discover-graph", "discover-program", "discover-loop") if a in runs[m]}
+    calls = {(m, a): call_breakdown(m, a, items) for m in sorted(runs) for a in ("discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-spatialrag", "discover-agenticrag", "discover-graph", "discover-program",
                                                                                  "discover-loop", "discover-program2", "discover-loop2") if a in runs[m]}
     jq = judge_quality(judge, runs, items) if judge else {}
     prov = {(m, a): provenance(m, a, items) for m in sorted(runs) for a in ("discover-program", "discover-loop", "discover-program2", "discover-loop2") if a in runs[m]}
@@ -644,6 +678,25 @@ def main():
         for (jn, m, arm), d in sorted(agg.items()):
             T.append(f"| {jn.split('/')[-1]} | {m.split('/')[-1]} | {SHORT.get(arm, arm)} | " +
                      " | ".join(f"{sum(d[k]) / len(d[k]):.2f}" for k in ("curiosity", "fit", "surprise", "explanation")) + f" | {len(d['curiosity'])} |")
+        text += "\n" + "\n".join(T) + "\n"
+    if judge_ladder:
+        agg = defaultdict(lambda: defaultdict(list))
+        best = defaultdict(lambda: defaultdict(int))
+        for j in judge_ladder:
+            for arm, v in (j.get("scores") or {}).items():
+                for k in ("curiosity", "fit", "surprise", "explanation"):
+                    agg[(j["judge"], j["agent_model"], arm)][k].append(v[k])
+            if j.get("best"):
+                best[(j["judge"], j["agent_model"])][j["best"]] += 1
+        T = ["## The ladder judged: every retrieval rung against programs", "",
+             "Eight setups' picks for the same request judged together (blind labels, both orders), as a separate set. The checker's "
+             "discovered / task is beside the judges' scores for comparison.", "",
+             "| judge | model | setup | curiosity | fit | surprise | explanation | best list (times) | discovered / task (checker) | n |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for (jn, m, arm), d in sorted(agg.items(), key=lambda kv: (kv[0][0], kv[0][1], -sum(kv[1]["surprise"]) / len(kv[1]["surprise"]))):
+            chk = next((r["discovered_per_task"] for r in rows if r["model"] == m and r["arm"] == arm), "—")
+            T.append(f"| {jn.split('/')[-1]} | {m.split('/')[-1]} | {SHORT.get(arm, arm)} | " +
+                     " | ".join(f"{sum(d[k]) / len(d[k]):.2f}" for k in ("curiosity", "fit", "surprise", "explanation")) +
+                     f" | {best[(jn, m)].get(arm, 0)} | {chk} | {len(d['curiosity'])} |")
         text += "\n" + "\n".join(T) + "\n"
     (out / "ANALYSIS_DISCOVERY.md").write_text(text)
     data = json.loads((out / "analysis_discovery.json").read_text())

@@ -20,6 +20,22 @@ FAMILIES = {
                   "with an attribute filter or a ranking.",
 }
 
+# way2bay-Bench Analytics family (lab/BENCH.md): GIS analytics across layers, one SQL-computed gold per item.
+ANALYTICS = {
+    "aggregation": "aggregation and density across tracts, SF neighborhoods or cities: counts per km2, medians, shares, "
+                   "or the rank of one unit's value among all units.",
+    "comparison": "compare two groups defined by a spatial or attribute condition (e.g. cities within 30 transit minutes of "
+                  "Stanford against the rest): which group has the higher median or share, answered as the group's name.",
+    "correlation": "the sign of a correlation between two attributes across units (tracts, SF neighborhoods or cities), stating "
+                   "the units, the two measures and the coefficient (Pearson); answer positive or negative.",
+    "constrained_ranking": "rank under two or more constraints: the best unit (city, neighborhood, station) by one attribute "
+                           "among those that satisfy every limit, with a stated tie-break.",
+    "spatial_join": "spatial joins and buffers: how many features of one layer lie within a stated walk or distance of another "
+                    "layer's features (e.g. libraries within a 10-minute walk of a Caltrain station), with the distance rule stated.",
+    "change": "change and freshness: what was founded, funded, built or recorded in a stated period, and where (which city, "
+              "neighborhood or nearest station) it clusters.",
+}
+
 AUTHOR = """You write evaluation tasks for BayGeoBench v0.2, which measures how well an AI agent reasons about the San Francisco
 Bay Area with tools. You have read-only tools over way2bay's data. Your tasks will be answered by other agents that have the
 same data, so every task must have exactly one correct answer that a query over the data computes.

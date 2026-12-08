@@ -92,3 +92,85 @@ TOOL_SCHEMAS = [
                       "max_minutes": {"type": "number", "default": 30}, "max_walk": {"type": "number", "default": 10},
                       "limit": {"type": "integer", "default": 10}}, "required": ["query"], "additionalProperties": False}},
 ]
+
+
+# ------------------------------------------------------------------ Spatial-RAG-style retrieval (a rung of the ladder)
+def spatial_rag(query: str, from_station: str, to_station: str | None = None, max_minutes: float = 30, max_walk: float = 10,
+                limit: int = 10):
+    """Spatial filter first, then Pareto ranking of meaning and distance (in the spirit of Spatial-RAG, Yu et al. 2025):
+    the caller states the region (the route from_station -> to_station, or everything within max_minutes of from_station);
+    places of any kind within max_walk of those stations are candidates; each is scored on relevance to the words (hybrid
+    rank) and on distance (riding + walking minutes); results come in Pareto layers (layer 1: no candidate is both more
+    relevant and closer), most relevant first within a layer."""
+    g = G.G()
+    recs, docs = S.corpus()
+    pos = {id(t): i for i, t in enumerate(recs)}
+    head = ([{"op": "route", "from": from_station, "to": to_station}] if to_station else
+            [{"op": "reach", "from": [from_station], "max_minutes": max_minutes}])
+    ex = D.execute(head)
+    if "error" in ex:
+        return {"error": ex["error"], "fix": ex.get("fix")}
+    cand = {}
+    for sid, sv in ex["stations"].items():
+        for t, w in g["station_near"].get(sid, []):
+            if w <= float(max_walk) and id(t) in pos and (id(t) not in cand or sv["ride"] + w < cand[id(t)][0]):
+                cand[id(t)] = (sv["ride"] + w, t, sid, w, sv["ride"])
+    if not cand:
+        return {"query": query, "count": 0, "results": []}
+    items = list(cand.values())
+    rel = S.rank(query, [pos[id(c[1])] for c in items], "hybrid")
+    r_rel = {k: r for r, k in enumerate(rel)}
+    left, layers = set(range(len(items))), []
+    while left and sum(len(x) for x in layers) < limit:
+        front = [k for k in left if not any(r_rel[j] <= r_rel[k] and items[j][0] <= items[k][0] and (r_rel[j], items[j][0]) != (r_rel[k], items[k][0]) for j in left)]
+        layers.append(sorted(front, key=lambda k: r_rel[k]))
+        left -= set(front)
+    nm = lambda sid: g["stations"][sid]["name"]  # noqa: E731
+    out = []
+    for li, layer in enumerate(layers, 1):
+        for k in layer:
+            cost, t, sid, w, ride = items[k]
+            out.append({"name": t["name"], "kind": t.get("cat"), "station": nm(sid), "walk_min": round(w, 1), "ride_min": round(ride, 1),
+                        "pareto_layer": li, "about": docs[pos[id(t)]][:140]})
+    return {"query": query, "region": [nm(s) for s in list(ex["stations"])[:20]], "count": len(items), "results": out[: int(limit)],
+            "method": "spatial filter (route or reach) → Pareto layers of relevance (BM25 + embeddings) and distance"}
+
+
+# ------------------------------------------------------------------ facts for a corrective (agentic) RAG loop
+def place_facts(name: str, near_station: str | None = None):
+    """What the data says about a place, to check a candidate against a person's limits: kind, walking minutes from a
+    station (if given) and from its nearest station, SF neighborhood, and whether it is famous (a Wikipedia article)."""
+    from solver import matches, walk_min
+    ms = [m for m in matches(name) if m["kind"] in ("place", "essential")]
+    if not ms:
+        return {"name": name, "found": False}
+    st = D.station(near_station) if near_station else None
+    if st:
+        ms = sorted(ms, key=lambda m: walk_min(st, m))
+    g = G.G()
+    out = []
+    for m in ms[:3]:
+        ns = g["near_station"].get(id(m))
+        out.append({"name": m["name"], "kind": m.get("cat"), "famous": bool(m.get("fame")),
+                    **({"walk_min_from_" + st["name"]: round(walk_min(st, m), 1)} if st else {}),
+                    **({"nearest_station": ns[0]["name"], "nearest_walk_min": round(ns[1], 1)} if ns else {"nearest_station": None}),
+                    **({"neighborhood": g["nb_of"].get(id(m))} if g["nb_of"].get(id(m)) else {})})
+    return {"name": name, "found": True, "matches": out, "more": max(0, len(ms) - 3)}
+
+
+TOOLS.update({"spatial_rag": spatial_rag, "place_facts": place_facts})
+TOOL_SCHEMAS += [
+    {"name": "spatial_rag", "description": (
+        "Spatial retrieval: you state the region (the route from_station → to_station, or everything within max_minutes of "
+        "from_station), it takes the places within max_walk of those stations and ranks them in Pareto layers of relevance to "
+        "your words (BM25 + embeddings) and distance (riding + walking minutes)."),
+     "input_schema": {"type": "object", "properties": {"query": {"type": "string"}, "from_station": {"type": "string"},
+                      "to_station": {"type": "string"}, "max_minutes": {"type": "number", "default": 30},
+                      "max_walk": {"type": "number", "default": 10}, "limit": {"type": "integer", "default": 10}},
+                      "required": ["query", "from_station"], "additionalProperties": False}},
+    {"name": "place_facts", "description": (
+        "Check a candidate: what the data says about a place (kind, walking minutes from a station you name and from its "
+        "nearest station, SF neighborhood, whether it is famous). Use it to verify picks against a person's limits."),
+     "input_schema": {"type": "object", "properties": {"name": {"type": "string"}, "near_station": {"type": "string"}},
+                      "required": ["name"], "additionalProperties": False}},
+]

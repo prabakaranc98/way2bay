@@ -2,7 +2,6 @@
 
 [← way2bay](../README.md) · [Lab](README.md) · [All results](RESULTS.md) · [Discovery study](DISCOVERY.md) <!-- nav -->
 
-
 *Not a replication of anything. Inspired by the shape of TourismQA (a fixed set of places, many checkable questions) and by
 Spatial-RAG's point that spatial questions need both spatial constraints and semantic relevance (Yu et al. 2025,
 arXiv:2502.18470; abstract read), and built from what way2bay already has: one metro's open data, personas with a
@@ -90,6 +89,20 @@ Same base prompt and answer format per family; only tools and one prompt paragra
 - **Datasheet:** sources, dates, licences and known gaps from [DATA_CARD.md](../DATA_CARD.md).
 
 ## Backlog (what to explore next, roughly in order)
+
+Items 1-5, 7 and 11 are registered as experiments X1-X7 in [plan.json](experiments/plan.json) and run by the experiment
+system; their status is in [EXPERIMENTS.md](results/EXPERIMENTS.md).
+
+**Status, 2026-12-08:**
+- **Done:** 1 (Qwen; Inkling gated out: it runs out of calls with every retrieval tool), 4 and 5 (agentic RAG and
+  Spatial-RAG-style, on Qwen and Nemotron), 7 (Nemotron) and 11 (Nemotron, k = 3).
+- **Partly done:** 2 (Nemotron complete; Qwen held until the decision tasks are rewritten).
+- **Not started:** 3 (Analytics), held behind the task-quality gate.
+
+**Ahead of all of them, new item 0, the tasks themselves:**
+- [TASK_AUDIT.md](results/TASK_AUDIT.md) finds every family template-like.
+- The three-part rewrite (request · profile and priorities · house rules) is piloted on the decision family.
+- See [PRACTICES.md](PRACTICES.md) for the practices behind it.
 
 | # | Exploration | Why | Cost |
 |---|---|---|---|

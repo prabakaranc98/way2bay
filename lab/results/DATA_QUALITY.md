@@ -2,18 +2,6 @@
 
 [← way2bay](../../README.md) · [Lab](../README.md) · [All results](../RESULTS.md) · [Discovery study](../DISCOVERY.md) <!-- nav -->
 
-
-
-
-
-
-
-
-
-
-
-
-
 Deterministic checks over the published data: freshness, completeness, provenance, consistency. The gis-steward fixes records in the order below and re-scores.
 
 ## AI companies

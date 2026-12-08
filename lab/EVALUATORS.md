@@ -2,13 +2,6 @@
 
 [← way2bay](../README.md) · [Lab](README.md) · [All results](RESULTS.md) · [Discovery study](DISCOVERY.md) <!-- nav -->
 
-
-
-
-
-
-
-
 *Status: a note, 2026-12-08. Nothing here is done yet; it collects what the C08 runs taught us about our own evaluators, so
 the tuning can be planned and measured rather than improvised. Evidence: [ANALYSIS_DISCOVERY.md](results/ANALYSIS_DISCOVERY.md)
 ("How good is the judging?"), [TRACE_FINDINGS_DISCOVERY.md](results/TRACE_FINDINGS_DISCOVERY.md), [DISCOVERY.md](DISCOVERY.md) §9.*

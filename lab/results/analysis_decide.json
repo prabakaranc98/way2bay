@@ -1,0 +1,393 @@
+{
+ "results": {
+  "openrouter:nvidia/nemotron-3.5-lightning": {
+   "decide-memory": {
+    "n": 22,
+    "ran": 22,
+    "pass": 1,
+    "ci95": [
+     0.008,
+     0.218
+    ],
+    "answered": 7,
+    "fails": {
+     "dominated": 5,
+     "no answer: ran out of tokens": 15,
+     "pass": 1,
+     "breaks a limit": 1
+    },
+    "by_skill": {
+     "live": [
+      1,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      0,
+      8
+     ]
+    },
+    "precision": null,
+    "recall": null,
+    "cost_per_task": 0.0012305413636363638,
+    "calls_per_task": 0.0
+   },
+   "decide-search": {
+    "n": 22,
+    "ran": 22,
+    "pass": 2,
+    "ci95": [
+     0.025,
+     0.278
+    ],
+    "answered": 8,
+    "fails": {
+     "no answer": 2,
+     "no answer: ran out of calls": 12,
+     "dominated": 5,
+     "pass": 2,
+     "list too short": 1
+    },
+    "by_skill": {
+     "live": [
+      0,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      2,
+      8
+     ]
+    },
+    "precision": 1.0,
+    "recall": 0.17,
+    "cost_per_task": 0.0014633872727272726,
+    "calls_per_task": 10.818181818181818
+   },
+   "decide-hybrid": {
+    "n": 22,
+    "ran": 22,
+    "pass": 7,
+    "ci95": [
+     0.164,
+     0.527
+    ],
+    "answered": 20,
+    "fails": {
+     "dominated": 7,
+     "list loose and short": 4,
+     "pass": 7,
+     "no answer: ran out of calls": 2,
+     "list too short": 2
+    },
+    "by_skill": {
+     "live": [
+      4,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      3,
+      8
+     ]
+    },
+    "precision": 0.5,
+    "recall": 0.16,
+    "cost_per_task": 0.001566487272727273,
+    "calls_per_task": 6.681818181818182
+   },
+   "decide-kgrag": {
+    "n": 22,
+    "ran": 22,
+    "pass": 4,
+    "ci95": [
+     0.073,
+     0.385
+    ],
+    "answered": 21,
+    "fails": {
+     "dominated": 11,
+     "no answer: ran out of calls": 1,
+     "pass": 4,
+     "no stations listed": 1,
+     "list loose and short": 4,
+     "list too short": 1
+    },
+    "by_skill": {
+     "live": [
+      2,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      2,
+      8
+     ]
+    },
+    "precision": 0.43,
+    "recall": 0.19,
+    "cost_per_task": 0.0023108145454545457,
+    "calls_per_task": 7.2272727272727275
+   },
+   "decide-graph": {
+    "n": 22,
+    "ran": 22,
+    "pass": 3,
+    "ci95": [
+     0.047,
+     0.333
+    ],
+    "answered": 10,
+    "fails": {
+     "dominated": 4,
+     "no answer: ran out of calls": 12,
+     "list loose and short": 2,
+     "pass": 3,
+     "list too short": 1
+    },
+    "by_skill": {
+     "live": [
+      2,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      1,
+      8
+     ]
+    },
+    "precision": 0.51,
+    "recall": 0.39,
+    "cost_per_task": 0.0019054831818181817,
+    "calls_per_task": 11.454545454545455
+   },
+   "decide-analyst": {
+    "n": 22,
+    "ran": 3,
+    "pass": 0,
+    "ci95": [
+     0.0,
+     0.149
+    ],
+    "answered": 0,
+    "fails": {
+     "no answer: ran out of calls": 3
+    },
+    "by_skill": {
+     "live": [
+      0,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      0,
+      8
+     ]
+    },
+    "precision": null,
+    "recall": null,
+    "cost_per_task": 0.00173142,
+    "calls_per_task": 14.0
+   },
+   "decide-program": {
+    "n": 22,
+    "ran": 22,
+    "pass": 7,
+    "ci95": [
+     0.164,
+     0.527
+    ],
+    "answered": 21,
+    "fails": {
+     "dominated": 8,
+     "pass": 7,
+     "list loose and short": 4,
+     "list too short": 1,
+     "breaks a limit": 1,
+     "no answer: ran out of calls": 1
+    },
+    "by_skill": {
+     "live": [
+      2,
+      7
+     ],
+     "live_frontier": [
+      2,
+      7
+     ],
+     "meet": [
+      3,
+      8
+     ]
+    },
+    "precision": 0.6,
+    "recall": 0.49,
+    "cost_per_task": 0.001308435909090909,
+    "calls_per_task": 3.5
+   }
+  },
+  "openrouter:qwen/qwen4-35b-a3b": {
+   "decide-memory": {
+    "n": 22,
+    "ran": 3,
+    "pass": 0,
+    "ci95": [
+     0.0,
+     0.149
+    ],
+    "answered": 0,
+    "fails": {
+     "no answer: ran out of tokens": 3
+    },
+    "by_skill": {
+     "live": [
+      0,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      0,
+      8
+     ]
+    },
+    "precision": null,
+    "recall": null,
+    "cost_per_task": 0.0029075999999999998,
+    "calls_per_task": 0.0
+   },
+   "decide-search": {
+    "n": 22,
+    "ran": 22,
+    "pass": 9,
+    "ci95": [
+     0.233,
+     0.613
+    ],
+    "answered": 17,
+    "fails": {
+     "no answer: ran out of tokens": 5,
+     "pass": 9,
+     "dominated": 6,
+     "list loose and short": 1,
+     "list too short": 1
+    },
+    "by_skill": {
+     "live": [
+      3,
+      7
+     ],
+     "live_frontier": [
+      2,
+      7
+     ],
+     "meet": [
+      4,
+      8
+     ]
+    },
+    "precision": 0.83,
+    "recall": 0.5,
+    "cost_per_task": 0.006626356818181817,
+    "calls_per_task": 37.45454545454545
+   },
+   "decide-hybrid": {
+    "n": 22,
+    "ran": 21,
+    "pass": 7,
+    "ci95": [
+     0.164,
+     0.527
+    ],
+    "answered": 15,
+    "fails": {
+     "dominated": 7,
+     "list loose and short": 1,
+     "pass": 7,
+     "no answer: ran out of calls": 1,
+     "no answer: ran out of tokens": 5
+    },
+    "by_skill": {
+     "live": [
+      1,
+      7
+     ],
+     "live_frontier": [
+      2,
+      7
+     ],
+     "meet": [
+      4,
+      8
+     ]
+    },
+    "precision": 0.75,
+    "recall": 0.51,
+    "cost_per_task": 0.007686930476190477,
+    "calls_per_task": 19.19047619047619
+   }
+  }
+ },
+ "paired": [
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "other": "decide-memory",
+   "n": 22,
+   "program_only": 7,
+   "other_only": 1,
+   "p": 0.0703
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "other": "decide-search",
+   "n": 22,
+   "program_only": 6,
+   "other_only": 1,
+   "p": 0.125
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "other": "decide-hybrid",
+   "n": 22,
+   "program_only": 5,
+   "other_only": 5,
+   "p": 1.0
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "other": "decide-kgrag",
+   "n": 22,
+   "program_only": 4,
+   "other_only": 1,
+   "p": 0.375
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "other": "decide-graph",
+   "n": 22,
+   "program_only": 6,
+   "other_only": 2,
+   "p": 0.2891
+  }
+ ]
+}

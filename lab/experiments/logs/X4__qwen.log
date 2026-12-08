@@ -1,0 +1,58 @@
+
+### 2026-12-07T23:57:39 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-memory --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300 --limit 3
+OpenRouter key usage before: {'usage': 4.674815428, 'limit': 10, 'limit_remaining': 5.325184572, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · decide-memory · 3 items to run (0 done) · ledger $4.6106 of $10.00
+  decide-p0-meet         ✗ None                           gold={'frontier': ['12th St length     calls=0 turns=1 $0.00291 28.5s
+  decide-p1-live_frontier ✗ None                           gold={'frontier': ['12th St length     calls=0 turns=1 $0.00291 46.0s
+  decide-p1-live         ✗ None                           gold={'frontier': ['12th St length     calls=0 turns=1 $0.00291 75.3s
+  run spend $0.00872 · ledger $4.6943
+OpenRouter key usage after: {'usage': 4.738333012, 'limit': 10, 'limit_remaining': 5.261666988, 'is_free_tier': False}
+
+### 2026-12-07T23:58:57 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-search --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300 --limit 3
+OpenRouter key usage before: {'usage': 4.738333012, 'limit': 10, 'limit_remaining': 5.261666988, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · decide-search · 3 items to run (0 done) · ledger $4.6943 of $10.00
+  decide-p1-live         ✗ None                           gold={'frontier': ['12th St length     calls=0 turns=1 $0.00243 26.5s
+  decide-p1-live_frontier ✓ {'options': ['12th Street / Oa gold={'frontier': ['12th St answer     calls=56 turns=11 $0.01309 97.2s
+  decide-p0-meet         ✓ {'choice': '12th Street / Oakl gold={'frontier': ['12th St answer     calls=44 turns=7 $0.01179 118.0s
+  run spend $0.02731 · ledger $4.8745
+OpenRouter key usage after: {'usage': 4.868562204, 'limit': 10, 'limit_remaining': 5.131437796, 'is_free_tier': False}
+
+### 2026-12-08T00:00:57 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-search --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 4.868562204, 'limit': 10, 'limit_remaining': 5.131437796, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · decide-search · 19 items to run (3 done) · ledger $4.8745 of $10.00
+  decide-p1-meet         ✗ {'choice': 'Powell Street', 't gold={'frontier': ['12th St answer     calls=10 turns=3 $0.00152 28.8s
+  decide-p2-live         ✗ {'choice': 'Civic Center / UN  gold={'frontier': ['12th St answer     calls=48 turns=12 $0.00773 87.3s
+  decide-p2-live_frontier ✗ {'options': ['16th Street Miss gold={'frontier': ['12th St answer     calls=90 turns=8 $0.01159 102.0s
+  decide-p3-meet         ✗ {'choice': 'Millbrae', 'traded gold={'frontier': ['Daly Ci answer     calls=22 turns=7 $0.00252 25.7s
+  decide-p2-meet         ✗ {'choice': '16th Street / Miss gold={'frontier': ['Embarca answer     calls=34 turns=11 $0.00716 134.7s
+  decide-p4-live         ✓ {'choice': 'Menlo Park Caltrai gold={'frontier': ['Menlo P answer     calls=32 turns=4 $0.00282 39.1s
+  decide-p3-live         ✗ {'choice': 'Menlo Park', 'trad gold={'frontier': ['Redwood answer     calls=69 turns=13 $0.01611 142.5s
+  decide-p3-live_frontier ✗ None                           gold={'frontier': ['Redwood length     calls=68 turns=6 $0.00823 86.5s
+  decide-p5-live_frontier ✗ None                           gold={'frontier': ['12th St length     calls=0 turns=1 $0.00292 42.9s
+  decide-p5-live         ✗ {'choice': '16th Street / Miss gold={'frontier': ['12th St answer     calls=62 turns=10 $0.00703 47.6s
+  decide-p6-live         ✓ {'choice': 'Ashby', 'traded_of gold={'frontier': ['12th St answer     calls=36 turns=4 $0.00291 36.8s
+  decide-p4-meet         ✓ {'choice': 'Sunnyvale', 'trade gold={'frontier': ['Califor answer     calls=34 turns=10 $0.00826 136.0s
+  decide-p6-live_frontier ✓ {'options': ['Ashby BART', '12 gold={'frontier': ['12th St answer     calls=16 turns=4 $0.00604 64.1s
+  decide-p6-meet         ✗ None                           gold={'frontier': ['12th St length     calls=0 turns=1 $0.00292 35.9s
+  decide-p4-live_frontier ✗ None                           gold={'frontier': ['Menlo P length     calls=58 turns=10 $0.01136 208.9s
+  decide-p7-meet         ✓ {'choice': 'California Avenue' gold={'frontier': ['Califor answer     calls=25 turns=8 $0.00289 43.2s
+  decide-p5-meet         ✓ {'choice': 'Montgomery Street  gold={'frontier': ['24th St answer     calls=35 turns=6 $0.00692 155.8s
+  decide-p8-live         ✓ {'choice': 'Mountain View Calt gold={'frontier': ['Menlo P answer     calls=21 turns=3 $0.00213 35.1s
+  decide-p8-live_frontier ✗ {'options': ['Menlo Park']}    gold={'frontier': ['Menlo P answer     calls=64 turns=4 $0.00741 89.8s
+  run spend $0.11847 · ledger $5.4514
+OpenRouter key usage after: {'usage': 5.517218315, 'limit': 10, 'limit_remaining': 4.482781685, 'is_free_tier': False}
+
+### 2026-12-08T00:08:14 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-hybrid --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300 --limit 3
+OpenRouter key usage before: {'usage': 5.531963285, 'limit': 10, 'limit_remaining': 4.468036715, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · decide-hybrid · 3 items to run (0 done) · ledger $5.4531 of $10.00
+  decide-p0-meet         ✗ {'choice': '16th Street / Miss gold={'frontier': ['12th St answer     calls=16 turns=7 $0.00664 51.5s
+  decide-p1-live         ✗ {'choice': 'Ashby BART', 'trad gold={'frontier': ['12th St answer     calls=25 turns=9 $0.00748 92.9s
+  decide-p1-live_frontier ✗ {'options': ['Fruitvale BART', gold={'frontier': ['12th St answer     calls=47 turns=11 $0.01655 188.2s
+  run spend $0.03067 · ledger $5.5938
+OpenRouter key usage after: {'usage': 5.659752773, 'limit': 10, 'limit_remaining': 4.340247227, 'is_free_tier': False}
+
+### 2026-12-08T00:11:25 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms decide-hybrid --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_decide_candidates.json --max-usd 0.15 --concurrency 4 --timeout 300

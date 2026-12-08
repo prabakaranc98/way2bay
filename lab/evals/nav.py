@@ -29,9 +29,14 @@ def stamp():
         lines = [l for l in lines if MARK not in l]
         i = next((k for k, l in enumerate(lines) if l.startswith("# ")), None)
         if i is None:
+            while lines and not lines[0].strip():
+                lines.pop(0)
             lines = [nav, ""] + lines
         else:
-            lines = lines[: i + 1] + ["", nav] + (lines[i + 1:] if lines[i + 1:i + 2] != [""] else lines[i + 1:])
+            rest = lines[i + 1:]
+            while rest and not rest[0].strip():  # one blank line, the nav line, one blank line: idempotent
+                rest.pop(0)
+            lines = lines[: i + 1] + ["", nav, ""] + rest
         p.write_text("\n".join(lines))
         n += 1
     return n

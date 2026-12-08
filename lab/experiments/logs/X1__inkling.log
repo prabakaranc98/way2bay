@@ -1,0 +1,77 @@
+
+### 2026-12-08T00:11:40 lab/evals/run.py --model openrouter:thinkingmachines/inkling-2-mini --arms discover-bm25 --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_candidates.json --max-usd 0.2 --concurrency 4 --timeout 300 --limit 5
+OpenRouter key usage before: {'usage': 5.662269965, 'limit': 10, 'limit_remaining': 4.337730035, 'is_free_tier': False}
+
+== openrouter:thinkingmachines/inkling-2-mini · discover-bm25 · 5 items to run (0 done) · ledger $5.6026 of $10.00
+  disc-p0-way_home       ✗ None                           gold={'picks': [{'name': 'F turn_limit calls=13 turns=12 $0.00277 31.6s
+  disc-p0-outing         ✗ None                           gold={'picks': [{'name': 'K turn_limit calls=13 turns=12 $0.00277 59.8s
+  disc-p0-meet           ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=12 turns=12 $0.00349 63.4s
+  disc-p1-outing         ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=13 turns=12 $0.00315 33.5s
+  disc-p1-way_home       ✗ None                           gold={'picks': [{'name': 'L turn_limit calls=12 turns=12 $0.00463 87.2s
+  run spend $0.01681 · ledger $5.6796
+OpenRouter key usage after: {'usage': 5.725886995, 'limit': 10, 'limit_remaining': 4.274113005, 'is_free_tier': False}
+
+### 2026-12-08T00:13:09 lab/evals/run.py --model openrouter:thinkingmachines/inkling-2-mini --arms discover-dense --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_candidates.json --max-usd 0.2 --concurrency 4 --timeout 300 --limit 5
+OpenRouter key usage before: {'usage': 5.749702035, 'limit': 10, 'limit_remaining': 4.250297965, 'is_free_tier': False}
+
+== openrouter:thinkingmachines/inkling-2-mini · discover-dense · 5 items to run (0 done) · ledger $5.6823 of $10.00
+  disc-p0-way_home       ✗ None                           gold={'picks': [{'name': 'F turn_limit calls=13 turns=12 $0.00357 43.7s
+  disc-p0-outing         ✗ None                           gold={'picks': [{'name': 'K turn_limit calls=13 turns=12 $0.00457 45.6s
+  disc-p1-way_home       ✗ None                           gold={'picks': [{'name': 'L turn_limit calls=19 turns=12 $0.00217 65.5s
+  disc-p1-outing         ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=13 turns=12 $0.00337 53.9s
+  disc-p0-meet           ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=22 turns=12 $0.00491 132.3s
+  run spend $0.01859 · ledger $5.7922
+OpenRouter key usage after: {'usage': 5.846401377, 'limit': 10, 'limit_remaining': 4.153598623, 'is_free_tier': False}
+
+### 2026-12-08T00:15:25 lab/evals/run.py --model openrouter:thinkingmachines/inkling-2-mini --arms discover-kgrag --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_candidates.json --max-usd 0.2 --concurrency 4 --timeout 300 --limit 5
+OpenRouter key usage before: {'usage': 5.86279777, 'limit': 10, 'limit_remaining': 4.13720223, 'is_free_tier': False}
+
+== openrouter:thinkingmachines/inkling-2-mini · discover-kgrag · 5 items to run (0 done) · ledger $5.7922 of $10.00
+  disc-p0-meet           ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=13 turns=12 $0.00603 94.9s
+  disc-p1-way_home       ✓ {'picks': [{'name': 'The Cruci gold={'picks': [{'name': 'L answer     calls=21 turns=9 $0.00442 105.0s
+  disc-p0-way_home       ✗ None                           gold={'picks': [{'name': 'F turn_limit calls=13 turns=12 $0.00744 129.1s
+  disc-p1-outing         ✓ {'picks': [{'name': 'Precita E gold={'picks': [{'name': 'B answer     calls=11 turns=7 $0.00219 57.0s
+  disc-p0-outing         ✗ None                           gold={'picks': [{'name': 'K error      calls=14 turns=7 $0.00390 300.0s
+  run spend $0.02398 · ledger $5.9184
+OpenRouter key usage after: {'usage': 6.016168439, 'limit': 10, 'limit_remaining': 3.9838315609999997, 'is_free_tier': False}
+
+### 2026-12-08T00:20:28 lab/evals/run.py --model openrouter:thinkingmachines/inkling-2-mini --arms discover-kgrag --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_candidates.json --max-usd 0.2 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 6.016168439, 'limit': 10, 'limit_remaining': 3.9838315609999997, 'is_free_tier': False}
+
+== openrouter:thinkingmachines/inkling-2-mini · discover-kgrag · 21 items to run (4 done) · ledger $5.9184 of $10.00
+  disc-p0-outing         ✗ None                           gold={'picks': [{'name': 'K turn_limit calls=19 turns=12 $0.00351 84.4s
+  disc-p2-outing         ✗ None                           gold={'picks': [{'name': 'T turn_limit calls=12 turns=12 $0.00637 99.2s
+  disc-p3-way_home       ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=13 turns=12 $0.00379 40.3s
+  disc-p3-outing         ✗ {'picks': [{'name': 'Return on gold={'picks': [{'name': 'B answer     calls=10 turns=11 $0.00611 96.5s
+  disc-p2-way_home       ✓ {'picks': [{'name': 'Endgames  gold={'picks': [{'name': 'E answer     calls=17 turns=12 $0.01736 265.9s
+  disc-p1-meet           ✗ None                           gold={'picks': [{'name': 'J error      calls=8 turns=4 $0.00185 300.0s
+  disc-p2-meet           ✗ None                           gold={'picks': [{'name': '5 turn_limit calls=21 turns=12 $0.01247 223.1s
+  disc-p3-meet           ✗ {'picks': [{'name': 'Cafe Orch gold={'picks': [{'name': 'N answer     calls=12 turns=7 $0.00501 87.4s
+  disc-p4-outing         ✗ None                           gold={'picks': [{'name': 'T turn_limit calls=12 turns=12 $0.00475 44.7s
+  disc-p4-meet           ✗ None                           gold={'picks': [{'name': 'C turn_limit calls=12 turns=12 $0.00169 49.7s
+  disc-p4-way_home       ✗ {'picks': [{'name': "Walt's Cy gold={'picks': [{'name': 'B answer     calls=8 turns=7 $0.00540 105.5s
+  disc-p5-way_home       ✓ {'picks': [{'name': 'Mission T gold={'picks': [{'name': 'F answer     calls=9 turns=10 $0.00679 97.4s
+  disc-p5-outing         ✓ {'picks': [{'name': 'Mission T gold={'picks': [{'name': 'G answer     calls=9 turns=10 $0.00646 108.4s
+  disc-p6-outing         ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=22 turns=12 $0.00552 147.6s
+  disc-p5-meet           ✗ None                           gold={'picks': [{'name': '3 length     calls=13 turns=9 $0.01425 264.8s
+  disc-p7-outing         ✓ {'picks': [{'name': "Belmont F gold={'picks': [{'name': 'M answer     calls=10 turns=6 $0.00540 86.1s
+  disc-p7-meet           ✗ None                           gold={'picks': [{'name': 'G turn_limit calls=12 turns=12 $0.00479 43.1s
+  disc-p6-way_home       ✗ None                           gold={'picks': [{'name': 'W error      calls=17 turns=10 $0.01670 300.0s
+  disc-p8-outing         ✗ None                           gold={'picks': [{'name': "L turn_limit calls=12 turns=12 $0.00170 45.0s
+  disc-p8-meet           ✗ None                           gold={'picks': [{'name': 'P turn_limit calls=12 turns=12 $0.00332 41.2s
+  disc-p6-meet           ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=24 turns=12 $0.01524 266.0s
+  run spend $0.14848 · ledger $6.2175
+OpenRouter key usage after: {'usage': 6.282094109, 'limit': 10, 'limit_remaining': 3.717905891, 'is_free_tier': False}
+
+### 2026-12-08T00:32:30 lab/evals/run.py --model openrouter:thinkingmachines/inkling-2-mini --arms discover-vector --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_candidates.json --max-usd 0.2 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 6.286993353, 'limit': 10, 'limit_remaining': 3.7130066470000003, 'is_free_tier': False}
+
+== openrouter:thinkingmachines/inkling-2-mini · discover-vector · 6 items to run (19 done) · ledger $6.2175 of $10.00
+  disc-p7-outing         ✗ None                           gold={'picks': [{'name': 'M turn_limit calls=12 turns=12 $0.00250 28.5s
+  disc-p6-meet           ✗ None                           gold={'picks': [{'name': 'B length     calls=0 turns=1 $0.00198 34.2s
+  disc-p7-meet           ✗ None                           gold={'picks': [{'name': 'G turn_limit calls=13 turns=12 $0.00417 57.0s
+  disc-p8-meet           ✗ None                           gold={'picks': [{'name': 'P turn_limit calls=12 turns=12 $0.00338 34.6s
+  disc-p6-outing         ✗ None                           gold={'picks': [{'name': 'S length     calls=3 turns=3 $0.00106 91.9s
+  disc-p8-outing         ✗ None                           gold={'picks': [{'name': "L length     calls=3 turns=3 $0.00189 72.7s
+  run spend $0.01497 · ledger $6.2325
+OpenRouter key usage after: {'usage': 6.297136844, 'limit': 10, 'limit_remaining': 3.7028631560000003, 'is_free_tier': False}

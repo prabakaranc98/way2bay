@@ -278,9 +278,46 @@ SETUPS = {
 }
 
 
+LAB_LOOP = {
+    "title": "The Lab: tasks, runs, evaluation, improvement",
+    "subtitle": "Every step is a module or an agent; every result is traced; development agents close the loop",
+    "desc": "Writer agents turn personas into realistic tasks and code checks every fact; an auditor rates realism and "
+            "coverage and gates the bench. Registered experiments run the missing cells within a budget. Agents answer "
+            "through the tool server and every step is traced. Checkers score answers, code and a blind judge score the "
+            "process, and the shared metrics build one scoreboard. Traces feed the explorer and shareable datasets; "
+            "development agents read the results and improve the tasks, the harness, the evals and the reports.",
+    "zones": [
+        {"label": "Tasks",
+         "rows": [{"cards": [{"id": "persona", "title": "Personas", "accent": "olive", "lines": ["written by an agent", "home, week, tastes, limits"]},
+                             {"id": "writers", "title": "Writer agents", "lines": ["a profile in prose", "a request in their words"]},
+                             {"id": "codecheck", "title": "Code checks", "lines": ["every fact kept", "gold from the data"]}]},
+                  {"cards": [{"id": "audit", "title": "Task audit and gate", "highlight": True, "lines": ["need, voice, clarity, value · coverage of task dimensions"]}]}]},
+        {"label": "Runs",
+         "rows": [{"cards": [{"id": "plan", "title": "Experiment registry", "lines": ["question, hypothesis", "sources, caps, gates"]},
+                             {"id": "agents", "title": "Agents under test", "lines": ["one model, many setups", "tools through MCP"]},
+                             {"id": "traces", "title": "Traces", "accent": "olive", "lines": ["every call: tokens, cost,", "reasoning, tool output"]}]}]},
+        {"label": "Evaluation",
+         "rows": [{"cards": [{"id": "checkers", "title": "Outcome", "lines": ["checkers per family", "pass, pass^k, cost per pass"]},
+                             {"id": "process", "title": "Process", "lines": ["grounding, recovery (code)", "reasoning (blind judge)"]}]},
+                  {"cards": [{"id": "score", "title": "Scoreboard", "lines": ["one definition per metric · every family, setup and model"]}]}]},
+        {"label": "Use and improve",
+         "rows": [{"cards": [{"title": "Explorer and health", "lines": ["from the traces:", "any item, step by step"]},
+                             {"title": "Datasets", "accent": "olive", "lines": ["tasks and trajectories,", "dev / test, ready to share"]},
+                             {"id": "devagents", "title": "Development agents", "highlight": True, "lines": ["tasks, harness, evals,", "experiments, reports"]}]}]},
+    ],
+    "edges": [
+        {"from": "persona", "to": "writers"}, {"from": "writers", "to": "codecheck"}, {"from": "codecheck", "to": "audit"},
+        {"from": "audit", "to": "plan", "label": "passes"}, {"from": "plan", "to": "agents"}, {"from": "agents", "to": "traces"},
+        {"from": "traces", "to": "checkers"}, {"from": "traces", "to": "process"},
+        {"from": "checkers", "to": "score"}, {"from": "process", "to": "score"},
+        {"from": "score", "to": "devagents"},
+        {"from": "devagents", "to": "audit", "label": "better tasks", "side": "right"},
+    ],
+}
+
 def main():
     here = Path(__file__).resolve().parent
-    for name, spec in (("system", SYSTEM), ("local_stack", LOCAL), ("discovery_study", DISCOVERY), ("discovery_setups", SETUPS)):
+    for name, spec in (("system", SYSTEM), ("local_stack", LOCAL), ("discovery_study", DISCOVERY), ("discovery_setups", SETUPS), ("lab_loop", LAB_LOOP)):
         (here / f"{name}.svg").write_text(render(spec))
         print(f"wrote docs/{name}.svg")
 

@@ -88,7 +88,64 @@ def compile_persona(p):
     return out
 
 
+# ------------------------------------------------------------------ v2: request · profile · assumptions
+JUDGED = ("How a choice is judged: the things that matter carry no weights; a good choice is any station that no other "
+          "station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those "
+          "stations. Places someone likes are the kinds in their profile, within their walking limit of the station.")
+FORMATS = {"choice": 'Answer with {"answer": {"choice": "<station>", "traded_off": "<one line>"}, "confidence": 0-1}.',
+           "options": 'Answer with {"answer": {"options": ["<station>", ...]}, "confidence": 0-1}.'}
+
+
+def profile_text(p, cap):
+    """The person's saved profile, as an assistant would hold it: facts, not a request."""
+    wk = "; ".join(f"{x['place']} ({x['station']}), {x['day']}" for x in p["weekly"])
+    return (f"{p['about']} Lives near {p['home_station']}. Weekly places: {wk}. Likes: {words(p['likes'])}. "
+            f"Walks at most {p['walk_max']} minutes from a station. Rides at most {p['ride_max']} minutes for an outing, and at "
+            f"most {cap} minutes home from a weekly place.")
+
+
+def compile_v2(p):
+    """The same checkable core as compile_persona (candidates, objectives, frontier, checker), with the task in three parts:
+    the person's saved profile (read by the agent as context), the house rules the checker uses (stated once), and what
+    the request must convey (objectives in plain words). The request itself is written by the request writer agent
+    (lab/evals/write_requests.py); until then `text` is empty."""
+    cap = p["ride_max"] + 15
+    prof = profile_text(p, cap)
+    live_need = {"situation": "choosing where to live, near a BART or Caltrain station",
+                 "objectives": ["less riding time home from my weekly places, added up", "more of the places I like within my walk",
+                                "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+                                "at least one place I like and one essential near the station"]}
+    needs = {"live": {**live_need, "decision": "pick one station and say what I gave up"},
+             "live_frontier": {**live_need, "decision": "list every station worth considering: those no other station beats on all three"},
+             "meet": {"situation": f"meeting a friend who lives near {p['friend_station']}",
+                      "decision": "pick one station to meet at and say what we gave up",
+                      "objectives": ["neither of us rides too long (the longer of our two rides)", "our total riding time",
+                                     "places I like within my walk of the station (my tastes, not my friend's)", "at least one such place"],
+                      "not_in_profile": f"the friend lives near {p['friend_station']}"}}
+    out = []
+    for item, ok, why in compile_persona(p):
+        it = dict(item)
+        sk = it["skill"]
+        it.update(id=it["id"].replace("decide-", "decide2-"), text=None, profile=prof, assumptions=RULES + " " + JUDGED, need=needs[sk],
+                  answer_format=FORMATS[it["verify"]["format"]])
+        out.append((it, ok, why))
+    return out
+
+
+def main_v2():
+    from evals.verify_decide import check
+    personas = json.loads((LAB / "data" / "discovery_personas.json").read_text())["personas"]
+    items = [it for p in personas for it, ok, _ in compile_v2(p) if ok and check(it, it["reference"])[0]]
+    bench = {"name": "BayGeoBench-decide2", "version": "decide-0.2-skeleton", "frozen": None, "seed": SEED,
+             "format": "request (the person's words, by the request writer) · profile (context the agent reads) · assumptions (house rules, once)",
+             "skills": {k: sum(1 for i in items if i["skill"] == k) for k in ("live", "live_frontier", "meet")}, "n": len(items), "items": items}
+    (LAB / "data" / "baygeobench_decide_v2_skeleton.json").write_text(json.dumps(bench, indent=1))
+    print(f"{len(items)} skeleton tasks -> lab/data/baygeobench_decide_v2_skeleton.json (requests to be written by write_requests.py)")
+
+
 def main():
+    if "--v2" in sys.argv:
+        return main_v2()
     from evals.verify_decide import check
     personas = json.loads((LAB / "data" / "discovery_personas.json").read_text())["personas"]
     items, dropped = [], []

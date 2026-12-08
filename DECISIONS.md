@@ -2,19 +2,92 @@
 
 [← way2bay](README.md) · [Lab](lab/README.md) · [All results](lab/RESULTS.md) · [Discovery study](lab/DISCOVERY.md) <!-- nav -->
 
-
-
-
-
-
-
-
-
-
-
-
-
 Newest first. Gate passes, kills, scope changes, method and stack choices.
+
+## 2026-12-08 — The full span on a proper experiment system; tasks audited first; process, traces and development agents (owner)
+
+**Owner's asks.**
+- run the full span of experiments on a proper system;
+- no scripts that hard-code things: harness modules only;
+- metrics beyond accuracy, including pass^k;
+- check the harness, the evals and the personas;
+- realistic tasks that vary along many dimensions;
+- traces and observability;
+- evaluate the process and the reasoning;
+- curated persona text;
+- datasets for Hugging Face;
+- cheaper, newer judge models;
+- development agents grounded in the field's practices.
+
+**Experiment system.**
+- `lab/experiments/plan.json` is the registry. Each experiment has a question, a hypothesis, sources and whose unknown
+  it is, a cap per cell, and gates.
+- `lab/evals/experiment.py` prices each cell from past costs and runs only what is missing, with models in parallel. It
+  stops a weak model-setup pair after its first items, checks the ledger and the key before every cell, and logs every
+  cell run.
+- The status matrix is `lab/results/EXPERIMENTS.md`.
+
+**Results on the existing tasks.** These are measured on purpose, before the task audit; Nemotron unless noted.
+- **Agentic RAG** (decompose, retrieve, check, revise) passes 18/25, close to the graph program's 20/25. On Qwen it is
+  17 vs 22.
+- **Spatial-RAG-style:** 16/25 on Nemotron, 18/25 on Qwen.
+- **Index v2** lifts hybrid search from 11 to 17/25, dense from 14 to 16 and BM25 from 14 to 15. KG-RAG drops from 12
+  to 9.
+- **Repeats:** pass^3 is 0.52 for the program and 0.24 for dense search, so the headline holds. The program's three runs
+  passed 20, 19 and 17.
+- **The judge on the full ladder** (DeepSeek): it rates the program lowest on curiosity and surprise, while the checker
+  credits it with the most discovered places. The judge and the checker now disagree more than before.
+- **Decisions under trade-offs (Pareto):** program and hybrid search both pass 7/22. No paired test is significant. Only
+  the program passes any list-every-option task (2/7). The SQL analyst ran out of calls and was gated. Qwen's keyword
+  search passes 9/22 at about 37 calls per task.
+- **Inkling** runs out of calls with every retrieval tool; its gates stopped most of its cells.
+- **Held:** Qwen's remaining decision cells, until the tasks are rewritten; the analytics family, behind the
+  task-quality gate.
+
+**Task quality.** `lab/evals/dimensions.py`, the task auditor agent and `lab/evals/audit_tasks.py`.
+- **No family passes the gate.** Need is 2.0–3.2 of 5 and voice 1.9–2.3. QA template similarity is 1.00 and the decision
+  tasks are 54% boilerplate.
+- **No task covers:** reach, route, correlation, change over time, ranked answers, or full frontiers.
+- **The redesign** has three parts: a short request in the person's words; the profile and priorities the agent reads as
+  context; and the house rules, stated once. It is written by a profile writer and a request writer, both checked by
+  code.
+- **Decision pilot, v1 → v2:** need 3.18 → 3.36, voice 2.27 → 2.73, template similarity 0.85 → 0.24, words 224 → 48,
+  boilerplate 54% → 0%. Clarity fell from 3.09 to 2.41, and it swung ±0.4 between rewrites of the same tasks.
+- **Decision:** the gate holds v2 until the owner rates a sample, because the auditor is too noisy to gate on alone.
+
+**Auditor model.** Haiku is kept for now.
+- HY4 Flash costs about 3× Haiku per task and lost a batch.
+- Solar Mini 4.5 is nearly free, but its labels agreed with Haiku's on 1 of 10 tasks.
+- The model is one constant; the owner's calibration decides.
+
+**Measures and checks.**
+- `lab/evals/metrics.py` defines each metric once. `scoreboard.py` shows every family, setup and model on them.
+- `selfcheck.py`: every reference passes its checker. Other items' references fail in 126/148 QA items and 19–24 of
+  22–25 in the other families; 56 lenient cases are listed for review.
+- Process: `process_eval.py` (grounding, recovery, reference operations) and a blind process judge on a sample.
+
+**Observability.**
+- `trace_health.py`: 81 run files and 3,765 traced items. Usage, cost and reasoning are recorded on virtually every call.
+- `trace_view.py` and the local explorer at `lab/trace_explorer/`, with two setups side by side.
+- `hf_export.py` builds `dist/hf/`: 263 tasks and 3,682 runs, split dev/test by persona, without the owner's persona,
+  and with a note on model terms. It is not uploaded.
+
+**Development agents** (`.claude/agents/`, each with a skill):
+- harness-reviewer, eval-auditor, bench-curator, experiment-steward, report-steward;
+- all audit against `lab/PRACTICES.md`: practices read from Anthropic's guides, the LangChain, LangGraph and LangSmith
+  docs, LangChain Academy, agentevals and DSPy, each marked against way2bay.
+
+**Process judge** (DeepSeek, blind, uncalibrated; 81 Nemotron trajectories).
+- On decisions, the program's passes come with a better-rated process than its failures (2.9 vs 2.2); hybrid search's
+  passes do not (2.2 vs 2.0).
+- Several hybrid passes chose a frontier station without ever computing a ride time; one invented a weekly total.
+- With a chance baseline of 2.5 of 15 one-choice tasks (a random feasible station passes 17%), decision pass counts need
+  the process beside them.
+- The judge rates harshly everywhere (honesty 1.4-1.8), so its absolute levels wait for calibration.
+
+**Spend.** About $2.0 this round; the ledger is about $6.7 of $10.
+
+**Revisit if:** the owner's blind ratings disagree with the auditor or the judges; they set the gate and pick the models.
 
 ## 2026-12-08 — Budget to $10; retrieval is tested as a ladder, not a straw man (owner)
 - **Budget.** The owner raised the Lab's total from $5 to $10 (`lab/evals/ledger.py` default cap 10.00). The OpenRouter key

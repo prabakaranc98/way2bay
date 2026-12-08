@@ -1,0 +1,13 @@
+budget: ledger left $5.359 · key left 5.325184572 · planning reserve $0.25
+  X2|nemotron|discover-spatialrag|r1|                          0/25  est $0.050  (model average on the bench family × 1.3; gated at 3)
+  X2|nemotron|discover-agenticrag|r1|                          0/25  est $0.050  (model average on the bench family × 1.3; gated at 3)
+  X2|qwen|discover-spatialrag|r1|                              0/25  est $0.111  (model average on the bench family × 1.3; gated at 3)
+  X2|qwen|discover-agenticrag|r1|                              0/25  est $0.111  (model average on the bench family × 1.3; gated at 3)
+  X7|judge|nemotron|ladder                                     0/50  est $0.297  (judge history × arms/5)  waiting for discover-spatialrag, discover-agenticrag
+estimated total $0.619 of $5.325 left
+  [23:58:48] X2|nemotron|discover-spatialrag|r1| → complete
+  [00:00:52] X2|nemotron|discover-agenticrag|r1| → complete
+  [00:02:53] X2|qwen|discover-spatialrag|r1| → complete
+  [00:09:17] X2|qwen|discover-agenticrag|r1| → complete
+  [00:23:19] X7|judge|nemotron|ladder → partial
+ledger $6.0827 · key {'usage': 6.165307895, 'limit': 10, 'limit_remaining': 3.8346921050000002, 'is_free_tier': False}

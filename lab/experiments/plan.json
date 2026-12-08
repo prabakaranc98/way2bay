@@ -1,0 +1,264 @@
+{
+ "about": "The experiment registry: every planned run, the question it answers, and a cap per cell. Read and run by lab/evals/experiment.py; the status matrix is lab/results/EXPERIMENTS.md. Models and judges by short name; benches by family. Eval steps on a bench run only after it passes the task-quality gate (lab/evals/audit_tasks.py), unless marked old_tasks (measuring the pre-audit tasks on purpose).",
+ "models": {
+  "qwen": "openrouter:qwen/qwen4-35b-a3b",
+  "nemotron": "openrouter:nvidia/nemotron-3.5-lightning",
+  "inkling": "openrouter:thinkingmachines/inkling-2-mini",
+  "deepseek": "openrouter:deepseek/deepseek-v4.1-flash-1017",
+  "haiku": "openrouter:anthropic/claude-haiku-5.5"
+ },
+ "benches": {
+  "qa": "lab/data/baygeobench.json",
+  "qa-0.1.1": "lab/data/baygeobench_v0.1.1.json",
+  "life": "lab/data/baygeobench_life_candidates.json",
+  "discovery": "lab/data/baygeobench_discovery_candidates.json",
+  "decide": "lab/data/baygeobench_decide_candidates.json",
+  "analytics": "lab/data/baygeobench_analytics_candidates.json",
+  "decide-v2": "lab/data/baygeobench_decide_v2_candidates.json"
+ },
+ "experiments": [
+  {
+   "id": "X1",
+   "title": "Finish the retrieval ladder on every model",
+   "question": "Do graph programs beat BM25, dense and knowledge-graph retrieval at discovery on all three models, not only Nemotron?",
+   "hypothesis": "Yes: retrieval misses the region and the limits a request states, whatever the model. Inkling may not answer at all with retrieval tools (it ran out of turns with the search box), so its cells are gated on 5 requests first.",
+   "unknown": "ours (the field has no discovery benchmark of this shape); the retrieval baselines are the field's",
+   "sources": [
+    "Spatial-RAG, Yu et al. 2025, arXiv:2502.18470 (abstract read)",
+    "Ge et al. 2010, serendipity against a primitive retriever (read)"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "discovery",
+     "models": [
+      "qwen"
+     ],
+     "arms": [
+      "discover-dense",
+      "discover-kgrag"
+     ],
+     "cap_usd": 0.2,
+     "old_tasks": true
+    },
+    {
+     "kind": "eval",
+     "bench": "discovery",
+     "models": [
+      "inkling"
+     ],
+     "arms": [
+      "discover-bm25",
+      "discover-dense",
+      "discover-kgrag",
+      "discover-vector"
+     ],
+     "cap_usd": 0.2,
+     "gate": {
+      "limit": 5,
+      "min_answered": 2
+     },
+     "old_tasks": true
+    }
+   ]
+  },
+  {
+   "id": "X2",
+   "title": "New rungs: a Spatial-RAG-style retriever and an agentic RAG pattern",
+   "question": "Is it the retrieval pattern that is missing, not the retriever? (a spatial filter plus Pareto ranking of distance and relevance; or decompose, retrieve per facet, check each candidate, revise)",
+   "hypothesis": "Both close part of the gap to programs on fit (they state a region or check limits), less on discovered places (nothing filters what the person already knows).",
+   "unknown": "the field's (agentic RAG for spatial requests is open); the comparison to graph programs is ours",
+   "sources": [
+    "Spatial-RAG, Yu et al. 2025 (abstract read)",
+    "Corrective RAG, Yan et al. 2024 (unverified)",
+    "Self-RAG, Asai et al. 2023 (unverified)"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "discovery",
+     "models": [
+      "nemotron",
+      "qwen"
+     ],
+     "arms": [
+      "discover-spatialrag",
+      "discover-agenticrag"
+     ],
+     "cap_usd": 0.25,
+     "gate": {
+      "limit": 3,
+      "min_answered": 1
+     },
+     "old_tasks": true
+    }
+   ]
+  },
+  {
+   "id": "X3",
+   "title": "Index v2 for the retrieval rungs",
+   "question": "Does retrieval discover more when every place's text says which creek, trail and street it is on, and chain stores are gone?",
+   "hypothesis": "A little: the audit found index v2 raises retrieval's hits on curiosity words from 1-5% to 8-12%, but the region and limits are still missing.",
+   "unknown": "ours",
+   "sources": [
+    "lab/results/RETRIEVAL_AUDIT.md (our audit)"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "discovery",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "discover-bm25",
+      "discover-dense",
+      "discover-vector",
+      "discover-kgrag"
+     ],
+     "tag": "idx2",
+     "env": {
+      "WAY2BAY_INDEX": "v2"
+     },
+     "cap_usd": 0.12,
+     "old_tasks": true
+    }
+   ]
+  },
+  {
+   "id": "X4",
+   "title": "Decisions under several objectives (Pareto)",
+   "question": "Which systems choose a place on the Pareto frontier of a persona's objectives (where to live, where to meet), and which can list the frontier?",
+   "hypothesis": "Programs with `pareto` and the SQL analyst choose on the frontier most often; retrieval and memory rarely do, and when they miss, the checker can name a candidate that beats their choice on every objective.",
+   "unknown": "the field's (multi-objective agent decisions with checkable frontiers are rare in agent benchmarks); the persona objectives are ours",
+   "sources": [
+    "TravelPlanner, Xie et al. 2024 (read: final pass)",
+    "LLM-Modulo, Kambhampati et al. 2024 (unverified)"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "decide",
+     "models": [
+      "nemotron",
+      "qwen"
+     ],
+     "arms": [
+      "decide-memory",
+      "decide-search",
+      "decide-hybrid",
+      "decide-kgrag",
+      "decide-graph",
+      "decide-analyst",
+      "decide-program"
+     ],
+     "cap_usd": 0.15,
+     "gate": {
+      "limit": 3,
+      "min_answered": 1
+     },
+     "old_tasks": true
+    }
+   ]
+  },
+  {
+   "id": "X5",
+   "title": "GIS analytics family",
+   "question": "Can agents answer analysts' questions across layers (aggregate, compare groups, correlate, rank under constraints, join and buffer), and does SQL over every table beat the bespoke tools?",
+   "hypothesis": "The SQL analyst passes most; the bespoke tools fail where no tool covers the join; memory fails on everything but sign questions.",
+   "unknown": "the field's (GIS analytics by agents is an open evaluation area); the items are ours",
+   "sources": [
+    "lab/BENCH.md Analytics family",
+    "Spatial-RAG, Yu et al. 2025 (abstract read)"
+   ],
+   "steps": [
+    {
+     "kind": "author",
+     "set": "analytics",
+     "model": "deepseek",
+     "per_family": 7,
+     "cap_usd": 0.3
+    },
+    {
+     "kind": "eval",
+     "bench": "analytics",
+     "models": [
+      "nemotron",
+      "qwen",
+      "inkling"
+     ],
+     "arms": [
+      "closed",
+      "bespoke",
+      "analyst"
+     ],
+     "cap_usd": 0.12
+    }
+   ]
+  },
+  {
+   "id": "X6",
+   "title": "Repeats for the headline comparison",
+   "question": "Is 'programs discover more than retrieval' reliable across repeated runs (pass^k), or a single run's luck?",
+   "hypothesis": "The gap holds in every repeat; pass^3 is lower for both, lower for retrieval.",
+   "unknown": "ours (reliability of our own claim)",
+   "sources": [
+    "tau-bench, Yao et al. 2024: pass^k (read)"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "discovery",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "discover-program",
+      "discover-dense"
+     ],
+     "reps": [
+      2,
+      3
+     ],
+     "cap_usd": 0.08,
+     "old_tasks": true
+    }
+   ]
+  },
+  {
+   "id": "X7",
+   "title": "Judges on the full ladder",
+   "question": "Do the judges rank the ladder the way the checker does (programs first), or do they prefer retrieval's word matches?",
+   "hypothesis": "Judges rate retrieval closer to the curiosity and programs higher on fit; the correlation with 'discovered' stays weak (r 0.3-0.4 before).",
+   "unknown": "the field's (LLM judges for subjective, personal criteria)",
+   "sources": [
+    "Zheng et al. 2023, LLM-as-a-judge (read)",
+    "lab/EVALUATORS.md"
+   ],
+   "after": [
+    "X2"
+   ],
+   "steps": [
+    {
+     "kind": "judge",
+     "agent_models": [
+      "nemotron"
+     ],
+     "judge": "deepseek",
+     "set": "ladder",
+     "arms": [
+      "discover-search",
+      "discover-bm25",
+      "discover-dense",
+      "discover-vector",
+      "discover-kgrag",
+      "discover-spatialrag",
+      "discover-agenticrag",
+      "discover-program"
+     ],
+     "cap_usd": 0.35
+    }
+   ]
+  }
+ ]
+}

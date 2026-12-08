@@ -2,18 +2,6 @@
 
 [← way2bay](README.md) · [Lab](lab/README.md) · [All results](lab/RESULTS.md) · [Discovery study](lab/DISCOVERY.md) <!-- nav -->
 
-
-
-
-
-
-
-
-
-
-
-
-
 Phase: 4 Productize: v0 20/24 (2026-12-03); v2 9/9 vs v1 1/9; v3 9/9 vs v2 1/9 (2026-12-06). Live: v1 at pracha.me/way2bay. Open: owner sign-off on Phase 1 objects and on the v2/v3 task wording; v2+v3 deploy
 Archetype: A decision support on open data (with C: small static software)
 Sector: housing, transportation, public good (relocation decisions on open city data)

@@ -48,8 +48,8 @@ def build_author(model, model_id: str, tools: list):
     return tracer, agent
 
 
-def request(family: str, n: int, avoid: list[str]) -> str:
+def request(family: str, n: int, avoid: list[str], families: dict | None = None) -> str:
     seen = "\n".join(f"- {q}" for q in avoid[-40:]) or "- (none yet)"
-    return (f"Write {n} tasks in the family `{family}`: {FAMILIES[family]}\n"
+    return (f"Write {n} tasks in the family `{family}`: {(families or FAMILIES)[family]}\n"
             f"Make them varied (different tables, places and kinds of reasoning) and of mixed difficulty.\n"
             f"Do not repeat or closely paraphrase these existing tasks:\n{seen}")

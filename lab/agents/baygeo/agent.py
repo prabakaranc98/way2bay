@@ -34,6 +34,8 @@ ARMS = {
     "discover-bm25":    {"prompt": prompts.DISCOVER_BM25,    "tools": "bm25",     "turns": 12, "meter": False},
     "discover-dense":   {"prompt": prompts.DISCOVER_DENSE,   "tools": "dense",    "turns": 12, "meter": False},
     "discover-kgrag":   {"prompt": prompts.DISCOVER_KG,      "tools": "kgrag",    "turns": 12, "meter": False},
+    "discover-spatialrag": {"prompt": prompts.DISCOVER_SPATIALRAG, "tools": "spatialrag", "turns": 12, "meter": False},
+    "discover-agenticrag": {"prompt": prompts.DISCOVER_AGENTICRAG, "tools": "semantic,facts", "turns": 16, "meter": False},
     # way2bay-Bench decisions (Pareto): the same ladder of tools, a decision prompt
     **{f"decide-{k}": {"prompt": prompts.DECIDE_BASE + "\n\n" + v, "turns": 1 if k == "memory" else 14, "meter": False,
                        "tools": {"memory": None, "search": "search", "hybrid": "semantic", "kgrag": "kgrag", "graph": "graph",
@@ -45,6 +47,30 @@ ARMS = {
     "discover-program2": {"prompt": prompts.DISCOVER_PROGRAM2, "tools": "discover", "turns": 10, "meter": False},
     "discover-loop2":    {"prompt": prompts.DISCOVER_LOOP2,    "tools": "discover", "turns": 14, "meter": False},
 }
+
+# One name per system for every report, and the pattern it follows (lab/PRACTICES.md: [W] Anthropic's workflow and agent
+# patterns, [LG] LangGraph's). A setup's name is its family prefix + system; files may add variants (~r2, ~idx2, ~c28).
+SYSTEMS = {
+    "memory": ("memory (no tools)", "single call"), "closed": ("memory (no tools)", "single call"),
+    "bespoke": ("bespoke map tools", "agent with tools"), "sql": ("SQL over places", "agent with tools"),
+    "guided": ("map tools + SQL", "agent with tools"), "analyst": ("SQL analyst (every table)", "agent with tools"),
+    "solver": ("analyst + planner", "agent with a symbolic solver"),
+    "search": ("keyword search", "retrieval"), "vector": ("hybrid search", "retrieval"), "hybrid": ("hybrid search", "retrieval"),
+    "bm25": ("BM25 search", "retrieval"), "dense": ("dense search", "retrieval"), "kgrag": ("knowledge-graph RAG", "retrieval"),
+    "spatialrag": ("Spatial-RAG-style", "retrieval with a spatial filter"),
+    "agenticrag": ("agentic RAG", "chained retrieval with checks"),
+    "graph": ("graph tools", "agent with tools"), "program": ("graph program", "agent writes a program"),
+    "loop": ("program loop", "evaluator-optimizer"), "program2": ("program + match + request check", "agent writes a program"),
+    "loop2": ("loop + match + request check", "evaluator-optimizer"),
+}
+_FULL = {"graph": ("analyst + graph tools", "agent with tools")}  # the C06 QA setup, not the discovery one
+
+
+def system_of(arm: str) -> tuple[str, str]:
+    """(display name, pattern) of a setup or a variant file label such as 'discover-dense~idx2'."""
+    base, _, variant = arm.partition("~")
+    name, pattern = _FULL.get(base) or SYSTEMS.get(base.split("-", 1)[-1], (base, ""))
+    return (f"{name} ~{variant}" if variant else name), pattern
 
 
 def build_agent(arm: str, model, model_id: str, tools: list, turns: int | None = None):

@@ -2,18 +2,6 @@
 
 [← way2bay](README.md) · [Lab](lab/README.md) · [All results](lab/RESULTS.md) · [Discovery study](lab/DISCOVERY.md) <!-- nav -->
 
-
-
-
-
-
-
-
-
-
-
-
-
 Date:
 Status: live | maintained | retired | killed at Phase N
 

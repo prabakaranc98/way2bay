@@ -1,0 +1,18 @@
+{
+ "X4|qwen|decide-memory|r1|": {
+  "gated_out": true,
+  "why": "gate: 0 of 3 first items answered (< 1)"
+ },
+ "X4|nemotron|decide-analyst|r1|": {
+  "gated_out": true,
+  "why": "gate: 0 of 3 first items answered (< 1)"
+ },
+ "X1|inkling|discover-bm25|r1|": {
+  "gated_out": true,
+  "why": "gate: 0 of 5 first items answered (< 2)"
+ },
+ "X1|inkling|discover-dense|r1|": {
+  "gated_out": true,
+  "why": "gate: 0 of 5 first items answered (< 2)"
+ }
+}

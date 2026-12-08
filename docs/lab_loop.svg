@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 974" width="680" height="974" role="img" aria-labelledby="t d">
+  <title id="t">The Lab: tasks, runs, evaluation, improvement</title>
+  <desc id="d">Writer agents turn personas into realistic tasks and code checks every fact; an auditor rates realism and coverage and gates the bench. Registered experiments run the missing cells within a budget. Agents answer through the tool server and every step is traced. Checkers score answers, code and a blind judge score the process, and the shared metrics build one scoreboard. Traces feed the explorer and shareable datasets; development agents read the results and improve the tasks, the harness, the evals and the reports.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#666c3a"/></marker></defs>
+  <style>
+    text { font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; fill: #2b2f28; }
+    .t { fill: #1d4a32; font-size: 19px; font-weight: 700; }
+    .s { fill: #5d6557; font-size: 13.5px; }
+    .l { fill: #666c3a; font-size: 12px; font-weight: 700; letter-spacing: .06em; paint-order: stroke; stroke: #f6f5ef; stroke-width: 6px; }
+    .b { font-size: 15px; font-weight: 650; fill: #1d4a32; }
+    .x { font-size: 13.5px; }
+    .n { font-size: 12.5px; fill: #5d6557; }
+    .e { font-size: 12px; fill: #666c3a; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; }
+    .m { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #2f6b2e; }
+    .card { fill: #ffffff; stroke: #dcdccf; stroke-width: 1.2; }
+    .hl { stroke: #2f6b2e; stroke-width: 1.6; }
+    .zone { fill: #f6f5ef; stroke: #dcdccf; }
+    .flow { stroke: #666c3a; stroke-width: 1.6; }
+    .loop { stroke-dasharray: 5 4; }
+  </style>
+  <rect x="0" y="0" width="680" height="974" rx="16" fill="#ffffff"/>
+  <text x="22" y="34" class="t">The Lab: tasks, runs, evaluation, improvement</text>
+  <text x="22" y="54" class="s">Every step is a module or an agent; every result is traced; development agents close the loop</text>
+  <rect x="22" y="78" width="636" height="245" rx="14" class="zone"/>
+  <rect x="22" y="359" width="636" height="138" rx="14" class="zone"/>
+  <rect x="22" y="533" width="636" height="245" rx="14" class="zone"/>
+  <rect x="22" y="814" width="636" height="138" rx="14" class="zone"/>
+  <path d="M222.7,155.0 H243.7" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M435.3,155.0 H456.3" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M552.7,198 V215.0 H340.0 V235" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M340.0,305 V338.0 H127.3 V390" class="flow" fill="none" marker-end="url(#a)"/>
+  <text x="347.0" y="320" class="e">passes</text>
+  <path d="M222.7,436.0 H243.7" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M435.3,436.0 H456.3" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M539.7,479 V512.0 H180.5 V564" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M565.7,479 V518.5 H499.5 V564" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M180.5,653 V670.0 H327.0 V690" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M499.5,653 V676.5 H353.0 V690" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M340.0,760 V793.0 H552.7 V845" class="flow" fill="none" marker-end="url(#a)"/>
+  <path d="M648.0,891.0 H652 V271.5 H649.0" class="flow loop" fill="none" marker-end="url(#a)"/>
+  <text x="659" y="581.2" class="e" text-anchor="middle" transform="rotate(90 659 581.2)">better tasks</text>
+  <rect x="34.0" y="112" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="112" width="5" height="86" rx="2.5" fill="#666c3a"/>
+  <text x="50.0" y="138" class="b">Personas</text>
+  <text x="50.0" y="160" class="x">written by an agent</text>
+  <text x="50.0" y="179" class="x">home, week, tastes, limits</text>
+  <rect x="246.7" y="112" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="246.7" y="112" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="262.7" y="138" class="b">Writer agents</text>
+  <text x="262.7" y="160" class="x">a profile in prose</text>
+  <text x="262.7" y="179" class="x">a request in their words</text>
+  <rect x="459.3" y="112" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="459.3" y="112" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="475.3" y="138" class="b">Code checks</text>
+  <text x="475.3" y="160" class="x">every fact kept</text>
+  <text x="475.3" y="179" class="x">gold from the data</text>
+  <rect x="34.0" y="238" width="612.0" height="67" rx="10" class="card hl"/>
+  <rect x="34.0" y="238" width="5" height="67" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="264" class="b">Task audit and gate</text>
+  <text x="50.0" y="286" class="x">need, voice, clarity, value · coverage of task dimensions</text>
+  <rect x="34.0" y="393" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="393" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="419" class="b">Experiment registry</text>
+  <text x="50.0" y="441" class="x">question, hypothesis</text>
+  <text x="50.0" y="460" class="x">sources, caps, gates</text>
+  <rect x="246.7" y="393" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="246.7" y="393" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="262.7" y="419" class="b">Agents under test</text>
+  <text x="262.7" y="441" class="x">one model, many setups</text>
+  <text x="262.7" y="460" class="x">tools through MCP</text>
+  <rect x="459.3" y="393" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="459.3" y="393" width="5" height="86" rx="2.5" fill="#666c3a"/>
+  <text x="475.3" y="419" class="b">Traces</text>
+  <text x="475.3" y="441" class="x">every call: tokens, cost,</text>
+  <text x="475.3" y="460" class="x">reasoning, tool output</text>
+  <rect x="34.0" y="567" width="293.0" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="567" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="593" class="b">Outcome</text>
+  <text x="50.0" y="615" class="x">checkers per family</text>
+  <text x="50.0" y="634" class="x">pass, pass^k, cost per pass</text>
+  <rect x="353.0" y="567" width="293.0" height="86" rx="10" class="card"/>
+  <rect x="353.0" y="567" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="369.0" y="593" class="b">Process</text>
+  <text x="369.0" y="615" class="x">grounding, recovery (code)</text>
+  <text x="369.0" y="634" class="x">reasoning (blind judge)</text>
+  <rect x="34.0" y="693" width="612.0" height="67" rx="10" class="card"/>
+  <rect x="34.0" y="693" width="5" height="67" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="719" class="b">Scoreboard</text>
+  <text x="50.0" y="741" class="x">one definition per metric · every family, setup and model</text>
+  <rect x="34.0" y="848" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="34.0" y="848" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="50.0" y="874" class="b">Explorer and health</text>
+  <text x="50.0" y="896" class="x">from the traces:</text>
+  <text x="50.0" y="915" class="x">any item, step by step</text>
+  <rect x="246.7" y="848" width="186.7" height="86" rx="10" class="card"/>
+  <rect x="246.7" y="848" width="5" height="86" rx="2.5" fill="#666c3a"/>
+  <text x="262.7" y="874" class="b">Datasets</text>
+  <text x="262.7" y="896" class="x">tasks and trajectories,</text>
+  <text x="262.7" y="915" class="x">dev / test, ready to share</text>
+  <rect x="459.3" y="848" width="186.7" height="86" rx="10" class="card hl"/>
+  <rect x="459.3" y="848" width="5" height="86" rx="2.5" fill="#2f6b2e"/>
+  <text x="475.3" y="874" class="b">Development agents</text>
+  <text x="475.3" y="896" class="x">tasks, harness, evals,</text>
+  <text x="475.3" y="915" class="x">experiments, reports</text>
+  <text x="36" y="100" class="l">TASKS</text>
+  <text x="36" y="381" class="l">RUNS</text>
+  <text x="36" y="555" class="l">EVALUATION</text>
+  <text x="36" y="836" class="l">USE AND IMPROVE</text>
+</svg>

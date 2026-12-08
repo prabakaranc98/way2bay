@@ -1,0 +1,5667 @@
+{
+ "name": "BayGeoBench-decide2",
+ "version": "decide-0.2-candidates",
+ "frozen": null,
+ "seed": 20261208,
+ "format": "request (the person's words, by the request writer) · profile (context the agent reads) · assumptions (house rules, once)",
+ "skills": {
+  "live": 7,
+  "live_frontier": 7,
+  "meet": 8
+ },
+ "n": 22,
+ "items": [
+  {
+   "id": "decide2-p0-meet",
+   "family": "fellowship",
+   "skill": "meet",
+   "persona": "p0",
+   "text": "Meeting a friend who lives near Rockridge BART — pick one station for us and tell me what we'd give up. You know my week and the kinds of places I'll walk to.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "West Oakland BART"
+    ]
+   },
+   "reference": {
+    "choice": "12th Street / Oakland City Center BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride": "min",
+     "ride_total": "min",
+     "liked": "max"
+    },
+    "candidates": [
+     {
+      "station": "North Berkeley BART",
+      "ride": 30.0,
+      "ride_total": 40.0,
+      "liked": 21
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride": 20.0,
+      "ride_total": 26.0,
+      "liked": 36
+     },
+     {
+      "station": "Powell Street BART",
+      "ride": 20.0,
+      "ride_total": 25.0,
+      "liked": 27
+     },
+     {
+      "station": "Orinda BART",
+      "ride": 30.5,
+      "ride_total": 35.5,
+      "liked": 2
+     },
+     {
+      "station": "West Oakland BART",
+      "ride": 14.0,
+      "ride_total": 25.0,
+      "liked": 3
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride": 28.0,
+      "ride_total": 36.0,
+      "liked": 26
+     },
+     {
+      "station": "Daly City BART",
+      "ride": 34.0,
+      "ride_total": 43.0,
+      "liked": 1
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride": 17.0,
+      "ride_total": 24.0,
+      "liked": 47
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride": 21.0,
+      "ride_total": 25.0,
+      "liked": 28
+     },
+     {
+      "station": "MacArthur BART",
+      "ride": 23.0,
+      "ride_total": 26.0,
+      "liked": 21
+     },
+     {
+      "station": "Lafayette BART",
+      "ride": 35.0,
+      "ride_total": 44.5,
+      "liked": 3
+     },
+     {
+      "station": "Balboa Park BART",
+      "ride": 30.0,
+      "ride_total": 35.0,
+      "liked": 2
+     },
+     {
+      "station": "Glen Park BART",
+      "ride": 28.0,
+      "ride_total": 31.0,
+      "liked": 6
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride": 19.0,
+      "ride_total": 26.0,
+      "liked": 54
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride": 32.5,
+      "ride_total": 45.0,
+      "liked": 7
+     },
+     {
+      "station": "Ashby BART",
+      "ride": 26.0,
+      "ride_total": 32.0,
+      "liked": 13
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride": 22.0,
+      "ride_total": 35.0,
+      "liked": 7
+     },
+     {
+      "station": "Rockridge BART",
+      "ride": 25.5,
+      "ride_total": 25.5,
+      "liked": 24
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride": 25.0,
+      "ride_total": 25.0,
+      "liked": 20
+     },
+     {
+      "station": "San Leandro BART",
+      "ride": 29.0,
+      "ride_total": 49.0,
+      "liked": 3
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride": 18.0,
+      "ride_total": 24.0,
+      "liked": 44
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride": 23.0,
+      "ride_total": 25.0,
+      "liked": 15
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride": 19.0,
+      "ride_total": 29.0,
+      "liked": 19
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "West Oakland BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "24th Street / Mission BART",
+      "Rockridge BART"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "community_garden",
+      "historic",
+      "bakery"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride": "min",
+      "ride_total": "min",
+      "liked": "max"
+     }
+    }
+   ],
+   "profile": "They arrive in San Francisco in January for a research postdoc that splits the week: Tuesdays at Stanford, near Palo Alto Caltrain, Thursdays at Berkeley, near Downtown Berkeley BART, and the other three days at a desk at home. They chose to live near 24th Street / Mission BART so a bakery, a produce stall and a shelf of used books would be within a few blocks. A notebook of street names, old water lines and creek references goes everywhere with them, and they read local history the way other people read novels. A public bookcase, a community garden, anything historic or a good bakery will pull them off a platform. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Meeting a friend who lives near Rockridge BART — pick one station for us and tell me what we'd give up. You know my week and the kinds of places I'll walk to.",
+   "priorities": "For meeting a friend who lives near Rockridge BART, they have said what matters to them: neither of us rides too long (the longer of our two rides); our total riding time; places I like within my walk of the station (my tastes, not my friend's); at least one such place.",
+   "need": {
+    "situation": "meeting a friend who lives near Rockridge BART",
+    "decision": "pick one station to meet at and say what we gave up",
+    "objectives": [
+     "neither of us rides too long (the longer of our two rides)",
+     "our total riding time",
+     "places I like within my walk of the station (my tastes, not my friend's)",
+     "at least one such place"
+    ],
+    "not_in_profile": "the friend lives near Rockridge BART"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p1-live",
+   "family": "decision",
+   "skill": "live",
+   "persona": "p1",
+   "text": "Where should I live near a station? Pick one and tell me what I give up. You know my nights at Fruitvale, the print shop, and that I want art and the everyday stuff within a short walk.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "Montgomery Street BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference": {
+    "choice": "12th Street / Oakland City Center BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "Concord BART",
+      "ride_total": 61.0,
+      "liked": 2,
+      "essentials": 5
+     },
+     {
+      "station": "El Cerrito Del Norte BART",
+      "ride_total": 32.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride_total": 21.0,
+      "liked": 3,
+      "essentials": 1
+     },
+     {
+      "station": "Richmond BART",
+      "ride_total": 40.0,
+      "liked": 2,
+      "essentials": 9
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride_total": 13.0,
+      "liked": 73,
+      "essentials": 4
+     },
+     {
+      "station": "Powell Street BART",
+      "ride_total": 38.0,
+      "liked": 88,
+      "essentials": 18
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 74.0,
+      "liked": 1,
+      "essentials": 1
+     },
+     {
+      "station": "Orinda BART",
+      "ride_total": 28.0,
+      "liked": 5,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 86.0,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "West Oakland BART",
+      "ride_total": 20.0,
+      "liked": 11,
+      "essentials": 2
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride_total": 17.0,
+      "liked": 59,
+      "essentials": 5
+     },
+     {
+      "station": "Daly City BART",
+      "ride_total": 66.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride_total": 32.0,
+      "liked": 106,
+      "essentials": 8
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride_total": 41.0,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 80.0,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride_total": 40.0,
+      "liked": 57,
+      "essentials": 16
+     },
+     {
+      "station": "MacArthur BART",
+      "ride_total": 13.0,
+      "liked": 6,
+      "essentials": 2
+     },
+     {
+      "station": "Lafayette BART",
+      "ride_total": 37.0,
+      "liked": 4,
+      "essentials": 9
+     },
+     {
+      "station": "Hayward BART",
+      "ride_total": 41.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Glen Park BART",
+      "ride_total": 54.0,
+      "liked": 7,
+      "essentials": 6
+     },
+     {
+      "station": "Balboa Park BART",
+      "ride_total": 58.0,
+      "liked": 4,
+      "essentials": 1
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride_total": 13.0,
+      "liked": 83,
+      "essentials": 41
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride_total": 26.0,
+      "liked": 3,
+      "essentials": 6
+     },
+     {
+      "station": "Ashby BART",
+      "ride_total": 13.0,
+      "liked": 17,
+      "essentials": 4
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride_total": 13.0,
+      "liked": 5,
+      "essentials": 10
+     },
+     {
+      "station": "Union City BART",
+      "ride_total": 60.0,
+      "liked": 9,
+      "essentials": 11
+     },
+     {
+      "station": "Rockridge BART",
+      "ride_total": 18.0,
+      "liked": 11,
+      "essentials": 4
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride_total": 48.0,
+      "liked": 45,
+      "essentials": 36
+     },
+     {
+      "station": "San Leandro BART",
+      "ride_total": 27.0,
+      "liked": 4,
+      "essentials": 5
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride_total": 34.0,
+      "liked": 136,
+      "essentials": 8
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride_total": 44.0,
+      "liked": 30,
+      "essentials": 18
+     },
+     {
+      "station": "Fremont BART",
+      "ride_total": 68.0,
+      "liked": 4,
+      "essentials": 6
+     },
+     {
+      "station": "West Dublin / Pleasanton BART",
+      "ride_total": 61.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Pleasant Hill / Contra Costa Centre BART",
+      "ride_total": 51.0,
+      "liked": 2,
+      "essentials": 4
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride_total": 14.0,
+      "liked": 27,
+      "essentials": 20
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "Montgomery Street BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Fruitvale BART",
+      "Ashby BART"
+     ],
+     "max_minutes": 45
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "art_shop",
+      "gallery",
+      "artwork",
+      "cafe"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They live between the Rockridge and Ashby platforms, near Rockridge BART, and work three nights a week as a radiology tech at a hospital ward in Oakland near Fruitvale BART — Mondays, Wednesdays and Fridays, nights — so the train is usually mostly empty when they are on it. The rest of the week is printmaking and looking at walls: they keep a sketchbook of the murals they pass and go to openings even when the show is one room. Saturdays they are at a shared print shop's open studio near Ashby BART. Art shops, galleries, artwork and cafes are what they look for. Their patience for detours is short, so they walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Where should I live near a station? Pick one and tell me what I give up. You know my nights at Fruitvale, the print shop, and that I want art and the everyday stuff within a short walk.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "pick one station and say what I gave up"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p1-live_frontier",
+   "family": "decision",
+   "skill": "live_frontier",
+   "persona": "p1",
+   "text": "Give me every station worth considering for living near — the ones nothing else beats on ride home, places I like within my walk, and essentials close by. I want the full shortlist, not one pick.\n\nAnswer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "Montgomery Street BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference": {
+    "options": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "Montgomery Street BART",
+     "Powell Street BART"
+    ]
+   },
+   "verify": {
+    "family": "decide",
+    "format": "options",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "Concord BART",
+      "ride_total": 61.0,
+      "liked": 2,
+      "essentials": 5
+     },
+     {
+      "station": "El Cerrito Del Norte BART",
+      "ride_total": 32.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride_total": 21.0,
+      "liked": 3,
+      "essentials": 1
+     },
+     {
+      "station": "Richmond BART",
+      "ride_total": 40.0,
+      "liked": 2,
+      "essentials": 9
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride_total": 13.0,
+      "liked": 73,
+      "essentials": 4
+     },
+     {
+      "station": "Powell Street BART",
+      "ride_total": 38.0,
+      "liked": 88,
+      "essentials": 18
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 74.0,
+      "liked": 1,
+      "essentials": 1
+     },
+     {
+      "station": "Orinda BART",
+      "ride_total": 28.0,
+      "liked": 5,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 86.0,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "West Oakland BART",
+      "ride_total": 20.0,
+      "liked": 11,
+      "essentials": 2
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride_total": 17.0,
+      "liked": 59,
+      "essentials": 5
+     },
+     {
+      "station": "Daly City BART",
+      "ride_total": 66.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride_total": 32.0,
+      "liked": 106,
+      "essentials": 8
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride_total": 41.0,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 80.0,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride_total": 40.0,
+      "liked": 57,
+      "essentials": 16
+     },
+     {
+      "station": "MacArthur BART",
+      "ride_total": 13.0,
+      "liked": 6,
+      "essentials": 2
+     },
+     {
+      "station": "Lafayette BART",
+      "ride_total": 37.0,
+      "liked": 4,
+      "essentials": 9
+     },
+     {
+      "station": "Hayward BART",
+      "ride_total": 41.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Glen Park BART",
+      "ride_total": 54.0,
+      "liked": 7,
+      "essentials": 6
+     },
+     {
+      "station": "Balboa Park BART",
+      "ride_total": 58.0,
+      "liked": 4,
+      "essentials": 1
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride_total": 13.0,
+      "liked": 83,
+      "essentials": 41
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride_total": 26.0,
+      "liked": 3,
+      "essentials": 6
+     },
+     {
+      "station": "Ashby BART",
+      "ride_total": 13.0,
+      "liked": 17,
+      "essentials": 4
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride_total": 13.0,
+      "liked": 5,
+      "essentials": 10
+     },
+     {
+      "station": "Union City BART",
+      "ride_total": 60.0,
+      "liked": 9,
+      "essentials": 11
+     },
+     {
+      "station": "Rockridge BART",
+      "ride_total": 18.0,
+      "liked": 11,
+      "essentials": 4
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride_total": 48.0,
+      "liked": 45,
+      "essentials": 36
+     },
+     {
+      "station": "San Leandro BART",
+      "ride_total": 27.0,
+      "liked": 4,
+      "essentials": 5
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride_total": 34.0,
+      "liked": 136,
+      "essentials": 8
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride_total": 44.0,
+      "liked": 30,
+      "essentials": 18
+     },
+     {
+      "station": "Fremont BART",
+      "ride_total": 68.0,
+      "liked": 4,
+      "essentials": 6
+     },
+     {
+      "station": "West Dublin / Pleasanton BART",
+      "ride_total": 61.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Pleasant Hill / Contra Costa Centre BART",
+      "ride_total": 51.0,
+      "liked": 2,
+      "essentials": 4
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride_total": 14.0,
+      "liked": 27,
+      "essentials": 20
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "Montgomery Street BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Fruitvale BART",
+      "Ashby BART"
+     ],
+     "max_minutes": 45
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "art_shop",
+      "gallery",
+      "artwork",
+      "cafe"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They live between the Rockridge and Ashby platforms, near Rockridge BART, and work three nights a week as a radiology tech at a hospital ward in Oakland near Fruitvale BART — Mondays, Wednesdays and Fridays, nights — so the train is usually mostly empty when they are on it. The rest of the week is printmaking and looking at walls: they keep a sketchbook of the murals they pass and go to openings even when the show is one room. Saturdays they are at a shared print shop's open studio near Ashby BART. Art shops, galleries, artwork and cafes are what they look for. Their patience for detours is short, so they walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "request": "Give me every station worth considering for living near — the ones nothing else beats on ride home, places I like within my walk, and essentials close by. I want the full shortlist, not one pick.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "list every station worth considering: those no other station beats on all three"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p1-meet",
+   "family": "fellowship",
+   "skill": "meet",
+   "persona": "p1",
+   "text": "Meeting a friend who lives near Embarcadero BART — pick one station for us and say what we give up. Neither of us should ride too long, and I need something I'd actually like within my walk.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "Montgomery Street BART",
+     "West Oakland BART"
+    ]
+   },
+   "reference": {
+    "choice": "12th Street / Oakland City Center BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride": "min",
+     "ride_total": "min",
+     "liked": "max"
+    },
+    "candidates": [
+     {
+      "station": "El Cerrito Del Norte BART",
+      "ride": 28.5,
+      "ride_total": 44.0,
+      "liked": 2
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride": 23.0,
+      "ride_total": 33.0,
+      "liked": 3
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride": 13.0,
+      "ride_total": 19.0,
+      "liked": 73
+     },
+     {
+      "station": "Powell Street BART",
+      "ride": 20.0,
+      "ride_total": 23.0,
+      "liked": 88
+     },
+     {
+      "station": "Orinda BART",
+      "ride": 23.5,
+      "ride_total": 28.5,
+      "liked": 5
+     },
+     {
+      "station": "West Oakland BART",
+      "ride": 11.0,
+      "ride_total": 18.0,
+      "liked": 11
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride": 21.0,
+      "ride_total": 29.0,
+      "liked": 59
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride": 17.0,
+      "ride_total": 17.0,
+      "liked": 106
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride": 29.0,
+      "ride_total": 56.0,
+      "liked": 2
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride": 21.0,
+      "ride_total": 25.0,
+      "liked": 57
+     },
+     {
+      "station": "MacArthur BART",
+      "ride": 16.0,
+      "ride_total": 19.0,
+      "liked": 6
+     },
+     {
+      "station": "Hayward BART",
+      "ride": 29.0,
+      "ride_total": 56.0,
+      "liked": 4
+     },
+     {
+      "station": "Lafayette BART",
+      "ride": 28.0,
+      "ride_total": 37.5,
+      "liked": 4
+     },
+     {
+      "station": "Balboa Park BART",
+      "ride": 30.0,
+      "ride_total": 43.0,
+      "liked": 4
+     },
+     {
+      "station": "Glen Park BART",
+      "ride": 28.0,
+      "ride_total": 39.0,
+      "liked": 7
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride": 12.0,
+      "ride_total": 19.0,
+      "liked": 83
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride": 25.5,
+      "ride_total": 38.0,
+      "liked": 3
+     },
+     {
+      "station": "Ashby BART",
+      "ride": 19.0,
+      "ride_total": 25.0,
+      "liked": 17
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride": 15.0,
+      "ride_total": 28.0,
+      "liked": 5
+     },
+     {
+      "station": "Rockridge BART",
+      "ride": 18.5,
+      "ride_total": 18.5,
+      "liked": 11
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride": 25.0,
+      "ride_total": 33.0,
+      "liked": 45
+     },
+     {
+      "station": "Bay Fair BART",
+      "ride": 25.0,
+      "ride_total": 48.0,
+      "liked": 1
+     },
+     {
+      "station": "San Leandro BART",
+      "ride": 22.0,
+      "ride_total": 42.0,
+      "liked": 4
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride": 18.0,
+      "ride_total": 19.0,
+      "liked": 136
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride": 23.0,
+      "ride_total": 29.0,
+      "liked": 30
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride": 12.0,
+      "ride_total": 22.0,
+      "liked": 27
+     },
+     {
+      "station": "Oakland International Airport BART",
+      "ride": 27.0,
+      "ride_total": 52.0,
+      "liked": 5
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "Montgomery Street BART",
+     "West Oakland BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Rockridge BART",
+      "Embarcadero BART"
+     ],
+     "max_minutes": 30
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "art_shop",
+      "gallery",
+      "artwork",
+      "cafe"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride": "min",
+      "ride_total": "min",
+      "liked": "max"
+     }
+    }
+   ],
+   "profile": "They live between the Rockridge and Ashby platforms, near Rockridge BART, and work three nights a week as a radiology tech at a hospital ward in Oakland near Fruitvale BART — Mondays, Wednesdays and Fridays, nights — so the train is usually mostly empty when they are on it. The rest of the week is printmaking and looking at walls: they keep a sketchbook of the murals they pass and go to openings even when the show is one room. Saturdays they are at a shared print shop's open studio near Ashby BART. Art shops, galleries, artwork and cafes are what they look for. Their patience for detours is short, so they walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Meeting a friend who lives near Embarcadero BART — pick one station for us and say what we give up. Neither of us should ride too long, and I need something I'd actually like within my walk.",
+   "priorities": "For meeting a friend who lives near Embarcadero BART, they have said what matters to them: neither of us rides too long (the longer of our two rides); our total riding time; places I like within my walk of the station (my tastes, not my friend's); at least one such place.",
+   "need": {
+    "situation": "meeting a friend who lives near Embarcadero BART",
+    "decision": "pick one station to meet at and say what we gave up",
+    "objectives": [
+     "neither of us rides too long (the longer of our two rides)",
+     "our total riding time",
+     "places I like within my walk of the station (my tastes, not my friend's)",
+     "at least one such place"
+    ],
+    "not_in_profile": "the friend lives near Embarcadero BART"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p2-live",
+   "family": "decision",
+   "skill": "live",
+   "persona": "p2",
+   "text": "Pick one station for me to live near and tell me what I'd give up. You know the cinema and the Saturday theatre, and that I want art-and-park kinds of places plus grocery, pharmacy and laundromat close.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference": {
+    "choice": "12th Street / Oakland City Center BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 78.2,
+      "liked": 3,
+      "essentials": 11
+     },
+     {
+      "station": "Concord BART",
+      "ride_total": 87.0,
+      "liked": 2,
+      "essentials": 5
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride_total": 92.2,
+      "liked": 3,
+      "essentials": 8
+     },
+     {
+      "station": "El Cerrito Del Norte BART",
+      "ride_total": 64.0,
+      "liked": 5,
+      "essentials": 3
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride_total": 53.0,
+      "liked": 9,
+      "essentials": 1
+     },
+     {
+      "station": "Richmond BART",
+      "ride_total": 72.0,
+      "liked": 2,
+      "essentials": 9
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride_total": 33.0,
+      "liked": 21,
+      "essentials": 4
+     },
+     {
+      "station": "Powell Street BART",
+      "ride_total": 3.0,
+      "liked": 27,
+      "essentials": 18
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 33.0,
+      "liked": 1,
+      "essentials": 1
+     },
+     {
+      "station": "Orinda BART",
+      "ride_total": 54.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 76.2,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 82.2,
+      "liked": 3,
+      "essentials": 10
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 45.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "West Oakland BART",
+      "ride_total": 21.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride_total": 49.0,
+      "liked": 19,
+      "essentials": 5
+     },
+     {
+      "station": "South San Francisco Caltrain",
+      "ride_total": 79.2,
+      "liked": 3,
+      "essentials": 1
+     },
+     {
+      "station": "Daly City BART",
+      "ride_total": 25.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 63.0,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "San Bruno Caltrain",
+      "ride_total": 74.2,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride_total": 7.0,
+      "liked": 17,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 39.0,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride_total": 65.0,
+      "liked": 1,
+      "essentials": 8
+     },
+     {
+      "station": "22nd Street Caltrain",
+      "ride_total": 94.2,
+      "liked": 8,
+      "essentials": 2
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride_total": 3.0,
+      "liked": 25,
+      "essentials": 16
+     },
+     {
+      "station": "MacArthur BART",
+      "ride_total": 39.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "Hayward BART",
+      "ride_total": 65.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Balboa Park BART",
+      "ride_total": 17.0,
+      "liked": 3,
+      "essentials": 1
+     },
+     {
+      "station": "Lafayette BART",
+      "ride_total": 63.0,
+      "liked": 1,
+      "essentials": 9
+     },
+     {
+      "station": "Glen Park BART",
+      "ride_total": 13.0,
+      "liked": 6,
+      "essentials": 6
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride_total": 31.0,
+      "liked": 19,
+      "essentials": 41
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 68.2,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride_total": 58.0,
+      "liked": 8,
+      "essentials": 6
+     },
+     {
+      "station": "Ashby BART",
+      "ride_total": 45.0,
+      "liked": 5,
+      "essentials": 4
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride_total": 37.0,
+      "liked": 5,
+      "essentials": 10
+     },
+     {
+      "station": "Union City BART",
+      "ride_total": 84.0,
+      "liked": 1,
+      "essentials": 11
+     },
+     {
+      "station": "Rockridge BART",
+      "ride_total": 44.0,
+      "liked": 4,
+      "essentials": 4
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride_total": 7.0,
+      "liked": 8,
+      "essentials": 36
+     },
+     {
+      "station": "Bayshore Caltrain",
+      "ride_total": 89.2,
+      "liked": 1,
+      "essentials": 2
+     },
+     {
+      "station": "San Leandro BART",
+      "ride_total": 51.0,
+      "liked": 3,
+      "essentials": 5
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride_total": 5.0,
+      "liked": 23,
+      "essentials": 8
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride_total": 3.0,
+      "liked": 11,
+      "essentials": 18
+     },
+     {
+      "station": "Fremont BART",
+      "ride_total": 92.0,
+      "liked": 1,
+      "essentials": 6
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride_total": 96.2,
+      "liked": 3,
+      "essentials": 5
+     },
+     {
+      "station": "Pleasant Hill / Contra Costa Centre BART",
+      "ride_total": 77.0,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride_total": 31.0,
+      "liked": 10,
+      "essentials": 20
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "16th Street / Mission BART",
+      "Powell Street BART"
+     ],
+     "max_minutes": 50
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "cinema",
+      "stage",
+      "park",
+      "viewpoint"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They run the box office at a small repertory cinema in the Mission, near 16th Street / Mission BART, four evenings a week — Tuesdays through Fridays — and usher at a downtown theatre near Powell Street BART on Saturdays. Their days are their own, which means they are outside before the city is properly awake and know which park bench is good at which hour. A notebook records when places fill up and empty out, since the times are half the character of a place. Cinema, stage, a park and a viewpoint are the kinds of place they seek out. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing, and at most 50 minutes home from a weekly place. Home is near Glen Park BART.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Pick one station for me to live near and tell me what I'd give up. You know the cinema and the Saturday theatre, and that I want art-and-park kinds of places plus grocery, pharmacy and laundromat close.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "pick one station and say what I gave up"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p2-live_frontier",
+   "family": "decision",
+   "skill": "live_frontier",
+   "persona": "p2",
+   "text": "Which stations are actually worth considering for living near — the ones nothing else beats on ride home, places I like within my walk, and essentials within ten minutes? List them all rather than one winner.\n\nAnswer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference": {
+    "options": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "Powell Street BART"
+    ]
+   },
+   "verify": {
+    "family": "decide",
+    "format": "options",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 78.2,
+      "liked": 3,
+      "essentials": 11
+     },
+     {
+      "station": "Concord BART",
+      "ride_total": 87.0,
+      "liked": 2,
+      "essentials": 5
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride_total": 92.2,
+      "liked": 3,
+      "essentials": 8
+     },
+     {
+      "station": "El Cerrito Del Norte BART",
+      "ride_total": 64.0,
+      "liked": 5,
+      "essentials": 3
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride_total": 53.0,
+      "liked": 9,
+      "essentials": 1
+     },
+     {
+      "station": "Richmond BART",
+      "ride_total": 72.0,
+      "liked": 2,
+      "essentials": 9
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride_total": 33.0,
+      "liked": 21,
+      "essentials": 4
+     },
+     {
+      "station": "Powell Street BART",
+      "ride_total": 3.0,
+      "liked": 27,
+      "essentials": 18
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 33.0,
+      "liked": 1,
+      "essentials": 1
+     },
+     {
+      "station": "Orinda BART",
+      "ride_total": 54.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 76.2,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 82.2,
+      "liked": 3,
+      "essentials": 10
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 45.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "West Oakland BART",
+      "ride_total": 21.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride_total": 49.0,
+      "liked": 19,
+      "essentials": 5
+     },
+     {
+      "station": "South San Francisco Caltrain",
+      "ride_total": 79.2,
+      "liked": 3,
+      "essentials": 1
+     },
+     {
+      "station": "Daly City BART",
+      "ride_total": 25.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 63.0,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "San Bruno Caltrain",
+      "ride_total": 74.2,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride_total": 7.0,
+      "liked": 17,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 39.0,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride_total": 65.0,
+      "liked": 1,
+      "essentials": 8
+     },
+     {
+      "station": "22nd Street Caltrain",
+      "ride_total": 94.2,
+      "liked": 8,
+      "essentials": 2
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride_total": 3.0,
+      "liked": 25,
+      "essentials": 16
+     },
+     {
+      "station": "MacArthur BART",
+      "ride_total": 39.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "Hayward BART",
+      "ride_total": 65.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "Balboa Park BART",
+      "ride_total": 17.0,
+      "liked": 3,
+      "essentials": 1
+     },
+     {
+      "station": "Lafayette BART",
+      "ride_total": 63.0,
+      "liked": 1,
+      "essentials": 9
+     },
+     {
+      "station": "Glen Park BART",
+      "ride_total": 13.0,
+      "liked": 6,
+      "essentials": 6
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride_total": 31.0,
+      "liked": 19,
+      "essentials": 41
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 68.2,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride_total": 58.0,
+      "liked": 8,
+      "essentials": 6
+     },
+     {
+      "station": "Ashby BART",
+      "ride_total": 45.0,
+      "liked": 5,
+      "essentials": 4
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride_total": 37.0,
+      "liked": 5,
+      "essentials": 10
+     },
+     {
+      "station": "Union City BART",
+      "ride_total": 84.0,
+      "liked": 1,
+      "essentials": 11
+     },
+     {
+      "station": "Rockridge BART",
+      "ride_total": 44.0,
+      "liked": 4,
+      "essentials": 4
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride_total": 7.0,
+      "liked": 8,
+      "essentials": 36
+     },
+     {
+      "station": "Bayshore Caltrain",
+      "ride_total": 89.2,
+      "liked": 1,
+      "essentials": 2
+     },
+     {
+      "station": "San Leandro BART",
+      "ride_total": 51.0,
+      "liked": 3,
+      "essentials": 5
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride_total": 5.0,
+      "liked": 23,
+      "essentials": 8
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride_total": 3.0,
+      "liked": 11,
+      "essentials": 18
+     },
+     {
+      "station": "Fremont BART",
+      "ride_total": 92.0,
+      "liked": 1,
+      "essentials": 6
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride_total": 96.2,
+      "liked": 3,
+      "essentials": 5
+     },
+     {
+      "station": "Pleasant Hill / Contra Costa Centre BART",
+      "ride_total": 77.0,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride_total": 31.0,
+      "liked": 10,
+      "essentials": 20
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "16th Street / Mission BART",
+      "Powell Street BART"
+     ],
+     "max_minutes": 50
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "cinema",
+      "stage",
+      "park",
+      "viewpoint"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They run the box office at a small repertory cinema in the Mission, near 16th Street / Mission BART, four evenings a week — Tuesdays through Fridays — and usher at a downtown theatre near Powell Street BART on Saturdays. Their days are their own, which means they are outside before the city is properly awake and know which park bench is good at which hour. A notebook records when places fill up and empty out, since the times are half the character of a place. Cinema, stage, a park and a viewpoint are the kinds of place they seek out. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing, and at most 50 minutes home from a weekly place. Home is near Glen Park BART.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "request": "Which stations are actually worth considering for living near — the ones nothing else beats on ride home, places I like within my walk, and essentials within ten minutes? List them all rather than one winner.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "list every station worth considering: those no other station beats on all three"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p2-meet",
+   "family": "fellowship",
+   "skill": "meet",
+   "persona": "p2",
+   "text": "A friend lives near MacArthur BART — pick one station for us to meet at and tell me what we'd give up. Keep both our rides reasonable and give me something I like within my walk.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "Embarcadero BART",
+     "Montgomery Street BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference": {
+    "choice": "Embarcadero BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride": "min",
+     "ride_total": "min",
+     "liked": "max"
+    },
+    "candidates": [
+     {
+      "station": "North Berkeley BART",
+      "ride": 32.0,
+      "ride_total": 39.0,
+      "liked": 9
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride": 22.0,
+      "ride_total": 25.0,
+      "liked": 21
+     },
+     {
+      "station": "Powell Street BART",
+      "ride": 17.0,
+      "ride_total": 24.0,
+      "liked": 27
+     },
+     {
+      "station": "Colma BART",
+      "ride": 35.0,
+      "ride_total": 45.0,
+      "liked": 1
+     },
+     {
+      "station": "Orinda BART",
+      "ride": 32.5,
+      "ride_total": 40.0,
+      "liked": 2
+     },
+     {
+      "station": "West Oakland BART",
+      "ride": 16.0,
+      "ride_total": 24.0,
+      "liked": 4
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride": 30.0,
+      "ride_total": 35.0,
+      "liked": 19
+     },
+     {
+      "station": "Coliseum BART",
+      "ride": 27.0,
+      "ride_total": 40.0,
+      "liked": 1
+     },
+     {
+      "station": "Daly City BART",
+      "ride": 31.0,
+      "ride_total": 37.0,
+      "liked": 3
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride": 14.0,
+      "ride_total": 23.0,
+      "liked": 17
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride": 18.0,
+      "ride_total": 24.0,
+      "liked": 25
+     },
+     {
+      "station": "MacArthur BART",
+      "ride": 25.0,
+      "ride_total": 25.0,
+      "liked": 3
+     },
+     {
+      "station": "Balboa Park BART",
+      "ride": 27.0,
+      "ride_total": 29.0,
+      "liked": 3
+     },
+     {
+      "station": "Glen Park BART",
+      "ride": 25.0,
+      "ride_total": 25.0,
+      "liked": 6
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride": 21.0,
+      "ride_total": 25.0,
+      "liked": 19
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride": 34.5,
+      "ride_total": 44.0,
+      "liked": 8
+     },
+     {
+      "station": "Ashby BART",
+      "ride": 28.0,
+      "ride_total": 31.0,
+      "liked": 5
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride": 24.0,
+      "ride_total": 34.0,
+      "liked": 5
+     },
+     {
+      "station": "Rockridge BART",
+      "ride": 27.5,
+      "ride_total": 30.0,
+      "liked": 4
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride": 22.0,
+      "ride_total": 24.0,
+      "liked": 8
+     },
+     {
+      "station": "Bay Fair BART",
+      "ride": 34.0,
+      "ride_total": 54.0,
+      "liked": 2
+     },
+     {
+      "station": "San Leandro BART",
+      "ride": 31.0,
+      "ride_total": 48.0,
+      "liked": 3
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride": 15.0,
+      "ride_total": 23.0,
+      "liked": 23
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride": 20.0,
+      "ride_total": 24.0,
+      "liked": 11
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride": 21.0,
+      "ride_total": 28.0,
+      "liked": 10
+     }
+    ],
+    "frontier": [
+     "Embarcadero BART",
+     "Montgomery Street BART",
+     "Powell Street BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Glen Park BART",
+      "MacArthur BART"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "cinema",
+      "stage",
+      "park",
+      "viewpoint"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride": "min",
+      "ride_total": "min",
+      "liked": "max"
+     }
+    }
+   ],
+   "profile": "They run the box office at a small repertory cinema in the Mission, near 16th Street / Mission BART, four evenings a week — Tuesdays through Fridays — and usher at a downtown theatre near Powell Street BART on Saturdays. Their days are their own, which means they are outside before the city is properly awake and know which park bench is good at which hour. A notebook records when places fill up and empty out, since the times are half the character of a place. Cinema, stage, a park and a viewpoint are the kinds of place they seek out. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing, and at most 50 minutes home from a weekly place. Home is near Glen Park BART.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "A friend lives near MacArthur BART — pick one station for us to meet at and tell me what we'd give up. Keep both our rides reasonable and give me something I like within my walk.",
+   "priorities": "For meeting a friend who lives near MacArthur BART, they have said what matters to them: neither of us rides too long (the longer of our two rides); our total riding time; places I like within my walk of the station (my tastes, not my friend's); at least one such place.",
+   "need": {
+    "situation": "meeting a friend who lives near MacArthur BART",
+    "decision": "pick one station to meet at and say what we gave up",
+    "objectives": [
+     "neither of us rides too long (the longer of our two rides)",
+     "our total riding time",
+     "places I like within my walk of the station (my tastes, not my friend's)",
+     "at least one such place"
+    ],
+    "not_in_profile": "the friend lives near MacArthur BART"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p3-live",
+   "family": "decision",
+   "skill": "live",
+   "persona": "p3",
+   "text": "Pick one station for me to live near and tell me what I give up. You know the Palo Alto and Burlingame rides; I want markets and painted walls within my walk, plus the everyday stuff close.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "Redwood City Caltrain",
+     "San Francisco Caltrain"
+    ]
+   },
+   "reference": {
+    "choice": "Redwood City Caltrain"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 19.0,
+      "liked": 17,
+      "essentials": 11
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride_total": 22.0,
+      "liked": 4,
+      "essentials": 8
+     },
+     {
+      "station": "Sunnyvale Caltrain",
+      "ride_total": 41.0,
+      "liked": 11,
+      "essentials": 3
+     },
+     {
+      "station": "San Antonio Caltrain",
+      "ride_total": 33.0,
+      "liked": 3,
+      "essentials": 4
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 58.2,
+      "liked": 1,
+      "essentials": 1
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 21.0,
+      "liked": 3,
+      "essentials": 10
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 19.0,
+      "liked": 16,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 46.2,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "Palo Alto Caltrain",
+      "ride_total": 19.0,
+      "liked": 19,
+      "essentials": 5
+     },
+     {
+      "station": "Lawrence Caltrain",
+      "ride_total": 47.0,
+      "liked": 5,
+      "essentials": 6
+     },
+     {
+      "station": "South San Francisco Caltrain",
+      "ride_total": 36.0,
+      "liked": 5,
+      "essentials": 1
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 30.2,
+      "liked": 6,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 52.2,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "22nd Street Caltrain",
+      "ride_total": 51.0,
+      "liked": 12,
+      "essentials": 2
+     },
+     {
+      "station": "California Avenue Caltrain",
+      "ride_total": 25.0,
+      "liked": 11,
+      "essentials": 5
+     },
+     {
+      "station": "Mountain View Caltrain",
+      "ride_total": 33.0,
+      "liked": 16,
+      "essentials": 7
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 25.0,
+      "liked": 6,
+      "essentials": 8
+     },
+     {
+      "station": "Menlo Park Caltrain",
+      "ride_total": 20.0,
+      "liked": 17,
+      "essentials": 11
+     },
+     {
+      "station": "Santa Clara Caltrain",
+      "ride_total": 57.0,
+      "liked": 5,
+      "essentials": 1
+     },
+     {
+      "station": "College Park Caltrain",
+      "ride_total": 61.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride_total": 22.0,
+      "liked": 5,
+      "essentials": 5
+     },
+     {
+      "station": "San Francisco Caltrain",
+      "ride_total": 63.0,
+      "liked": 22,
+      "essentials": 7
+     },
+     {
+      "station": "Redwood City Caltrain",
+      "ride_total": 19.0,
+      "liked": 21,
+      "essentials": 11
+     }
+    ],
+    "frontier": [
+     "Redwood City Caltrain",
+     "San Francisco Caltrain"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Palo Alto Caltrain",
+      "Burlingame Caltrain"
+     ],
+     "max_minutes": 40
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "library",
+      "cafe",
+      "market",
+      "artwork"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They are at a lab bench in Palo Alto, near Palo Alto Caltrain, three days a week, with Tuesdays and Thursdays among them, and they ride the same stretch of track so often that they can tell which fences are new. Saturdays they take a shift at the neighbourhood library near Burlingame Caltrain. Their nights are quiet: they read on the train, return library books late, and keep a running list of what has closed and what is being built on each block. A market or a wall someone painted is their favourite excuse to get off a train early, and a cafe will do it too. From home near San Mateo Caltrain they walk at most 10 minutes from a station, ride at most 25 minutes for an outing and at most 40 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Pick one station for me to live near and tell me what I give up. You know the Palo Alto and Burlingame rides; I want markets and painted walls within my walk, plus the everyday stuff close.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "pick one station and say what I gave up"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p3-live_frontier",
+   "family": "decision",
+   "skill": "live_frontier",
+   "persona": "p3",
+   "text": "Picking where to live, near a BART or Caltrain stop. Don't narrow it to one — list every station worth considering, the ones nothing else beats. Everyday essentials within a short walk matter to me, and you already know my week.\n\nAnswer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "Redwood City Caltrain",
+     "San Francisco Caltrain"
+    ]
+   },
+   "reference": {
+    "options": [
+     "Redwood City Caltrain",
+     "San Francisco Caltrain"
+    ]
+   },
+   "verify": {
+    "family": "decide",
+    "format": "options",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 19.0,
+      "liked": 17,
+      "essentials": 11
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride_total": 22.0,
+      "liked": 4,
+      "essentials": 8
+     },
+     {
+      "station": "Sunnyvale Caltrain",
+      "ride_total": 41.0,
+      "liked": 11,
+      "essentials": 3
+     },
+     {
+      "station": "San Antonio Caltrain",
+      "ride_total": 33.0,
+      "liked": 3,
+      "essentials": 4
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 58.2,
+      "liked": 1,
+      "essentials": 1
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 21.0,
+      "liked": 3,
+      "essentials": 10
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 19.0,
+      "liked": 16,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 46.2,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "Palo Alto Caltrain",
+      "ride_total": 19.0,
+      "liked": 19,
+      "essentials": 5
+     },
+     {
+      "station": "Lawrence Caltrain",
+      "ride_total": 47.0,
+      "liked": 5,
+      "essentials": 6
+     },
+     {
+      "station": "South San Francisco Caltrain",
+      "ride_total": 36.0,
+      "liked": 5,
+      "essentials": 1
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 30.2,
+      "liked": 6,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 52.2,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "22nd Street Caltrain",
+      "ride_total": 51.0,
+      "liked": 12,
+      "essentials": 2
+     },
+     {
+      "station": "California Avenue Caltrain",
+      "ride_total": 25.0,
+      "liked": 11,
+      "essentials": 5
+     },
+     {
+      "station": "Mountain View Caltrain",
+      "ride_total": 33.0,
+      "liked": 16,
+      "essentials": 7
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 25.0,
+      "liked": 6,
+      "essentials": 8
+     },
+     {
+      "station": "Menlo Park Caltrain",
+      "ride_total": 20.0,
+      "liked": 17,
+      "essentials": 11
+     },
+     {
+      "station": "Santa Clara Caltrain",
+      "ride_total": 57.0,
+      "liked": 5,
+      "essentials": 1
+     },
+     {
+      "station": "College Park Caltrain",
+      "ride_total": 61.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride_total": 22.0,
+      "liked": 5,
+      "essentials": 5
+     },
+     {
+      "station": "San Francisco Caltrain",
+      "ride_total": 63.0,
+      "liked": 22,
+      "essentials": 7
+     },
+     {
+      "station": "Redwood City Caltrain",
+      "ride_total": 19.0,
+      "liked": 21,
+      "essentials": 11
+     }
+    ],
+    "frontier": [
+     "Redwood City Caltrain",
+     "San Francisco Caltrain"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Palo Alto Caltrain",
+      "Burlingame Caltrain"
+     ],
+     "max_minutes": 40
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "library",
+      "cafe",
+      "market",
+      "artwork"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They are at a lab bench in Palo Alto, near Palo Alto Caltrain, three days a week, with Tuesdays and Thursdays among them, and they ride the same stretch of track so often that they can tell which fences are new. Saturdays they take a shift at the neighbourhood library near Burlingame Caltrain. Their nights are quiet: they read on the train, return library books late, and keep a running list of what has closed and what is being built on each block. A market or a wall someone painted is their favourite excuse to get off a train early, and a cafe will do it too. From home near San Mateo Caltrain they walk at most 10 minutes from a station, ride at most 25 minutes for an outing and at most 40 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "request": "Picking where to live, near a BART or Caltrain stop. Don't narrow it to one — list every station worth considering, the ones nothing else beats. Everyday essentials within a short walk matter to me, and you already know my week.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "list every station worth considering: those no other station beats on all three"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p3-meet",
+   "family": "fellowship",
+   "skill": "meet",
+   "persona": "p3",
+   "text": "Meeting a friend who lives near Daly City BART. Pick one station for us and tell me what we gave up. Neither of us should ride too long, and I want something I like within a short walk once we're there — you know my taste in places.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "Daly City BART",
+     "San Bruno BART",
+     "San Francisco International Airport BART"
+    ]
+   },
+   "reference": {
+    "choice": "Daly City BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride": "min",
+     "ride_total": "min",
+     "liked": "max"
+    },
+    "candidates": [
+     {
+      "station": "Colma BART",
+      "ride": 21.6,
+      "ride_total": 25.6,
+      "liked": 1
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride": 21.6,
+      "ride_total": 26.6,
+      "liked": 6
+     },
+     {
+      "station": "San Bruno BART",
+      "ride": 15.6,
+      "ride_total": 25.6,
+      "liked": 5
+     },
+     {
+      "station": "Daly City BART",
+      "ride": 24.6,
+      "ride_total": 24.6,
+      "liked": 4
+     },
+     {
+      "station": "Millbrae BART",
+      "ride": 19.0,
+      "ride_total": 26.6,
+      "liked": 6
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride": 18.6,
+      "ride_total": 25.6,
+      "liked": 1
+     },
+     {
+      "station": "San Francisco International Airport BART",
+      "ride": 15.0,
+      "ride_total": 26.6,
+      "liked": 22
+     }
+    ],
+    "frontier": [
+     "Daly City BART",
+     "San Bruno BART",
+     "San Francisco International Airport BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "San Mateo Caltrain",
+      "Daly City BART"
+     ],
+     "max_minutes": 25
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "library",
+      "cafe",
+      "market",
+      "artwork"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride": "min",
+      "ride_total": "min",
+      "liked": "max"
+     }
+    }
+   ],
+   "profile": "They are at a lab bench in Palo Alto, near Palo Alto Caltrain, three days a week, with Tuesdays and Thursdays among them, and they ride the same stretch of track so often that they can tell which fences are new. Saturdays they take a shift at the neighbourhood library near Burlingame Caltrain. Their nights are quiet: they read on the train, return library books late, and keep a running list of what has closed and what is being built on each block. A market or a wall someone painted is their favourite excuse to get off a train early, and a cafe will do it too. From home near San Mateo Caltrain they walk at most 10 minutes from a station, ride at most 25 minutes for an outing and at most 40 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Meeting a friend who lives near Daly City BART. Pick one station for us and tell me what we gave up. Neither of us should ride too long, and I want something I like within a short walk once we're there — you know my taste in places.",
+   "priorities": "For meeting a friend who lives near Daly City BART, they have said what matters to them: neither of us rides too long (the longer of our two rides); our total riding time; places I like within my walk of the station (my tastes, not my friend's); at least one such place.",
+   "need": {
+    "situation": "meeting a friend who lives near Daly City BART",
+    "decision": "pick one station to meet at and say what we gave up",
+    "objectives": [
+     "neither of us rides too long (the longer of our two rides)",
+     "our total riding time",
+     "places I like within my walk of the station (my tastes, not my friend's)",
+     "at least one such place"
+    ],
+    "not_in_profile": "the friend lives near Daly City BART"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p4-live",
+   "family": "decision",
+   "skill": "live",
+   "persona": "p4",
+   "text": "Time to settle where I live, near a BART or Caltrain stop. Pick one station and say what I gave up. Shorter rides home from my weekly places, added up, is the thing I'd hate to lose. You know the rest of my week.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain",
+     "Redwood City Caltrain"
+    ]
+   },
+   "reference": {
+    "choice": "Menlo Park Caltrain"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 60.0,
+      "liked": 19,
+      "essentials": 11
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride_total": 52.0,
+      "liked": 8,
+      "essentials": 8
+     },
+     {
+      "station": "Sunnyvale Caltrain",
+      "ride_total": 14.0,
+      "liked": 10,
+      "essentials": 3
+     },
+     {
+      "station": "Tamien Caltrain",
+      "ride_total": 25.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "San Antonio Caltrain",
+      "ride_total": 20.0,
+      "liked": 7,
+      "essentials": 4
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 60.0,
+      "liked": 6,
+      "essentials": 10
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 66.0,
+      "liked": 17,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 91.2,
+      "liked": 7,
+      "essentials": 2
+     },
+     {
+      "station": "San Jose Diridon Caltrain",
+      "ride_total": 15.0,
+      "liked": 6,
+      "essentials": 3
+     },
+     {
+      "station": "Palo Alto Caltrain",
+      "ride_total": 28.0,
+      "liked": 32,
+      "essentials": 5
+     },
+     {
+      "station": "Lawrence Caltrain",
+      "ride_total": 18.0,
+      "liked": 6,
+      "essentials": 6
+     },
+     {
+      "station": "South San Francisco Caltrain",
+      "ride_total": 81.0,
+      "liked": 7,
+      "essentials": 1
+     },
+     {
+      "station": "San Bruno Caltrain",
+      "ride_total": 76.0,
+      "liked": 6,
+      "essentials": 2
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 75.2,
+      "liked": 9,
+      "essentials": 8
+     },
+     {
+      "station": "22nd Street Caltrain",
+      "ride_total": 96.0,
+      "liked": 24,
+      "essentials": 2
+     },
+     {
+      "station": "California Avenue Caltrain",
+      "ride_total": 26.0,
+      "liked": 15,
+      "essentials": 5
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 70.0,
+      "liked": 9,
+      "essentials": 8
+     },
+     {
+      "station": "Mountain View Caltrain",
+      "ride_total": 14.0,
+      "liked": 17,
+      "essentials": 7
+     },
+     {
+      "station": "Menlo Park Caltrain",
+      "ride_total": 34.0,
+      "liked": 19,
+      "essentials": 11
+     },
+     {
+      "station": "Santa Clara Caltrain",
+      "ride_total": 18.0,
+      "liked": 4,
+      "essentials": 1
+     },
+     {
+      "station": "Bayshore Caltrain",
+      "ride_total": 91.0,
+      "liked": 2,
+      "essentials": 2
+     },
+     {
+      "station": "College Park Caltrain",
+      "ride_total": 22.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride_total": 48.0,
+      "liked": 9,
+      "essentials": 5
+     },
+     {
+      "station": "Redwood City Caltrain",
+      "ride_total": 40.0,
+      "liked": 22,
+      "essentials": 11
+     }
+    ],
+    "frontier": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain",
+     "Redwood City Caltrain"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Mountain View Caltrain",
+      "San Jose Diridon Caltrain"
+     ],
+     "max_minutes": 55
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "market",
+      "cafe",
+      "bike_shop",
+      "park"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They work at a bike shop a few blocks from the Diridon platforms and spend Tuesdays at a workshop up the line near Mountain View Caltrain, rebuilding donated bikes. Sunday mornings they are up early for the market near home, by San Jose Diridon Caltrain. They are the person who notices which corner of a park has a crowd and which one is empty, and they ride most weekends, so a hill or ten flat miles is fine by them. Markets, cafes, bike shops and parks are what they head for. They walk at most 12 minutes from a station, ride at most 40 minutes for an outing, and at most 55 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Time to settle where I live, near a BART or Caltrain stop. Pick one station and say what I gave up. Shorter rides home from my weekly places, added up, is the thing I'd hate to lose. You know the rest of my week.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "pick one station and say what I gave up"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p4-live_frontier",
+   "family": "decision",
+   "skill": "live_frontier",
+   "persona": "p4",
+   "text": "Choosing where to live, near BART or Caltrain. Don't pick for me — list every station worth considering, the ones nothing else beats across the board. I want places I like and essentials both within a short walk of the station.\n\nAnswer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain",
+     "Redwood City Caltrain"
+    ]
+   },
+   "reference": {
+    "options": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain",
+     "Redwood City Caltrain"
+    ]
+   },
+   "verify": {
+    "family": "decide",
+    "format": "options",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 60.0,
+      "liked": 19,
+      "essentials": 11
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride_total": 52.0,
+      "liked": 8,
+      "essentials": 8
+     },
+     {
+      "station": "Sunnyvale Caltrain",
+      "ride_total": 14.0,
+      "liked": 10,
+      "essentials": 3
+     },
+     {
+      "station": "Tamien Caltrain",
+      "ride_total": 25.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "San Antonio Caltrain",
+      "ride_total": 20.0,
+      "liked": 7,
+      "essentials": 4
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 60.0,
+      "liked": 6,
+      "essentials": 10
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 66.0,
+      "liked": 17,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 91.2,
+      "liked": 7,
+      "essentials": 2
+     },
+     {
+      "station": "San Jose Diridon Caltrain",
+      "ride_total": 15.0,
+      "liked": 6,
+      "essentials": 3
+     },
+     {
+      "station": "Palo Alto Caltrain",
+      "ride_total": 28.0,
+      "liked": 32,
+      "essentials": 5
+     },
+     {
+      "station": "Lawrence Caltrain",
+      "ride_total": 18.0,
+      "liked": 6,
+      "essentials": 6
+     },
+     {
+      "station": "South San Francisco Caltrain",
+      "ride_total": 81.0,
+      "liked": 7,
+      "essentials": 1
+     },
+     {
+      "station": "San Bruno Caltrain",
+      "ride_total": 76.0,
+      "liked": 6,
+      "essentials": 2
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 75.2,
+      "liked": 9,
+      "essentials": 8
+     },
+     {
+      "station": "22nd Street Caltrain",
+      "ride_total": 96.0,
+      "liked": 24,
+      "essentials": 2
+     },
+     {
+      "station": "California Avenue Caltrain",
+      "ride_total": 26.0,
+      "liked": 15,
+      "essentials": 5
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 70.0,
+      "liked": 9,
+      "essentials": 8
+     },
+     {
+      "station": "Mountain View Caltrain",
+      "ride_total": 14.0,
+      "liked": 17,
+      "essentials": 7
+     },
+     {
+      "station": "Menlo Park Caltrain",
+      "ride_total": 34.0,
+      "liked": 19,
+      "essentials": 11
+     },
+     {
+      "station": "Santa Clara Caltrain",
+      "ride_total": 18.0,
+      "liked": 4,
+      "essentials": 1
+     },
+     {
+      "station": "Bayshore Caltrain",
+      "ride_total": 91.0,
+      "liked": 2,
+      "essentials": 2
+     },
+     {
+      "station": "College Park Caltrain",
+      "ride_total": 22.0,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride_total": 48.0,
+      "liked": 9,
+      "essentials": 5
+     },
+     {
+      "station": "Redwood City Caltrain",
+      "ride_total": 40.0,
+      "liked": 22,
+      "essentials": 11
+     }
+    ],
+    "frontier": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain",
+     "Redwood City Caltrain"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Mountain View Caltrain",
+      "San Jose Diridon Caltrain"
+     ],
+     "max_minutes": 55
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "market",
+      "cafe",
+      "bike_shop",
+      "park"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They work at a bike shop a few blocks from the Diridon platforms and spend Tuesdays at a workshop up the line near Mountain View Caltrain, rebuilding donated bikes. Sunday mornings they are up early for the market near home, by San Jose Diridon Caltrain. They are the person who notices which corner of a park has a crowd and which one is empty, and they ride most weekends, so a hill or ten flat miles is fine by them. Markets, cafes, bike shops and parks are what they head for. They walk at most 12 minutes from a station, ride at most 40 minutes for an outing, and at most 55 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "request": "Choosing where to live, near BART or Caltrain. Don't pick for me — list every station worth considering, the ones nothing else beats across the board. I want places I like and essentials both within a short walk of the station.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "list every station worth considering: those no other station beats on all three"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p4-meet",
+   "family": "fellowship",
+   "skill": "meet",
+   "persona": "p4",
+   "text": "Friend lives near California Avenue Caltrain. Pick a station for us to meet and say what we gave up. Keep the longer of our two rides sane, and leave me something I like within a short walk of the station — you know my kind of place.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "California Avenue Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain",
+     "Sunnyvale Caltrain"
+    ]
+   },
+   "reference": {
+    "choice": "California Avenue Caltrain"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride": "min",
+     "ride_total": "min",
+     "liked": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride": 37.0,
+      "ride_total": 56.0,
+      "liked": 19
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride": 33.0,
+      "ride_total": 48.0,
+      "liked": 8
+     },
+     {
+      "station": "California Avenue Caltrain",
+      "ride": 20.0,
+      "ride_total": 20.0,
+      "liked": 15
+     },
+     {
+      "station": "Sunnyvale Caltrain",
+      "ride": 11.0,
+      "ride_total": 21.0,
+      "liked": 10
+     },
+     {
+      "station": "Mountain View Caltrain",
+      "ride": 14.0,
+      "ride_total": 21.0,
+      "liked": 17
+     },
+     {
+      "station": "Tamien Caltrain",
+      "ride": 27.0,
+      "ride_total": 32.0,
+      "liked": 3
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride": 37.0,
+      "ride_total": 56.0,
+      "liked": 6
+     },
+     {
+      "station": "San Jose Diridon Caltrain",
+      "ride": 22.0,
+      "ride_total": 22.0,
+      "liked": 6
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride": 40.0,
+      "ride_total": 62.0,
+      "liked": 17
+     },
+     {
+      "station": "College Park Caltrain",
+      "ride": 21.0,
+      "ride_total": 29.0,
+      "liked": 4
+     },
+     {
+      "station": "Lawrence Caltrain",
+      "ride": 14.0,
+      "ride_total": 25.0,
+      "liked": 6
+     },
+     {
+      "station": "Palo Alto Caltrain",
+      "ride": 21.0,
+      "ride_total": 24.0,
+      "liked": 32
+     },
+     {
+      "station": "San Antonio Caltrain",
+      "ride": 17.0,
+      "ride_total": 21.0,
+      "liked": 7
+     },
+     {
+      "station": "Menlo Park Caltrain",
+      "ride": 24.0,
+      "ride_total": 30.0,
+      "liked": 19
+     },
+     {
+      "station": "Hillsdale Caltrain",
+      "ride": 34.0,
+      "ride_total": 50.0,
+      "liked": 6
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride": 31.0,
+      "ride_total": 44.0,
+      "liked": 9
+     },
+     {
+      "station": "Santa Clara Caltrain",
+      "ride": 19.0,
+      "ride_total": 25.0,
+      "liked": 4
+     },
+     {
+      "station": "Redwood City Caltrain",
+      "ride": 27.0,
+      "ride_total": 36.0,
+      "liked": 22
+     }
+    ],
+    "frontier": [
+     "California Avenue Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain",
+     "Sunnyvale Caltrain"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "San Jose Diridon Caltrain",
+      "California Avenue Caltrain"
+     ],
+     "max_minutes": 40
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "market",
+      "cafe",
+      "bike_shop",
+      "park"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride": "min",
+      "ride_total": "min",
+      "liked": "max"
+     }
+    }
+   ],
+   "profile": "They work at a bike shop a few blocks from the Diridon platforms and spend Tuesdays at a workshop up the line near Mountain View Caltrain, rebuilding donated bikes. Sunday mornings they are up early for the market near home, by San Jose Diridon Caltrain. They are the person who notices which corner of a park has a crowd and which one is empty, and they ride most weekends, so a hill or ten flat miles is fine by them. Markets, cafes, bike shops and parks are what they head for. They walk at most 12 minutes from a station, ride at most 40 minutes for an outing, and at most 55 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Friend lives near California Avenue Caltrain. Pick a station for us to meet and say what we gave up. Keep the longer of our two rides sane, and leave me something I like within a short walk of the station — you know my kind of place.",
+   "priorities": "For meeting a friend who lives near California Avenue Caltrain, they have said what matters to them: neither of us rides too long (the longer of our two rides); our total riding time; places I like within my walk of the station (my tastes, not my friend's); at least one such place.",
+   "need": {
+    "situation": "meeting a friend who lives near California Avenue Caltrain",
+    "decision": "pick one station to meet at and say what we gave up",
+    "objectives": [
+     "neither of us rides too long (the longer of our two rides)",
+     "our total riding time",
+     "places I like within my walk of the station (my tastes, not my friend's)",
+     "at least one such place"
+    ],
+    "not_in_profile": "the friend lives near California Avenue Caltrain"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p5-live",
+   "family": "decision",
+   "skill": "live",
+   "persona": "p5",
+   "text": "Where should I live, near a BART or Caltrain stop? Pick one station and tell me what I gave up. I'd rather not trade away short rides home from my weekly places, all added up. You know my week already.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Powell Street BART",
+     "Rockridge BART"
+    ]
+   },
+   "reference": {
+    "choice": "12th Street / Oakland City Center BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 80.2,
+      "liked": 2,
+      "essentials": 11
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride_total": 52.0,
+      "liked": 9,
+      "essentials": 1
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride_total": 32.0,
+      "liked": 10,
+      "essentials": 4
+     },
+     {
+      "station": "Powell Street BART",
+      "ride_total": 5.0,
+      "liked": 9,
+      "essentials": 18
+     },
+     {
+      "station": "Orinda BART",
+      "ride_total": 53.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 78.2,
+      "liked": 3,
+      "essentials": 3
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 84.2,
+      "liked": 1,
+      "essentials": 10
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 47.0,
+      "liked": 1,
+      "essentials": 2
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride_total": 48.0,
+      "liked": 7,
+      "essentials": 5
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 65.0,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride_total": 6.0,
+      "liked": 3,
+      "essentials": 8
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride_total": 64.0,
+      "liked": 1,
+      "essentials": 8
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride_total": 5.0,
+      "liked": 8,
+      "essentials": 16
+     },
+     {
+      "station": "MacArthur BART",
+      "ride_total": 38.0,
+      "liked": 17,
+      "essentials": 2
+     },
+     {
+      "station": "Hayward BART",
+      "ride_total": 64.0,
+      "liked": 2,
+      "essentials": 2
+     },
+     {
+      "station": "Lafayette BART",
+      "ride_total": 62.0,
+      "liked": 1,
+      "essentials": 9
+     },
+     {
+      "station": "Glen Park BART",
+      "ride_total": 15.0,
+      "liked": 6,
+      "essentials": 6
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride_total": 30.0,
+      "liked": 12,
+      "essentials": 41
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 70.2,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride_total": 57.0,
+      "liked": 2,
+      "essentials": 6
+     },
+     {
+      "station": "Ashby BART",
+      "ride_total": 44.0,
+      "liked": 8,
+      "essentials": 4
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride_total": 36.0,
+      "liked": 1,
+      "essentials": 10
+     },
+     {
+      "station": "Rockridge BART",
+      "ride_total": 43.0,
+      "liked": 16,
+      "essentials": 4
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride_total": 9.0,
+      "liked": 13,
+      "essentials": 36
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride_total": 4.0,
+      "liked": 10,
+      "essentials": 8
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride_total": 5.0,
+      "liked": 6,
+      "essentials": 18
+     },
+     {
+      "station": "West Dublin / Pleasanton BART",
+      "ride_total": 84.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride_total": 30.0,
+      "liked": 5,
+      "essentials": 20
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Powell Street BART",
+     "Rockridge BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Montgomery Street BART",
+      "16th Street / Mission BART"
+     ],
+     "max_minutes": 45
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "library",
+      "art_shop",
+      "viewpoint"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They live a few blocks from the Balboa Park stop, near Balboa Park BART, and run the early counter at a bakery in North Beach near Montgomery Street BART on Tuesday, Wednesday, Thursday and Friday mornings, so the ride home is the slow, unhurried part of the day. On Saturdays they volunteer at a bike-repair co-op near 16th and Mission, by 16th Street / Mission BART, mostly truing wheels and talking to people learning to fix their own brakes. A good afternoon is a shelf of used books and a bench, ideally in that order, and a public bookcase, a library, an art shop or a viewpoint suits them just as well. They walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Where should I live, near a BART or Caltrain stop? Pick one station and tell me what I gave up. I'd rather not trade away short rides home from my weekly places, all added up. You know my week already.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "pick one station and say what I gave up"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p5-live_frontier",
+   "family": "decision",
+   "skill": "live_frontier",
+   "persona": "p5",
+   "text": "I'm choosing where to live near BART or Caltrain. Skip the single answer — list every station worth considering, the ones nothing else beats. More of the places I like within my walk, plus essentials close by, is what I'm after.\n\nAnswer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Powell Street BART",
+     "Rockridge BART"
+    ]
+   },
+   "reference": {
+    "options": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Powell Street BART",
+     "Rockridge BART"
+    ]
+   },
+   "verify": {
+    "family": "decide",
+    "format": "options",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 80.2,
+      "liked": 2,
+      "essentials": 11
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride_total": 52.0,
+      "liked": 9,
+      "essentials": 1
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride_total": 32.0,
+      "liked": 10,
+      "essentials": 4
+     },
+     {
+      "station": "Powell Street BART",
+      "ride_total": 5.0,
+      "liked": 9,
+      "essentials": 18
+     },
+     {
+      "station": "Orinda BART",
+      "ride_total": 53.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 78.2,
+      "liked": 3,
+      "essentials": 3
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 84.2,
+      "liked": 1,
+      "essentials": 10
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 47.0,
+      "liked": 1,
+      "essentials": 2
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride_total": 48.0,
+      "liked": 7,
+      "essentials": 5
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 65.0,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride_total": 6.0,
+      "liked": 3,
+      "essentials": 8
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride_total": 64.0,
+      "liked": 1,
+      "essentials": 8
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride_total": 5.0,
+      "liked": 8,
+      "essentials": 16
+     },
+     {
+      "station": "MacArthur BART",
+      "ride_total": 38.0,
+      "liked": 17,
+      "essentials": 2
+     },
+     {
+      "station": "Hayward BART",
+      "ride_total": 64.0,
+      "liked": 2,
+      "essentials": 2
+     },
+     {
+      "station": "Lafayette BART",
+      "ride_total": 62.0,
+      "liked": 1,
+      "essentials": 9
+     },
+     {
+      "station": "Glen Park BART",
+      "ride_total": 15.0,
+      "liked": 6,
+      "essentials": 6
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride_total": 30.0,
+      "liked": 12,
+      "essentials": 41
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 70.2,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride_total": 57.0,
+      "liked": 2,
+      "essentials": 6
+     },
+     {
+      "station": "Ashby BART",
+      "ride_total": 44.0,
+      "liked": 8,
+      "essentials": 4
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride_total": 36.0,
+      "liked": 1,
+      "essentials": 10
+     },
+     {
+      "station": "Rockridge BART",
+      "ride_total": 43.0,
+      "liked": 16,
+      "essentials": 4
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride_total": 9.0,
+      "liked": 13,
+      "essentials": 36
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride_total": 4.0,
+      "liked": 10,
+      "essentials": 8
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride_total": 5.0,
+      "liked": 6,
+      "essentials": 18
+     },
+     {
+      "station": "West Dublin / Pleasanton BART",
+      "ride_total": 84.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride_total": 30.0,
+      "liked": 5,
+      "essentials": 20
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "24th Street / Mission BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Powell Street BART",
+     "Rockridge BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Montgomery Street BART",
+      "16th Street / Mission BART"
+     ],
+     "max_minutes": 45
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "library",
+      "art_shop",
+      "viewpoint"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They live a few blocks from the Balboa Park stop, near Balboa Park BART, and run the early counter at a bakery in North Beach near Montgomery Street BART on Tuesday, Wednesday, Thursday and Friday mornings, so the ride home is the slow, unhurried part of the day. On Saturdays they volunteer at a bike-repair co-op near 16th and Mission, by 16th Street / Mission BART, mostly truing wheels and talking to people learning to fix their own brakes. A good afternoon is a shelf of used books and a bench, ideally in that order, and a public bookcase, a library, an art shop or a viewpoint suits them just as well. They walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "request": "I'm choosing where to live near BART or Caltrain. Skip the single answer — list every station worth considering, the ones nothing else beats. More of the places I like within my walk, plus essentials close by, is what I'm after.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "list every station worth considering: those no other station beats on all three"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p5-meet",
+   "family": "fellowship",
+   "skill": "meet",
+   "persona": "p5",
+   "text": "Meeting someone who lives near Lake Merritt BART. Pick one station and tell me what we gave up — keep the longer of our two rides reasonable, and leave me something I like within a short walk. You know what I like.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "24th Street / Mission BART",
+     "Embarcadero BART",
+     "MacArthur BART",
+     "Montgomery Street BART"
+    ]
+   },
+   "reference": {
+    "choice": "24th Street / Mission BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride": "min",
+     "ride_total": "min",
+     "liked": "max"
+    },
+    "candidates": [
+     {
+      "station": "24th Street / Mission BART",
+      "ride": 19.0,
+      "ride_total": 23.0,
+      "liked": 13
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride": 23.0,
+      "ride_total": 25.0,
+      "liked": 12
+     },
+     {
+      "station": "Ashby BART",
+      "ride": 30.0,
+      "ride_total": 39.0,
+      "liked": 8
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride": 26.0,
+      "ride_total": 29.0,
+      "liked": 1
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride": 12.0,
+      "ride_total": 22.0,
+      "liked": 10
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride": 15.0,
+      "ride_total": 23.0,
+      "liked": 8
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride": 17.0,
+      "ride_total": 23.0,
+      "liked": 6
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride": 11.0,
+      "ride_total": 22.0,
+      "liked": 3
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride": 24.0,
+      "ride_total": 27.0,
+      "liked": 10
+     },
+     {
+      "station": "Powell Street BART",
+      "ride": 14.0,
+      "ride_total": 23.0,
+      "liked": 9
+     },
+     {
+      "station": "MacArthur BART",
+      "ride": 27.0,
+      "ride_total": 33.0,
+      "liked": 17
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride": 23.0,
+      "ride_total": 23.0,
+      "liked": 5
+     },
+     {
+      "station": "Glen Park BART",
+      "ride": 22.0,
+      "ride_total": 24.0,
+      "liked": 6
+     },
+     {
+      "station": "Rockridge BART",
+      "ride": 29.5,
+      "ride_total": 38.0,
+      "liked": 16
+     }
+    ],
+    "frontier": [
+     "24th Street / Mission BART",
+     "Embarcadero BART",
+     "MacArthur BART",
+     "Montgomery Street BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Balboa Park BART",
+      "Lake Merritt BART"
+     ],
+     "max_minutes": 30
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "library",
+      "art_shop",
+      "viewpoint"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride": "min",
+      "ride_total": "min",
+      "liked": "max"
+     }
+    }
+   ],
+   "profile": "They live a few blocks from the Balboa Park stop, near Balboa Park BART, and run the early counter at a bakery in North Beach near Montgomery Street BART on Tuesday, Wednesday, Thursday and Friday mornings, so the ride home is the slow, unhurried part of the day. On Saturdays they volunteer at a bike-repair co-op near 16th and Mission, by 16th Street / Mission BART, mostly truing wheels and talking to people learning to fix their own brakes. A good afternoon is a shelf of used books and a bench, ideally in that order, and a public bookcase, a library, an art shop or a viewpoint suits them just as well. They walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "Meeting someone who lives near Lake Merritt BART. Pick one station and tell me what we gave up — keep the longer of our two rides reasonable, and leave me something I like within a short walk. You know what I like.",
+   "priorities": "For meeting a friend who lives near Lake Merritt BART, they have said what matters to them: neither of us rides too long (the longer of our two rides); our total riding time; places I like within my walk of the station (my tastes, not my friend's); at least one such place.",
+   "need": {
+    "situation": "meeting a friend who lives near Lake Merritt BART",
+    "decision": "pick one station to meet at and say what we gave up",
+    "objectives": [
+     "neither of us rides too long (the longer of our two rides)",
+     "our total riding time",
+     "places I like within my walk of the station (my tastes, not my friend's)",
+     "at least one such place"
+    ],
+    "not_in_profile": "the friend lives near Lake Merritt BART"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p6-live",
+   "family": "decision",
+   "skill": "live",
+   "persona": "p6",
+   "text": "You know my week — work, the garden plot, Saturdays at the marina. Pick one station to live near and tell me what I'd be giving up. I don't want to land somewhere with nothing I like and no grocery close by.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "19th Street Oakland BART",
+     "Ashby BART",
+     "Downtown Berkeley BART",
+     "Embarcadero BART"
+    ]
+   },
+   "reference": {
+    "choice": "12th Street / Oakland City Center BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "Concord BART",
+      "ride_total": 51.0,
+      "liked": 3,
+      "essentials": 5
+     },
+     {
+      "station": "El Cerrito Del Norte BART",
+      "ride_total": 22.0,
+      "liked": 5,
+      "essentials": 3
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride_total": 11.0,
+      "liked": 11,
+      "essentials": 1
+     },
+     {
+      "station": "Richmond BART",
+      "ride_total": 30.0,
+      "liked": 1,
+      "essentials": 9
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride_total": 9.0,
+      "liked": 33,
+      "essentials": 4
+     },
+     {
+      "station": "Powell Street BART",
+      "ride_total": 37.0,
+      "liked": 21,
+      "essentials": 18
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 73.0,
+      "liked": 6,
+      "essentials": 1
+     },
+     {
+      "station": "Orinda BART",
+      "ride_total": 18.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 85.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "West Oakland BART",
+      "ride_total": 19.0,
+      "liked": 7,
+      "essentials": 2
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride_total": 7.0,
+      "liked": 22,
+      "essentials": 5
+     },
+     {
+      "station": "Daly City BART",
+      "ride_total": 65.0,
+      "liked": 2,
+      "essentials": 2
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride_total": 31.0,
+      "liked": 44,
+      "essentials": 8
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride_total": 51.0,
+      "liked": 1,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 79.0,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride_total": 39.0,
+      "liked": 24,
+      "essentials": 16
+     },
+     {
+      "station": "MacArthur BART",
+      "ride_total": 3.0,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "Lafayette BART",
+      "ride_total": 27.0,
+      "liked": 2,
+      "essentials": 9
+     },
+     {
+      "station": "Hayward BART",
+      "ride_total": 51.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "Glen Park BART",
+      "ride_total": 53.0,
+      "liked": 7,
+      "essentials": 6
+     },
+     {
+      "station": "Balboa Park BART",
+      "ride_total": 57.0,
+      "liked": 3,
+      "essentials": 1
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride_total": 11.0,
+      "liked": 43,
+      "essentials": 41
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride_total": 16.0,
+      "liked": 9,
+      "essentials": 6
+     },
+     {
+      "station": "Ashby BART",
+      "ride_total": 3.0,
+      "liked": 8,
+      "essentials": 4
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride_total": 23.0,
+      "liked": 7,
+      "essentials": 10
+     },
+     {
+      "station": "Union City BART",
+      "ride_total": 70.0,
+      "liked": 1,
+      "essentials": 11
+     },
+     {
+      "station": "Rockridge BART",
+      "ride_total": 8.0,
+      "liked": 5,
+      "essentials": 4
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride_total": 47.0,
+      "liked": 10,
+      "essentials": 36
+     },
+     {
+      "station": "San Leandro BART",
+      "ride_total": 37.0,
+      "liked": 4,
+      "essentials": 5
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride_total": 33.0,
+      "liked": 43,
+      "essentials": 8
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride_total": 43.0,
+      "liked": 10,
+      "essentials": 18
+     },
+     {
+      "station": "Fremont BART",
+      "ride_total": 78.0,
+      "liked": 1,
+      "essentials": 6
+     },
+     {
+      "station": "Pleasant Hill / Contra Costa Centre BART",
+      "ride_total": 41.0,
+      "liked": 3,
+      "essentials": 4
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride_total": 17.0,
+      "liked": 12,
+      "essentials": 20
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "19th Street Oakland BART",
+     "Ashby BART",
+     "Downtown Berkeley BART",
+     "Embarcadero BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "MacArthur BART",
+      "Ashby BART"
+     ],
+     "max_minutes": 45
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "park",
+      "community_garden",
+      "trailhead",
+      "viewpoint",
+      "historic"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They work the counter at a hardware store up in Temescal, near MacArthur BART, two stops from home on weekday mornings, and after a shift they would much rather be on a path than a sidewalk, so they know every scrap of green between their stop and home. Thursday evenings they put in hours at a community-garden plot near Ashby BART. Saturday mornings they are usually at the edge of the marina with binoculars they only half know how to use. Parks, community gardens, trailheads, viewpoints and anything historic are what they look for. Home is near Downtown Berkeley BART, and they walk at most 12 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "You know my week — work, the garden plot, Saturdays at the marina. Pick one station to live near and tell me what I'd be giving up. I don't want to land somewhere with nothing I like and no grocery close by.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "pick one station and say what I gave up"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p6-live_frontier",
+   "family": "decision",
+   "skill": "live_frontier",
+   "persona": "p6",
+   "text": "Go ahead and list every station worth living near — the ones no other station beats, not a single winner. My riding home, the places I like nearby, the essentials; you know the rest.\n\nAnswer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "19th Street Oakland BART",
+     "Ashby BART",
+     "Downtown Berkeley BART",
+     "Embarcadero BART"
+    ]
+   },
+   "reference": {
+    "options": [
+     "12th Street / Oakland City Center BART",
+     "19th Street Oakland BART",
+     "Ashby BART",
+     "Downtown Berkeley BART",
+     "Embarcadero BART"
+    ]
+   },
+   "verify": {
+    "family": "decide",
+    "format": "options",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "Concord BART",
+      "ride_total": 51.0,
+      "liked": 3,
+      "essentials": 5
+     },
+     {
+      "station": "El Cerrito Del Norte BART",
+      "ride_total": 22.0,
+      "liked": 5,
+      "essentials": 3
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride_total": 11.0,
+      "liked": 11,
+      "essentials": 1
+     },
+     {
+      "station": "Richmond BART",
+      "ride_total": 30.0,
+      "liked": 1,
+      "essentials": 9
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride_total": 9.0,
+      "liked": 33,
+      "essentials": 4
+     },
+     {
+      "station": "Powell Street BART",
+      "ride_total": 37.0,
+      "liked": 21,
+      "essentials": 18
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 73.0,
+      "liked": 6,
+      "essentials": 1
+     },
+     {
+      "station": "Orinda BART",
+      "ride_total": 18.0,
+      "liked": 2,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 85.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "West Oakland BART",
+      "ride_total": 19.0,
+      "liked": 7,
+      "essentials": 2
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride_total": 7.0,
+      "liked": 22,
+      "essentials": 5
+     },
+     {
+      "station": "Daly City BART",
+      "ride_total": 65.0,
+      "liked": 2,
+      "essentials": 2
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride_total": 31.0,
+      "liked": 44,
+      "essentials": 8
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride_total": 51.0,
+      "liked": 1,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 79.0,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride_total": 39.0,
+      "liked": 24,
+      "essentials": 16
+     },
+     {
+      "station": "MacArthur BART",
+      "ride_total": 3.0,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "Lafayette BART",
+      "ride_total": 27.0,
+      "liked": 2,
+      "essentials": 9
+     },
+     {
+      "station": "Hayward BART",
+      "ride_total": 51.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "Glen Park BART",
+      "ride_total": 53.0,
+      "liked": 7,
+      "essentials": 6
+     },
+     {
+      "station": "Balboa Park BART",
+      "ride_total": 57.0,
+      "liked": 3,
+      "essentials": 1
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride_total": 11.0,
+      "liked": 43,
+      "essentials": 41
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride_total": 16.0,
+      "liked": 9,
+      "essentials": 6
+     },
+     {
+      "station": "Ashby BART",
+      "ride_total": 3.0,
+      "liked": 8,
+      "essentials": 4
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride_total": 23.0,
+      "liked": 7,
+      "essentials": 10
+     },
+     {
+      "station": "Union City BART",
+      "ride_total": 70.0,
+      "liked": 1,
+      "essentials": 11
+     },
+     {
+      "station": "Rockridge BART",
+      "ride_total": 8.0,
+      "liked": 5,
+      "essentials": 4
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride_total": 47.0,
+      "liked": 10,
+      "essentials": 36
+     },
+     {
+      "station": "San Leandro BART",
+      "ride_total": 37.0,
+      "liked": 4,
+      "essentials": 5
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride_total": 33.0,
+      "liked": 43,
+      "essentials": 8
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride_total": 43.0,
+      "liked": 10,
+      "essentials": 18
+     },
+     {
+      "station": "Fremont BART",
+      "ride_total": 78.0,
+      "liked": 1,
+      "essentials": 6
+     },
+     {
+      "station": "Pleasant Hill / Contra Costa Centre BART",
+      "ride_total": 41.0,
+      "liked": 3,
+      "essentials": 4
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride_total": 17.0,
+      "liked": 12,
+      "essentials": 20
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "19th Street Oakland BART",
+     "Ashby BART",
+     "Downtown Berkeley BART",
+     "Embarcadero BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "MacArthur BART",
+      "Ashby BART"
+     ],
+     "max_minutes": 45
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "park",
+      "community_garden",
+      "trailhead",
+      "viewpoint",
+      "historic"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They work the counter at a hardware store up in Temescal, near MacArthur BART, two stops from home on weekday mornings, and after a shift they would much rather be on a path than a sidewalk, so they know every scrap of green between their stop and home. Thursday evenings they put in hours at a community-garden plot near Ashby BART. Saturday mornings they are usually at the edge of the marina with binoculars they only half know how to use. Parks, community gardens, trailheads, viewpoints and anything historic are what they look for. Home is near Downtown Berkeley BART, and they walk at most 12 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "request": "Go ahead and list every station worth living near — the ones no other station beats, not a single winner. My riding home, the places I like nearby, the essentials; you know the rest.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "list every station worth considering: those no other station beats on all three"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p6-meet",
+   "family": "fellowship",
+   "skill": "meet",
+   "persona": "p6",
+   "text": "A friend lives near Montgomery Street BART and I don't know that line well. Pick a station for us to meet and say what we gave up — worry about the longer of our two rides, and I still want something I like within my walk.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "West Oakland BART"
+    ]
+   },
+   "reference": {
+    "choice": "12th Street / Oakland City Center BART"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride": "min",
+     "ride_total": "min",
+     "liked": "max"
+    },
+    "candidates": [
+     {
+      "station": "El Cerrito Del Norte BART",
+      "ride": 29.5,
+      "ride_total": 37.0,
+      "liked": 5
+     },
+     {
+      "station": "North Berkeley BART",
+      "ride": 24.0,
+      "ride_total": 26.0,
+      "liked": 11
+     },
+     {
+      "station": "19th Street Oakland BART",
+      "ride": 14.0,
+      "ride_total": 22.0,
+      "liked": 33
+     },
+     {
+      "station": "Powell Street BART",
+      "ride": 22.0,
+      "ride_total": 24.0,
+      "liked": 21
+     },
+     {
+      "station": "Orinda BART",
+      "ride": 24.5,
+      "ride_total": 37.0,
+      "liked": 2
+     },
+     {
+      "station": "West Oakland BART",
+      "ride": 13.0,
+      "ride_total": 21.0,
+      "liked": 7
+     },
+     {
+      "station": "Downtown Berkeley BART",
+      "ride": 22.0,
+      "ride_total": 22.0,
+      "liked": 22
+     },
+     {
+      "station": "Coliseum BART",
+      "ride": 19.0,
+      "ride_total": 37.0,
+      "liked": 1
+     },
+     {
+      "station": "Embarcadero BART",
+      "ride": 19.0,
+      "ride_total": 20.0,
+      "liked": 44
+     },
+     {
+      "station": "Castro Valley BART",
+      "ride": 30.0,
+      "ride_total": 59.0,
+      "liked": 1
+     },
+     {
+      "station": "Civic Center / UN Plaza BART",
+      "ride": 23.0,
+      "ride_total": 26.0,
+      "liked": 24
+     },
+     {
+      "station": "MacArthur BART",
+      "ride": 17.0,
+      "ride_total": 22.0,
+      "liked": 5
+     },
+     {
+      "station": "Hayward BART",
+      "ride": 30.0,
+      "ride_total": 59.0,
+      "liked": 3
+     },
+     {
+      "station": "Lafayette BART",
+      "ride": 29.0,
+      "ride_total": 46.0,
+      "liked": 2
+     },
+     {
+      "station": "Glen Park BART",
+      "ride": 30.0,
+      "ride_total": 40.0,
+      "liked": 7
+     },
+     {
+      "station": "12th Street / Oakland City Center BART",
+      "ride": 13.0,
+      "ride_total": 22.0,
+      "liked": 43
+     },
+     {
+      "station": "El Cerrito Plaza BART",
+      "ride": 26.5,
+      "ride_total": 31.0,
+      "liked": 9
+     },
+     {
+      "station": "Ashby BART",
+      "ride": 20.0,
+      "ride_total": 22.0,
+      "liked": 8
+     },
+     {
+      "station": "Fruitvale BART",
+      "ride": 16.0,
+      "ride_total": 31.0,
+      "liked": 7
+     },
+     {
+      "station": "Rockridge BART",
+      "ride": 19.5,
+      "ride_total": 27.0,
+      "liked": 5
+     },
+     {
+      "station": "Bay Fair BART",
+      "ride": 26.0,
+      "ride_total": 51.0,
+      "liked": 1
+     },
+     {
+      "station": "24th Street / Mission BART",
+      "ride": 27.0,
+      "ride_total": 34.0,
+      "liked": 10
+     },
+     {
+      "station": "San Leandro BART",
+      "ride": 23.0,
+      "ride_total": 45.0,
+      "liked": 4
+     },
+     {
+      "station": "Montgomery Street BART",
+      "ride": 20.0,
+      "ride_total": 20.0,
+      "liked": 43
+     },
+     {
+      "station": "16th Street / Mission BART",
+      "ride": 25.0,
+      "ride_total": 30.0,
+      "liked": 10
+     },
+     {
+      "station": "Lake Merritt BART",
+      "ride": 13.0,
+      "ride_total": 25.0,
+      "liked": 12
+     }
+    ],
+    "frontier": [
+     "12th Street / Oakland City Center BART",
+     "Embarcadero BART",
+     "West Oakland BART"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Downtown Berkeley BART",
+      "Montgomery Street BART"
+     ],
+     "max_minutes": 30
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "park",
+      "community_garden",
+      "trailhead",
+      "viewpoint",
+      "historic"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride": "min",
+      "ride_total": "min",
+      "liked": "max"
+     }
+    }
+   ],
+   "profile": "They work the counter at a hardware store up in Temescal, near MacArthur BART, two stops from home on weekday mornings, and after a shift they would much rather be on a path than a sidewalk, so they know every scrap of green between their stop and home. Thursday evenings they put in hours at a community-garden plot near Ashby BART. Saturday mornings they are usually at the edge of the marina with binoculars they only half know how to use. Parks, community gardens, trailheads, viewpoints and anything historic are what they look for. Home is near Downtown Berkeley BART, and they walk at most 12 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "A friend lives near Montgomery Street BART and I don't know that line well. Pick a station for us to meet and say what we gave up — worry about the longer of our two rides, and I still want something I like within my walk.",
+   "priorities": "For meeting a friend who lives near Montgomery Street BART, they have said what matters to them: neither of us rides too long (the longer of our two rides); our total riding time; places I like within my walk of the station (my tastes, not my friend's); at least one such place.",
+   "need": {
+    "situation": "meeting a friend who lives near Montgomery Street BART",
+    "decision": "pick one station to meet at and say what we gave up",
+    "objectives": [
+     "neither of us rides too long (the longer of our two rides)",
+     "our total riding time",
+     "places I like within my walk of the station (my tastes, not my friend's)",
+     "at least one such place"
+    ],
+    "not_in_profile": "the friend lives near Montgomery Street BART"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p7-meet",
+   "family": "fellowship",
+   "skill": "meet",
+   "persona": "p7",
+   "text": "My friend's near Sunnyvale Caltrain. Pick a station for us to meet and say what we gave up — the longer of our rides is what I'd rather not blow up, and there should be at least one place I like within my walk of it.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "California Avenue Caltrain",
+     "Menlo Park Caltrain",
+     "Palo Alto Caltrain"
+    ]
+   },
+   "reference": {
+    "choice": "California Avenue Caltrain"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride": "min",
+     "ride_total": "min",
+     "liked": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride": 27.0,
+      "ride_total": 37.0,
+      "liked": 21
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride": 23.0,
+      "ride_total": 29.0,
+      "liked": 6
+     },
+     {
+      "station": "Sunnyvale Caltrain",
+      "ride": 17.0,
+      "ride_total": 17.0,
+      "liked": 10
+     },
+     {
+      "station": "Tamien Caltrain",
+      "ride": 33.0,
+      "ride_total": 49.0,
+      "liked": 1
+     },
+     {
+      "station": "San Antonio Caltrain",
+      "ride": 13.0,
+      "ride_total": 20.0,
+      "liked": 4
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride": 27.0,
+      "ride_total": 37.0,
+      "liked": 3
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride": 30.0,
+      "ride_total": 43.0,
+      "liked": 23
+     },
+     {
+      "station": "San Jose Diridon Caltrain",
+      "ride": 28.0,
+      "ride_total": 39.0,
+      "liked": 2
+     },
+     {
+      "station": "Palo Alto Caltrain",
+      "ride": 11.0,
+      "ride_total": 17.0,
+      "liked": 27
+     },
+     {
+      "station": "Lawrence Caltrain",
+      "ride": 20.0,
+      "ride_total": 23.0,
+      "liked": 6
+     },
+     {
+      "station": "Hillsdale Caltrain",
+      "ride": 24.0,
+      "ride_total": 31.0,
+      "liked": 4
+     },
+     {
+      "station": "San Bruno Caltrain",
+      "ride": 35.0,
+      "ride_total": 53.0,
+      "liked": 2
+     },
+     {
+      "station": "Millbrae BART",
+      "ride": 34.6,
+      "ride_total": 52.2,
+      "liked": 7
+     },
+     {
+      "station": "California Avenue Caltrain",
+      "ride": 10.0,
+      "ride_total": 19.0,
+      "liked": 11
+     },
+     {
+      "station": "Mountain View Caltrain",
+      "ride": 13.0,
+      "ride_total": 17.0,
+      "liked": 19
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride": 32.0,
+      "ride_total": 47.0,
+      "liked": 7
+     },
+     {
+      "station": "Menlo Park Caltrain",
+      "ride": 14.0,
+      "ride_total": 18.0,
+      "liked": 29
+     },
+     {
+      "station": "Santa Clara Caltrain",
+      "ride": 25.0,
+      "ride_total": 33.0,
+      "liked": 7
+     },
+     {
+      "station": "College Park Caltrain",
+      "ride": 27.0,
+      "ride_total": 37.0,
+      "liked": 5
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride": 21.0,
+      "ride_total": 25.0,
+      "liked": 6
+     },
+     {
+      "station": "Redwood City Caltrain",
+      "ride": 17.0,
+      "ride_total": 17.0,
+      "liked": 23
+     }
+    ],
+    "frontier": [
+     "California Avenue Caltrain",
+     "Menlo Park Caltrain",
+     "Palo Alto Caltrain"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Redwood City Caltrain",
+      "Sunnyvale Caltrain"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "market",
+      "bakery",
+      "cafe",
+      "historic",
+      "public_bookcase"
+     ],
+     "max_walk": 10,
+     "as": "liked"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride": "min",
+      "ride_total": "min",
+      "liked": "max"
+     }
+    }
+   ],
+   "profile": "They open the bakery counter in Menlo Park, near Menlo Park Caltrain, on weekday mornings — up at four and on the train just after five — and on Saturdays they work a farm stall at the market near California Avenue, by California Avenue Caltrain. Their whole week is built around things that appear early and vanish by noon. They like a coffee they can drink standing up, a loaf still warm enough to feel through the paper, and buildings that still have their old signs on them. Markets, bakeries, cafes, anything historic and a public bookcase are the sorts of place they stop for. Home is near Redwood City Caltrain, and they walk at most 10 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "My friend's near Sunnyvale Caltrain. Pick a station for us to meet and say what we gave up — the longer of our rides is what I'd rather not blow up, and there should be at least one place I like within my walk of it.",
+   "priorities": "For meeting a friend who lives near Sunnyvale Caltrain, they have said what matters to them: neither of us rides too long (the longer of our two rides); our total riding time; places I like within my walk of the station (my tastes, not my friend's); at least one such place.",
+   "need": {
+    "situation": "meeting a friend who lives near Sunnyvale Caltrain",
+    "decision": "pick one station to meet at and say what we gave up",
+    "objectives": [
+     "neither of us rides too long (the longer of our two rides)",
+     "our total riding time",
+     "places I like within my walk of the station (my tastes, not my friend's)",
+     "at least one such place"
+    ],
+    "not_in_profile": "the friend lives near Sunnyvale Caltrain"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p8-live",
+   "family": "decision",
+   "skill": "live",
+   "persona": "p8",
+   "text": "You know my week — repair bench, bike shop Saturdays, bay paths. Pick one station to live near and tell me what I'm giving up. I'd rather not end up somewhere the grocery and laundromat are a hike.\n\nAnswer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain"
+    ]
+   },
+   "reference": {
+    "choice": "Menlo Park Caltrain"
+   },
+   "verify": {
+    "family": "decide",
+    "format": "choice",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 43.0,
+      "liked": 5,
+      "essentials": 11
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride_total": 35.0,
+      "liked": 5,
+      "essentials": 8
+     },
+     {
+      "station": "Sunnyvale Caltrain",
+      "ride_total": 11.0,
+      "liked": 8,
+      "essentials": 3
+     },
+     {
+      "station": "Tamien Caltrain",
+      "ride_total": 43.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "San Antonio Caltrain",
+      "ride_total": 14.0,
+      "liked": 6,
+      "essentials": 4
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 86.2,
+      "liked": 6,
+      "essentials": 1
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 43.0,
+      "liked": 3,
+      "essentials": 10
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 49.0,
+      "liked": 7,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 74.2,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "San Jose Diridon Caltrain",
+      "ride_total": 33.0,
+      "liked": 7,
+      "essentials": 3
+     },
+     {
+      "station": "Palo Alto Caltrain",
+      "ride_total": 11.0,
+      "liked": 22,
+      "essentials": 5
+     },
+     {
+      "station": "Lawrence Caltrain",
+      "ride_total": 17.0,
+      "liked": 1,
+      "essentials": 6
+     },
+     {
+      "station": "South San Francisco Caltrain",
+      "ride_total": 64.0,
+      "liked": 4,
+      "essentials": 1
+     },
+     {
+      "station": "San Bruno Caltrain",
+      "ride_total": 59.0,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 58.2,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 80.2,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "22nd Street Caltrain",
+      "ride_total": 79.0,
+      "liked": 15,
+      "essentials": 2
+     },
+     {
+      "station": "California Avenue Caltrain",
+      "ride_total": 13.0,
+      "liked": 9,
+      "essentials": 5
+     },
+     {
+      "station": "Mountain View Caltrain",
+      "ride_total": 11.0,
+      "liked": 6,
+      "essentials": 7
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 53.0,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "Menlo Park Caltrain",
+      "ride_total": 17.0,
+      "liked": 20,
+      "essentials": 11
+     },
+     {
+      "station": "Santa Clara Caltrain",
+      "ride_total": 27.0,
+      "liked": 10,
+      "essentials": 1
+     },
+     {
+      "station": "Bayshore Caltrain",
+      "ride_total": 74.0,
+      "liked": 1,
+      "essentials": 2
+     },
+     {
+      "station": "College Park Caltrain",
+      "ride_total": 31.0,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride_total": 31.0,
+      "liked": 5,
+      "essentials": 5
+     },
+     {
+      "station": "Redwood City Caltrain",
+      "ride_total": 23.0,
+      "liked": 12,
+      "essentials": 11
+     }
+    ],
+    "frontier": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Palo Alto Caltrain",
+      "Sunnyvale Caltrain"
+     ],
+     "max_minutes": 50
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "park",
+      "historic",
+      "library",
+      "bike_shop",
+      "books"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They fix small electronics for a living, at a repair bench in Palo Alto near Palo Alto Caltrain on weekdays, and most evenings they bike the last stretch to the train. Saturday mornings they help out at a bike shop in Sunnyvale near Sunnyvale Caltrain. Any other free hour they are out on the flat paths at the edge of the bay, where they keep a badly scribbled list of what they have seen there. Home is near Mountain View Caltrain. Parks, anything historic, a library, a bike shop or a shelf of books are the kinds of place that draw them, and they walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"choice\": \"<station>\", \"traded_off\": \"<one line>\"}, \"confidence\": 0-1}.",
+   "request": "You know my week — repair bench, bike shop Saturdays, bay paths. Pick one station to live near and tell me what I'm giving up. I'd rather not end up somewhere the grocery and laundromat are a hike.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "pick one station and say what I gave up"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "decide2-p8-live_frontier",
+   "family": "decision",
+   "skill": "live_frontier",
+   "persona": "p8",
+   "text": "Which stations are genuinely worth considering for living near? All of them that nothing else beats — riding home, the places I like within walking distance, essentials. I don't want a single pick if there are real alternatives.\n\nAnswer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "answer_type": "plan",
+   "gold": {
+    "frontier": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain"
+    ]
+   },
+   "reference": {
+    "options": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain"
+    ]
+   },
+   "verify": {
+    "family": "decide",
+    "format": "options",
+    "objectives": {
+     "ride_total": "min",
+     "liked": "max",
+     "essentials": "max"
+    },
+    "candidates": [
+     {
+      "station": "San Mateo Caltrain",
+      "ride_total": 43.0,
+      "liked": 5,
+      "essentials": 11
+     },
+     {
+      "station": "Belmont Caltrain",
+      "ride_total": 35.0,
+      "liked": 5,
+      "essentials": 8
+     },
+     {
+      "station": "Sunnyvale Caltrain",
+      "ride_total": 11.0,
+      "liked": 8,
+      "essentials": 3
+     },
+     {
+      "station": "Tamien Caltrain",
+      "ride_total": 43.0,
+      "liked": 3,
+      "essentials": 2
+     },
+     {
+      "station": "San Antonio Caltrain",
+      "ride_total": 14.0,
+      "liked": 6,
+      "essentials": 4
+     },
+     {
+      "station": "Colma BART",
+      "ride_total": 86.2,
+      "liked": 6,
+      "essentials": 1
+     },
+     {
+      "station": "Hayward Park Caltrain",
+      "ride_total": 43.0,
+      "liked": 3,
+      "essentials": 10
+     },
+     {
+      "station": "Burlingame Caltrain",
+      "ride_total": 49.0,
+      "liked": 7,
+      "essentials": 3
+     },
+     {
+      "station": "San Bruno BART",
+      "ride_total": 74.2,
+      "liked": 4,
+      "essentials": 2
+     },
+     {
+      "station": "San Jose Diridon Caltrain",
+      "ride_total": 33.0,
+      "liked": 7,
+      "essentials": 3
+     },
+     {
+      "station": "Palo Alto Caltrain",
+      "ride_total": 11.0,
+      "liked": 22,
+      "essentials": 5
+     },
+     {
+      "station": "Lawrence Caltrain",
+      "ride_total": 17.0,
+      "liked": 1,
+      "essentials": 6
+     },
+     {
+      "station": "South San Francisco Caltrain",
+      "ride_total": 64.0,
+      "liked": 4,
+      "essentials": 1
+     },
+     {
+      "station": "San Bruno Caltrain",
+      "ride_total": 59.0,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "Millbrae BART",
+      "ride_total": 58.2,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "South San Francisco BART",
+      "ride_total": 80.2,
+      "liked": 1,
+      "essentials": 4
+     },
+     {
+      "station": "22nd Street Caltrain",
+      "ride_total": 79.0,
+      "liked": 15,
+      "essentials": 2
+     },
+     {
+      "station": "California Avenue Caltrain",
+      "ride_total": 13.0,
+      "liked": 9,
+      "essentials": 5
+     },
+     {
+      "station": "Mountain View Caltrain",
+      "ride_total": 11.0,
+      "liked": 6,
+      "essentials": 7
+     },
+     {
+      "station": "Millbrae Caltrain",
+      "ride_total": 53.0,
+      "liked": 2,
+      "essentials": 8
+     },
+     {
+      "station": "Menlo Park Caltrain",
+      "ride_total": 17.0,
+      "liked": 20,
+      "essentials": 11
+     },
+     {
+      "station": "Santa Clara Caltrain",
+      "ride_total": 27.0,
+      "liked": 10,
+      "essentials": 1
+     },
+     {
+      "station": "Bayshore Caltrain",
+      "ride_total": 74.0,
+      "liked": 1,
+      "essentials": 2
+     },
+     {
+      "station": "College Park Caltrain",
+      "ride_total": 31.0,
+      "liked": 5,
+      "essentials": 2
+     },
+     {
+      "station": "San Carlos Caltrain",
+      "ride_total": 31.0,
+      "liked": 5,
+      "essentials": 5
+     },
+     {
+      "station": "Redwood City Caltrain",
+      "ride_total": 23.0,
+      "liked": 12,
+      "essentials": 11
+     }
+    ],
+    "frontier": [
+     "Menlo Park Caltrain",
+     "Mountain View Caltrain",
+     "Palo Alto Caltrain"
+    ]
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Palo Alto Caltrain",
+      "Sunnyvale Caltrain"
+     ],
+     "max_minutes": 50
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "park",
+      "historic",
+      "library",
+      "bike_shop",
+      "books"
+     ],
+     "max_walk": 12,
+     "as": "liked"
+    },
+    {
+     "op": "count_near",
+     "kinds": [
+      "grocery",
+      "pharmacy",
+      "laundry"
+     ],
+     "max_walk": 10,
+     "as": "essentials"
+    },
+    {
+     "op": "keep",
+     "at_least": {
+      "liked": 1,
+      "essentials": 1
+     }
+    },
+    {
+     "op": "pareto",
+     "objectives": {
+      "ride_total": "min",
+      "liked": "max",
+      "essentials": "max"
+     }
+    }
+   ],
+   "profile": "They fix small electronics for a living, at a repair bench in Palo Alto near Palo Alto Caltrain on weekdays, and most evenings they bike the last stretch to the train. Saturday mornings they help out at a bike shop in Sunnyvale near Sunnyvale Caltrain. Any other free hour they are out on the flat paths at the edge of the bay, where they keep a badly scribbled list of what they have seen there. Home is near Mountain View Caltrain. Parks, anything historic, a library, a bike shop or a shelf of books are the kinds of place that draw them, and they walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "assumptions": "Riding minutes: the weekday timetable (07-10 median), BART and Caltrain only, changing at Millbrae by a short walk. Walking minutes: straight line × 1.3 at 80 m per minute. How a choice is judged: the things that matter carry no weights; a good choice is any station that no other station beats on every one of them at once (a Pareto choice), and a list of options should hold exactly those stations. Places someone likes are the kinds in their profile, within their walking limit of the station.",
+   "answer_format": "Answer with {\"answer\": {\"options\": [\"<station>\", ...]}, \"confidence\": 0-1}.",
+   "request": "Which stations are genuinely worth considering for living near? All of them that nothing else beats — riding home, the places I like within walking distance, essentials. I don't want a single pick if there are real alternatives.",
+   "priorities": "For choosing where to live, near a BART or Caltrain station, they have said what matters to them: less riding time home from my weekly places, added up; more of the places I like within my walk; everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk; at least one place I like and one essential near the station.",
+   "need": {
+    "situation": "choosing where to live, near a BART or Caltrain station",
+    "objectives": [
+     "less riding time home from my weekly places, added up",
+     "more of the places I like within my walk",
+     "everyday essentials (grocery, pharmacy, laundromat) within ten minutes' walk",
+     "at least one place I like and one essential near the station"
+    ],
+    "decision": "list every station worth considering: those no other station beats on all three"
+   },
+   "writer": "deepseek/deepseek-v4.1-flash-1017"
+  }
+ ]
+}

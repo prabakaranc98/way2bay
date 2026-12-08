@@ -2,18 +2,6 @@
 
 [← way2bay](README.md) · [Lab](lab/README.md) · [All results](lab/RESULTS.md) · [Discovery study](lab/DISCOVERY.md) <!-- nav -->
 
-
-
-
-
-
-
-
-
-
-
-
-
 | Field | Value |
 |-------|-------|
 | Source / publisher | U.S. Census Bureau (ACS, TIGER); DataSF / SFPD; BART, Caltrain, SFMTA, VTA (GTFS); OpenStreetMap contributors (via Geofabrik); AWS Terrain Tiles (USGS 3DEP); NYC Open Data; owner's notes |

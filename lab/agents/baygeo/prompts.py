@@ -197,3 +197,23 @@ DECIDE_PARAS = {
     "analyst": "You have the map tools and `atlas_sql` over every published table (including rail_edges for riding minutes between stops). Measure each option with queries, then compare.",
     "program": "You have `discover`, which runs a small program over the Bay graph: reach from stations within riding minutes, count_near to score each station on places of given kinds within a walk, keep to apply minimums, and pareto to keep the stations no other beats on every objective. State the whole decision as one program, run it, read the frontier, then choose.",
 }
+
+
+# C08 rungs added 2026-12-08: a Spatial-RAG-style retriever, and an agentic-RAG pattern (decompose, retrieve, check, revise).
+DISCOVER_SPATIALRAG = DISCOVER_BASE + """
+
+You have `spatial_rag`: you state the region the request allows (the route from one station to another, or everything
+within some riding minutes of a station) and what the person wants in words; it ranks the places near those stations in
+Pareto layers of relevance and distance, each with its station and walk. Retrieve, read, retrieve again where useful, then
+choose."""
+
+DISCOVER_AGENTICRAG = DISCOVER_BASE + """
+
+You have `semantic_search` (BM25 and embeddings over every place, optionally near a station within a walk) and
+`place_facts` (what the data says about one place: its kind, its walk from a station, its nearest station, whether it is
+famous). Work as an agentic retriever:
+1. **Decompose** the request into facets (each kind or theme of the curiosity) and the stations the request allows.
+2. **Retrieve** per facet, near those stations.
+3. **Check** each candidate with `place_facts` against the limits: the kinds they like, the walk, the stations allowed,
+   not famous, not around their home.
+4. **Revise**: drop what fails, retrieve again where a facet or a stretch of the request has nothing, then choose."""

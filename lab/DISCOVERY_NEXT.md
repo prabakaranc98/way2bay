@@ -2,8 +2,6 @@
 
 [← way2bay](../README.md) · [Lab](README.md) · [All results](RESULTS.md) · [Discovery study](DISCOVERY.md) <!-- nav -->
 
-
-
 *A design note, 2026-12-08, written to be argued with. It frames what "discovery" should mean in way2bay, what the pilot
 ([DISCOVERY.md](DISCOVERY.md)) taught us, and how to grow the map, the systems, the evaluation and the traces. Sources
 marked (unverified) were not read in this session.*

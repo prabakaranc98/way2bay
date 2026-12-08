@@ -1,0 +1,47 @@
+{
+ "p0": {
+  "hash": "9f79781f33842790",
+  "profile": "They arrive in San Francisco in January for a research postdoc that splits the week: Tuesdays at Stanford, near Palo Alto Caltrain, Thursdays at Berkeley, near Downtown Berkeley BART, and the other three days at a desk at home. They chose to live near 24th Street / Mission BART so a bakery, a produce stall and a shelf of used books would be within a few blocks. A notebook of street names, old water lines and creek references goes everywhere with them, and they read local history the way other people read novels. A public bookcase, a community garden, anything historic or a good bakery will pull them off a platform. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+  "writer": "deepseek/deepseek-v4.1-flash-1017"
+ },
+ "p1": {
+  "hash": "3ba69b1a69089e93",
+  "profile": "They live between the Rockridge and Ashby platforms, near Rockridge BART, and work three nights a week as a radiology tech at a hospital ward in Oakland near Fruitvale BART — Mondays, Wednesdays and Fridays, nights — so the train is usually mostly empty when they are on it. The rest of the week is printmaking and looking at walls: they keep a sketchbook of the murals they pass and go to openings even when the show is one room. Saturdays they are at a shared print shop's open studio near Ashby BART. Art shops, galleries, artwork and cafes are what they look for. Their patience for detours is short, so they walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+  "writer": "deepseek/deepseek-v4.1-flash-1017"
+ },
+ "p2": {
+  "hash": "e29b66f82699af47",
+  "profile": "They run the box office at a small repertory cinema in the Mission, near 16th Street / Mission BART, four evenings a week — Tuesdays through Fridays — and usher at a downtown theatre near Powell Street BART on Saturdays. Their days are their own, which means they are outside before the city is properly awake and know which park bench is good at which hour. A notebook records when places fill up and empty out, since the times are half the character of a place. Cinema, stage, a park and a viewpoint are the kinds of place they seek out. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing, and at most 50 minutes home from a weekly place. Home is near Glen Park BART.",
+  "writer": "deepseek/deepseek-v4.1-flash-1017"
+ },
+ "p3": {
+  "hash": "5d354163654f10dd",
+  "profile": "They are at a lab bench in Palo Alto, near Palo Alto Caltrain, three days a week, with Tuesdays and Thursdays among them, and they ride the same stretch of track so often that they can tell which fences are new. Saturdays they take a shift at the neighbourhood library near Burlingame Caltrain. Their nights are quiet: they read on the train, return library books late, and keep a running list of what has closed and what is being built on each block. A market or a wall someone painted is their favourite excuse to get off a train early, and a cafe will do it too. From home near San Mateo Caltrain they walk at most 10 minutes from a station, ride at most 25 minutes for an outing and at most 40 minutes home from a weekly place.",
+  "writer": "deepseek/deepseek-v4.1-flash-1017"
+ },
+ "p4": {
+  "hash": "d13c7f2c4710d455",
+  "profile": "They work at a bike shop a few blocks from the Diridon platforms and spend Tuesdays at a workshop up the line near Mountain View Caltrain, rebuilding donated bikes. Sunday mornings they are up early for the market near home, by San Jose Diridon Caltrain. They are the person who notices which corner of a park has a crowd and which one is empty, and they ride most weekends, so a hill or ten flat miles is fine by them. Markets, cafes, bike shops and parks are what they head for. They walk at most 12 minutes from a station, ride at most 40 minutes for an outing, and at most 55 minutes home from a weekly place.",
+  "writer": "deepseek/deepseek-v4.1-flash-1017"
+ },
+ "p5": {
+  "hash": "04a95d395a73e4d0",
+  "profile": "They live a few blocks from the Balboa Park stop, near Balboa Park BART, and run the early counter at a bakery in North Beach near Montgomery Street BART on Tuesday, Wednesday, Thursday and Friday mornings, so the ride home is the slow, unhurried part of the day. On Saturdays they volunteer at a bike-repair co-op near 16th and Mission, by 16th Street / Mission BART, mostly truing wheels and talking to people learning to fix their own brakes. A good afternoon is a shelf of used books and a bench, ideally in that order, and a public bookcase, a library, an art shop or a viewpoint suits them just as well. They walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+  "writer": "deepseek/deepseek-v4.1-flash-1017"
+ },
+ "p6": {
+  "hash": "4df60607e34151e5",
+  "profile": "They work the counter at a hardware store up in Temescal, near MacArthur BART, two stops from home on weekday mornings, and after a shift they would much rather be on a path than a sidewalk, so they know every scrap of green between their stop and home. Thursday evenings they put in hours at a community-garden plot near Ashby BART. Saturday mornings they are usually at the edge of the marina with binoculars they only half know how to use. Parks, community gardens, trailheads, viewpoints and anything historic are what they look for. Home is near Downtown Berkeley BART, and they walk at most 12 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+  "writer": "deepseek/deepseek-v4.1-flash-1017"
+ },
+ "p7": {
+  "hash": "b7b7b535a1152b90",
+  "profile": "They open the bakery counter in Menlo Park, near Menlo Park Caltrain, on weekday mornings — up at four and on the train just after five — and on Saturdays they work a farm stall at the market near California Avenue, by California Avenue Caltrain. Their whole week is built around things that appear early and vanish by noon. They like a coffee they can drink standing up, a loaf still warm enough to feel through the paper, and buildings that still have their old signs on them. Markets, bakeries, cafes, anything historic and a public bookcase are the sorts of place they stop for. Home is near Redwood City Caltrain, and they walk at most 10 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+  "writer": "deepseek/deepseek-v4.1-flash-1017"
+ },
+ "p8": {
+  "hash": "544c13aadd5890aa",
+  "profile": "They fix small electronics for a living, at a repair bench in Palo Alto near Palo Alto Caltrain on weekdays, and most evenings they bike the last stretch to the train. Saturday mornings they help out at a bike shop in Sunnyvale near Sunnyvale Caltrain. Any other free hour they are out on the flat paths at the edge of the bay, where they keep a badly scribbled list of what they have seen there. Home is near Mountain View Caltrain. Parks, anything historic, a library, a bike shop or a shelf of books are the kinds of place that draw them, and they walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+  "writer": "deepseek/deepseek-v4.1-flash-1017"
+ }
+}

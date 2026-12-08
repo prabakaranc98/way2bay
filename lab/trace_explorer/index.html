@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>way2bay · trace explorer</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5d6678; --line:#e3e6ec; --soft:#f6f7f9; --ok:#1a7f5a; --bad:#b4442c; --model:#3567b0; --tool:#b8890f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:#fff; }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  header a { color:var(--muted); font-size:13px; }
+  select { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:#fff; max-width:260px; }
+  label { color:var(--muted); font-size:12px; display:flex; flex-direction:column; gap:2px; }
+  main { display:grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 64px); }
+  #list { border-right:1px solid var(--line); overflow:auto; max-height: calc(100vh - 64px); }
+  #list div { padding:7px 14px; border-bottom:1px solid var(--soft); cursor:pointer; display:flex; justify-content:space-between; gap:8px; }
+  #list div:hover, #list div.on { background:var(--soft); }
+  .id { font-family: ui-monospace, Menlo, monospace; font-size:12px; }
+  .pill { font-size:11px; padding:1px 6px; border-radius:9px; background:var(--soft); color:var(--muted); white-space:nowrap; }
+  .pass { color:var(--ok); font-weight:600; } .fail { color:var(--bad); font-weight:600; }
+  #view { padding:16px 20px; overflow:auto; max-height: calc(100vh - 64px); }
+  .cols { display:grid; gap:16px; }
+  .cols.two { grid-template-columns: 1fr 1fr; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:0 0 10px; background:#fff; }
+  .card h3 { margin:0 0 6px; font-size:13px; display:flex; justify-content:space-between; gap:8px; }
+  .model { border-left:4px solid var(--model); } .tool { border-left:4px solid var(--tool); } .err { border-left:4px solid var(--bad); }
+  .meta { color:var(--muted); font-size:12px; }
+  pre { white-space:pre-wrap; word-break:break-word; margin:6px 0 0; font:12px/1.4 ui-monospace, Menlo, monospace; background:var(--soft); padding:8px; border-radius:6px; max-height:320px; overflow:auto; }
+  details summary { cursor:pointer; color:var(--muted); font-size:12px; margin-top:4px; }
+  .checks span { display:inline-block; margin:2px 6px 2px 0; font-size:12px; }
+  .empty { color:var(--muted); padding:40px; }
+  .sum { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin:6px 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trace explorer</h1>
+  <label>family<select id="fam"></select></label>
+  <label>setup<select id="setup"></select></label>
+  <label>model<select id="model"></select></label>
+  <label>compare with<select id="cmp"><option value="">(none)</option></select></label>
+  <label>show<select id="filter"><option value="all">all items</option><option value="fail">failed</option><option value="pass">passed</option></select></label>
+  <a href="../results/TRACE_HEALTH.md">trace health</a> <a href="../results/SCOREBOARD.md">scoreboard</a>
+</header>
+<main>
+  <div id="list"></div>
+  <div id="view"><div class="empty">Pick a run and an item. Data comes from <code>make traces</code> (local only).</div></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const cache = {};
+let index = [], run = null, other = null, current = null;
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+async function load(file) { if (!cache[file]) cache[file] = await (await fetch("data/" + file)).json(); return cache[file]; }
+
+function runsFor(fam, setup, model) { return index.filter(r => (!fam || r.family === fam) && (!setup || r.setup === setup) && (!model || r.model === model)); }
+function fill() {
+  const fams = [...new Set(index.map(r => r.family))].sort();
+  $("#fam").innerHTML = fams.map(f => opt(f, f)).join("");
+  famChanged();
+}
+function famChanged() {
+  const rs = runsFor($("#fam").value);
+  const setups = [...new Map(rs.map(r => [r.setup, r.name])).entries()];
+  $("#setup").innerHTML = setups.map(([k, n]) => opt(k, n)).join("");
+  setupChanged();
+}
+function setupChanged() {
+  const rs = runsFor($("#fam").value, $("#setup").value);
+  $("#model").innerHTML = rs.map(r => opt(r.model, `${r.model.split("/").pop()} · ${r.passed}/${r.items}`)).join("");
+  const all = runsFor($("#fam").value).filter(r => r.setup !== $("#setup").value);
+  $("#cmp").innerHTML = opt("", "(none)") + all.map(r => opt(r.file, `${r.name} · ${r.model.split("/").pop()}`)).join("");
+  pick();
+}
+async function pick() {
+  const r = runsFor($("#fam").value, $("#setup").value, $("#model").value)[0];
+  if (!r) return;
+  run = await load(r.file);
+  other = $("#cmp").value ? await load($("#cmp").value) : null;
+  list();
+}
+function list() {
+  const f = $("#filter").value;
+  const items = run.items.filter(i => f === "all" || (f === "pass") === i.correct);
+  $("#list").innerHTML = items.map(i => `<div data-id="${esc(i.id)}" class="${i.id === current ? "on" : ""}"><span class="id">${esc(i.id)}</span>
+    <span><span class="pill">${esc(i.stop)}</span> <span class="${i.correct ? "pass" : "fail"}">${i.correct ? "✓" : "✗"}</span></span></div>`).join("");
+  $("#list").querySelectorAll("div").forEach(d => d.onclick = () => { current = d.dataset.id; list(); show(); });
+  if (current) show();
+}
+function steps(it) {
+  return it.steps.map(s => s.k === "model"
+    ? `<div class="card model"><h3><span>model · turn ${s.turn ?? ""}</span><span class="meta">${s.s ?? "?"}s · in ${s.in ?? "?"} · out ${s.out ?? "?"}${s.rt ? " · reasoning " + s.rt : ""} · $${(s.usd ?? 0).toFixed(5)} · ${esc(s.finish)}</span></h3>
+       ${s.calls?.length ? `<div class="meta">calls: ${s.calls.map(esc).join(", ")}</div>` : ""}
+       ${s.reasoning ? `<details><summary>reasoning</summary><pre>${esc(s.reasoning)}</pre></details>` : ""}
+       ${s.text ? `<pre>${esc(s.text)}</pre>` : ""}</div>`
+    : `<div class="card tool ${s.error ? "err" : ""}"><h3><span>tool · ${esc(s.name)}</span><span class="meta">${s.s ?? "?"}s</span></h3>
+       <pre>${esc(JSON.stringify(s.args, null, 1))}</pre>
+       ${s.error ? `<div class="fail">error: ${esc(s.error)}</div>` : ""}
+       <details><summary>output</summary><pre>${esc(s.output)}</pre></details></div>`).join("");
+}
+function column(it, title) {
+  if (!it) return `<div><div class="empty">Not run on this item.</div></div>`;
+  const checks = (it.checks || []).map(c => `<span class="${c.ok ? "pass" : "fail"}">${c.ok ? "✓" : "✗"} ${esc(c.check)}</span> <span class="meta">${esc(c.note)}</span><br>`).join("");
+  return `<div><h2 style="font-size:14px;margin:0">${esc(title)} <span class="${it.correct ? "pass" : "fail"}">${it.correct ? "passed" : "failed"}</span></h2>
+    <div class="sum"><span>ended: ${esc(it.stop)}</span><span>${it.steps.filter(s => s.k === "model").length} model calls</span>
+    <span>${it.steps.filter(s => s.k === "tool").length} tool calls</span><span>${it.s ?? "?"} s</span><span>$${(it.usd ?? 0).toFixed(5)}</span>
+    <span>tokens ${esc((it.tokens || []).join(" / "))}</span></div>
+    <div class="card"><div class="checks">${checks || '<span class="meta">no per-check detail</span>'}</div>
+    <details><summary>answer</summary><pre>${esc(JSON.stringify(it.answer, null, 1))}</pre></details>
+    <details><summary>expected (gold)</summary><pre>${esc(JSON.stringify(it.gold, null, 1))}</pre></details></div>
+    ${steps(it)}</div>`;
+}
+function show() {
+  const it = run.items.find(i => i.id === current);
+  if (!it) return;
+  const o = other ? other.items.find(i => i.id === current) : undefined;
+  const sel = $("#setup").selectedOptions[0]?.text, cmp = $("#cmp").selectedOptions[0]?.text;
+  $("#view").innerHTML = `<div class="card"><h3><span class="id">${esc(it.id)} · ${esc(it.skill)}</span></h3>
+      <details open><summary>request</summary><pre>${esc(it.question)}</pre></details>
+      <details><summary>run manifest (commit, limits, tools, system prompt)</summary><pre>${esc(JSON.stringify(run.manifest, null, 1))}</pre></details></div>
+    <div class="cols ${other ? "two" : ""}">${column(it, sel)}${other ? column(o, cmp) : ""}</div>`;
+}
+$("#fam").onchange = famChanged; $("#setup").onchange = setupChanged; $("#model").onchange = pick; $("#cmp").onchange = pick; $("#filter").onchange = list;
+fetch("data/index.json").then(r => r.json()).then(d => { index = d; fill(); })
+  .catch(() => $("#view").innerHTML = '<div class="empty">No exported traces yet: run <code>make traces</code>.</div>');
+</script>
+</body>
+</html>

@@ -64,6 +64,7 @@ def _toolset_of(name: str) -> str:
         return "search"
     if name == "discover":
         return "discover"
-    if name in ("semantic_search", "bm25_search", "dense_search", "kg_retrieve"):
-        return {"semantic_search": "semantic", "bm25_search": "bm25", "dense_search": "dense", "kg_retrieve": "kgrag"}[name]
+    if name in ("semantic_search", "bm25_search", "dense_search", "kg_retrieve", "spatial_rag", "place_facts"):
+        return {"semantic_search": "semantic", "bm25_search": "bm25", "dense_search": "dense", "kg_retrieve": "kgrag",
+                "spatial_rag": "spatialrag", "place_facts": "facts"}[name]
     return "bespoke"

@@ -1,0 +1,57 @@
+{
+ "qa-0.1.1": {
+  "gate": [
+   false,
+   "clarity 2.70 < 3.5; need 2.01 < 3.0"
+  ],
+  "text": {
+   "similarity": 0.9117972972972973,
+   "boilerplate": 0.0,
+   "words": 15.763513513513514
+  }
+ },
+ "life": {
+  "gate": [
+   false,
+   "7 of 51 tasks not audited"
+  ],
+  "text": {
+   "similarity": 0.8831764705882353,
+   "boilerplate": 0.43070588235294116,
+   "words": 82.29411764705883
+  }
+ },
+ "discovery": {
+  "gate": [
+   false,
+   "clarity 2.20 < 3.5; need 2.44 < 3.0"
+  ],
+  "text": {
+   "similarity": 0.692,
+   "boilerplate": 0.385,
+   "words": 309.12
+  }
+ },
+ "decide": {
+  "gate": [
+   false,
+   "clarity 3.09 < 3.5"
+  ],
+  "text": {
+   "similarity": 0.7136363636363636,
+   "boilerplate": 0.5417272727272727,
+   "words": 219.9090909090909
+  }
+ },
+ "decide-v2": {
+  "gate": [
+   false,
+   "clarity 2.41 < 3.5"
+  ],
+  "text": {
+   "similarity": 0.23854545454545456,
+   "boilerplate": 0.0,
+   "words": 49.27272727272727
+  }
+ }
+}

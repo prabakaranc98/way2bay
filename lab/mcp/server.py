@@ -25,7 +25,7 @@ DATA_FILES = ["meta.json", "neighborhoods.geojson", "places.geojson", "stations.
               "creeks.geojson", "trails.geojson", "mobility.json"] + [f"parquet/{t}.parquet" for t in (
               "tracts", "neighborhoods", "cities", "stations", "places", "living", "getaways", "ai_companies", "rooms",
               "quakes", "waymo_cities", "waymo_evidence", "waymo_hubs", "rail_edges")]
-TOOLSETS = {"bespoke", "sql", "atlas", "solver", "graph", "search", "discover", "semantic", "bm25", "dense", "kgrag"}
+TOOLSETS = {"bespoke", "sql", "atlas", "solver", "graph", "search", "discover", "semantic", "bm25", "dense", "kgrag", "spatialrag", "facts"}
 INSTRUCTIONS = (
     "way2bay: open data for people moving to San Francisco and the Bay Area (Census ACS, DataSF, OpenStreetMap, "
     "Wikidata, BART/Caltrain/Muni/VTA timetables). Tools are read-only. Transit minutes are weekday arrivals "
@@ -125,7 +125,8 @@ def build_server(toolsets):
             if (sch["name"] == "search_places" and "search" in toolsets) or (sch["name"] == "discover" and "discover" in toolsets):
                 specs.append((sch["name"], sch["description"], sch["input_schema"]))
                 fns[sch["name"]] = discover.TOOLS[sch["name"]]
-    want = {"semantic_search": "semantic", "bm25_search": "bm25", "dense_search": "dense", "kg_retrieve": "kgrag"}
+    want = {"semantic_search": "semantic", "bm25_search": "bm25", "dense_search": "dense", "kg_retrieve": "kgrag",
+            "spatial_rag": "spatialrag", "place_facts": "facts"}
     if toolsets & set(want.values()) and "_EMBEDDED" not in globals():  # C08 retrieval baselines: repository and local servers only
         try:
             import kgrag

@@ -1,0 +1,31 @@
+budget: ledger left $5.359 · key left 5.325184572 · planning reserve $0.25
+  X1|qwen|discover-dense|r1|                                   1/25  est $0.014  (this arm and model)
+  X1|qwen|discover-kgrag|r1|                                   0/25  est $0.111  (model average on the bench family × 1.3)
+  X1|inkling|discover-bm25|r1|                                 0/25  est $0.126  (model average on the bench family × 1.3; gated at 5)
+  X1|inkling|discover-dense|r1|                                0/25  est $0.126  (model average on the bench family × 1.3; gated at 5)
+  X1|inkling|discover-kgrag|r1|                                0/25  est $0.126  (model average on the bench family × 1.3; gated at 5)
+  X1|inkling|discover-vector|r1|                              19/25  est $0.039  (this arm and model)
+  X3|nemotron|discover-bm25|r1|idx2                            0/25  est $0.036  (this arm and model)
+  X3|nemotron|discover-dense|r1|idx2                           0/25  est $0.035  (this arm and model)
+  X3|nemotron|discover-vector|r1|idx2                          0/25  est $0.034  (this arm and model)
+  X3|nemotron|discover-kgrag|r1|idx2                           0/25  est $0.022  (this arm and model)
+  X6|nemotron|discover-program|r2|                             0/25  est $0.028  (this arm and model)
+  X6|nemotron|discover-program|r3|                             0/25  est $0.028  (this arm and model)
+  X6|nemotron|discover-dense|r2|                               0/25  est $0.035  (this arm and model)
+  X6|nemotron|discover-dense|r3|                               0/25  est $0.035  (this arm and model)
+estimated total $0.792 of $5.325 left
+  [00:04:37] X1|qwen|discover-dense|r1| → complete
+  [00:11:39] X1|qwen|discover-kgrag|r1| → complete
+  [00:13:09] X1|inkling|discover-bm25|r1| → gated out
+  [00:15:24] X1|inkling|discover-dense|r1| → gated out
+  [00:32:30] X1|inkling|discover-kgrag|r1| → partial
+  [00:34:14] X1|inkling|discover-vector|r1| → complete
+  [00:35:41] X3|nemotron|discover-bm25|r1|idx2 → complete
+  [00:37:05] X3|nemotron|discover-dense|r1|idx2 → complete
+  [00:38:26] X3|nemotron|discover-vector|r1|idx2 → complete
+  [00:39:21] X3|nemotron|discover-kgrag|r1|idx2 → complete
+  [00:40:16] X6|nemotron|discover-program|r2| → complete
+  [00:41:17] X6|nemotron|discover-program|r3| → complete
+  [00:42:27] X6|nemotron|discover-dense|r2| → complete
+  [00:43:34] X6|nemotron|discover-dense|r3| → complete
+ledger $6.5200 · key {'usage': 6.586480317, 'limit': 10, 'limit_remaining': 3.4135196829999996, 'is_free_tier': False}

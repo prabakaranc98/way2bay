@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 PORT ?= 8000
 
-.PHONY: replay figures diagrams disc-personas disc-check disc-run disc-judge disc-analyze disc-traces server setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
+.PHONY: traces trace-health selfcheck task-audit scoreboard exp-status exp-plan exp-run exp-analyze replay figures diagrams disc-personas disc-check disc-run disc-judge disc-analyze disc-traces server setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
 
 setup:            ## create the Python environment
 	uv venv .venv --python 3.12
@@ -141,3 +141,32 @@ disc-traces:      ## paid: the trace analyst agent reads the traces -> lab/resul
 
 replay:           ## the discovery replay page's data from the traces; the README GIF (needs `make server`, Playwright, Chrome, ffmpeg)
 	$(PY) lab/evals/export_replay.py && $(PY) lab/evals/replay_gif.py
+
+exp-status:       ## free: the experiment registry's status matrix -> lab/results/EXPERIMENTS.md
+	$(PY) lab/evals/experiment.py status
+
+exp-plan:         ## free: what would run and its estimated cost: make exp-plan IDS="X2 X4"
+	$(PY) lab/evals/experiment.py plan $(IDS)
+
+exp-run:          ## paid: run the missing cells of experiments (models in parallel, gates, budget checks): make exp-run IDS="X2 X4"
+	$(PY) lab/evals/experiment.py run $(IDS) --go
+
+exp-analyze:      ## free: every family's analysis from the stored runs (discovery, decisions, analytics) and the status matrix
+	$(PY) lab/evals/analyze_discovery.py && $(PY) lab/evals/analyze_decide.py && \
+	  ( [ -f lab/data/baygeobench_analytics_candidates.json ] && $(PY) lab/evals/analyze_analytics.py || true ) && \
+	  $(PY) lab/evals/scoreboard.py && $(PY) lab/evals/trace_health.py && $(PY) lab/evals/experiment.py status
+
+traces:           ## free: export the traces for the local trace explorer -> http://localhost:8001/lab/trace_explorer/ (with `make lab-serve`)
+	$(PY) lab/evals/trace_view.py
+
+trace-health:     ## free: are the traces complete; latency, context size, cost spikes -> lab/results/TRACE_HEALTH.md
+	$(PY) lab/evals/trace_health.py
+
+selfcheck:        ## free: checkers (own reference passes, others' fail), stored runs, personas, toolsets, ledger -> lab/results/HARNESS_CHECK.md
+	$(PY) lab/evals/selfcheck.py
+
+task-audit:       ## free report; paid with ARGS="--max-usd 0.05": task realism, variety and dimension coverage -> lab/results/TASK_AUDIT.md
+	$(PY) lab/evals/audit_tasks.py $(if $(ARGS),$(ARGS),--report)
+
+scoreboard:       ## free: every family x setup x model on the shared metrics -> lab/results/SCOREBOARD.md
+	$(PY) lab/evals/scoreboard.py
