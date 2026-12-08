@@ -12,6 +12,8 @@
 
 
 
+
+
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
 ## 2026-12-08 — Budget to $10; retrieval is tested as a ladder, not a straw man (owner)

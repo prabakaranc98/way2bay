@@ -37,6 +37,9 @@ map as graph programs, Qwen found 3.9 new places per request, against 2.2 with a
   tasks and personas, judges answers blind, and reads traces. [lab/README.md](lab/README.md)
 - **Three benchmarks**, every answer checked by code: look-ups (148 questions), life tasks (plans, routines, decisions; 74),
   and discovery (25 requests from personas with a curiosity). [EVAL.md](EVAL.md) · [lab/METHOD.md](lab/METHOD.md)
+- **way2bay-Bench**, the benchmark taking shape: six families (QA, Analytics, Decision with Pareto frontiers, Experience,
+  Fellowship, Discovery), 23,360 places, 269 items so far, every metric defined, a systems ladder from memory to graph
+  programs, and a backlog. [lab/BENCH.md](lab/BENCH.md) · [stats](lab/results/BENCH_STATS.md)
 - **Eight studies** (C01-C08), from "can tools fix memory?" to "can graph programs discover what a person didn't know to ask
   for?". [lab/RESULTS.md](lab/RESULTS.md) · [lab/DISCOVERY.md](lab/DISCOVERY.md) · [decisions](DECISIONS.md)
 - **A self-improving loop.** A Claude Code steward mines the traces for data gaps, fixes one, and re-measures.

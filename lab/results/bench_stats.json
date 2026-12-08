@@ -1,0 +1,119 @@
+{
+ "pois": {
+  "total": 23360,
+  "by_kind": {
+   "place": 12185,
+   "essential": 11155,
+   "ai_company": 20
+  },
+  "categories": 58,
+  "top_categories": [
+   [
+    "restaurant",
+    7287
+   ],
+   [
+    "cafe",
+    2438
+   ],
+   [
+    "park",
+    2190
+   ],
+   [
+    "grocery",
+    1840
+   ],
+   [
+    "historic",
+    1059
+   ],
+   [
+    "artwork",
+    888
+   ],
+   [
+    "laundry",
+    836
+   ],
+   [
+    "gym",
+    727
+   ],
+   [
+    "bakery",
+    578
+   ],
+   [
+    "public_bookcase",
+    567
+   ]
+  ],
+  "by_region": {
+   "San Francisco": 5880,
+   "East Bay": 9259,
+   "Peninsula": 1057,
+   "North Bay and beyond": 778,
+   "South Bay": 6386
+  },
+  "with_description": 2371,
+  "near_a_station": 6505,
+  "famous": 1272,
+  "stations": 79,
+  "rail_links": 171,
+  "sf_neighborhoods": 41
+ },
+ "questions": {
+  "total": 269,
+  "by_family": {
+   "QA": 148,
+   "Experience": 74,
+   "Discovery": 16,
+   "Fellowship": 17,
+   "Decision": 14
+  },
+  "skills": {
+   "QA": {
+    "containment": 15,
+    "walk_time": 15,
+    "nearest_station": 15,
+    "transit_time": 15,
+    "rent_compare": 15,
+    "hills_compare": 15,
+    "count_nearby": 15,
+    "fame_compare": 15,
+    "direction": 15,
+    "freshness": 13
+   },
+   "Experience": {
+    "explore": 8,
+    "routine": 8,
+    "living": 6,
+    "opportunities": 5,
+    "experience": 8,
+    "memory": 8,
+    "abstain": 8,
+    "personal": 7,
+    "culture": 8,
+    "graph": 8
+   },
+   "Discovery": {
+    "way_home": 7,
+    "outing": 9
+   },
+   "Fellowship": {
+    "meet": 17
+   },
+   "Decision": {
+    "live": 7,
+    "live_frontier": 7
+   }
+  },
+  "personas": 9,
+  "words_median": 23,
+  "words_p90": 245,
+  "planned": {
+   "Analytics": "about 40 (GIS analytics with SQL golds; the evaluator agent's families)"
+  }
+ }
+}

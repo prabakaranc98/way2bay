@@ -609,7 +609,7 @@ def main():
     for m in sorted(runs):
         variants = sorted(a for a in runs[m] if "~" in a and a.split("~")[0] in ARMS)
         for arm in ARMS + variants:
-            if arm in runs[m]:
+            if runs[m].get(arm):  # a setup with no finished rows yet is left out
                 rows.append(arm_stats(m, arm, runs[m][arm], items, runs, judge))
                 sit[(m, arm)] = by_situation(m, arm, runs[m][arm], items)
                 progs[(m, arm)] = program_analysis(m, arm, items) if arm in ("discover-program", "discover-loop", "discover-program2", "discover-loop2") else None

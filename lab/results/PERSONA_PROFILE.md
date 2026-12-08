@@ -12,6 +12,8 @@
 
 
 
+
+
 9 personas written by the persona designer agent (agent:deepseek/deepseek-v4.1-flash-1017); p0 from the owner's brief. 25 tasks kept (way_home 7, outing 9, meet 9).
 
 ## The set
