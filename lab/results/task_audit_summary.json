@@ -46,12 +46,12 @@
  "analytics": {
   "gate": [
    false,
-   "clarity 3.00 < 3.5; need 2.36 < 3.0"
+   "need 2.69 < 3.0"
   ],
   "text": {
-   "similarity": 0.05809090909090909,
+   "similarity": 0.11934285714285714,
    "boilerplate": 0.0,
-   "words": 78.18181818181819
+   "words": 69
   }
  },
  "decide-v2": {
@@ -74,6 +74,39 @@
    "similarity": 0.0414,
    "boilerplate": 0.0,
    "words": 41.44
+  }
+ },
+ "fellowship": {
+  "gate": [
+   true,
+   "passes: clarity 3.62, need 4.00"
+  ],
+  "text": {
+   "similarity": 0.371125,
+   "boilerplate": 0.0,
+   "words": 38.34375
+  }
+ },
+ "qa2": {
+  "gate": [
+   false,
+   "clarity 2.85 < 3.5"
+  ],
+  "text": {
+   "similarity": 0.5069594594594594,
+   "boilerplate": 0.0,
+   "words": 28.2027027027027
+  }
+ },
+ "life-next": {
+  "gate": [
+   false,
+   "clarity 3.43 < 3.5"
+  ],
+  "text": {
+   "similarity": 0.9894347826086957,
+   "boilerplate": 0.677695652173913,
+   "words": 74.65217391304348
   }
  }
 }

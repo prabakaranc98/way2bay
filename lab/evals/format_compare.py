@@ -21,7 +21,7 @@ from agents.baygeo.agent import system_of  # noqa: E402
 from evals import metrics as M  # noqa: E402
 from evals.run import file_of, label_of  # noqa: E402
 
-PAIRS = [("decide", "decide-v2", "decide2-", "decide-"), ("discovery", "discovery-v2", "disc2-", "disc-")]
+PAIRS = [("qa", "qa2", "qa2-", ""), ("decide", "decide-v2", "decide2-", "decide-"), ("discovery", "discovery-v2", "disc2-", "disc-")]
 OUT = LAB / "results" / "FORMAT_COMPARE.md"
 
 
@@ -56,6 +56,10 @@ def main():
                 if not r2:
                     continue
                 r1 = {r["id"]: r for r in rows(model, arm, b1) if r.get("stop") != "error"}
+                if v1k == "qa":  # the original look-ups, graded on the same fixed golds as the rewritten ones (v0.1.1)
+                    from score import correct
+                    gold = {i["source_id"]: i for i in b2["items"]}
+                    r1 = {i: {**r, "correct": correct(gold[i], r.get("answer"))[0]} for i, r in r1.items() if i in gold}
                 if not r1 and "~h2" in arm:  # harness v2 on the new format, against the old format under harness v1
                     r1 = {r["id"]: r for r in rows(model, arm.split("~")[0], b1) if r.get("stop") != "error"}
                 ids = [i for i in r2 if i in r1]

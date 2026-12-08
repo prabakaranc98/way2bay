@@ -58,6 +58,29 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
 | **look up** a fact about the Bay? (148 checkable questions) | 39-64% right | **98-99%** with the 8 map tools | grounded tools; 5-6× fewer output tokens |
 | **plan** a day, a routine, a move? (51 life tasks) | 0-16% | **98%** (Qwen 4 35B) with a symbolic planner | the planner does the search: $0.00043 instead of $0.0011 per pass |
 | **discover** what a person didn't know to ask for? (25 persona tasks) | 0 places | **3.7 new places** per request (Qwen) with graph programs, 22/25 requests passed | the engine does the search: 5 calls instead of 22 with a search box |
+| **analyse** the Bay across layers? (35 GIS analytics tasks) | 31% (Nemotron) | **74%** with SQL over every table | joins across tables: the bespoke map tools alone got 26% |
+| **decide** under trade-offs? (22 Pareto tasks) | 0-5% | **32-41%** (Nemotron: program, hybrid search 7/22; Qwen: keyword search, KG-RAG 9/22) | measuring every option; luck alone passes about 2.5 of the 15 one-choice tasks |
+| **coordinate two people** with different homes and tastes? (32 fellowship tasks) | 6% | **25%** (retrieval and programs alike) | still open: no setup lists the fair options |
+
+### Family by family
+
+<p align="center"><img src="docs/figures/capability_map.svg" alt="Dumbbell chart, mean over each family's skills of the best pass rate from memory alone vs with tools: look-ups 68% to 100%; look-ups in a person's words 60% to 98%; plans 16% to 96%; the Bay as a graph 0% to 96%; decisions 5% to 60%; decisions realistic 5% to 45%; fellowship 6% to 28%; GIS analytics 38% to 91%; discovery 0% to 91%; discovery realistic to 57%" width="100%"></p>
+
+*Each family's line is the mean over its skills of the best setup per skill (any model), an optimistic summary. Memory
+was not run on the realistic discovery tasks (it scored 0% on the original ones). Every skill, with the setup that
+reached it, is in [CAPABILITIES.md](lab/results/CAPABILITIES.md).*
+
+- **Solved with tools:** look-ups (98-100% per skill, also when asked in a person's words: 144 vs 146 of 147), plans and
+  routines, and the Bay as a graph.
+- **Solved only with the right tool:**
+  - GIS analytics: SQL over every table 74%; the bespoke map tools 26%, below memory's 31%.
+  - Discovery: graph programs 76-88%.
+- **Still hard:**
+  - Decisions under trade-offs: the best single choices reach 57-86% per skill, but listing every reasonable option
+    reaches 14-29%.
+  - Fellowship: two people with different homes and tastes, 25% at best; listing the fair options, 1 of 16.
+- **One skill where tools hurt:** saying "the data cannot answer". Memory abstains on 8 of 8; with tools, the best setup
+  does on 6 of 8, because tools tempt agents to answer anyway.
 
 ### Key takeaways (2026-12-08)
 
@@ -94,7 +117,12 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
    - The LLM judges agree with the checker only through the verdicts they are shown.
 
    The checker was tightened (a generic name no longer passes) and everything was re-scored.
-9. **Judges: cheap, current, still uncalibrated.**
+9. **Every family has its own right tool.**
+   - Analytics needs SQL over every table: 26 of 35, against 9 with the map tools.
+   - Fellowship defeats every setup so far (about 25%, frontier 1 of 16): coordinating two people's homes, tastes and
+     limits is the open problem.
+   - Look-ups do not care how they are asked.
+10. **Judges: cheap, current, still uncalibrated.**
    - A nine-model panel picked GPT-6 Luna for the task audit and Solar Pro 4 for the process ($0.0003 a run).
    - TypeSafe's Jev scores rubrics with a confidence for $0.0001, but reads long trajectories weakly.
    - The owner's blind ratings decide.
@@ -116,8 +144,8 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
 | program loop | programs as hypotheses: run, critique, expand or prune | the engine, plus the agent's critique |
 
 **Open datasets:**
-- [way2bay-bench](https://huggingface.co/datasets/prabakaranchandran/way2bay-bench): 295 tasks.
-- [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces): 4,186 agent runs, for
+- [way2bay-bench](https://huggingface.co/datasets/prabakaranchandran/way2bay-bench): 520 tasks over six families.
+- [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces): 4,842 agent runs, for
   distillation and process supervision.
 - All results are development results.
 

@@ -235,7 +235,471 @@
    "why": "Tests combining a population threshold with a period-based housing-age condition and counting a filtered set rather than ranking it.",
    "id": "an-change-07",
    "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "aggregation",
+   "text": "I\u2019m a neighborhood parks advocate preparing a comparison for a district meeting. Which San Francisco Analysis Neighborhood has the highest number of parks per square kilometre? Assume the park count and land area published for each SF Analysis Neighborhood, and calculate parks divided by area.",
+   "answer_type": "name",
+   "gold": "Chinatown",
+   "gold_sql": "SELECT neighborhood, ROUND(n_park / area_km2, 2) AS parks_per_km2 FROM neighborhoods WHERE area_km2 > 0 ORDER BY parks_per_km2 DESC LIMIT 1",
+   "steps": [
+    "For each SF Analysis Neighborhood, divide its park count by its area in square kilometres.",
+    "Rank neighborhoods by parks per square kilometre and return the highest."
+   ],
+   "tables": [
+    "neighborhoods"
+   ],
+   "why": "Tests density normalization and ranking rather than simply selecting the neighborhood with the largest raw park count.",
+   "id": "an-aggregation-01",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "aggregation",
+   "text": "I\u2019m a demographer writing about where younger adults are concentrated across the Bay Area. Which county has the highest median tract-level share of residents aged 25\u201334, considering only tracts with at least 1,000 residents? Assume the tract share is stored as a fraction, report the median as a percentage to one decimal place, and give every qualifying tract equal weight.",
+   "answer_type": "name",
+   "gold": "San Francisco",
+   "gold_sql": "SELECT county, ROUND(MEDIAN(pct_25_34) * 100, 1) AS median_pct_25_34 FROM tracts WHERE pop >= 1000 AND pct_25_34 IS NOT NULL GROUP BY county ORDER BY median_pct_25_34 DESC LIMIT 1",
+   "steps": [
+    "Filter tracts to those with at least 1,000 residents and a recorded 25\u201334 share.",
+    "Compute the median share for each county, convert it to a percentage, and identify the county with the highest median."
+   ],
+   "tables": [
+    "tracts"
+   ],
+   "why": "Requires a tract-level eligibility filter followed by a median aggregation and a cross-county comparison.",
+   "id": "an-aggregation-02",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "aggregation",
+   "text": "I\u2019m a local economic-development reporter comparing county contributions to tech employment. Which county accounts for the largest share of tech jobs summed across Bay Area cities? Assume the city-level jobs_tech counts are summed by county, use the sum across all listed cities as the denominator, and report each county\u2019s share as a percentage to two decimal places.",
+   "answer_type": "name",
+   "gold": "Santa Clara",
+   "gold_sql": "SELECT county, ROUND(100.0 * SUM(jobs_tech) / (SELECT SUM(jobs_tech) FROM cities), 2) AS share_pct FROM cities GROUP BY county ORDER BY share_pct DESC LIMIT 1",
+   "steps": [
+    "Sum city-level tech job counts within each county.",
+    "Divide each county total by the regional sum across listed cities, then rank the resulting shares."
+   ],
+   "tables": [
+    "cities"
+   ],
+   "why": "Tests grouped summation and a region-wide denominator rather than ranking counties by raw job totals alone.",
+   "id": "an-aggregation-03",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "aggregation",
+   "text": "I\u2019m a regional land-use planner trying to quantify how much of the Bay Area\u2019s census-tract land is in especially dense places. What percentage of the combined tract land area is in tracts with population density of at least 10,000 residents per square kilometre? Assume all listed Bay Area tracts with positive land area are included, and report the area share as a percentage to one decimal place.",
+   "answer_type": "number",
+   "gold": 0.2,
+   "tolerance_rel": 0.01,
+   "gold_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN pop_density >= 10000 THEN land_km2 ELSE 0 END) / SUM(land_km2), 1) AS pct_land FROM tracts WHERE land_km2 > 0 AND land_km2 IS NOT NULL",
+   "steps": [
+    "Classify tracts by whether population density meets the stated threshold.",
+    "Sum the land area in qualifying tracts and divide by the total land area of eligible tracts."
+   ],
+   "tables": [
+    "tracts"
+   ],
+   "why": "Tests an area-weighted share: the required denominator is tract land area, not tract count or population.",
+   "id": "an-aggregation-04",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "aggregation",
+   "text": "I\u2019m an SF pedestrian-safety organizer looking for neighborhoods where walking is a major commute mode. Which San Francisco Analysis Neighborhood has the largest population-weighted share of residents living in tracts where at least 30% commute by walking? Assume pct_walk is stored as a fraction, weight tracts by population, and compare only neighborhoods with at least 5,000 residents.",
+   "answer_type": "name",
+   "gold": "Chinatown",
+   "gold_sql": "WITH shares AS (SELECT t.neighborhood, SUM(CASE WHEN t.pct_walk >= 0.30 THEN t.pop ELSE 0 END) AS target_pop, SUM(t.pop) AS total_pop FROM tracts t JOIN neighborhoods n USING (neighborhood) WHERE n.pop >= 5000 AND t.pop > 0 AND t.pct_walk IS NOT NULL GROUP BY t.neighborhood) SELECT neighborhood, ROUND(100.0 * target_pop / total_pop, 1) AS share_pct FROM shares ORDER BY share_pct DESC LIMIT 1",
+   "steps": [
+    "Keep SF neighborhoods with at least 5,000 residents and group their assigned tracts by neighborhood.",
+    "Within each neighborhood, calculate the population in tracts with pct_walk at least 0.30 as a share of the neighborhood\u2019s included tract population.",
+    "Rank neighborhoods by that population-weighted share."
+   ],
+   "tables": [
+    "tracts",
+    "neighborhoods"
+   ],
+   "why": "Requires joining neighborhood eligibility to tracts, applying a tract threshold, and calculating a population-weighted share before ranking.",
+   "id": "an-aggregation-05",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "aggregation",
+   "text": "I\u2019m a renter comparing density across Santa Clara County cities before choosing where to look. What is the median population density across the county\u2019s listed Bay Area cities? Assume each city receives equal weight, use the published city population density in residents per square kilometre, and report the median to one decimal place.",
+   "answer_type": "number",
+   "gold": 3166.9,
+   "tolerance_rel": 0.01,
+   "gold_sql": "SELECT ROUND(MEDIAN(pop_density), 1) AS median_city_density FROM cities WHERE county = 'Santa Clara' AND pop_density IS NOT NULL",
+   "steps": [
+    "Select the listed cities in Santa Clara County with a population-density value.",
+    "Calculate the median across cities, giving each city equal weight."
+   ],
+   "tables": [
+    "cities"
+   ],
+   "why": "Tests selecting a named county\u2019s units and calculating a median at the city level instead of aggregating the underlying residents or tracts.",
+   "id": "an-aggregation-06",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "correlation",
+   "text": "I\u2019m a housing researcher checking whether neighborhood-level education patterns track housing costs across the region. Across Bay Area census tracts, is the Pearson correlation between median gross rent for all renters and the share of adults with a bachelor\u2019s degree or higher positive or negative? Assume one observation per tract, use rent_median and pct_bachelors_plus as published, and include only tracts with both measures available.",
+   "answer_type": "choice",
+   "gold": "positive",
+   "options": [
+    "positive",
+    "negative"
+   ],
+   "gold_sql": "SELECT CASE WHEN corr(rent_median,pct_bachelors_plus)>0 THEN 'positive' ELSE 'negative' END AS answer FROM tracts WHERE rent_median IS NOT NULL AND pct_bachelors_plus IS NOT NULL",
+   "steps": [
+    "Use each Bay Area census tract as one observation.",
+    "Keep tracts with both median rent and bachelor\u2019s-or-higher share available.",
+    "Compute their Pearson correlation and report its sign."
+   ],
+   "tables": [
+    "tracts"
+   ],
+   "why": "Tests whether an agent can select the correct tract-level measures, handle pairwise missing values, and infer a correlation sign across a regional spatial unit.",
+   "id": "an-correlation-01",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "correlation",
+   "text": "I\u2019m an urban forestry advocate trying to understand whether greener census tracts tend to be more or less densely populated. Across Bay Area census tracts, is the Pearson correlation between tree-cover share and population density positive or negative? Assume one observation per tract, use pct_tree and residents per square kilometre (pop_density), and include only tracts with both measures available.",
+   "answer_type": "choice",
+   "gold": "negative",
+   "options": [
+    "positive",
+    "negative"
+   ],
+   "gold_sql": "SELECT CASE WHEN corr(pct_tree,pop_density)>0 THEN 'positive' ELSE 'negative' END AS answer FROM tracts WHERE pct_tree IS NOT NULL AND pop_density IS NOT NULL",
+   "steps": [
+    "Treat each tract as one observation in the Bay Area.",
+    "Select tree-cover share and population density, retaining complete pairs only.",
+    "Calculate the Pearson coefficient and identify whether it is above or below zero."
+   ],
+   "tables": [
+    "tracts"
+   ],
+   "why": "Requires joining the meaning of environmental coverage and density measures to a tract-level spatial comparison and evaluating a Pearson sign.",
+   "id": "an-correlation-02",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "correlation",
+   "text": "I\u2019m helping a neighborhood retail group decide where to study the links between density and local food activity. Across San Francisco Analysis Neighborhoods, is the Pearson correlation between population density and liveliness positive or negative? Assume one observation per SF Analysis Neighborhood, use the published pop_density and lively measures, and include only neighborhoods with both values available.",
+   "answer_type": "choice",
+   "gold": "positive",
+   "options": [
+    "positive",
+    "negative"
+   ],
+   "gold_sql": "SELECT CASE WHEN corr(pop_density,lively)>0 THEN 'positive' ELSE 'negative' END AS answer FROM neighborhoods WHERE pop_density IS NOT NULL AND lively IS NOT NULL",
+   "steps": [
+    "Identify the SF Analysis Neighborhoods as the units of comparison.",
+    "Pair neighborhood population density with the published liveliness measure and exclude incomplete pairs.",
+    "Compute the Pearson correlation across those neighborhoods and classify its sign."
+   ],
+   "tables": [
+    "neighborhoods"
+   ],
+   "why": "Tests aggregation-unit awareness by using neighborhood-level rather than tract-level values and requires correlating two different urban measures.",
+   "id": "an-correlation-03",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "correlation",
+   "text": "I\u2019m a regional climate analyst comparing the built-up character of Bay Area cities with their urban canopy. Across the listed Bay Area cities, is the Pearson correlation between tree-cover share and population density positive or negative? Assume one observation per city, use cities.pct_tree and cities.pop_density, and include only cities for which both measures are available.",
+   "answer_type": "choice",
+   "gold": "negative",
+   "options": [
+    "positive",
+    "negative"
+   ],
+   "gold_sql": "SELECT CASE WHEN corr(pct_tree,pop_density)>0 THEN 'positive' ELSE 'negative' END AS answer FROM cities WHERE pct_tree IS NOT NULL AND pop_density IS NOT NULL",
+   "steps": [
+    "Use listed Bay Area cities, not census tracts, as the units.",
+    "Retain cities with both tree-cover share and population density reported.",
+    "Calculate the Pearson correlation over those city-level pairs and report the sign."
+   ],
+   "tables": [
+    "cities"
+   ],
+   "why": "Checks whether the agent can distinguish city-level from tract-level measures and recognize that the correlation is based on available city pairs.",
+   "id": "an-correlation-04",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "correlation",
+   "text": "I\u2019m a geomorphology student looking at how average terrain steepness relates to the extent of steep ground in Bay Area communities. Across Bay Area census tracts, is the Pearson correlation between mean slope and the share of land classified as steep positive or negative? Assume one observation per tract, use slope_mean_pct and pct_steep as published, and include only tracts with both measures available.",
+   "answer_type": "choice",
+   "gold": "positive",
+   "options": [
+    "positive",
+    "negative"
+   ],
+   "gold_sql": "SELECT CASE WHEN corr(slope_mean_pct,pct_steep)>0 THEN 'positive' ELSE 'negative' END AS answer FROM tracts WHERE slope_mean_pct IS NOT NULL AND pct_steep IS NOT NULL",
+   "steps": [
+    "Use each Bay Area census tract as one unit.",
+    "Pair its mean slope with the share of tract land classified as steep, excluding missing pairs.",
+    "Compute the Pearson coefficient and determine its sign."
+   ],
+   "tables": [
+    "tracts"
+   ],
+   "why": "Tests spatial reasoning about two related terrain summaries while requiring the solver to use the stated tract-level measures and complete cases.",
+   "id": "an-correlation-05",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "correlation",
+   "text": "I\u2019m a demographer studying how immigration and population diversity vary across San Francisco neighborhoods. Across SF Analysis Neighborhoods, is the Pearson correlation between the foreign-born population share and the Simpson diversity measure positive or negative? Assume one observation per SF Analysis Neighborhood, use pct_foreign_born and diversity as published, and include only neighborhoods with both measures available.",
+   "answer_type": "choice",
+   "gold": "negative",
+   "options": [
+    "positive",
+    "negative"
+   ],
+   "gold_sql": "SELECT CASE WHEN corr(pct_foreign_born,diversity)>0 THEN 'positive' ELSE 'negative' END AS answer FROM neighborhoods WHERE pct_foreign_born IS NOT NULL AND diversity IS NOT NULL",
+   "steps": [
+    "Use SF Analysis Neighborhoods as the comparison units.",
+    "Pair each neighborhood\u2019s foreign-born share with its Simpson diversity measure, keeping complete pairs.",
+    "Compute the Pearson correlation and return whether it is positive or negative."
+   ],
+   "tables": [
+    "neighborhoods"
+   ],
+   "why": "Requires interpreting two distinct demographic measures at the SF neighborhood scale and computing their correlation across the appropriate spatial units.",
+   "id": "an-correlation-06",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "constrained_ranking",
+   "text": "I\u2019m a Bay Area tree-canopy advocate choosing a city for a pilot program. Which city has the greatest tree-cover share among cities with at least 50,000 residents, a weekday-morning transit trip to Berkeley of no more than 60 minutes, and no more than 25% of land in the high-liquefaction category? If tied, choose the city whose name comes first alphabetically. Assume the city-level tree-cover share, population, typical weekday-morning transit minutes to Berkeley, and high/very-high liquefaction share are the published values.",
+   "answer_type": "name",
+   "gold": "Walnut Creek",
+   "gold_sql": "SELECT city, pct_tree FROM cities WHERE pop >= 50000 AND min_berkeley <= 60 AND pct_liq_high <= 0.25 ORDER BY pct_tree DESC, city ASC LIMIT 1",
+   "steps": [
+    "Filter to cities meeting all population, transit-time, and liquefaction-share limits.",
+    "Rank qualifying cities by tree-cover share from highest to lowest.",
+    "Apply the alphabetical tie-break and return the leading city."
+   ],
+   "tables": [
+    "cities"
+   ],
+   "why": "Tests multi-constraint city filtering followed by ranking a separate environmental attribute.",
+   "id": "an-constrained_ranking-01",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "constrained_ranking",
+   "text": "I\u2019m a regional jobs reporter looking for a place with a substantial population and manageable housing costs where Stanford is reachable by morning transit. Which Bay Area city has the most tech jobs among those with at least 30,000 residents, median gross rent of $3,500 or less, and a weekday-morning transit trip to Stanford of no more than 100 minutes? If tied, choose the city whose name comes first alphabetically. Assume the published city population, median gross rent, typical weekday-morning transit time to Stanford, and LODES tech-job count.",
+   "answer_type": "name",
+   "gold": "San Francisco",
+   "gold_sql": "SELECT city, jobs_tech FROM cities WHERE pop >= 30000 AND rent_median <= 3500 AND min_stanford <= 100 ORDER BY jobs_tech DESC, city ASC LIMIT 1",
+   "steps": [
+    "Keep only cities satisfying the population, rent, and Stanford-transit thresholds.",
+    "Compare their total tech-job counts.",
+    "Use alphabetical order to break any tie and return the top city."
+   ],
+   "tables": [
+    "cities"
+   ],
+   "why": "Combines housing, population, and transit constraints before ranking cities on employment.",
+   "id": "an-constrained_ranking-02",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "constrained_ranking",
+   "text": "I\u2019m a community organizer deciding where to host a food-and-drink small-business workshop. Among San Francisco Analysis Neighborhoods with at least 5,000 residents, at least 10% transit commute share, and a typical morning trip to the Financial District of at most 25 minutes, which has the highest liveliness score? If tied, choose the neighborhood whose name comes first alphabetically. Assume the published neighborhood population, transit commute share, min_fidi transit minutes, and liveliness measure.",
+   "answer_type": "name",
+   "gold": "Chinatown",
+   "gold_sql": "SELECT neighborhood, lively FROM neighborhoods WHERE pop >= 5000 AND pct_transit >= 0.10 AND min_fidi <= 25 ORDER BY lively DESC, neighborhood ASC LIMIT 1",
+   "steps": [
+    "Filter SF Analysis Neighborhoods using all three eligibility thresholds.",
+    "Rank those remaining by liveliness from highest to lowest.",
+    "Apply the alphabetical tie-break and return the winner."
+   ],
+   "tables": [
+    "neighborhoods"
+   ],
+   "why": "Requires screening neighborhoods on demographic and transit conditions before comparing local activity.",
+   "id": "an-constrained_ranking-03",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "constrained_ranking",
+   "text": "I\u2019m a neighborhood bookseller researching where a small independent bookstore might find both a transit-using and internationally diverse customer base. Among San Francisco Analysis Neighborhoods with at least 5,000 residents, at least 15% foreign-born residents, and at least 10% transit commute share, which has the most bookstores per 10,000 residents? If tied, choose the neighborhood whose name comes first alphabetically. Assume n_books is the bookstore count, pop is neighborhood population, and the rate is rounded to two decimal places.",
+   "answer_type": "name",
+   "gold": "Chinatown",
+   "gold_sql": "SELECT neighborhood, ROUND(10000.0 * n_books / pop, 2) AS books_per_10k FROM neighborhoods WHERE pop >= 5000 AND pct_foreign_born >= 0.15 AND pct_transit >= 0.10 ORDER BY n_books / pop DESC, neighborhood ASC LIMIT 1",
+   "steps": [
+    "Select neighborhoods that meet the population, foreign-born-share, and transit-share requirements.",
+    "Calculate each qualifying neighborhood\u2019s bookstores per 10,000 residents.",
+    "Rank by that rate and use alphabetical order to break any tie."
+   ],
+   "tables": [
+    "neighborhoods"
+   ],
+   "why": "Tests normalization by population after applying multiple neighborhood-level eligibility constraints.",
+   "id": "an-constrained_ranking-04",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "constrained_ranking",
+   "text": "I\u2019m a new East Bay renter who wants frequent rail service and a quick trip to the Financial District, while keeping Berkeley especially easy to reach. Which BART station has the shortest typical weekday-morning transit time to Berkeley among stations with at least 12 trains per hour and a trip to the Financial District of no more than 45 minutes? If tied, choose the station whose name comes first alphabetically. Assume station transit times include waiting and tph_am is the published morning trains-per-hour measure.",
+   "answer_type": "name",
+   "gold": "Downtown Berkeley",
+   "gold_sql": "SELECT name, min_berkeley FROM stations WHERE system = 'bart' AND tph_am >= 12 AND min_fidi <= 45 ORDER BY min_berkeley ASC, name ASC LIMIT 1",
+   "steps": [
+    "Restrict the station list to BART stations meeting both the frequency and Financial District travel-time limits.",
+    "Rank qualifying stations by typical morning transit time to Berkeley, shortest first.",
+    "Use alphabetical order to break any tie and return the best station."
+   ],
+   "tables": [
+    "stations"
+   ],
+   "why": "Tests station-mode filtering, two service constraints, and ranking by a third transit measure.",
+   "id": "an-constrained_ranking-05",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "constrained_ranking",
+   "text": "I\u2019m coordinating a Stanford commute plan for a team that needs frequent BART service and also wants reasonable rail trips to both Berkeley and the Financial District. Which BART station gives the shortest typical weekday-morning transit trip to Stanford among stations with at least 12 trains per hour, a Berkeley trip of no more than 45 minutes, and a Financial District trip of no more than 45 minutes? If tied, choose the station whose name comes first alphabetically. Assume the published station transit times include waiting and tph_am is the morning trains-per-hour measure.",
+   "answer_type": "name",
+   "gold": "Powell Street",
+   "gold_sql": "SELECT name, min_stanford FROM stations WHERE system = 'bart' AND tph_am >= 12 AND min_berkeley <= 45 AND min_fidi <= 45 ORDER BY min_stanford ASC, name ASC LIMIT 1",
+   "steps": [
+    "Keep BART stations satisfying the frequency threshold and both destination-time limits.",
+    "Rank those stations by typical weekday-morning transit time to Stanford, shortest first.",
+    "Use alphabetical order to resolve any tie and return the leading station."
+   ],
+   "tables": [
+    "stations"
+   ],
+   "why": "Uses multiple transit thresholds to construct an eligible station set, then ranks it by access to a different destination.",
+   "id": "an-constrained_ranking-06",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "spatial_join",
+   "text": "I'm coordinating a last-mile audit for a Peninsula transit-access nonprofit and want to know how many everyday food shops are close enough to rail stops to be useful on foot: how many grocery features lie within a 10-minute walk of at least one Caltrain station? Assume grocery features are living rows with cat='grocery', walking minutes equal straight-line distance in metres times 1.3 divided by 80, and each distinct shop is counted once if it qualifies for any Caltrain station.",
+   "answer_type": "number",
+   "gold": 37,
+   "tolerance_rel": 0.05,
+   "gold_sql": "SELECT COUNT(DISTINCT l.id) FROM living l JOIN stations s ON s.system='caltrain' AND walk_min(l.lon,l.lat,s.lon,s.lat) <= 10 WHERE l.cat='grocery'",
+   "steps": [
+    "Filter the living-place layer to grocery features and the station layer to Caltrain.",
+    "Apply the stated walking-time buffer around every qualifying station.",
+    "Count distinct grocery features covered by at least one buffer."
+   ],
+   "tables": [
+    "living",
+    "stations"
+   ],
+   "why": "Tests joining two point layers with a walking-distance rule and deduplicating features that fall within multiple station buffers.",
+   "id": "an-spatial_join-01",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "spatial_join",
+   "text": "I'm helping a workforce-development group assess whether colleges are near commuter rail, so how many university places are within 1 km straight-line of at least one Caltrain station? Assume university places are rows with cat='university', use the published point coordinates and dist_m for straight-line distance, and count each distinct place once.",
+   "answer_type": "number",
+   "gold": 11,
+   "tolerance_rel": 0.05,
+   "gold_sql": "SELECT COUNT(DISTINCT p.id) FROM places p JOIN stations s ON s.system='caltrain' AND dist_m(p.lon,p.lat,s.lon,s.lat) <= 1000 WHERE p.cat='university'",
+   "steps": [
+    "Select university features from places and Caltrain stations from stations.",
+    "Join features whose point-to-point distance is no more than 1,000 metres.",
+    "Count distinct universities, not university-station pairs."
+   ],
+   "tables": [
+    "places",
+    "stations"
+   ],
+   "why": "Checks spatial buffer joins across curated place and transit-station layers, including duplicate suppression.",
+   "id": "an-spatial_join-02",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "spatial_join",
+   "text": "I'm a library volunteer preparing a gallery-hop handout for San Francisco visitors; how many San Francisco gallery places are within an 8-minute walk of at least one San Francisco library place? Assume both layers are places rows with their respective cat values and in_sf=true, walking minutes equal straight-line distance in metres times 1.3 divided by 80, and each gallery is counted once.",
+   "answer_type": "number",
+   "gold": 69,
+   "tolerance_rel": 0.05,
+   "gold_sql": "SELECT COUNT(DISTINCT p.id) FROM places p WHERE p.cat='gallery' AND p.in_sf AND EXISTS (SELECT 1 FROM places lib WHERE lib.cat='library' AND lib.in_sf AND walk_min(p.lon,p.lat,lib.lon,lib.lat) <= 8)",
+   "steps": [
+    "Restrict both sides of the self-join to San Francisco place features, selecting galleries and libraries by category.",
+    "Test each gallery against the walking-time buffer around all eligible libraries.",
+    "Count each qualifying gallery place once even if it is near multiple libraries."
+   ],
+   "tables": [
+    "places"
+   ],
+   "why": "Requires a category-based self-join on a place layer, a city restriction on both feature sets, and a walking buffer.",
+   "id": "an-spatial_join-03",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "spatial_join",
+   "text": "I'm a BART-area grocery access planner deciding where to investigate station-area shopping gaps; which BART station has the most distinct grocery features within 800 m straight-line? Assume grocery features are living rows with cat='grocery', use the published station and shop coordinates with dist_m, and break any tie by station name alphabetically.",
+   "answer_type": "name",
+   "gold": "Lake Merritt",
+   "gold_sql": "SELECT s.name, COUNT(DISTINCT l.id) AS grocery_count FROM stations s LEFT JOIN living l ON l.cat='grocery' AND dist_m(s.lon,s.lat,l.lon,l.lat) <= 800 WHERE s.system='bart' GROUP BY s.name ORDER BY grocery_count DESC, s.name ASC LIMIT 1",
+   "steps": [
+    "Keep BART stations and grocery features, using a 800-metre straight-line buffer around each station.",
+    "Aggregate distinct nearby grocery features separately for each station.",
+    "Rank by grocery count descending and use alphabetical station name only to resolve ties."
+   ],
+   "tables": [
+    "stations",
+    "living"
+   ],
+   "why": "Tests per-feature spatial aggregation and ranking, rather than a single region-wide count.",
+   "id": "an-spatial_join-04",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "spatial_join",
+   "text": "I'm a regional rail-access researcher looking for census areas served by both systems; how many Bay Area tract centroids are within 2 km straight-line of at least one BART station and at least one Caltrain station? Assume each tract's published lon/lat is its representative point, use dist_m in metres, and count a tract once only when it meets both proximity tests.",
+   "answer_type": "number",
+   "gold": 49,
+   "tolerance_rel": 0.05,
+   "gold_sql": "SELECT COUNT(DISTINCT t.id) FROM tracts t WHERE EXISTS (SELECT 1 FROM stations s WHERE s.system='bart' AND dist_m(t.lon,t.lat,s.lon,s.lat) <= 2000) AND EXISTS (SELECT 1 FROM stations s WHERE s.system='caltrain' AND dist_m(t.lon,t.lat,s.lon,s.lat) <= 2000)",
+   "steps": [
+    "Treat each tract's published coordinate as its point location.",
+    "For each tract, independently test whether any BART station and any Caltrain station fall within 2,000 metres.",
+    "Count distinct tracts passing both tests."
+   ],
+   "tables": [
+    "tracts",
+    "stations"
+   ],
+   "why": "Exercises two separate spatial-existence joins and an intersection of conditions across different station systems.",
+   "id": "an-spatial_join-05",
+   "author": "openai/gpt-6-luna"
+  },
+  {
+   "skill": "spatial_join",
+   "text": "I'm an SF neighborhood planner checking which areas have a nearby cafe for a community walk; how many San Francisco Analysis Neighborhoods have at least one cafe within 800 m straight-line of their published neighborhood point? Assume neighborhood and cafe locations are their published lon/lat coordinates, cafes are places rows with cat='cafe', and each neighborhood is counted once if any cafe qualifies.",
+   "answer_type": "number",
+   "gold": 37,
+   "tolerance_rel": 0.05,
+   "gold_sql": "SELECT COUNT(*) FROM neighborhoods n WHERE EXISTS (SELECT 1 FROM places p WHERE p.cat='cafe' AND dist_m(n.lon,n.lat,p.lon,p.lat) <= 800)",
+   "steps": [
+    "Use each Analysis Neighborhood's published location and select cafe features from places.",
+    "Test whether at least one cafe lies within 800 metres of each neighborhood point.",
+    "Count neighborhoods meeting the proximity condition once each."
+   ],
+   "tables": [
+    "neighborhoods",
+    "places"
+   ],
+   "why": "Tests a point-to-feature buffer join with existence semantics, counting the neighborhood layer rather than cafe-neighborhood pairs.",
+   "id": "an-spatial_join-06",
+   "author": "openai/gpt-6-luna"
   }
  ],
- "n": 11
+ "n": 35
 }

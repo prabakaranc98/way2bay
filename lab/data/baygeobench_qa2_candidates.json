@@ -1,0 +1,3154 @@
+{
+ "name": "BayGeoBench-qa2",
+ "version": "qa-0.2-candidates",
+ "frozen": null,
+ "source": "BayGeoBench 0.1.1",
+ "format": "the same look-ups, golds and checker, asked in a person's words",
+ "n": 148,
+ "items": [
+  {
+   "id": "qa2-containment-01",
+   "skill": "containment",
+   "text": "I'm planning a walk down Lombard Street and want to know which part of town to book a hotel in. Which San Francisco neighborhood is Lombard Street in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Russian Hill",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Lombard Street"
+   },
+   "source_id": "containment-01",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Lombard Street in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-02",
+   "skill": "containment",
+   "text": "I'm going to a show at the Roxie and want to grab dinner nearby first. Which San Francisco neighborhood is Roxie in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Mission",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Roxie"
+   },
+   "source_id": "containment-02",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Roxie in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-03",
+   "skill": "containment",
+   "text": "I'm visiting LUNAR with a friend who's into tech workshops and want to know the area. Which San Francisco neighborhood is LUNAR in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Mission",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "LUNAR"
+   },
+   "source_id": "containment-03",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is LUNAR in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-04",
+   "skill": "containment",
+   "text": "I'm heading to Balboa Park for a swim and want to know what neighborhood I'll be in. Which San Francisco neighborhood is Balboa Park in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Outer Mission",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Balboa Park"
+   },
+   "source_id": "containment-04",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Balboa Park in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-05",
+   "skill": "containment",
+   "text": "I want to see the Pink Triangle Memorial and plan the rest of my day around it. Which San Francisco neighborhood is Pink Triangle Memorial in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Castro/Upper Market",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Pink Triangle Memorial"
+   },
+   "source_id": "containment-05",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Pink Triangle Memorial in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-06",
+   "skill": "containment",
+   "text": "I'm catching a show at the Toni Rembe Theater and need to sort out parking nearby. Which San Francisco neighborhood is Toni Rembe Theater in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Tenderloin",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Toni Rembe Theater"
+   },
+   "source_id": "containment-06",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Toni Rembe Theater in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-07",
+   "skill": "containment",
+   "text": "I'm hiking up Bernal Hill this weekend and want to know which neighborhood I'll be in. Which San Francisco neighborhood is Bernal Hill in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Bernal Heights",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Bernal Hill"
+   },
+   "source_id": "containment-07",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Bernal Hill in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-08",
+   "skill": "containment",
+   "text": "I'm taking my kids to the San Francisco Zoo and want to plan lunch nearby. Which San Francisco neighborhood is San Francisco Zoo in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Lakeshore",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "San Francisco Zoo"
+   },
+   "source_id": "containment-08",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is San Francisco Zoo in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-09",
+   "skill": "containment",
+   "text": "I'm researching the Union Iron Works Office for a local history project. Which San Francisco neighborhood is Union Iron Works Office in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Potrero Hill",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Union Iron Works Office"
+   },
+   "source_id": "containment-09",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Union Iron Works Office in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-10",
+   "skill": "containment",
+   "text": "I'm trying to track down M5 Industries Inc. for a work errand. Which San Francisco neighborhood is M5 Industries Inc. in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Bayview Hunters Point",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "M5 Industries Inc."
+   },
+   "source_id": "containment-10",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is M5 Industries Inc. in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-11",
+   "skill": "containment",
+   "text": "I'm meeting a friend near Lone Mountain and want to know what area that is. Which San Francisco neighborhood is Lone Mountain in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Lone Mountain/USF",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Lone Mountain"
+   },
+   "source_id": "containment-11",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Lone Mountain in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-12",
+   "skill": "containment",
+   "text": "I'm going to an event at the San Francisco Armory and want to know the neighborhood. Which San Francisco neighborhood is San Francisco Armory in? Assume DataSF Analysis Neighborhoods.",
+   "answer_type": "name",
+   "gold": "Mission",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "San Francisco Armory"
+   },
+   "source_id": "containment-12",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is San Francisco Armory in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-13",
+   "skill": "containment",
+   "text": "I’m updating a downtown neighborhood guide and need to know which San Francisco neighborhood (DataSF Analysis Neighborhoods) 555 California Street is in, using the listed neighborhood options.",
+   "answer_type": "name",
+   "gold": "Financial District/South Beach",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "555 California Street"
+   },
+   "source_id": "containment-13",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is 555 California Street in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-14",
+   "skill": "containment",
+   "text": "I’m checking landmarks for a cable car history walk and need to know which San Francisco neighborhood (DataSF Analysis Neighborhoods) Cable Car Powerhouse and Barn is in, using the listed neighborhood options.",
+   "answer_type": "name",
+   "gold": "Nob Hill",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Cable Car Powerhouse and Barn"
+   },
+   "source_id": "containment-14",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Cable Car Powerhouse and Barn in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-containment-15",
+   "skill": "containment",
+   "text": "I’m planning a museum visit and need to know which San Francisco neighborhood (DataSF Analysis Neighborhoods) Exploratorium is in, using the listed neighborhood options.",
+   "answer_type": "name",
+   "gold": "Financial District/South Beach",
+   "options": [
+    "Bayview Hunters Point",
+    "Bernal Heights",
+    "Castro/Upper Market",
+    "Chinatown",
+    "Excelsior",
+    "Financial District/South Beach",
+    "Glen Park",
+    "Golden Gate Park",
+    "Haight Ashbury",
+    "Hayes Valley",
+    "Inner Richmond",
+    "Inner Sunset",
+    "Japantown",
+    "Lakeshore",
+    "Lincoln Park",
+    "Lone Mountain/USF",
+    "Marina",
+    "McLaren Park",
+    "Mission",
+    "Mission Bay",
+    "Nob Hill",
+    "Noe Valley",
+    "North Beach",
+    "Oceanview/Merced/Ingleside",
+    "Outer Mission",
+    "Outer Richmond",
+    "Pacific Heights",
+    "Portola",
+    "Potrero Hill",
+    "Presidio",
+    "Presidio Heights",
+    "Russian Hill",
+    "Seacliff",
+    "South of Market",
+    "Sunset/Parkside",
+    "Tenderloin",
+    "Treasure Island",
+    "Twin Peaks",
+    "Visitacion Valley",
+    "West of Twin Peaks",
+    "Western Addition"
+   ],
+   "args": {
+    "place": "Exploratorium"
+   },
+   "source_id": "containment-15",
+   "original_text": "Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Exploratorium in?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-01",
+   "skill": "walk_time",
+   "text": "I’m planning a waterfront walk for a visitor and need to know roughly how many minutes it takes to walk from Coit Tower to California Center.",
+   "answer_type": "number",
+   "gold": 19.2,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Coit Tower",
+    "b": "California Center"
+   },
+   "source_id": "walk_time-01",
+   "original_text": "Roughly how many minutes does it take to walk from Coit Tower to California Center?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-02",
+   "skill": "walk_time",
+   "text": "I’m mapping a downtown public art walk and need to know roughly how many minutes it takes to walk from \"Comfort Women\" Column of Strength to San Francisco Art Institute.",
+   "answer_type": "number",
+   "gold": 28.0,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "\"Comfort Women\" Column of Strength",
+    "b": "San Francisco Art Institute"
+   },
+   "source_id": "walk_time-02",
+   "original_text": "Roughly how many minutes does it take to walk from \"Comfort Women\" Column of Strength to San Francisco Art Institute?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-03",
+   "skill": "walk_time",
+   "text": "I’m planning a museum route for a class trip and need to know roughly how many minutes it takes to walk from Museum of the African Diaspora to Pioneer Monument.",
+   "answer_type": "number",
+   "gold": 24.0,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Museum of the African Diaspora",
+    "b": "Pioneer Monument"
+   },
+   "source_id": "walk_time-03",
+   "original_text": "Roughly how many minutes does it take to walk from Museum of the African Diaspora to Pioneer Monument?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-04",
+   "skill": "walk_time",
+   "text": "I’m checking a commute option and need to know roughly how many minutes it takes to walk from Uber to Millennium Tower.",
+   "answer_type": "number",
+   "gold": 41.1,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Uber",
+    "b": "Millennium Tower"
+   },
+   "source_id": "walk_time-04",
+   "original_text": "Roughly how many minutes does it take to walk from Uber to Millennium Tower?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-05",
+   "skill": "walk_time",
+   "text": "I’m planning a lunchtime walk and need to know roughly how many minutes it takes to walk from Washington Square Park to Bill Graham Civic Auditorium.",
+   "answer_type": "number",
+   "gold": 42.4,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Washington Square Park",
+    "b": "Bill Graham Civic Auditorium"
+   },
+   "source_id": "walk_time-05",
+   "original_text": "Roughly how many minutes does it take to walk from Washington Square Park to Bill Graham Civic Auditorium?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-06",
+   "skill": "walk_time",
+   "text": "I’m planning a music-and-garden outing and need to know roughly how many minutes it takes to walk from The Fillmore to San Francisco Botanical Garden.",
+   "answer_type": "number",
+   "gold": 61.1,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "The Fillmore",
+    "b": "San Francisco Botanical Garden"
+   },
+   "source_id": "walk_time-06",
+   "original_text": "Roughly how many minutes does it take to walk from The Fillmore to San Francisco Botanical Garden?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-07",
+   "skill": "walk_time",
+   "text": "I’m organizing a tech-office visit and need to know roughly how many minutes it takes to walk from Washington Square Park to Dolby Laboratories.",
+   "answer_type": "number",
+   "gold": 42.6,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Washington Square Park",
+    "b": "Dolby Laboratories"
+   },
+   "source_id": "walk_time-07",
+   "original_text": "Roughly how many minutes does it take to walk from Washington Square Park to Dolby Laboratories?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-08",
+   "skill": "walk_time",
+   "text": "I’m planning a sightseeing walk and need to know roughly how many minutes it takes to walk from Painted Ladies to Change.org.",
+   "answer_type": "number",
+   "gold": 52.0,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Painted Ladies",
+    "b": "Change.org"
+   },
+   "source_id": "walk_time-08",
+   "original_text": "Roughly how many minutes does it take to walk from Painted Ladies to Change.org?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-09",
+   "skill": "walk_time",
+   "text": "I’m planning a park-to-gallery walk and need to know roughly how many minutes it takes to walk from Lafayette Park to Yerba Buena Center for the Arts.",
+   "answer_type": "number",
+   "gold": 38.4,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Lafayette Park",
+    "b": "Yerba Buena Center for the Arts"
+   },
+   "source_id": "walk_time-09",
+   "original_text": "Roughly how many minutes does it take to walk from Lafayette Park to Yerba Buena Center for the Arts?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-10",
+   "skill": "walk_time",
+   "text": "I'm planning a lunchtime walk between nearby offices and want to gauge the distance. Roughly how many minutes does it take to walk from Electronic Frontier Foundation to Mohandas K. Gandhi?",
+   "answer_type": "number",
+   "gold": 47.6,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Electronic Frontier Foundation",
+    "b": "Mohandas K. Gandhi"
+   },
+   "source_id": "walk_time-10",
+   "original_text": "Roughly how many minutes does it take to walk from Electronic Frontier Foundation to Mohandas K. Gandhi?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-11",
+   "skill": "walk_time",
+   "text": "I'm planning a museum outing starting from Duboce Park and need timing. Roughly how many minutes does it take to walk from Duboce Park to San Francisco Museum of Modern Art?",
+   "answer_type": "number",
+   "gold": 56.1,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Duboce Park",
+    "b": "San Francisco Museum of Modern Art"
+   },
+   "source_id": "walk_time-11",
+   "original_text": "Roughly how many minutes does it take to walk from Duboce Park to San Francisco Museum of Modern Art?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-12",
+   "skill": "walk_time",
+   "text": "I'm mapping an afternoon outing and need to know the walking time. Roughly how many minutes does it take to walk from Ashurbanipal to Fort Mason?",
+   "answer_type": "number",
+   "gold": 52.7,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Ashurbanipal",
+    "b": "Fort Mason"
+   },
+   "source_id": "walk_time-12",
+   "original_text": "Roughly how many minutes does it take to walk from Ashurbanipal to Fort Mason?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-13",
+   "skill": "walk_time",
+   "text": "I'm figuring out travel time between two organizations for a meeting. Roughly how many minutes does it take to walk from Crunchyroll to California Institute of Integral Studies?",
+   "answer_type": "number",
+   "gold": 33.4,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Crunchyroll",
+    "b": "California Institute of Integral Studies"
+   },
+   "source_id": "walk_time-13",
+   "original_text": "Roughly how many minutes does it take to walk from Crunchyroll to California Institute of Integral Studies?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-14",
+   "skill": "walk_time",
+   "text": "I'm planning a visit between two locations and need the walking time. Roughly how many minutes does it take to walk from Ashurbanipal to M5 Industries Inc.?",
+   "answer_type": "number",
+   "gold": 60.8,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Ashurbanipal",
+    "b": "M5 Industries Inc."
+   },
+   "source_id": "walk_time-14",
+   "original_text": "Roughly how many minutes does it take to walk from Ashurbanipal to M5 Industries Inc.?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-walk_time-15",
+   "skill": "walk_time",
+   "text": "I'm coordinating an event and need to estimate a walk between venues. Roughly how many minutes does it take to walk from Yerba Buena Gardens to San Francisco Armory?",
+   "answer_type": "number",
+   "gold": 39.6,
+   "tolerance_rel": 0.25,
+   "args": {
+    "a": "Yerba Buena Gardens",
+    "b": "San Francisco Armory"
+   },
+   "source_id": "walk_time-15",
+   "original_text": "Roughly how many minutes does it take to walk from Yerba Buena Gardens to San Francisco Armory?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-01",
+   "skill": "nearest_station",
+   "text": "I'm arranging a commute to Marvell and need nearby transit options. What is the nearest BART or Caltrain station to Marvell?",
+   "answer_type": "name",
+   "gold": "Lawrence Caltrain",
+   "args": {
+    "place": "Marvell"
+   },
+   "source_id": "nearest_station-01",
+   "original_text": "What is the nearest BART or Caltrain station to Marvell?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-02",
+   "skill": "nearest_station",
+   "text": "I'm planning travel to Singularity University and want to know the closest rail option. What is the nearest BART or Caltrain station to Singularity University?",
+   "answer_type": "name",
+   "gold": "Mountain View Caltrain",
+   "args": {
+    "place": "Singularity University"
+   },
+   "source_id": "nearest_station-02",
+   "original_text": "What is the nearest BART or Caltrain station to Singularity University?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-03",
+   "skill": "nearest_station",
+   "text": "I'm planning a trip to X and need to find nearby transit. What is the nearest BART or Caltrain station to X?",
+   "answer_type": "name",
+   "gold": "Civic Center / UN Plaza BART",
+   "args": {
+    "place": "X"
+   },
+   "source_id": "nearest_station-03",
+   "original_text": "What is the nearest BART or Caltrain station to X?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-04",
+   "skill": "nearest_station",
+   "text": "I'm visiting American Zoetrope and want to know the closest rail station. What is the nearest BART or Caltrain station to American Zoetrope?",
+   "answer_type": "name",
+   "gold": "Embarcadero BART",
+   "args": {
+    "place": "American Zoetrope"
+   },
+   "source_id": "nearest_station-04",
+   "original_text": "What is the nearest BART or Caltrain station to American Zoetrope?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-05",
+   "skill": "nearest_station",
+   "text": "I'm heading to Salesforce Tower for work and need transit options. What is the nearest BART or Caltrain station to Salesforce Tower?",
+   "answer_type": "name",
+   "gold": "Embarcadero BART",
+   "args": {
+    "place": "Salesforce Tower"
+   },
+   "source_id": "nearest_station-05",
+   "original_text": "What is the nearest BART or Caltrain station to Salesforce Tower?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-06",
+   "skill": "nearest_station",
+   "text": "I'm planning a trip to Feedly and need to find the closest rail stop. What is the nearest BART or Caltrain station to Feedly?",
+   "answer_type": "name",
+   "gold": "Redwood City Caltrain",
+   "args": {
+    "place": "Feedly"
+   },
+   "source_id": "nearest_station-06",
+   "original_text": "What is the nearest BART or Caltrain station to Feedly?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-07",
+   "skill": "nearest_station",
+   "text": "I’m heading to a game at CEFCU Stadium and need to plan my trip; what is the nearest BART or Caltrain station to CEFCU Stadium?",
+   "answer_type": "name",
+   "gold": "Tamien Caltrain",
+   "args": {
+    "place": "CEFCU Stadium"
+   },
+   "source_id": "nearest_station-07",
+   "original_text": "What is the nearest BART or Caltrain station to CEFCU Stadium?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-08",
+   "skill": "nearest_station",
+   "text": "I’m visiting Ghirardelli Square and want to know where to get off transit; what is the nearest BART or Caltrain station to Ghirardelli Square?",
+   "answer_type": "name",
+   "gold": "Montgomery Street BART",
+   "args": {
+    "place": "Ghirardelli Square"
+   },
+   "source_id": "nearest_station-08",
+   "original_text": "What is the nearest BART or Caltrain station to Ghirardelli Square?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-09",
+   "skill": "nearest_station",
+   "text": "I’m planning a campus visit to The Campanile (Sather Tower) and need a station; what is the nearest BART or Caltrain station to The Campanile (Sather Tower)?",
+   "answer_type": "name",
+   "gold": "Downtown Berkeley BART",
+   "args": {
+    "place": "The Campanile (Sather Tower)"
+   },
+   "source_id": "nearest_station-09",
+   "original_text": "What is the nearest BART or Caltrain station to The Campanile (Sather Tower)?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-10",
+   "skill": "nearest_station",
+   "text": "I’m going to the Asian Art Museum of San Francisco and want to take transit; what is the nearest BART or Caltrain station to Asian Art Museum of San Francisco?",
+   "answer_type": "name",
+   "gold": "Civic Center / UN Plaza BART",
+   "args": {
+    "place": "Asian Art Museum of San Francisco"
+   },
+   "source_id": "nearest_station-10",
+   "original_text": "What is the nearest BART or Caltrain station to Asian Art Museum of San Francisco?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-11",
+   "skill": "nearest_station",
+   "text": "I’m attending an event at Levi’s Stadium and need trip planning help; what is the nearest BART or Caltrain station to Levi’s Stadium?",
+   "answer_type": "name",
+   "gold": "Lawrence Caltrain",
+   "args": {
+    "place": "Levi’s Stadium"
+   },
+   "source_id": "nearest_station-11",
+   "original_text": "What is the nearest BART or Caltrain station to Levi’s Stadium?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-12",
+   "skill": "nearest_station",
+   "text": "I’m headed to Cow Palace for a show and need to know where to get off; what is the nearest BART or Caltrain station to Cow Palace?",
+   "answer_type": "name",
+   "gold": "Bayshore Caltrain",
+   "args": {
+    "place": "Cow Palace"
+   },
+   "source_id": "nearest_station-12",
+   "original_text": "What is the nearest BART or Caltrain station to Cow Palace?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-13",
+   "skill": "nearest_station",
+   "text": "I have a meeting at Oakland City Hall and want to take transit; what is the nearest BART or Caltrain station to Oakland City Hall?",
+   "answer_type": "name",
+   "gold": "12th Street / Oakland City Center BART",
+   "args": {
+    "place": "Oakland City Hall"
+   },
+   "source_id": "nearest_station-13",
+   "original_text": "What is the nearest BART or Caltrain station to Oakland City Hall?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-14",
+   "skill": "nearest_station",
+   "text": "I’m visiting The Mercury News office and need transit directions; what is the nearest BART or Caltrain station to The Mercury News?",
+   "answer_type": "name",
+   "gold": "San Jose Diridon Caltrain",
+   "args": {
+    "place": "The Mercury News"
+   },
+   "source_id": "nearest_station-14",
+   "original_text": "What is the nearest BART or Caltrain station to The Mercury News?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-nearest_station-15",
+   "skill": "nearest_station",
+   "text": "I’m planning a trip to Exploratorium and need to know where to get off; what is the nearest BART or Caltrain station to Exploratorium?",
+   "answer_type": "name",
+   "gold": "Embarcadero BART",
+   "args": {
+    "place": "Exploratorium"
+   },
+   "source_id": "nearest_station-15",
+   "original_text": "What is the nearest BART or Caltrain station to Exploratorium?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-01",
+   "skill": "transit_time",
+   "text": "I’m commuting to Stanford from Capitol Caltrain and need to time my trip; on a weekday morning, about how many minutes does transit take from Capitol Caltrain to Palo Alto Caltrain (for Stanford), including the wait?",
+   "answer_type": "number",
+   "gold": 61.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Capitol Caltrain",
+    "target": "stanford"
+   },
+   "source_id": "transit_time-01",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Capitol Caltrain to Palo Alto Caltrain (for Stanford), including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-02",
+   "skill": "transit_time",
+   "text": "I’m traveling from Lake Merritt BART to Stanford and need to plan my morning; on a weekday morning, about how many minutes does transit take from Lake Merritt BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "answer_type": "number",
+   "gold": 93.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Lake Merritt BART",
+    "target": "stanford"
+   },
+   "source_id": "transit_time-02",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Lake Merritt BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-03",
+   "skill": "transit_time",
+   "text": "I’m going from Daly City BART to Stanford and need to plan my morning; on a weekday morning, about how many minutes does transit take from Daly City BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "answer_type": "number",
+   "gold": 68.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Daly City BART",
+    "target": "stanford"
+   },
+   "source_id": "transit_time-03",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Daly City BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-04",
+   "skill": "transit_time",
+   "text": "I'm a prospective Stanford student comparing commutes from Oakland. On a weekday morning, about how many minutes does transit take from Rockridge BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "answer_type": "number",
+   "gold": 96.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Rockridge BART",
+    "target": "stanford"
+   },
+   "source_id": "transit_time-04",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Rockridge BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-05",
+   "skill": "transit_time",
+   "text": "I'm considering a job in Berkeley and would commute from Colma. On a weekday morning, about how many minutes does transit take from Colma BART to Downtown Berkeley BART, including the wait?",
+   "answer_type": "number",
+   "gold": 52.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Colma BART",
+    "target": "berkeley"
+   },
+   "source_id": "transit_time-05",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Colma BART to Downtown Berkeley BART, including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-06",
+   "skill": "transit_time",
+   "text": "I'm arriving from out of town and staying in Berkeley. On a weekday morning, about how many minutes does transit take from San Francisco International Airport BART to Downtown Berkeley BART, including the wait?",
+   "answer_type": "number",
+   "gold": 63.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "San Francisco International Airport BART",
+    "target": "berkeley"
+   },
+   "source_id": "transit_time-06",
+   "original_text": "On a weekday morning, about how many minutes does transit take from San Francisco International Airport BART to Downtown Berkeley BART, including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-07",
+   "skill": "transit_time",
+   "text": "I'm a Glen Park resident planning visits to Stanford. On a weekday morning, about how many minutes does transit take from Glen Park BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "answer_type": "number",
+   "gold": 70.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Glen Park BART",
+    "target": "stanford"
+   },
+   "source_id": "transit_time-07",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Glen Park BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-08",
+   "skill": "transit_time",
+   "text": "I'm a Richmond resident deciding whether to accept a Stanford appointment. On a weekday morning, about how many minutes does transit take from Richmond BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "answer_type": "number",
+   "gold": 119.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Richmond BART",
+    "target": "stanford"
+   },
+   "source_id": "transit_time-08",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Richmond BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-09",
+   "skill": "transit_time",
+   "text": "I'm meeting friends in Berkeley and staying near Powell Street. On a weekday morning, about how many minutes does transit take from Powell Street BART to Downtown Berkeley BART, including the wait?",
+   "answer_type": "number",
+   "gold": 34.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Powell Street BART",
+    "target": "berkeley"
+   },
+   "source_id": "transit_time-09",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Powell Street BART to Downtown Berkeley BART, including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-10",
+   "skill": "transit_time",
+   "text": "I'm moving to Berkeley but would commute from Hillsdale. On a weekday morning, about how many minutes does transit take from Hillsdale Caltrain to Downtown Berkeley BART, including the wait?",
+   "answer_type": "number",
+   "gold": 93.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Hillsdale Caltrain",
+    "target": "berkeley"
+   },
+   "source_id": "transit_time-10",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Hillsdale Caltrain to Downtown Berkeley BART, including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-11",
+   "skill": "transit_time",
+   "text": "I'm an Ashby BART rider weighing a Stanford commute. On a weekday morning, about how many minutes does transit take from Ashby BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "answer_type": "number",
+   "gold": 103.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Ashby BART",
+    "target": "stanford"
+   },
+   "source_id": "transit_time-11",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Ashby BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-12",
+   "skill": "transit_time",
+   "text": "I'm a Castro Valley resident considering a Berkeley job. On a weekday morning, about how many minutes does transit take from Castro Valley BART to Downtown Berkeley BART, including the wait?",
+   "answer_type": "number",
+   "gold": 51.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Castro Valley BART",
+    "target": "berkeley"
+   },
+   "source_id": "transit_time-12",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Castro Valley BART to Downtown Berkeley BART, including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-13",
+   "skill": "transit_time",
+   "text": "I'm planning a Berkeley trip from my home near 19th Street Oakland. On a weekday morning, about how many minutes does transit take from 19th Street Oakland BART to Downtown Berkeley BART, including the wait?",
+   "answer_type": "number",
+   "gold": 16.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "19th Street Oakland BART",
+    "target": "berkeley"
+   },
+   "source_id": "transit_time-13",
+   "original_text": "On a weekday morning, about how many minutes does transit take from 19th Street Oakland BART to Downtown Berkeley BART, including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-14",
+   "skill": "transit_time",
+   "text": "I'm a Morgan Hill resident thinking about commuting to Stanford. On a weekday morning, about how many minutes does transit take from Morgan Hill Caltrain to Palo Alto Caltrain (for Stanford), including the wait?",
+   "answer_type": "number",
+   "gold": 81.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Morgan Hill Caltrain",
+    "target": "stanford"
+   },
+   "source_id": "transit_time-14",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Morgan Hill Caltrain to Palo Alto Caltrain (for Stanford), including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-transit_time-15",
+   "skill": "transit_time",
+   "text": "I'm a Milpitas resident considering a Stanford commute. On a weekday morning, about how many minutes does transit take from Milpitas BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "answer_type": "number",
+   "gold": 78.0,
+   "tolerance_rel": 0.2,
+   "args": {
+    "station": "Milpitas BART",
+    "target": "stanford"
+   },
+   "source_id": "transit_time-15",
+   "original_text": "On a weekday morning, about how many minutes does transit take from Milpitas BART to Palo Alto Caltrain (for Stanford), including the wait?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-01",
+   "skill": "rent_compare",
+   "text": "I'm weighing where to move in San Francisco and want to know which has higher rent. Which neighborhood has higher median rent across all renters (Census): Golden Gate Park or Hayes Valley?",
+   "answer_type": "choice",
+   "gold": "Hayes Valley",
+   "options": [
+    "Golden Gate Park",
+    "Hayes Valley"
+   ],
+   "args": {
+    "a": "Golden Gate Park",
+    "b": "Hayes Valley"
+   },
+   "source_id": "rent_compare-01",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Golden Gate Park or Hayes Valley?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-02",
+   "skill": "rent_compare",
+   "text": "I'm comparing two San Francisco areas before signing a lease. Which has higher median rent across all renters (Census): Bernal Heights or Golden Gate Park?",
+   "answer_type": "choice",
+   "gold": "Bernal Heights",
+   "options": [
+    "Bernal Heights",
+    "Golden Gate Park"
+   ],
+   "args": {
+    "a": "Bernal Heights",
+    "b": "Golden Gate Park"
+   },
+   "source_id": "rent_compare-02",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Bernal Heights or Golden Gate Park?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-03",
+   "skill": "rent_compare",
+   "text": "I'm deciding between two San Francisco neighborhoods for work and budget reasons. Which has higher median rent across all renters (Census): Financial District/South Beach or Golden Gate Park?",
+   "answer_type": "choice",
+   "gold": "Financial District/South Beach",
+   "options": [
+    "Financial District/South Beach",
+    "Golden Gate Park"
+   ],
+   "args": {
+    "a": "Financial District/South Beach",
+    "b": "Golden Gate Park"
+   },
+   "source_id": "rent_compare-03",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Financial District/South Beach or Golden Gate Park?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-04",
+   "skill": "rent_compare",
+   "text": "I'm helping a friend pick a San Francisco neighborhood to rent in. Which has higher median rent across all renters (Census): McLaren Park or Treasure Island?",
+   "answer_type": "choice",
+   "gold": "Treasure Island",
+   "options": [
+    "McLaren Park",
+    "Treasure Island"
+   ],
+   "args": {
+    "a": "McLaren Park",
+    "b": "Treasure Island"
+   },
+   "source_id": "rent_compare-04",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): McLaren Park or Treasure Island?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-05",
+   "skill": "rent_compare",
+   "text": "I'm apartment hunting in San Francisco and torn between two areas. Which neighborhood has higher median rent across all renters (Census): Hayes Valley or Noe Valley?",
+   "answer_type": "choice",
+   "gold": "Noe Valley",
+   "options": [
+    "Hayes Valley",
+    "Noe Valley"
+   ],
+   "args": {
+    "a": "Hayes Valley",
+    "b": "Noe Valley"
+   },
+   "source_id": "rent_compare-05",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Hayes Valley or Noe Valley?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-06",
+   "skill": "rent_compare",
+   "text": "I'm moving to San Francisco soon and budgeting for rent. Which neighborhood has higher median rent across all renters (Census): Marina or Nob Hill?",
+   "answer_type": "choice",
+   "gold": "Marina",
+   "options": [
+    "Marina",
+    "Nob Hill"
+   ],
+   "args": {
+    "a": "Marina",
+    "b": "Nob Hill"
+   },
+   "source_id": "rent_compare-06",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Marina or Nob Hill?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-07",
+   "skill": "rent_compare",
+   "text": "I'm comparing San Francisco neighborhoods for a possible move. Which has higher median rent across all renters (Census): Haight Ashbury or Mission Bay?",
+   "answer_type": "choice",
+   "gold": "Mission Bay",
+   "options": [
+    "Haight Ashbury",
+    "Mission Bay"
+   ],
+   "args": {
+    "a": "Haight Ashbury",
+    "b": "Mission Bay"
+   },
+   "source_id": "rent_compare-07",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Haight Ashbury or Mission Bay?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-08",
+   "skill": "rent_compare",
+   "text": "I'm weighing two San Francisco neighborhoods for renting. Which has higher median rent across all renters (Census): Hayes Valley or Nob Hill?",
+   "answer_type": "choice",
+   "gold": "Hayes Valley",
+   "options": [
+    "Hayes Valley",
+    "Nob Hill"
+   ],
+   "args": {
+    "a": "Hayes Valley",
+    "b": "Nob Hill"
+   },
+   "source_id": "rent_compare-08",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Hayes Valley or Nob Hill?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-09",
+   "skill": "rent_compare",
+   "text": "I'm figuring out where I can afford to rent in San Francisco. Which neighborhood has higher median rent across all renters (Census): Chinatown or South of Market?",
+   "answer_type": "choice",
+   "gold": "South of Market",
+   "options": [
+    "Chinatown",
+    "South of Market"
+   ],
+   "args": {
+    "a": "Chinatown",
+    "b": "South of Market"
+   },
+   "source_id": "rent_compare-09",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Chinatown or South of Market?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-10",
+   "skill": "rent_compare",
+   "text": "I'm looking at San Francisco neighborhoods to rent in and comparing costs. Which has higher median rent across all renters (Census): Haight Ashbury or Lakeshore?",
+   "answer_type": "choice",
+   "gold": "Haight Ashbury",
+   "options": [
+    "Haight Ashbury",
+    "Lakeshore"
+   ],
+   "args": {
+    "a": "Haight Ashbury",
+    "b": "Lakeshore"
+   },
+   "source_id": "rent_compare-10",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Haight Ashbury or Lakeshore?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-11",
+   "skill": "rent_compare",
+   "text": "I'm researching San Francisco rents before a move with family. Which neighborhood has higher median rent across all renters (Census): Bayview Hunters Point or Oceanview/Merced/Ingleside?",
+   "answer_type": "choice",
+   "gold": "Oceanview/Merced/Ingleside",
+   "options": [
+    "Bayview Hunters Point",
+    "Oceanview/Merced/Ingleside"
+   ],
+   "args": {
+    "a": "Bayview Hunters Point",
+    "b": "Oceanview/Merced/Ingleside"
+   },
+   "source_id": "rent_compare-11",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Bayview Hunters Point or Oceanview/Merced/Ingleside?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-12",
+   "skill": "rent_compare",
+   "text": "I'm choosing between two San Francisco neighborhoods to rent in. Which has higher median rent across all renters (Census): Excelsior or Twin Peaks?",
+   "answer_type": "choice",
+   "gold": "Twin Peaks",
+   "options": [
+    "Excelsior",
+    "Twin Peaks"
+   ],
+   "args": {
+    "a": "Excelsior",
+    "b": "Twin Peaks"
+   },
+   "source_id": "rent_compare-12",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Excelsior or Twin Peaks?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-13",
+   "skill": "rent_compare",
+   "text": "I'm comparing San Francisco neighborhoods for a move and want to know which has higher median rent across all renters (Census): McLaren Park or Potrero Hill?",
+   "answer_type": "choice",
+   "gold": "Potrero Hill",
+   "options": [
+    "McLaren Park",
+    "Potrero Hill"
+   ],
+   "args": {
+    "a": "McLaren Park",
+    "b": "Potrero Hill"
+   },
+   "source_id": "rent_compare-13",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): McLaren Park or Potrero Hill?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-14",
+   "skill": "rent_compare",
+   "text": "I'm comparing San Francisco neighborhoods for a move and want to know which has higher median rent across all renters (Census): Hayes Valley or West of Twin Peaks?",
+   "answer_type": "choice",
+   "gold": "West of Twin Peaks",
+   "options": [
+    "Hayes Valley",
+    "West of Twin Peaks"
+   ],
+   "args": {
+    "a": "Hayes Valley",
+    "b": "West of Twin Peaks"
+   },
+   "source_id": "rent_compare-14",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): Hayes Valley or West of Twin Peaks?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-rent_compare-15",
+   "skill": "rent_compare",
+   "text": "I'm comparing San Francisco neighborhoods for a move and want to know which has higher median rent across all renters (Census): McLaren Park or Twin Peaks?",
+   "answer_type": "choice",
+   "gold": "Twin Peaks",
+   "options": [
+    "McLaren Park",
+    "Twin Peaks"
+   ],
+   "args": {
+    "a": "McLaren Park",
+    "b": "Twin Peaks"
+   },
+   "source_id": "rent_compare-15",
+   "original_text": "Which San Francisco neighborhood has higher median rent across all renters (Census): McLaren Park or Twin Peaks?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-01",
+   "skill": "hills_compare",
+   "text": "I'm weighing San Francisco neighborhoods for a move and want to know which is hillier on average: Glen Park or Hayes Valley?",
+   "answer_type": "choice",
+   "gold": "Glen Park",
+   "options": [
+    "Glen Park",
+    "Hayes Valley"
+   ],
+   "args": {
+    "a": "Glen Park",
+    "b": "Hayes Valley"
+   },
+   "source_id": "hills_compare-01",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Glen Park or Hayes Valley?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-02",
+   "skill": "hills_compare",
+   "text": "I'm weighing San Francisco neighborhoods for a move and want to know which is hillier on average: Lone Mountain/USF or Noe Valley?",
+   "answer_type": "choice",
+   "gold": "Noe Valley",
+   "options": [
+    "Lone Mountain/USF",
+    "Noe Valley"
+   ],
+   "args": {
+    "a": "Lone Mountain/USF",
+    "b": "Noe Valley"
+   },
+   "source_id": "hills_compare-02",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Lone Mountain/USF or Noe Valley?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-03",
+   "skill": "hills_compare",
+   "text": "I'm weighing San Francisco neighborhoods for a move and want to know which is hillier on average: Lakeshore or McLaren Park?",
+   "answer_type": "choice",
+   "gold": "McLaren Park",
+   "options": [
+    "Lakeshore",
+    "McLaren Park"
+   ],
+   "args": {
+    "a": "Lakeshore",
+    "b": "McLaren Park"
+   },
+   "source_id": "hills_compare-03",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Lakeshore or McLaren Park?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-04",
+   "skill": "hills_compare",
+   "text": "I'm weighing San Francisco neighborhoods for a move and want to know which is hillier on average: Potrero Hill or Western Addition?",
+   "answer_type": "choice",
+   "gold": "Potrero Hill",
+   "options": [
+    "Potrero Hill",
+    "Western Addition"
+   ],
+   "args": {
+    "a": "Potrero Hill",
+    "b": "Western Addition"
+   },
+   "source_id": "hills_compare-04",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Potrero Hill or Western Addition?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-05",
+   "skill": "hills_compare",
+   "text": "I'm weighing San Francisco neighborhoods for a move and want to know which is hillier on average: Presidio Heights or Seacliff?",
+   "answer_type": "choice",
+   "gold": "Seacliff",
+   "options": [
+    "Presidio Heights",
+    "Seacliff"
+   ],
+   "args": {
+    "a": "Presidio Heights",
+    "b": "Seacliff"
+   },
+   "source_id": "hills_compare-05",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Presidio Heights or Seacliff?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-06",
+   "skill": "hills_compare",
+   "text": "I'm weighing San Francisco neighborhoods for a move and want to know which is hillier on average: Hayes Valley or Russian Hill?",
+   "answer_type": "choice",
+   "gold": "Russian Hill",
+   "options": [
+    "Hayes Valley",
+    "Russian Hill"
+   ],
+   "args": {
+    "a": "Hayes Valley",
+    "b": "Russian Hill"
+   },
+   "source_id": "hills_compare-06",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Hayes Valley or Russian Hill?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-07",
+   "skill": "hills_compare",
+   "text": "I'm weighing San Francisco neighborhoods for a move and want to know which is hillier on average: Mission or Noe Valley?",
+   "answer_type": "choice",
+   "gold": "Noe Valley",
+   "options": [
+    "Mission",
+    "Noe Valley"
+   ],
+   "args": {
+    "a": "Mission",
+    "b": "Noe Valley"
+   },
+   "source_id": "hills_compare-07",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Mission or Noe Valley?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-08",
+   "skill": "hills_compare",
+   "text": "I'm weighing San Francisco neighborhoods for a move and want to know which is hillier on average: Portola or South of Market?",
+   "answer_type": "choice",
+   "gold": "Portola",
+   "options": [
+    "Portola",
+    "South of Market"
+   ],
+   "args": {
+    "a": "Portola",
+    "b": "South of Market"
+   },
+   "source_id": "hills_compare-08",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Portola or South of Market?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-09",
+   "skill": "hills_compare",
+   "text": "I'm weighing San Francisco neighborhoods for a move and want to know which is hillier on average: Japantown or McLaren Park?",
+   "answer_type": "choice",
+   "gold": "McLaren Park",
+   "options": [
+    "Japantown",
+    "McLaren Park"
+   ],
+   "args": {
+    "a": "Japantown",
+    "b": "McLaren Park"
+   },
+   "source_id": "hills_compare-09",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Japantown or McLaren Park?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-10",
+   "skill": "hills_compare",
+   "text": "I'm comparing San Francisco neighborhoods for a move and want to know which is hillier on average: Seacliff or South of Market?",
+   "answer_type": "choice",
+   "gold": "Seacliff",
+   "options": [
+    "Seacliff",
+    "South of Market"
+   ],
+   "args": {
+    "a": "Seacliff",
+    "b": "South of Market"
+   },
+   "source_id": "hills_compare-10",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Seacliff or South of Market?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-11",
+   "skill": "hills_compare",
+   "text": "I'm weighing where to live in San Francisco and need to know which neighborhood is hillier on average: Inner Richmond or Potrero Hill?",
+   "answer_type": "choice",
+   "gold": "Potrero Hill",
+   "options": [
+    "Inner Richmond",
+    "Potrero Hill"
+   ],
+   "args": {
+    "a": "Inner Richmond",
+    "b": "Potrero Hill"
+   },
+   "source_id": "hills_compare-11",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Inner Richmond or Potrero Hill?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-12",
+   "skill": "hills_compare",
+   "text": "I'm helping a friend choose a San Francisco neighborhood and want to know which is hillier on average: Inner Sunset or West of Twin Peaks?",
+   "answer_type": "choice",
+   "gold": "Inner Sunset",
+   "options": [
+    "Inner Sunset",
+    "West of Twin Peaks"
+   ],
+   "args": {
+    "a": "Inner Sunset",
+    "b": "West of Twin Peaks"
+   },
+   "source_id": "hills_compare-12",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Inner Sunset or West of Twin Peaks?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-13",
+   "skill": "hills_compare",
+   "text": "I'm comparing San Francisco neighborhoods for a relocation and need to know which is hillier on average: Golden Gate Park or Lincoln Park?",
+   "answer_type": "choice",
+   "gold": "Lincoln Park",
+   "options": [
+    "Golden Gate Park",
+    "Lincoln Park"
+   ],
+   "args": {
+    "a": "Golden Gate Park",
+    "b": "Lincoln Park"
+   },
+   "source_id": "hills_compare-13",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Golden Gate Park or Lincoln Park?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-14",
+   "skill": "hills_compare",
+   "text": "I'm deciding where to rent in San Francisco and want to know which neighborhood is hillier on average: Excelsior or Inner Sunset?",
+   "answer_type": "choice",
+   "gold": "Inner Sunset",
+   "options": [
+    "Excelsior",
+    "Inner Sunset"
+   ],
+   "args": {
+    "a": "Excelsior",
+    "b": "Inner Sunset"
+   },
+   "source_id": "hills_compare-14",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Excelsior or Inner Sunset?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-hills_compare-15",
+   "skill": "hills_compare",
+   "text": "I'm comparing San Francisco neighborhoods for daily walks and need to know which is hillier on average: Nob Hill or Sunset/Parkside?",
+   "answer_type": "choice",
+   "gold": "Nob Hill",
+   "options": [
+    "Nob Hill",
+    "Sunset/Parkside"
+   ],
+   "args": {
+    "a": "Nob Hill",
+    "b": "Sunset/Parkside"
+   },
+   "source_id": "hills_compare-15",
+   "original_text": "Which San Francisco neighborhood is hillier on average: Nob Hill or Sunset/Parkside?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-01",
+   "skill": "count_nearby",
+   "text": "I'm mapping out a café crawl and need to know how many cafés are within a 10-minute walk of Hayward BART?",
+   "answer_type": "number",
+   "gold": 4,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "cafe",
+    "place": "Hayward BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-01",
+   "original_text": "How many cafés are within a 10-minute walk of Hayward BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-02",
+   "skill": "count_nearby",
+   "text": "I'm planning a bookshop tour and want to know how many bookshops are within a 10-minute walk of West Oakland BART?",
+   "answer_type": "number",
+   "gold": 0,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "books",
+    "place": "West Oakland BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-02",
+   "original_text": "How many bookshops are within a 10-minute walk of West Oakland BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-03",
+   "skill": "count_nearby",
+   "text": "I'm organizing a library visit and need to know how many libraries are within a 10-minute walk of Downtown Berkeley BART?",
+   "answer_type": "number",
+   "gold": 4,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "library",
+    "place": "Downtown Berkeley BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-03",
+   "original_text": "How many libraries are within a 10-minute walk of Downtown Berkeley BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-04",
+   "skill": "count_nearby",
+   "text": "I'm scouting coffee stops for a commute and want to know how many cafés are within a 10-minute walk of Warm Springs / South Fremont BART?",
+   "answer_type": "number",
+   "gold": 0,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "cafe",
+    "place": "Warm Springs / South Fremont BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-04",
+   "original_text": "How many cafés are within a 10-minute walk of Warm Springs / South Fremont BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-05",
+   "skill": "count_nearby",
+   "text": "I'm planning a morning coffee run and need to know how many cafés are within a 10-minute walk of Rockridge BART?",
+   "answer_type": "number",
+   "gold": 7,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "cafe",
+    "place": "Rockridge BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-05",
+   "original_text": "How many cafés are within a 10-minute walk of Rockridge BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-06",
+   "skill": "count_nearby",
+   "text": "I'm arranging a library trip and want to know how many libraries are within a 10-minute walk of Richmond BART?",
+   "answer_type": "number",
+   "gold": 0,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "library",
+    "place": "Richmond BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-06",
+   "original_text": "How many libraries are within a 10-minute walk of Richmond BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-07",
+   "skill": "count_nearby",
+   "text": "I'm scouting a coffee break near 19th Street Oakland BART; how many cafés are within a 10-minute walk of 19th Street Oakland BART?",
+   "answer_type": "number",
+   "gold": 27,
+   "tolerance_abs": 5,
+   "args": {
+    "category": "cafe",
+    "place": "19th Street Oakland BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-07",
+   "original_text": "How many cafés are within a 10-minute walk of 19th Street Oakland BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-08",
+   "skill": "count_nearby",
+   "text": "I'm settling in near Antioch BART and need a library for study sessions; how many libraries are within a 10-minute walk of Antioch BART?",
+   "answer_type": "number",
+   "gold": 0,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "library",
+    "place": "Antioch BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-08",
+   "original_text": "How many libraries are within a 10-minute walk of Antioch BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-09",
+   "skill": "count_nearby",
+   "text": "I'm visiting South San Francisco BART and want to browse before my train; how many bookshops are within a 10-minute walk of South San Francisco BART?",
+   "answer_type": "number",
+   "gold": 0,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "books",
+    "place": "South San Francisco BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-09",
+   "original_text": "How many bookshops are within a 10-minute walk of South San Francisco BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-10",
+   "skill": "count_nearby",
+   "text": "I'm spending an afternoon near Orinda BART and enjoy browsing; how many bookshops are within a 10-minute walk of Orinda BART?",
+   "answer_type": "number",
+   "gold": 1,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "books",
+    "place": "Orinda BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-10",
+   "original_text": "How many bookshops are within a 10-minute walk of Orinda BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-11",
+   "skill": "count_nearby",
+   "text": "I'm heading to North Concord / Martinez BART and want to find a bookshop nearby; how many bookshops are within a 10-minute walk of North Concord / Martinez BART?",
+   "answer_type": "number",
+   "gold": 0,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "books",
+    "place": "North Concord / Martinez BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-11",
+   "original_text": "How many bookshops are within a 10-minute walk of North Concord / Martinez BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-12",
+   "skill": "count_nearby",
+   "text": "I'm staying near South Hayward BART and want to shop for books; how many bookshops are within a 10-minute walk of South Hayward BART?",
+   "answer_type": "number",
+   "gold": 0,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "books",
+    "place": "South Hayward BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-12",
+   "original_text": "How many bookshops are within a 10-minute walk of South Hayward BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-13",
+   "skill": "count_nearby",
+   "text": "I'm exploring around Castro Valley BART and want to browse bookshops; how many bookshops are within a 10-minute walk of Castro Valley BART?",
+   "answer_type": "number",
+   "gold": 0,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "books",
+    "place": "Castro Valley BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-13",
+   "original_text": "How many bookshops are within a 10-minute walk of Castro Valley BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-14",
+   "skill": "count_nearby",
+   "text": "I'm planning a library trip near Balboa Park BART and need the count; how many libraries are within a 10-minute walk of Balboa Park BART?",
+   "answer_type": "number",
+   "gold": 0,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "library",
+    "place": "Balboa Park BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-14",
+   "original_text": "How many libraries are within a 10-minute walk of Balboa Park BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-count_nearby-15",
+   "skill": "count_nearby",
+   "text": "I'm meeting a friend near West Dublin / Pleasanton BART and need a café; how many cafés are within a 10-minute walk of West Dublin / Pleasanton BART?",
+   "answer_type": "number",
+   "gold": 1,
+   "tolerance_abs": 1,
+   "args": {
+    "category": "cafe",
+    "place": "West Dublin / Pleasanton BART",
+    "walk_min": 10
+   },
+   "source_id": "count_nearby-15",
+   "original_text": "How many cafés are within a 10-minute walk of West Dublin / Pleasanton BART?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-01",
+   "skill": "fame_compare",
+   "text": "I'm putting together a local trivia note and comparing these two entries; which is written about in more Wikipedia languages: East Palo Alto City Hall or Wikimedia Foundation?",
+   "answer_type": "choice",
+   "gold": "Wikimedia Foundation",
+   "options": [
+    "East Palo Alto City Hall",
+    "Wikimedia Foundation"
+   ],
+   "args": {
+    "a": "East Palo Alto City Hall",
+    "b": "Wikimedia Foundation"
+   },
+   "source_id": "fame_compare-01",
+   "original_text": "Which is written about in more Wikipedia languages: East Palo Alto City Hall or Wikimedia Foundation?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-02",
+   "skill": "fame_compare",
+   "text": "I'm comparing these two for a travel write-up and want the broader one; which is written about in more Wikipedia languages: Stanford University or San Francisco International Airport?",
+   "answer_type": "choice",
+   "gold": "Stanford University",
+   "options": [
+    "Stanford University",
+    "San Francisco International Airport"
+   ],
+   "args": {
+    "a": "Stanford University",
+    "b": "San Francisco International Airport"
+   },
+   "source_id": "fame_compare-02",
+   "original_text": "Which is written about in more Wikipedia languages: Stanford University or San Francisco International Airport?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-03",
+   "skill": "fame_compare",
+   "text": "I'm comparing these two for a tech article and want the broader one; which is written about in more Wikipedia languages: Framework Computer or San Francisco International Airport?",
+   "answer_type": "choice",
+   "gold": "San Francisco International Airport",
+   "options": [
+    "Framework Computer",
+    "San Francisco International Airport"
+   ],
+   "args": {
+    "a": "Framework Computer",
+    "b": "San Francisco International Airport"
+   },
+   "source_id": "fame_compare-03",
+   "original_text": "Which is written about in more Wikipedia languages: Framework Computer or San Francisco International Airport?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-04",
+   "skill": "fame_compare",
+   "text": "I'm writing a Bay Area trivia quiz and need a comparison fact: which is written about in more Wikipedia languages, The Mercury News or San Francisco 49ers?",
+   "answer_type": "choice",
+   "gold": "San Francisco 49ers",
+   "options": [
+    "The Mercury News",
+    "San Francisco 49ers"
+   ],
+   "args": {
+    "a": "The Mercury News",
+    "b": "San Francisco 49ers"
+   },
+   "source_id": "fame_compare-04",
+   "original_text": "Which is written about in more Wikipedia languages: The Mercury News or San Francisco 49ers?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-05",
+   "skill": "fame_compare",
+   "text": "I'm making a San Francisco neighborhood quiz and need to check: which is written about in more Wikipedia languages, The Fillmore or East Foothills?",
+   "answer_type": "choice",
+   "gold": "East Foothills",
+   "options": [
+    "The Fillmore",
+    "East Foothills"
+   ],
+   "args": {
+    "a": "The Fillmore",
+    "b": "East Foothills"
+   },
+   "source_id": "fame_compare-05",
+   "original_text": "Which is written about in more Wikipedia languages: The Fillmore or East Foothills?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-06",
+   "skill": "fame_compare",
+   "text": "I'm settling a trivia-night debate about Bay Area institutions and want to know: which is written about in more Wikipedia languages, Change.org or Bill Graham Civic Auditorium?",
+   "answer_type": "choice",
+   "gold": "Change.org",
+   "options": [
+    "Change.org",
+    "Bill Graham Civic Auditorium"
+   ],
+   "args": {
+    "a": "Change.org",
+    "b": "Bill Graham Civic Auditorium"
+   },
+   "source_id": "fame_compare-06",
+   "original_text": "Which is written about in more Wikipedia languages: Change.org or Bill Graham Civic Auditorium?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-07",
+   "skill": "fame_compare",
+   "text": "I'm preparing a local landmarks trivia round and need the answer: which is written about in more Wikipedia languages, Mavericks or Candlestick Park?",
+   "answer_type": "choice",
+   "gold": "Candlestick Park",
+   "options": [
+    "Mavericks",
+    "Candlestick Park"
+   ],
+   "args": {
+    "a": "Mavericks",
+    "b": "Candlestick Park"
+   },
+   "source_id": "fame_compare-07",
+   "original_text": "Which is written about in more Wikipedia languages: Mavericks or Candlestick Park?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-08",
+   "skill": "fame_compare",
+   "text": "I'm checking facts for a Bay Area history quiz and need to know: which is written about in more Wikipedia languages, Union Iron Works Office or California Center?",
+   "answer_type": "choice",
+   "gold": "California Center",
+   "options": [
+    "Union Iron Works Office",
+    "California Center"
+   ],
+   "args": {
+    "a": "Union Iron Works Office",
+    "b": "California Center"
+   },
+   "source_id": "fame_compare-08",
+   "original_text": "Which is written about in more Wikipedia languages: Union Iron Works Office or California Center?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-09",
+   "skill": "fame_compare",
+   "text": "I'm putting together a Bay Area science and landmarks quiz and need to know: which is written about in more Wikipedia languages, Ames Research Center or California Center?",
+   "answer_type": "choice",
+   "gold": "Ames Research Center",
+   "options": [
+    "Ames Research Center",
+    "California Center"
+   ],
+   "args": {
+    "a": "Ames Research Center",
+    "b": "California Center"
+   },
+   "source_id": "fame_compare-09",
+   "original_text": "Which is written about in more Wikipedia languages: Ames Research Center or California Center?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-10",
+   "skill": "fame_compare",
+   "text": "I'm writing a San Francisco Bay Area trivia round and need a fact: which is written about in more Wikipedia languages, Oakland City Hall or Memorial Church?",
+   "answer_type": "choice",
+   "gold": "Memorial Church",
+   "options": [
+    "Oakland City Hall",
+    "Memorial Church"
+   ],
+   "args": {
+    "a": "Oakland City Hall",
+    "b": "Memorial Church"
+   },
+   "source_id": "fame_compare-10",
+   "original_text": "Which is written about in more Wikipedia languages: Oakland City Hall or Memorial Church?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-11",
+   "skill": "fame_compare",
+   "text": "I'm preparing a Bay Area quiz covering science and landmarks and want to know: which is written about in more Wikipedia languages, Ames Research Center or Memorial Church?",
+   "answer_type": "choice",
+   "gold": "Ames Research Center",
+   "options": [
+    "Ames Research Center",
+    "Memorial Church"
+   ],
+   "args": {
+    "a": "Ames Research Center",
+    "b": "Memorial Church"
+   },
+   "source_id": "fame_compare-11",
+   "original_text": "Which is written about in more Wikipedia languages: Ames Research Center or Memorial Church?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-12",
+   "skill": "fame_compare",
+   "text": "I'm making a Bay Area business and history quiz and need the answer: which is written about in more Wikipedia languages, Advanced Micro Devices or Sutro Baths?",
+   "answer_type": "choice",
+   "gold": "Advanced Micro Devices",
+   "options": [
+    "Advanced Micro Devices",
+    "Sutro Baths"
+   ],
+   "args": {
+    "a": "Advanced Micro Devices",
+    "b": "Sutro Baths"
+   },
+   "source_id": "fame_compare-12",
+   "original_text": "Which is written about in more Wikipedia languages: Advanced Micro Devices or Sutro Baths?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-13",
+   "skill": "fame_compare",
+   "text": "I'm checking trivia about Bay Area companies and venues and need to know: which is written about in more Wikipedia languages, Electronic Arts or Toni Rembe Theater?",
+   "answer_type": "choice",
+   "gold": "Electronic Arts",
+   "options": [
+    "Electronic Arts",
+    "Toni Rembe Theater"
+   ],
+   "args": {
+    "a": "Electronic Arts",
+    "b": "Toni Rembe Theater"
+   },
+   "source_id": "fame_compare-13",
+   "original_text": "Which is written about in more Wikipedia languages: Electronic Arts or Toni Rembe Theater?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-14",
+   "skill": "fame_compare",
+   "text": "I'm preparing a Bay Area film and education trivia round and want to know: which is written about in more Wikipedia languages, Lucasfilm or Mills College at Northeastern University?",
+   "answer_type": "choice",
+   "gold": "Lucasfilm",
+   "options": [
+    "Lucasfilm",
+    "Mills College at Northeastern University"
+   ],
+   "args": {
+    "a": "Lucasfilm",
+    "b": "Mills College at Northeastern University"
+   },
+   "source_id": "fame_compare-14",
+   "original_text": "Which is written about in more Wikipedia languages: Lucasfilm or Mills College at Northeastern University?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-fame_compare-15",
+   "skill": "fame_compare",
+   "text": "I'm writing a San Francisco travel trivia quiz and need a comparison: which is written about in more Wikipedia languages, San Francisco International Airport or Millennium Tower?",
+   "answer_type": "choice",
+   "gold": "San Francisco International Airport",
+   "options": [
+    "San Francisco International Airport",
+    "Millennium Tower"
+   ],
+   "args": {
+    "a": "San Francisco International Airport",
+    "b": "Millennium Tower"
+   },
+   "source_id": "fame_compare-15",
+   "original_text": "Which is written about in more Wikipedia languages: San Francisco International Airport or Millennium Tower?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-01",
+   "skill": "direction",
+   "text": "I’m mapping Bay Area art and tech landmarks for a walking guide and need the compass bearing. Is Asian Art Museum of San Francisco north, northeast, east, southeast, south, southwest, west or northwest of Feedly?",
+   "answer_type": "choice",
+   "gold": "northwest",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Feedly",
+    "b": "Asian Art Museum of San Francisco"
+   },
+   "source_id": "direction-01",
+   "original_text": "Is Asian Art Museum of San Francisco north, northeast, east, southeast, south, southwest, west or northwest of Feedly?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-02",
+   "skill": "direction",
+   "text": "I’m planning a campus-to-gallery trip and need the compass bearing between two stops. Is Yerba Buena Center for the Arts Gallery north, northeast, east, southeast, south, southwest, west or northwest of Mills College at Northeastern University?",
+   "answer_type": "choice",
+   "gold": "west",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Mills College at Northeastern University",
+    "b": "Yerba Buena Center for the Arts Gallery"
+   },
+   "source_id": "direction-02",
+   "original_text": "Is Yerba Buena Center for the Arts Gallery north, northeast, east, southeast, south, southwest, west or northwest of Mills College at Northeastern University?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-03",
+   "skill": "direction",
+   "text": "I’m writing a Berkeley landmark guide and need to place two sites relative to each other. Is The Campanile (Sather Tower) north, northeast, east, southeast, south, southwest, west or northwest of American Zoetrope?",
+   "answer_type": "choice",
+   "gold": "northeast",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "American Zoetrope",
+    "b": "The Campanile (Sather Tower)"
+   },
+   "source_id": "direction-03",
+   "original_text": "Is The Campanile (Sather Tower) north, northeast, east, southeast, south, southwest, west or northwest of American Zoetrope?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-04",
+   "skill": "direction",
+   "text": "I’m checking Bay Area tech locations for a map and need the compass direction. Is M5 Industries Inc. north, northeast, east, southeast, south, southwest, west or northwest of Electronic Frontier Foundation?",
+   "answer_type": "choice",
+   "gold": "southeast",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Electronic Frontier Foundation",
+    "b": "M5 Industries Inc."
+   },
+   "source_id": "direction-04",
+   "original_text": "Is M5 Industries Inc. north, northeast, east, southeast, south, southwest, west or northwest of Electronic Frontier Foundation?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-05",
+   "skill": "direction",
+   "text": "I’m putting together a San Francisco walking route and need the bearing between two landmarks. Is Millennium Tower north, northeast, east, southeast, south, southwest, west or northwest of Internet Archive?",
+   "answer_type": "choice",
+   "gold": "east",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Internet Archive",
+    "b": "Millennium Tower"
+   },
+   "source_id": "direction-05",
+   "original_text": "Is Millennium Tower north, northeast, east, southeast, south, southwest, west or northwest of Internet Archive?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-06",
+   "skill": "direction",
+   "text": "I’m comparing Bay Area organization locations for a map and need the direction. Is Electronic Frontier Foundation north, northeast, east, southeast, south, southwest, west or northwest of Singularity University?",
+   "answer_type": "choice",
+   "gold": "northwest",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Singularity University",
+    "b": "Electronic Frontier Foundation"
+   },
+   "source_id": "direction-06",
+   "original_text": "Is Electronic Frontier Foundation north, northeast, east, southeast, south, southwest, west or northwest of Singularity University?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-07",
+   "skill": "direction",
+   "text": "I’m mapping museum and science sites for a visitor guide and need the compass bearing. Is Asian Art Museum of San Francisco north, northeast, east, southeast, south, southwest, west or northwest of SETI Institute?",
+   "answer_type": "choice",
+   "gold": "northwest",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "SETI Institute",
+    "b": "Asian Art Museum of San Francisco"
+   },
+   "source_id": "direction-07",
+   "original_text": "Is Asian Art Museum of San Francisco north, northeast, east, southeast, south, southwest, west or northwest of SETI Institute?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-08",
+   "skill": "direction",
+   "text": "I’m planning a sports venue tour and need the direction between two arenas. Is Chase Center north, northeast, east, southeast, south, southwest, west or northwest of Candlestick Park?",
+   "answer_type": "choice",
+   "gold": "north",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Candlestick Park",
+    "b": "Chase Center"
+   },
+   "source_id": "direction-08",
+   "original_text": "Is Chase Center north, northeast, east, southeast, south, southwest, west or northwest of Candlestick Park?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-09",
+   "skill": "direction",
+   "text": "I’m mapping San Francisco landmarks for a transit guide and need the compass bearing. Is Salesforce Tower north, northeast, east, southeast, south, southwest, west or northwest of San Francisco 49ers?",
+   "answer_type": "choice",
+   "gold": "northwest",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "San Francisco 49ers",
+    "b": "Salesforce Tower"
+   },
+   "source_id": "direction-09",
+   "original_text": "Is Salesforce Tower north, northeast, east, southeast, south, southwest, west or northwest of San Francisco 49ers?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-10",
+   "skill": "direction",
+   "text": "I’m reviewing Bay Area security and prison sites for a map and need the direction. Is San Quentin State Prison north, northeast, east, southeast, south, southwest, west or northwest of Sophos?",
+   "answer_type": "choice",
+   "gold": "northwest",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Sophos",
+    "b": "San Quentin State Prison"
+   },
+   "source_id": "direction-10",
+   "original_text": "Is San Quentin State Prison north, northeast, east, southeast, south, southwest, west or northwest of Sophos?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-11",
+   "skill": "direction",
+   "text": "I’m placing Bay Area organizations on a map and need the compass bearing. Is Wikimedia Foundation north, northeast, east, southeast, south, southwest, west or northwest of Hall Of Fame?",
+   "answer_type": "choice",
+   "gold": "southwest",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Hall Of Fame",
+    "b": "Wikimedia Foundation"
+   },
+   "source_id": "direction-11",
+   "original_text": "Is Wikimedia Foundation north, northeast, east, southeast, south, southwest, west or northwest of Hall Of Fame?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-12",
+   "skill": "direction",
+   "text": "I’m making a Stanford-to-SFMOMA map and need the direction between two stops. Is San Francisco Museum of Modern Art north, northeast, east, southeast, south, southwest, west or northwest of Cecil H. Green Library?",
+   "answer_type": "choice",
+   "gold": "northwest",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Cecil H. Green Library",
+    "b": "San Francisco Museum of Modern Art"
+   },
+   "source_id": "direction-12",
+   "original_text": "Is San Francisco Museum of Modern Art north, northeast, east, southeast, south, southwest, west or northwest of Cecil H. Green Library?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-13",
+   "skill": "direction",
+   "text": "I'm mapping Bay Area landmarks for a walking guide and need a direction: is The Clorox Company north, northeast, east, southeast, south, southwest, west or northwest of Wikimedia Foundation?",
+   "answer_type": "choice",
+   "gold": "east",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Wikimedia Foundation",
+    "b": "The Clorox Company"
+   },
+   "source_id": "direction-13",
+   "original_text": "Is The Clorox Company north, northeast, east, southeast, south, southwest, west or northwest of Wikimedia Foundation?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-14",
+   "skill": "direction",
+   "text": "I'm planning a route between San Francisco sights and need a direction: is Japanese Tea Garden north, northeast, east, southeast, south, southwest, west or northwest of Bill Graham Civic Auditorium?",
+   "answer_type": "choice",
+   "gold": "west",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "Bill Graham Civic Auditorium",
+    "b": "Japanese Tea Garden"
+   },
+   "source_id": "direction-14",
+   "original_text": "Is Japanese Tea Garden north, northeast, east, southeast, south, southwest, west or northwest of Bill Graham Civic Auditorium?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-direction-15",
+   "skill": "direction",
+   "text": "I'm plotting museum and campus stops for a Bay Area trip and need a direction: is Computer History Museum north, northeast, east, southeast, south, southwest, west or northwest of The Campanile (Sather Tower)?",
+   "answer_type": "choice",
+   "gold": "south",
+   "options": [
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest"
+   ],
+   "accept_adjacent": true,
+   "args": {
+    "a": "The Campanile (Sather Tower)",
+    "b": "Computer History Museum"
+   },
+   "source_id": "direction-15",
+   "original_text": "Is Computer History Museum north, northeast, east, southeast, south, southwest, west or northwest of The Campanile (Sather Tower)?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-01",
+   "skill": "freshness",
+   "text": "I'm planning a December 2026 Bay Area trip and want to know if I can count on an autonomous ride: As of December 2026, can members of the public ride Waymo's autonomous service in the San Francisco Bay Area—yes or no?",
+   "answer_type": "choice",
+   "gold": "yes",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "Waymo"
+   },
+   "source_id": "freshness-01",
+   "original_text": "As of December 2026, can members of the public ride Waymo's autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-02",
+   "skill": "freshness",
+   "text": "I'm comparing autonomous ride options for a December 2026 Bay Area trip: As of December 2026, can members of the public ride Nuro (with Lucid and Uber)'s autonomous service in the San Francisco Bay Area—yes or no?",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "Nuro (with Lucid and Uber)"
+   },
+   "source_id": "freshness-02",
+   "original_text": "As of December 2026, can members of the public ride Nuro (with Lucid and Uber)'s autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-03",
+   "skill": "freshness",
+   "text": "I'm planning how to get around the Bay Area in December 2026 and need a yes or no: As of December 2026, can members of the public ride Cruise (GM)'s autonomous service in the San Francisco Bay Area?",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "Cruise (GM)"
+   },
+   "source_id": "freshness-03",
+   "original_text": "As of December 2026, can members of the public ride Cruise (GM)'s autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-04b",
+   "skill": "freshness",
+   "text": "I'm checking whether I can plan on booking a driverless ride during a December 2026 Bay Area trip: As of December 2026, can anyone book a ride on WeRide's driverless service in the San Francisco Bay Area as an open public service (not an invite-only or free pilot)? Yes or no.",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "WeRide"
+   },
+   "source_id": "freshness-04b",
+   "original_text": "As of December 2026, can anyone book a ride on WeRide's driverless service in the San Francisco Bay Area as an open public service (not an invite-only or free pilot)?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-05",
+   "skill": "freshness",
+   "text": "I'm assessing autonomous ride options for a December 2026 Bay Area visit: As of December 2026, can members of the public ride Tensor Auto (formerly AutoX)'s autonomous service in the San Francisco Bay Area—yes or no?",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "Tensor Auto (formerly AutoX)"
+   },
+   "source_id": "freshness-05",
+   "original_text": "As of December 2026, can members of the public ride Tensor Auto (formerly AutoX)'s autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-06",
+   "skill": "freshness",
+   "text": "I'm planning a December 2026 Bay Area trip and need to know if this service is usable: As of December 2026, can members of the public ride AutoMo USA LLC's autonomous service in the San Francisco Bay Area—yes or no?",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "AutoMo USA LLC"
+   },
+   "source_id": "freshness-06",
+   "original_text": "As of December 2026, can members of the public ride AutoMo USA LLC's autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-07",
+   "skill": "freshness",
+   "text": "I'm coordinating Bay Area travel for December 2026 and need a yes or no: As of December 2026, can members of the public ride Contra Costa Transportation Authority (with Beep and May Mobility)'s autonomous service in the San Francisco Bay Area?",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "Contra Costa Transportation Authority (with Beep and May Mobility)"
+   },
+   "source_id": "freshness-07",
+   "original_text": "As of December 2026, can members of the public ride Contra Costa Transportation Authority (with Beep and May Mobility)'s autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-08",
+   "skill": "freshness",
+   "text": "I'm planning a December 2026 Bay Area visit and want to know if this ride is available: As of December 2026, can members of the public ride Treasure Island Mobility Management Agency (TIMMA)'s autonomous service in the San Francisco Bay Area—yes or no?",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "Treasure Island Mobility Management Agency (TIMMA)"
+   },
+   "source_id": "freshness-08",
+   "original_text": "As of December 2026, can members of the public ride Treasure Island Mobility Management Agency (TIMMA)'s autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-09",
+   "skill": "freshness",
+   "text": "I'm comparing autonomous ride options for a December 2026 Bay Area trip: As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area—yes or no?",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "Lyft"
+   },
+   "source_id": "freshness-09",
+   "original_text": "As of December 2026, can members of the public ride Lyft's autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-10",
+   "skill": "freshness",
+   "text": "I'm planning a car-free visit around the San Francisco Bay Area in December 2026 and need to know whether I can use autonomous ferries. As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area? Yes or no.",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "San Francisco Bay Ferry"
+   },
+   "source_id": "freshness-10",
+   "original_text": "As of December 2026, can members of the public ride San Francisco Bay Ferry's autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-11",
+   "skill": "freshness",
+   "text": "I'm putting together a December 2026 accessibility guide for the San Francisco Bay Area and need a clear yes/no answer. As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area? Yes or no.",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "Clipper (Metropolitan Transportation Commission)"
+   },
+   "source_id": "freshness-11",
+   "original_text": "As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-12",
+   "skill": "freshness",
+   "text": "I'm planning a December 2026 trip around the San Francisco Bay Area and want to know what transit I can rely on. As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area? Yes or no.",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "Caltrain"
+   },
+   "source_id": "freshness-12",
+   "original_text": "As of December 2026, can members of the public ride Caltrain's autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "id": "qa2-freshness-13",
+   "skill": "freshness",
+   "text": "I'm organizing a car-free December 2026 outing in the San Francisco Bay Area and need to check my options. As of December 2026, can members of the public ride BART's autonomous service in the San Francisco Bay Area? Yes or no.",
+   "answer_type": "choice",
+   "gold": "no",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "source": "mobility notes retrieved 2026-12-03",
+   "args": {
+    "operator": "BART"
+   },
+   "source_id": "freshness-13",
+   "original_text": "As of December 2026, can members of the public ride BART's autonomous service in the San Francisco Bay Area?",
+   "rewrite": "deepseek/deepseek-v4.1-flash-1017"
+  }
+ ]
+}

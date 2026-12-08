@@ -137,3 +137,92 @@ Every gold is the output of the task's query. Status: **candidates**, not frozen
 ## spatial_join · kept 0 of 0 · $0.0059
 
 
+# BayGeoBench-analytics analytics-0.1-candidates: review
+
+Written by the evaluator agent (openrouter:openai/gpt-6-luna) and curated by `lab/agents/evaluator/curate.py`.
+Every gold is the output of the task's query. Status: **candidates**, not frozen; the owner reviews before freeze.
+
+## aggregation · kept 6 of 6 · $0.0068
+
+- **an-aggregation-01** I’m a neighborhood parks advocate preparing a comparison for a district meeting. Which San Francisco Analysis Neighborhood has the highest number of parks per square kilometre? Assume the park count and land area published for each SF Analysis Neighborhood, and calculate parks divided by area.  
+  → gold `Chinatown`  
+  `SELECT neighborhood, ROUND(n_park / area_km2, 2) AS parks_per_km2 FROM neighborhoods WHERE area_km2 > 0 ORDER BY parks_per_km2 DESC LIMIT 1`
+- **an-aggregation-02** I’m a demographer writing about where younger adults are concentrated across the Bay Area. Which county has the highest median tract-level share of residents aged 25–34, considering only tracts with at least 1,000 residents? Assume the tract share is stored as a fraction, report the median as a percentage to one decimal place, and give every qualifying tract equal weight.  
+  → gold `San Francisco`  
+  `SELECT county, ROUND(MEDIAN(pct_25_34) * 100, 1) AS median_pct_25_34 FROM tracts WHERE pop >= 1000 AND pct_25_34 IS NOT NULL GROUP BY county ORDER BY median_pct_25_34 DESC LIMIT 1`
+- **an-aggregation-03** I’m a local economic-development reporter comparing county contributions to tech employment. Which county accounts for the largest share of tech jobs summed across Bay Area cities? Assume the city-level jobs_tech counts are summed by county, use the sum across all listed cities as the denominator, and report each county’s share as a percentage to two decimal places.  
+  → gold `Santa Clara`  
+  `SELECT county, ROUND(100.0 * SUM(jobs_tech) / (SELECT SUM(jobs_tech) FROM cities), 2) AS share_pct FROM cities GROUP BY county ORDER BY share_pct DESC LIMIT 1`
+- **an-aggregation-04** I’m a regional land-use planner trying to quantify how much of the Bay Area’s census-tract land is in especially dense places. What percentage of the combined tract land area is in tracts with population density of at least 10,000 residents per square kilometre? Assume all listed Bay Area tracts with positive land area are included, and report the area share as a percentage to one decimal place.  
+  → gold `0.2`  
+  `SELECT ROUND(100.0 * SUM(CASE WHEN pop_density >= 10000 THEN land_km2 ELSE 0 END) / SUM(land_km2), 1) AS pct_land FROM tracts WHERE land_km2 > 0 AND land_km2 IS NOT NULL`
+- **an-aggregation-05** I’m an SF pedestrian-safety organizer looking for neighborhoods where walking is a major commute mode. Which San Francisco Analysis Neighborhood has the largest population-weighted share of residents living in tracts where at least 30% commute by walking? Assume pct_walk is stored as a fraction, weight tracts by population, and compare only neighborhoods with at least 5,000 residents.  
+  → gold `Chinatown`  
+  `WITH shares AS (SELECT t.neighborhood, SUM(CASE WHEN t.pct_walk >= 0.30 THEN t.pop ELSE 0 END) AS target_pop, SUM(t.pop) AS total_pop FROM tracts t JOIN neighborhoods n USING (neighborhood) WHERE n.pop >= 5000 AND t.pop > 0 AND t.pct_walk IS NOT NULL GROUP BY t.neighborhood) SELECT neighborhood, ROU`
+- **an-aggregation-06** I’m a renter comparing density across Santa Clara County cities before choosing where to look. What is the median population density across the county’s listed Bay Area cities? Assume each city receives equal weight, use the published city population density in residents per square kilometre, and report the median to one decimal place.  
+  → gold `3166.9`  
+  `SELECT ROUND(MEDIAN(pop_density), 1) AS median_city_density FROM cities WHERE county = 'Santa Clara' AND pop_density IS NOT NULL`
+
+## correlation · kept 6 of 6 · $0.0029
+
+- **an-correlation-01** I’m a housing researcher checking whether neighborhood-level education patterns track housing costs across the region. Across Bay Area census tracts, is the Pearson correlation between median gross rent for all renters and the share of adults with a bachelor’s degree or higher positive or negative? Assume one observation per tract, use rent_median and pct_bachelors_plus as published, and include only tracts with both measures available.  
+  → gold `positive`  
+  `SELECT CASE WHEN corr(rent_median,pct_bachelors_plus)>0 THEN 'positive' ELSE 'negative' END AS answer FROM tracts WHERE rent_median IS NOT NULL AND pct_bachelors_plus IS NOT NULL`
+- **an-correlation-02** I’m an urban forestry advocate trying to understand whether greener census tracts tend to be more or less densely populated. Across Bay Area census tracts, is the Pearson correlation between tree-cover share and population density positive or negative? Assume one observation per tract, use pct_tree and residents per square kilometre (pop_density), and include only tracts with both measures available.  
+  → gold `negative`  
+  `SELECT CASE WHEN corr(pct_tree,pop_density)>0 THEN 'positive' ELSE 'negative' END AS answer FROM tracts WHERE pct_tree IS NOT NULL AND pop_density IS NOT NULL`
+- **an-correlation-03** I’m helping a neighborhood retail group decide where to study the links between density and local food activity. Across San Francisco Analysis Neighborhoods, is the Pearson correlation between population density and liveliness positive or negative? Assume one observation per SF Analysis Neighborhood, use the published pop_density and lively measures, and include only neighborhoods with both values available.  
+  → gold `positive`  
+  `SELECT CASE WHEN corr(pop_density,lively)>0 THEN 'positive' ELSE 'negative' END AS answer FROM neighborhoods WHERE pop_density IS NOT NULL AND lively IS NOT NULL`
+- **an-correlation-04** I’m a regional climate analyst comparing the built-up character of Bay Area cities with their urban canopy. Across the listed Bay Area cities, is the Pearson correlation between tree-cover share and population density positive or negative? Assume one observation per city, use cities.pct_tree and cities.pop_density, and include only cities for which both measures are available.  
+  → gold `negative`  
+  `SELECT CASE WHEN corr(pct_tree,pop_density)>0 THEN 'positive' ELSE 'negative' END AS answer FROM cities WHERE pct_tree IS NOT NULL AND pop_density IS NOT NULL`
+- **an-correlation-05** I’m a geomorphology student looking at how average terrain steepness relates to the extent of steep ground in Bay Area communities. Across Bay Area census tracts, is the Pearson correlation between mean slope and the share of land classified as steep positive or negative? Assume one observation per tract, use slope_mean_pct and pct_steep as published, and include only tracts with both measures available.  
+  → gold `positive`  
+  `SELECT CASE WHEN corr(slope_mean_pct,pct_steep)>0 THEN 'positive' ELSE 'negative' END AS answer FROM tracts WHERE slope_mean_pct IS NOT NULL AND pct_steep IS NOT NULL`
+- **an-correlation-06** I’m a demographer studying how immigration and population diversity vary across San Francisco neighborhoods. Across SF Analysis Neighborhoods, is the Pearson correlation between the foreign-born population share and the Simpson diversity measure positive or negative? Assume one observation per SF Analysis Neighborhood, use pct_foreign_born and diversity as published, and include only neighborhoods with both measures available.  
+  → gold `negative`  
+  `SELECT CASE WHEN corr(pct_foreign_born,diversity)>0 THEN 'positive' ELSE 'negative' END AS answer FROM neighborhoods WHERE pct_foreign_born IS NOT NULL AND diversity IS NOT NULL`
+
+## constrained_ranking · kept 6 of 6 · $0.0058
+
+- **an-constrained_ranking-01** I’m a Bay Area tree-canopy advocate choosing a city for a pilot program. Which city has the greatest tree-cover share among cities with at least 50,000 residents, a weekday-morning transit trip to Berkeley of no more than 60 minutes, and no more than 25% of land in the high-liquefaction category? If tied, choose the city whose name comes first alphabetically. Assume the city-level tree-cover share, population, typical weekday-morning transit minutes to Berkeley, and high/very-high liquefaction share are the published values.  
+  → gold `Walnut Creek`  
+  `SELECT city, pct_tree FROM cities WHERE pop >= 50000 AND min_berkeley <= 60 AND pct_liq_high <= 0.25 ORDER BY pct_tree DESC, city ASC LIMIT 1`
+- **an-constrained_ranking-02** I’m a regional jobs reporter looking for a place with a substantial population and manageable housing costs where Stanford is reachable by morning transit. Which Bay Area city has the most tech jobs among those with at least 30,000 residents, median gross rent of $3,500 or less, and a weekday-morning transit trip to Stanford of no more than 100 minutes? If tied, choose the city whose name comes first alphabetically. Assume the published city population, median gross rent, typical weekday-morning transit time to Stanford, and LODES tech-job count.  
+  → gold `San Francisco`  
+  `SELECT city, jobs_tech FROM cities WHERE pop >= 30000 AND rent_median <= 3500 AND min_stanford <= 100 ORDER BY jobs_tech DESC, city ASC LIMIT 1`
+- **an-constrained_ranking-03** I’m a community organizer deciding where to host a food-and-drink small-business workshop. Among San Francisco Analysis Neighborhoods with at least 5,000 residents, at least 10% transit commute share, and a typical morning trip to the Financial District of at most 25 minutes, which has the highest liveliness score? If tied, choose the neighborhood whose name comes first alphabetically. Assume the published neighborhood population, transit commute share, min_fidi transit minutes, and liveliness measure.  
+  → gold `Chinatown`  
+  `SELECT neighborhood, lively FROM neighborhoods WHERE pop >= 5000 AND pct_transit >= 0.10 AND min_fidi <= 25 ORDER BY lively DESC, neighborhood ASC LIMIT 1`
+- **an-constrained_ranking-04** I’m a neighborhood bookseller researching where a small independent bookstore might find both a transit-using and internationally diverse customer base. Among San Francisco Analysis Neighborhoods with at least 5,000 residents, at least 15% foreign-born residents, and at least 10% transit commute share, which has the most bookstores per 10,000 residents? If tied, choose the neighborhood whose name comes first alphabetically. Assume n_books is the bookstore count, pop is neighborhood population, and the rate is rounded to two decimal places.  
+  → gold `Chinatown`  
+  `SELECT neighborhood, ROUND(10000.0 * n_books / pop, 2) AS books_per_10k FROM neighborhoods WHERE pop >= 5000 AND pct_foreign_born >= 0.15 AND pct_transit >= 0.10 ORDER BY n_books / pop DESC, neighborhood ASC LIMIT 1`
+- **an-constrained_ranking-05** I’m a new East Bay renter who wants frequent rail service and a quick trip to the Financial District, while keeping Berkeley especially easy to reach. Which BART station has the shortest typical weekday-morning transit time to Berkeley among stations with at least 12 trains per hour and a trip to the Financial District of no more than 45 minutes? If tied, choose the station whose name comes first alphabetically. Assume station transit times include waiting and tph_am is the published morning trains-per-hour measure.  
+  → gold `Downtown Berkeley`  
+  `SELECT name, min_berkeley FROM stations WHERE system = 'bart' AND tph_am >= 12 AND min_fidi <= 45 ORDER BY min_berkeley ASC, name ASC LIMIT 1`
+- **an-constrained_ranking-06** I’m coordinating a Stanford commute plan for a team that needs frequent BART service and also wants reasonable rail trips to both Berkeley and the Financial District. Which BART station gives the shortest typical weekday-morning transit trip to Stanford among stations with at least 12 trains per hour, a Berkeley trip of no more than 45 minutes, and a Financial District trip of no more than 45 minutes? If tied, choose the station whose name comes first alphabetically. Assume the published station transit times include waiting and tph_am is the morning trains-per-hour measure.  
+  → gold `Powell Street`  
+  `SELECT name, min_stanford FROM stations WHERE system = 'bart' AND tph_am >= 12 AND min_berkeley <= 45 AND min_fidi <= 45 ORDER BY min_stanford ASC, name ASC LIMIT 1`
+
+## spatial_join · kept 6 of 6 · $0.0042
+
+- **an-spatial_join-01** I'm coordinating a last-mile audit for a Peninsula transit-access nonprofit and want to know how many everyday food shops are close enough to rail stops to be useful on foot: how many grocery features lie within a 10-minute walk of at least one Caltrain station? Assume grocery features are living rows with cat='grocery', walking minutes equal straight-line distance in metres times 1.3 divided by 80, and each distinct shop is counted once if it qualifies for any Caltrain station.  
+  → gold `37`  
+  `SELECT COUNT(DISTINCT l.id) FROM living l JOIN stations s ON s.system='caltrain' AND walk_min(l.lon,l.lat,s.lon,s.lat) <= 10 WHERE l.cat='grocery'`
+- **an-spatial_join-02** I'm helping a workforce-development group assess whether colleges are near commuter rail, so how many university places are within 1 km straight-line of at least one Caltrain station? Assume university places are rows with cat='university', use the published point coordinates and dist_m for straight-line distance, and count each distinct place once.  
+  → gold `11`  
+  `SELECT COUNT(DISTINCT p.id) FROM places p JOIN stations s ON s.system='caltrain' AND dist_m(p.lon,p.lat,s.lon,s.lat) <= 1000 WHERE p.cat='university'`
+- **an-spatial_join-03** I'm a library volunteer preparing a gallery-hop handout for San Francisco visitors; how many San Francisco gallery places are within an 8-minute walk of at least one San Francisco library place? Assume both layers are places rows with their respective cat values and in_sf=true, walking minutes equal straight-line distance in metres times 1.3 divided by 80, and each gallery is counted once.  
+  → gold `69`  
+  `SELECT COUNT(DISTINCT p.id) FROM places p WHERE p.cat='gallery' AND p.in_sf AND EXISTS (SELECT 1 FROM places lib WHERE lib.cat='library' AND lib.in_sf AND walk_min(p.lon,p.lat,lib.lon,lib.lat) <= 8)`
+- **an-spatial_join-04** I'm a BART-area grocery access planner deciding where to investigate station-area shopping gaps; which BART station has the most distinct grocery features within 800 m straight-line? Assume grocery features are living rows with cat='grocery', use the published station and shop coordinates with dist_m, and break any tie by station name alphabetically.  
+  → gold `Lake Merritt`  
+  `SELECT s.name, COUNT(DISTINCT l.id) AS grocery_count FROM stations s LEFT JOIN living l ON l.cat='grocery' AND dist_m(s.lon,s.lat,l.lon,l.lat) <= 800 WHERE s.system='bart' GROUP BY s.name ORDER BY grocery_count DESC, s.name ASC LIMIT 1`
+- **an-spatial_join-05** I'm a regional rail-access researcher looking for census areas served by both systems; how many Bay Area tract centroids are within 2 km straight-line of at least one BART station and at least one Caltrain station? Assume each tract's published lon/lat is its representative point, use dist_m in metres, and count a tract once only when it meets both proximity tests.  
+  → gold `49`  
+  `SELECT COUNT(DISTINCT t.id) FROM tracts t WHERE EXISTS (SELECT 1 FROM stations s WHERE s.system='bart' AND dist_m(t.lon,t.lat,s.lon,s.lat) <= 2000) AND EXISTS (SELECT 1 FROM stations s WHERE s.system='caltrain' AND dist_m(t.lon,t.lat,s.lon,s.lat) <= 2000)`
+- **an-spatial_join-06** I'm an SF neighborhood planner checking which areas have a nearby cafe for a community walk; how many San Francisco Analysis Neighborhoods have at least one cafe within 800 m straight-line of their published neighborhood point? Assume neighborhood and cafe locations are their published lon/lat coordinates, cafes are places rows with cat='cafe', and each neighborhood is counted once if any cafe qualifies.  
+  → gold `37`  
+  `SELECT COUNT(*) FROM neighborhoods n WHERE EXISTS (SELECT 1 FROM places p WHERE p.cat='cafe' AND dist_m(n.lon,n.lat,p.lon,p.lat) <= 800)`
+

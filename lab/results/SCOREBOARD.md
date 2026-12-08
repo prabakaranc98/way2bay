@@ -107,19 +107,19 @@
 | memory (no tools) | single call | qwen4-35b-a3b | 0/3 (of 22) | 0.00–0.56 (partial) | — | 0 · 0 · 3 · 0 | 0.0 (0% · 0%) | 8,000 | 49.9 | 0.0029 | — |
 | keyword search | retrieval | qwen4-35b-a3b | 9/22 | 0.23–0.61 | — | 17 · 0 · 5 · 0 | 37.45 (1% · 0%) | 13,496 | 81.1 | 0.0066 | 0.0162 |
 
-## analytics (11 items) · details in [ANALYSIS_ANALYTICS.md](ANALYSIS_ANALYTICS.md)
+## analytics (35 items) · details in [ANALYSIS_ANALYTICS.md](ANALYSIS_ANALYTICS.md)
 
 | setup | pattern | model | pass (of ran) | 95% CI (over ran) | pass^k | ended | calls (rep · err) | out tok | s | $/item | $/pass |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| SQL analyst (every table) | agent with tools | nemotron-3.5-lightning | 5/11 | 0.21–0.72 | — | 9 · 0 · 0 · 2 | 1.0 (0% · 9%) | 654 | 4.6 | 0.0006 | 0.0014 |
-| bespoke map tools | agent with tools | nemotron-3.5-lightning | 4/11 | 0.15–0.65 | — | 7 · 1 · 0 · 3 | 1.18 (0% · 15%) | 477 | 2.4 | 0.0002 | 0.0006 |
-| memory (no tools) | single call | nemotron-3.5-lightning | 4/11 | 0.15–0.65 | — | 9 · 0 · 1 · 1 | 0.0 (0% · 0%) | 2,412 | 9.0 | 0.0004 | 0.0012 |
-| SQL analyst (every table) | agent with tools | qwen4-35b-a3b | 11/11 | 0.74–1.00 | — | 11 · 0 · 0 · 0 | 2.18 (0% · 8%) | 468 | 7.9 | 0.0006 | 0.0006 |
-| bespoke map tools | agent with tools | qwen4-35b-a3b | 4/11 | 0.15–0.65 | — | 11 · 0 · 0 · 0 | 7.0 (0% · 31%) | 2,422 | 20.9 | 0.0012 | 0.0034 |
-| memory (no tools) | single call | qwen4-35b-a3b | 5/11 | 0.21–0.72 | — | 10 · 0 · 1 · 0 | 0.0 (0% · 0%) | 2,724 | 14.6 | 0.0009 | 0.0021 |
-| SQL analyst (every table) | agent with tools | inkling-2-mini | 10/10 (of 11) | 0.72–1.00 (partial) | — | 10 · 0 · 0 · 0 | 3.9 (0% · 3%) | 1,124 | 10.0 | 0.0008 | 0.0008 |
-| bespoke map tools | agent with tools | inkling-2-mini | 1/8 (of 11) | 0.02–0.47 (partial) | — | 3 · 5 · 0 · 0 | 7.75 (0% · 16%) | 3,606 | 26.4 | 0.0019 | 0.0154 |
-| memory (no tools) | single call | inkling-2-mini | 3/11 | 0.10–0.57 | — | 8 · 0 · 3 · 0 | 0.0 (0% · 0%) | 4,055 | 23.6 | 0.0017 | 0.0061 |
+| SQL analyst (every table) | agent with tools | nemotron-3.5-lightning | 26/35 | 0.58–0.86 | — | 31 · 1 · 1 · 2 | 1.8 (0% · 5%) | 1,060 | 3.7 | 0.0005 | 0.0007 |
+| bespoke map tools | agent with tools | nemotron-3.5-lightning | 9/35 | 0.14–0.42 | — | 24 · 7 · 0 · 4 | 3.51 (0% · 15%) | 929 | 4.0 | 0.0004 | 0.0014 |
+| memory (no tools) | single call | nemotron-3.5-lightning | 11/35 | 0.19–0.48 | — | 30 · 0 · 4 · 1 | 0.0 (0% · 0%) | 2,763 | 6.5 | 0.0005 | 0.0015 |
+| SQL analyst (every table) | agent with tools | qwen4-35b-a3b | 11/11 (of 35) | 0.74–1.00 (partial) | — | 11 · 0 · 0 · 0 | 2.18 (0% · 8%) | 468 | 7.9 | 0.0006 | 0.0006 |
+| bespoke map tools | agent with tools | qwen4-35b-a3b | 4/11 (of 35) | 0.15–0.65 (partial) | — | 11 · 0 · 0 · 0 | 7.0 (0% · 31%) | 2,422 | 20.9 | 0.0012 | 0.0034 |
+| memory (no tools) | single call | qwen4-35b-a3b | 5/11 (of 35) | 0.21–0.72 (partial) | — | 10 · 0 · 1 · 0 | 0.0 (0% · 0%) | 2,724 | 14.6 | 0.0009 | 0.0021 |
+| SQL analyst (every table) | agent with tools | inkling-2-mini | 10/10 (of 35) | 0.72–1.00 (partial) | — | 10 · 0 · 0 · 0 | 3.9 (0% · 3%) | 1,124 | 10.0 | 0.0008 | 0.0008 |
+| bespoke map tools | agent with tools | inkling-2-mini | 1/8 (of 35) | 0.02–0.47 (partial) | — | 3 · 5 · 0 · 0 | 7.75 (0% · 16%) | 3,606 | 26.4 | 0.0019 | 0.0154 |
+| memory (no tools) | single call | inkling-2-mini | 3/11 (of 35) | 0.10–0.57 (partial) | — | 8 · 0 · 3 · 0 | 0.0 (0% · 0%) | 4,055 | 23.6 | 0.0017 | 0.0061 |
 
 ## decide-v2 (22 items)
 
@@ -147,4 +147,30 @@
 | Spatial-RAG-style | retrieval with a spatial filter | nemotron-3.5-lightning | 7/25 | 0.14–0.48 | — | 24 · 0 · 0 · 1 | 3.16 (2% · 0%) | 1,535 | 8.9 | 0.0015 | 0.0054 |
 | Spatial-RAG-style ~h2 | retrieval with a spatial filter | nemotron-3.5-lightning | 12/25 | 0.30–0.67 | — | 24 · 0 · 0 · 1 | 5.8 (4% · 0%) | 3,567 | 21.8 | 0.0033 | 0.0069 |
 | hybrid search | retrieval | nemotron-3.5-lightning | 2/25 | 0.02–0.25 | — | 9 · 16 · 0 · 0 | 10.36 (1% · 1%) | 1,863 | 13.2 | 0.0027 | 0.0335 |
+
+## fellowship (32 items)
+
+| setup | pattern | model | pass (of ran) | 95% CI (over ran) | pass^k | ended | calls (rep · err) | out tok | s | $/item | $/pass |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hybrid search ~h2 | retrieval | nemotron-3.5-lightning | 8/32 | 0.13–0.42 | — | 30 · 0 · 1 · 1 | 6.19 (0% · 1%) | 4,357 | 12.0 | 0.0015 | 0.0059 |
+| knowledge-graph RAG ~h2 | retrieval | nemotron-3.5-lightning | 8/32 | 0.13–0.42 | — | 32 · 0 · 0 · 0 | 5.72 (0% · 0%) | 5,281 | 14.4 | 0.0022 | 0.0088 |
+| memory (no tools) ~h2 | single call | nemotron-3.5-lightning | 2/32 | 0.02–0.20 | — | 7 · 0 · 23 · 2 | 0.0 (0% · 0%) | 7,380 | 13.0 | 0.0013 | 0.0203 |
+| graph program ~h2 | agent writes a program | nemotron-3.5-lightning | 8/32 | 0.13–0.42 | — | 31 · 0 · 1 · 0 | 2.88 (1% · 28%) | 4,995 | 10.6 | 0.0013 | 0.0054 |
+| keyword search ~h2 | retrieval | nemotron-3.5-lightning | 7/32 | 0.11–0.39 | — | 24 · 0 · 4 · 4 | 8.66 (0% · 0%) | 5,337 | 14.8 | 0.0016 | 0.0072 |
+
+## qa2 (148 items)
+
+| setup | pattern | model | pass (of ran) | 95% CI (over ran) | pass^k | ended | calls (rep · err) | out tok | s | $/item | $/pass |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bespoke map tools | agent with tools | nemotron-3.5-lightning | 145/148 | 0.94–0.99 | — | 145 · 0 · 0 · 3 | 1.65 (0% · 0%) | 260 | 1.8 | 0.0001 | 0.0001 |
+| memory (no tools) | single call | nemotron-3.5-lightning | 87/148 | 0.51–0.66 | — | 144 · 0 · 2 · 2 | 0.0 (0% · 0%) | 1,529 | 3.3 | 0.0003 | 0.0004 |
+
+## life-next (23 items)
+
+| setup | pattern | model | pass (of ran) | 95% CI (over ran) | pass^k | ended | calls (rep · err) | out tok | s | $/item | $/pass |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| SQL analyst (every table) | agent with tools | nemotron-3.5-lightning | 13/23 | 0.37–0.74 | — | 16 · 6 · 0 · 1 | 7.91 (0% · 0%) | 2,433 | 13.3 | 0.0017 | 0.003 |
+| analyst + graph tools | agent with tools | nemotron-3.5-lightning | 15/23 | 0.45–0.81 | — | 17 · 5 · 0 · 1 | 6.17 (0% · 1%) | 1,725 | 10.5 | 0.0014 | 0.0021 |
+| SQL analyst (every table) | agent with tools | qwen4-35b-a3b | 18/23 | 0.58–0.90 | — | 22 · 0 · 0 · 1 | 6.3 (0% · 8%) | 1,483 | 12.1 | 0.0012 | 0.0015 |
+| analyst + graph tools | agent with tools | qwen4-35b-a3b | 22/23 | 0.79–0.99 | 0.87 (k=2) | 23 · 0 · 0 · 0 | 5.57 (0% · 3%) | 1,096 | 6.4 | 0.0009 | 0.001 |
 

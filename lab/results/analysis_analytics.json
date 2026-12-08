@@ -2,14 +2,18 @@
  "results": {
   "openrouter:nvidia/nemotron-3.5-lightning": {
    "closed": {
-    "pass": 4,
-    "n": 11,
-    "ran": 11,
+    "pass": 11,
+    "n": 35,
+    "ran": 35,
     "ci95": [
-     0.152,
-     0.646
+     0.186,
+     0.48
     ],
     "by_kind": {
+     "aggregation": [
+      2,
+      6
+     ],
      "change": [
       1,
       7
@@ -17,25 +21,41 @@
      "comparison": [
       3,
       4
+     ],
+     "constrained_ranking": [
+      0,
+      6
+     ],
+     "correlation": [
+      5,
+      6
+     ],
+     "spatial_join": [
+      0,
+      6
      ]
     },
     "stops": {
      "format": 1,
-     "answer": 9,
-     "length": 1
+     "answer": 30,
+     "length": 4
     },
-    "cost_per_item": 0.0004400036363636364,
+    "cost_per_item": 0.0004830314285714286,
     "calls_per_item": 0.0
    },
    "bespoke": {
-    "pass": 4,
-    "n": 11,
-    "ran": 11,
+    "pass": 9,
+    "n": 35,
+    "ran": 35,
     "ci95": [
-     0.152,
-     0.646
+     0.142,
+     0.421
     ],
     "by_kind": {
+     "aggregation": [
+      0,
+      6
+     ],
      "change": [
       1,
       7
@@ -43,25 +63,41 @@
      "comparison": [
       3,
       4
+     ],
+     "constrained_ranking": [
+      0,
+      6
+     ],
+     "correlation": [
+      5,
+      6
+     ],
+     "spatial_join": [
+      0,
+      6
      ]
     },
     "stops": {
-     "answer": 7,
-     "format": 3,
-     "turn_limit": 1
+     "answer": 24,
+     "format": 4,
+     "turn_limit": 7
     },
-    "cost_per_item": 0.00020126363636363637,
-    "calls_per_item": 1.1818181818181819
+    "cost_per_item": 0.00036736085714285713,
+    "calls_per_item": 3.5142857142857142
    },
    "analyst": {
-    "pass": 5,
-    "n": 11,
-    "ran": 11,
+    "pass": 26,
+    "n": 35,
+    "ran": 35,
     "ci95": [
-     0.213,
-     0.72
+     0.579,
+     0.858
     ],
     "by_kind": {
+     "aggregation": [
+      5,
+      6
+     ],
      "change": [
       3,
       7
@@ -69,26 +105,44 @@
      "comparison": [
       2,
       4
+     ],
+     "constrained_ranking": [
+      5,
+      6
+     ],
+     "correlation": [
+      5,
+      6
+     ],
+     "spatial_join": [
+      6,
+      6
      ]
     },
     "stops": {
-     "answer": 9,
-     "format": 2
+     "answer": 31,
+     "format": 2,
+     "length": 1,
+     "turn_limit": 1
     },
-    "cost_per_item": 0.0006375700000000001,
-    "calls_per_item": 1.0
+    "cost_per_item": 0.0004951028571428571,
+    "calls_per_item": 1.8
    }
   },
   "openrouter:qwen/qwen4-35b-a3b": {
    "closed": {
     "pass": 5,
-    "n": 11,
+    "n": 35,
     "ran": 11,
     "ci95": [
-     0.213,
-     0.72
+     0.063,
+     0.294
     ],
     "by_kind": {
+     "aggregation": [
+      0,
+      0
+     ],
      "change": [
       1,
       7
@@ -96,6 +150,18 @@
      "comparison": [
       4,
       4
+     ],
+     "constrained_ranking": [
+      0,
+      0
+     ],
+     "correlation": [
+      0,
+      0
+     ],
+     "spatial_join": [
+      0,
+      0
      ]
     },
     "stops": {
@@ -107,13 +173,17 @@
    },
    "bespoke": {
     "pass": 4,
-    "n": 11,
+    "n": 35,
     "ran": 11,
     "ci95": [
-     0.152,
-     0.646
+     0.045,
+     0.26
     ],
     "by_kind": {
+     "aggregation": [
+      0,
+      0
+     ],
      "change": [
       0,
       7
@@ -121,6 +191,18 @@
      "comparison": [
       4,
       4
+     ],
+     "constrained_ranking": [
+      0,
+      0
+     ],
+     "correlation": [
+      0,
+      0
+     ],
+     "spatial_join": [
+      0,
+      0
      ]
     },
     "stops": {
@@ -131,13 +213,17 @@
    },
    "analyst": {
     "pass": 11,
-    "n": 11,
+    "n": 35,
     "ran": 11,
     "ci95": [
-     0.741,
-     1.0
+     0.186,
+     0.48
     ],
     "by_kind": {
+     "aggregation": [
+      0,
+      0
+     ],
      "change": [
       7,
       7
@@ -145,6 +231,18 @@
      "comparison": [
       4,
       4
+     ],
+     "constrained_ranking": [
+      0,
+      0
+     ],
+     "correlation": [
+      0,
+      0
+     ],
+     "spatial_join": [
+      0,
+      0
      ]
     },
     "stops": {
@@ -157,13 +255,17 @@
   "openrouter:thinkingmachines/inkling-2-mini": {
    "closed": {
     "pass": 3,
-    "n": 11,
+    "n": 35,
     "ran": 11,
     "ci95": [
-     0.097,
-     0.566
+     0.03,
+     0.224
     ],
     "by_kind": {
+     "aggregation": [
+      0,
+      0
+     ],
      "change": [
       1,
       7
@@ -171,6 +273,18 @@
      "comparison": [
       2,
       4
+     ],
+     "constrained_ranking": [
+      0,
+      0
+     ],
+     "correlation": [
+      0,
+      0
+     ],
+     "spatial_join": [
+      0,
+      0
      ]
     },
     "stops": {
@@ -182,13 +296,17 @@
    },
    "bespoke": {
     "pass": 1,
-    "n": 11,
+    "n": 35,
     "ran": 8,
     "ci95": [
-     0.016,
-     0.377
+     0.005,
+     0.145
     ],
     "by_kind": {
+     "aggregation": [
+      0,
+      0
+     ],
      "change": [
       0,
       4
@@ -196,6 +314,18 @@
      "comparison": [
       1,
       4
+     ],
+     "constrained_ranking": [
+      0,
+      0
+     ],
+     "correlation": [
+      0,
+      0
+     ],
+     "spatial_join": [
+      0,
+      0
      ]
     },
     "stops": {
@@ -207,13 +337,17 @@
    },
    "analyst": {
     "pass": 10,
-    "n": 11,
+    "n": 35,
     "ran": 10,
     "ci95": [
-     0.623,
-     0.984
+     0.163,
+     0.451
     ],
     "by_kind": {
+     "aggregation": [
+      0,
+      0
+     ],
      "change": [
       6,
       6
@@ -221,6 +355,18 @@
      "comparison": [
       4,
       4
+     ],
+     "constrained_ranking": [
+      0,
+      0
+     ],
+     "correlation": [
+      0,
+      0
+     ],
+     "spatial_join": [
+      0,
+      0
      ]
     },
     "stops": {
@@ -235,18 +381,18 @@
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "bespoke",
-   "n": 11,
-   "analyst_only": 2,
-   "other_only": 1,
-   "p": 1.0
+   "n": 35,
+   "analyst_only": 19,
+   "other_only": 2,
+   "p": 0.0002
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "closed",
-   "n": 11,
-   "analyst_only": 3,
-   "other_only": 2,
-   "p": 1.0
+   "n": 35,
+   "analyst_only": 18,
+   "other_only": 3,
+   "p": 0.0015
   },
   {
    "model": "openrouter:qwen/qwen4-35b-a3b",

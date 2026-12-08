@@ -1,0 +1,13 @@
+budget: ledger left $1.539 · key left 1.4272337900000007 · planning reserve $0.25
+  X11|nemotron|decide-memory|r1|h2                             0/32  est $0.027  (this arm and model)
+  X11|nemotron|decide-search|r1|h2                             0/32  est $0.042  (this arm and model)
+  X11|nemotron|decide-hybrid|r1|h2                             0/32  est $0.040  (this arm and model)
+  X11|nemotron|decide-kgrag|r1|h2                              0/32  est $0.061  (this arm and model)
+  X11|nemotron|decide-program|r1|h2                            0/32  est $0.039  (this arm and model)
+estimated total $0.208 of $1.427 left
+  [11:55:41] X11|nemotron|decide-memory|r1|h2 → complete
+  [11:58:00] X11|nemotron|decide-search|r1|h2 → complete
+  [11:59:42] X11|nemotron|decide-hybrid|r1|h2 → complete
+  [12:01:52] X11|nemotron|decide-kgrag|r1|h2 → complete
+  [12:03:24] X11|nemotron|decide-program|r1|h2 → complete
+ledger $8.7480 · key {'usage': 8.879307437, 'limit': 10, 'limit_remaining': 1.1206925630000004, 'is_free_tier': False}

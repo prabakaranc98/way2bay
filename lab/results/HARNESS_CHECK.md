@@ -13,11 +13,14 @@
 | life | 51 | 51/51 | 43/51 | 51/51 | — |
 | discovery | 25 | 25/25 | 24/25 | 25/25 | — |
 | decide | 22 | 22/22 | 19/22 | 22/22 | — |
-| analytics | 11 | 11/11 | 11/11 | 11/11 | — |
+| analytics | 35 | 35/35 | 35/35 | 35/35 | — |
 | decide-v2 | 22 | 22/22 | 19/22 | 22/22 | — |
 | discovery-v2 | 25 | 25/25 | 24/25 | 25/25 | — |
+| fellowship | 32 | 32/32 | 26/32 | 32/32 | — |
+| qa2 | 148 | 148/148 | 126/148 | 148/148 | — |
+| life-next | 23 | 23/23 | 23/23 | 23/23 | — |
 
-Lenient checks (60): an item that accepts another item's reference. Not always a bug (two items can share a right answer), but each is worth a look:
+Lenient checks (88): an item that accepts another item's reference. Not always a bug (two items can share a right answer), but each is worth a look:
 
 - qa: walk_time-05 accepts the reference of walk_time-12
 - qa: walk_time-06 accepts the reference of walk_time-11
@@ -34,7 +37,7 @@ Lenient checks (60): an item that accepts another item's reference. Not always a
 - qa: transit_time-07 accepts the reference of transit_time-06
 - qa: transit_time-08 accepts the reference of transit_time-04
 - qa: transit_time-10 accepts the reference of transit_time-04
-- … 45 more
+- … 73 more
 
 ## Stored runs
 
@@ -47,6 +50,25 @@ Lenient checks (60): an item that accepts another item's reference. Not always a
 | life | openrouter__qwen_qwen4-35b-a3b__graph@life.jsonl | 23 | 23 rows not in this bench (an older bench version) |
 | life | openrouter__qwen_qwen4-35b-a3b__graph~r2@life.jsonl | 23 | 23 rows not in this bench (an older bench version) |
 | life | oracle__oracle__graph@life.jsonl | 23 | 23 rows not in this bench (an older bench version) |
+| life-next | openrouter__liquid_lfm-3-1.7b__analyst@life.jsonl | 47 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__liquid_lfm-3-1.7b__closed@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__liquid_lfm-3-1.7b__solver@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__mistralai_ministral-3b-2512__analyst@life.jsonl | 45 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__mistralai_ministral-3b-2512__closed@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__nvidia_nemotron-3.5-lightning__analyst@life.jsonl | 74 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__nvidia_nemotron-3.5-lightning__analyst~r2@life.jsonl | 32 | 32 rows not in this bench (an older bench version) |
+| life-next | openrouter__nvidia_nemotron-3.5-lightning__closed@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__nvidia_nemotron-3.5-lightning__solver@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__qwen_qwen3.5-9b__analyst@life.jsonl | 31 | 31 rows not in this bench (an older bench version) |
+| life-next | openrouter__qwen_qwen3.5-9b__closed@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__qwen_qwen3.5-9b__solver@life.jsonl | 35 | 35 rows not in this bench (an older bench version) |
+| life-next | openrouter__qwen_qwen4-35b-a3b__analyst@life.jsonl | 74 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__qwen_qwen4-35b-a3b__analyst~r2@life.jsonl | 74 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__qwen_qwen4-35b-a3b__closed@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__qwen_qwen4-35b-a3b__solver@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | openrouter__qwen_qwen4-35b-a3b__solver~r2@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | oracle__oracle__analyst@life.jsonl | 51 | 51 rows not in this bench (an older bench version) |
+| life-next | oracle__oracle__solver@life.jsonl | 4 | 4 rows not in this bench (an older bench version) |
 
 ## Personas
 
@@ -62,5 +84,5 @@ Every toolset a setup uses is served.
 
 ## Budget
 
-Ledger $8.3716; OpenRouter key usage $8.5130 of 10 (difference $0.1414: calls in flight when a run was stopped, and calls outside the Lab, are not in the ledger).
+Ledger $8.7840; OpenRouter key usage $8.9213 of 10 (difference $0.1373: calls in flight when a run was stopped, and calls outside the Lab, are not in the ledger).
 

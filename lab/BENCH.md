@@ -12,17 +12,20 @@ curiosity, checks done by code, and a ladder of agent systems. Small on purpose:
 Six families, each a different job a person moving to the Bay gives an agent. Every item has a persona (or none, for plain
 questions), a request in plain words, the limits it is graded by, and a checker that decides from the data.
 
-| Family | The job | Ground truth | Size (draft) | Status |
+| Family | The job | Ground truth | Size | Status (2026-12-08) |
 |---|---|---|---|---|
-| **QA** | look up a fact: which neighborhood, how far, how many, which is hillier | one answer, computed from the data | 148 | v0.1.1 (frozen v0.1 + gold fixes) |
-| **Analytics** | GIS analytics across layers: aggregate, compare, correlate, rank under constraints, spatial joins and buffers | a SQL query over the published tables, run by the curator | ~40 | next (the evaluator's families) |
-| **Decision** | choose under several objectives that trade off: where to live, where to meet | the **Pareto frontier** over the persona's objectives, computed from the data | ~30 | building now |
-| **Experience** | plan a walk, a day, a routine; remember what was seen | constraints (walk minutes, kinds, order) checked per stop | 74 | life tasks (candidates) |
-| **Fellowship** | coordinate people: meet halfway, fair to everyone, near what all of them like | per-person ride limits; fairness and efficiency as objectives (Pareto) | ~20 | meet tasks + the Pareto variant |
-| **Discovery** | find what a person with a curiosity would value but could not name | real, within limits, new to them, not what retrieval returns; judged for curiosity and surprise | 25 | C08 pilot |
+| **QA** | look up a fact: which neighborhood, how far, how many, which is hillier | one answer, computed from the data | 148 + 148 in a person's words | v0.1.1 frozen; qa2 candidates (same golds) |
+| **Analytics** | GIS analytics across layers: aggregate, compare groups, correlate, rank under limits, count within a distance, what changed | a SQL query's output, run twice by the curator | 35 | candidates (GPT-6 Luna author, realistic askers) |
+| **Decision** | choose under several objectives that trade off: where to live, where to meet | the **Pareto frontier**, computed by the engine | 22 + 22 realistic | candidates |
+| **Experience / life** | plan a walk, a day, a routine; remember; abstain; the Bay as a graph | per-stop constraints, checked by code | 51 + 23 graph | candidates (passes the quality gate) |
+| **Fellowship** | two people with different homes, tastes and walks: one fair place, or every fair option | Pareto frontier over the longer ride, total ride and each person's liked places | 32 (+ 8 one-friend meets) | candidates (passes the quality gate) |
+| **Discovery** | find what a person with a curiosity would value but could not name | real, within limits, new to them; judged for curiosity and surprise | 25 + 25 realistic | candidates |
 
-**Sizes today** ([BENCH_STATS.md](results/BENCH_STATS.md)): 23,360 places in 58 categories, 269 items (QA 148, Experience
-74, Fellowship 17, Discovery 16, Decision 14; Analytics planned), 9 personas.
+**Sizes today:** 23,360 places in 58 categories; 531 tasks over six families (520 published on Hugging Face as
+`prabakaranchandran/way2bay-bench`: all but the owner's own persona and flagged items).
+The realistic versions keep the checkable core and put the person's profile and priorities in the agent's context.
+Coverage and gaps by task dimension: [TASK_AUDIT.md](results/TASK_AUDIT.md); results by family and skill:
+[CAPABILITIES.md](results/CAPABILITIES.md).
 
 ## Analytics (GIS reasoning)
 

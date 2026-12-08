@@ -1,4 +1,126 @@
 {
+ "qa|nemotron|bespoke": {
+  "n": 147,
+  "v1": {
+   "pass": 146,
+   "n": 147,
+   "ran": 147,
+   "status": "complete",
+   "rate": 0.993,
+   "ci95": [
+    0.962,
+    0.999
+   ],
+   "answered": 146,
+   "endings": {
+    "answer": 146,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 1.67,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 275,
+   "input_tokens": 3801,
+   "seconds": 3.3,
+   "usd_per_item": 0.00015,
+   "usd_per_pass": 0.0002
+  },
+  "v2": {
+   "pass": 144,
+   "n": 147,
+   "ran": 147,
+   "status": "complete",
+   "rate": 0.98,
+   "ci95": [
+    0.942,
+    0.993
+   ],
+   "answered": 144,
+   "endings": {
+    "answer": 144,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 3
+   },
+   "calls": 1.65,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 260,
+   "input_tokens": 3807,
+   "seconds": 1.8,
+   "usd_per_item": 0.00011,
+   "usd_per_pass": 0.0001
+  },
+  "mcnemar": {
+   "items": 147,
+   "a_only": 2,
+   "b_only": 0,
+   "p": 0.5
+  }
+ },
+ "qa|nemotron|closed": {
+  "n": 147,
+  "v1": {
+   "pass": 89,
+   "n": 147,
+   "ran": 147,
+   "status": "complete",
+   "rate": 0.605,
+   "ci95": [
+    0.525,
+    0.681
+   ],
+   "answered": 146,
+   "endings": {
+    "answer": 146,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 0.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 1591,
+   "input_tokens": 109,
+   "seconds": 7.5,
+   "usd_per_item": 0.00028,
+   "usd_per_pass": 0.0005
+  },
+  "v2": {
+   "pass": 86,
+   "n": 147,
+   "ran": 147,
+   "status": "complete",
+   "rate": 0.585,
+   "ci95": [
+    0.504,
+    0.662
+   ],
+   "answered": 143,
+   "endings": {
+    "answer": 143,
+    "turn_limit": 0,
+    "length": 2,
+    "format": 2
+   },
+   "calls": 0.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 1531,
+   "input_tokens": 124,
+   "seconds": 3.3,
+   "usd_per_item": 0.00026,
+   "usd_per_pass": 0.0004
+  },
+  "mcnemar": {
+   "items": 147,
+   "a_only": 17,
+   "b_only": 14,
+   "p": 0.7201
+  }
+ },
  "decide|nemotron|decide-graph": {
   "n": 22,
   "v1": {

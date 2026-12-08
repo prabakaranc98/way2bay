@@ -4,6 +4,36 @@
 
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
+## 2026-12-08 (evening) — Every family, not only discovery; the benchmark grown to 531 tasks (owner: "discovery is one problem ... we have so many things")
+
+**New families and versions** (writers produce the text; code checks it; the auditor rates it):
+- **Fellowship.** 32 tasks built from 16 persona pairs: two homes, two sets of tastes, two walking limits. The gold is the
+  engine's Pareto frontier over the longer ride, the total ride and each person's liked places. It passes the quality
+  gate on its first version.
+- **Look-ups in a person's words.** 148 rewritten from the frozen v0.1.1 bench, with the same golds; every name, number
+  and option was code-checked. Need rose from 1.9 to 3.2.
+- **Analytics.** Grown to 35 tasks with GPT-6 Luna as the author: 24 of 24 kept, $0.02. DeepSeek had been cut off or
+  dropped its connection.
+- **Life graph tasks.** Registered in the experiment registry.
+
+**Results** (Nemotron, development):
+- **Look-ups** do not care how they are asked: tools 144 vs 146 of 147, memory 86 vs 89, both not significant.
+- **Analytics needs SQL over every table:** 26/35. The bespoke map tools got 9/35, below memory's 11/35.
+- **Fellowship is hard for every setup:** memory 2/32; search, hybrid, KG-RAG and programs 7-8/32. Listing the fair
+  options succeeded 1 of 16 times.
+
+**New views:**
+- `lab/evals/capabilities.py` produces CAPABILITIES.md and the capability-map figure: every family and skill, memory
+  against the best setup.
+- `lab/evals/ladder.py` produces LADDER.md: what each system is and every comparison.
+- The format comparison now covers look-ups.
+
+**Published:** both Hugging Face datasets were updated: 520 tasks and 4,842 runs.
+
+**Next:**
+- Fellowship needs a setup that reasons about two people's limits at once.
+- Calibrating against the owner, later, by the owner's choice.
+
 ## 2026-12-08 (later) — Overall check: the eval audit's corrections, harness v2, realistic tasks expose agents, judges re-chosen (owner: "check overall", "improve the prompts", "use Jev")
 
 **Development agents' review**

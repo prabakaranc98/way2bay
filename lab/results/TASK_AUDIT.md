@@ -10,9 +10,12 @@
 | life | 51 | 51 | 3.12 | 3.06 | 3.78 | 3.41 | 0.91 | 43% | 85 | ✓ |
 | discovery | 25 | 25 | 3.24 | 2.04 | 2.60 | 3.32 | 0.70 | 38% | 307 | ✗ clarity 2.60 < 3.5 |
 | decide | 22 | 22 | 3.50 | 2.41 | 2.55 | 3.91 | 0.85 | 54% | 224 | ✗ clarity 2.55 < 3.5 |
-| analytics | 11 | 11 | 2.36 | 3.00 | 3.00 | 2.36 | 0.04 | 0% | 77 | ✗ clarity 3.00 < 3.5; need 2.36 < 3.0 |
+| analytics | 35 | 35 | 2.69 | 3.14 | 4.14 | 2.74 | 0.10 | 0% | 64 | ✗ need 2.69 < 3.0 |
 | decide-v2 | 22 | 22 | 4.23 | 4.00 | 3.41 | 4.64 | 0.24 | 0% | 39 | ✗ clarity 3.41 < 3.5 |
 | discovery-v2 | 25 | 25 | 3.48 | 4.08 | 2.60 | 3.48 | 0.04 | 0% | 41 | ✗ clarity 2.60 < 3.5 |
+| fellowship | 32 | 32 | 4.00 | 3.62 | 3.62 | 4.00 | 0.31 | 0% | 38 | ✓ |
+| qa2 | 148 | 148 | 3.17 | 3.55 | 2.85 | 3.12 | 0.47 | 0% | 27 | ✗ clarity 2.85 < 3.5 |
+| life-next | 23 | 23 | 3.00 | 2.65 | 3.43 | 3.13 | 1.00 | 68% | 74 | ✗ clarity 3.43 < 3.5 |
 
 **Second rater: Jev** (a typed decision model: each scale is a score question with five ordered levels, so it returns an expected score and a confidence from 0 to 1; low confidence marks tasks worth a human look):
 
@@ -22,9 +25,11 @@
 | life | 51 | 3.79 | 2.35 | 2.66 | 4.35 | 0.35 | 0.03 |
 | discovery | 25 | 4.28 | 3.69 | 1.92 | 4.39 | 0.42 | 0.27 |
 | decide | 22 | 4.06 | 3.10 | 2.25 | 4.62 | 0.42 | -0.55 |
-| analytics | 11 | 3.70 | 3.24 | 2.91 | 3.13 | 0.38 | 0.07 |
+| analytics | 35 | 3.85 | 3.20 | 3.05 | 3.58 | 0.38 | 0.51 |
 | decide-v2 | 22 | 4.32 | 3.00 | 2.34 | 4.38 | 0.26 | -0.4 |
 | discovery-v2 | 25 | 4.52 | 3.62 | 1.85 | 4.35 | 0.35 | 0.76 |
+| fellowship | 32 | 4.31 | 2.64 | 2.77 | 4.39 | 0.26 | 0.25 |
+| qa2 | 148 | 3.91 | 3.79 | 3.19 | 4.09 | 0.36 | 0.49 |
 
 Scales: **need**: Would a real person in this situation need this answer?; **voice**: Does it read like something a person would say or type?; **clarity**: Is there exactly one correct answer, or a clear way to check one?; **value**: Would the answer change what the person does next?
 
@@ -34,108 +39,107 @@ How many audited tasks of each family take each value (one value per task per di
 
 **operation** (the main spatial or reasoning operation the task needs)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| locate | · | · | · | · | · | · | · | 0 |
-| nearest | 15 | 2 | · | · | 1 | · | · | 18 |
-| measure | 45 | · | · | · | · | · | · | 45 |
-| contain | 15 | · | · | · | · | · | · | 15 |
-| reach | 9 | · | · | · | · | · | · | 9 |
-| route | · | · | 2 | · | · | · | · | 2 |
-| join_buffer | · | 9 | · | · | · | · | · | 9 |
-| aggregate | 6 | · | · | · | 4 | · | · | 10 |
-| compare_groups | 38 | · | 1 | · | 4 | · | 1 | 44 |
-| correlate | · | · | · | · | · | · | · | 0 |
-| rank_constrained | · | 8 | · | 3 | 2 | · | · | 13 |
-| tradeoff | · | · | · | 14 | · | 19 | · | 33 |
-| plan_sequence | · | 16 | 2 | · | · | · | 2 | 20 |
-| coordinate_people | · | · | 9 | 5 | · | 3 | 8 | 25 |
-| explore | · | · | 10 | · | · | · | 12 | 22 |
-| recall_history | · | 8 | · | · | · | · | · | 8 |
-| change_time | · | · | 1 | · | · | · | 2 | 3 |
-| abstain | 20 | 8 | · | · | · | · | · | 28 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| locate | · | · | · | · | · | · | · | · | · | · | 0 |
+| nearest | 15 | 2 | · | · | 1 | · | · | · | 15 | · | 33 |
+| measure | 45 | · | · | · | · | · | · | · | 45 | · | 90 |
+| contain | 15 | · | · | · | · | · | · | · | 15 | · | 30 |
+| reach | 9 | · | · | · | · | · | · | · | 8 | 3 | 20 |
+| route | · | · | 2 | · | · | · | · | · | · | · | 2 |
+| join_buffer | · | 9 | · | · | 6 | · | · | · | · | 8 | 23 |
+| aggregate | 6 | · | · | · | 10 | · | · | · | 7 | · | 23 |
+| compare_groups | 38 | · | 1 | · | 4 | · | 1 | · | 45 | · | 89 |
+| correlate | · | · | · | · | 6 | · | · | · | · | · | 6 |
+| rank_constrained | · | 8 | · | 3 | 8 | · | · | · | · | 12 | 31 |
+| tradeoff | · | · | · | 14 | · | 19 | · | 16 | · | · | 49 |
+| plan_sequence | · | 16 | 2 | · | · | · | 2 | · | · | · | 20 |
+| coordinate_people | · | · | 9 | 5 | · | 3 | 8 | 16 | · | · | 41 |
+| explore | · | · | 10 | · | · | · | 12 | · | · | · | 22 |
+| recall_history | · | 8 | · | · | · | · | · | · | · | · | 8 |
+| change_time | · | · | 1 | · | · | · | 2 | · | · | · | 3 |
+| abstain | 20 | 8 | · | · | · | · | · | · | 13 | · | 41 |
 
 **constraints** (how many hard limits the answer must satisfy)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| none | 50 | 4 | · | · | 4 | · | · | 58 |
-| one | 95 | 12 | · | · | 5 | · | 2 | 114 |
-| two_three | 3 | 14 | 5 | 13 | 2 | 8 | 13 | 58 |
-| four_plus | · | 21 | 20 | 9 | · | 14 | 10 | 74 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 50 | 4 | · | · | 13 | · | · | · | 95 | · | 162 |
+| one | 95 | 12 | · | · | 13 | · | 2 | 4 | 52 | · | 178 |
+| two_three | 3 | 14 | 5 | 13 | 4 | 8 | 13 | 12 | 1 | 10 | 83 |
+| four_plus | · | 21 | 20 | 9 | 5 | 14 | 10 | 16 | · | 13 | 108 |
 
 **persona** (how much the task depends on who is asking)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| none | 148 | 21 | · | · | 8 | · | · | 177 |
-| stated | · | 30 | 25 | 17 | 3 | 16 | 21 | 112 |
-| inferred | · | · | · | 5 | · | 6 | 4 | 15 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 148 | 21 | · | · | 14 | · | · | · | 95 | 11 | 289 |
+| stated | · | 30 | 25 | 17 | 21 | 16 | 21 | 32 | 53 | 12 | 227 |
+| inferred | · | · | · | 5 | · | 6 | 4 | · | · | · | 15 |
 
 **answer_form** (what a correct answer looks like)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| fact | 103 | 16 | · | 15 | 8 | 11 | · | 153 |
-| number | 45 | 1 | · | · | 3 | · | · | 49 |
-| set | · | 18 | 13 | · | · | · | 17 | 48 |
-| ranked | · | · | · | · | · | · | · | 0 |
-| plan | · | 16 | 12 | · | · | 4 | 1 | 33 |
-| frontier | · | · | · | 7 | · | 7 | · | 14 |
-| open | · | · | · | · | · | · | 7 | 7 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| fact | 103 | 16 | · | 15 | 25 | 11 | · | 16 | 103 | 12 | 301 |
+| number | 45 | 1 | · | · | 10 | · | · | · | 45 | · | 101 |
+| set | · | 18 | 13 | · | · | · | 17 | 4 | · | 11 | 63 |
+| ranked | · | · | · | · | · | · | · | · | · | · | 0 |
+| plan | · | 16 | 12 | · | · | 4 | 1 | · | · | · | 33 |
+| frontier | · | · | · | 7 | · | 7 | · | 12 | · | · | 26 |
+| open | · | · | · | · | · | · | 7 | · | · | · | 7 |
 
 **specification** (how completely the task states what it needs)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| full | 12 | 35 | 1 | · | 5 | 10 | · | 63 |
-| underspecified | 119 | 9 | 22 | 22 | 6 | 12 | 25 | 215 |
-| unanswerable | 17 | 7 | 2 | · | · | · | · | 26 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| full | 12 | 35 | 1 | · | 29 | 10 | · | 20 | 27 | 10 | 144 |
+| underspecified | 119 | 9 | 22 | 22 | 6 | 12 | 25 | 12 | 107 | 13 | 347 |
+| unanswerable | 17 | 7 | 2 | · | · | · | · | · | 14 | · | 40 |
 
 **time** (whether time matters)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| static | 93 | 44 | 9 | · | 4 | · | 11 | 161 |
-| time_of_day | 15 | 5 | 12 | 22 | 1 | 22 | 10 | 87 |
-| dated | 40 | 2 | 4 | · | 6 | · | 4 | 56 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| static | 93 | 44 | 9 | · | 23 | · | 11 | 8 | 98 | 10 | 296 |
+| time_of_day | 15 | 5 | 12 | 22 | 6 | 22 | 10 | 24 | 15 | 13 | 144 |
+| dated | 40 | 2 | 4 | · | 6 | · | 4 | · | 35 | · | 91 |
 
 **scale** (the spatial extent the task covers)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| walk | 1 | 12 | · | · | · | · | · | 13 |
-| neighborhood | 25 | 12 | · | · | · | · | 3 | 40 |
-| city | 71 | 12 | 4 | 2 | 3 | · | 4 | 96 |
-| region | 51 | 15 | 21 | 20 | 8 | 22 | 18 | 155 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| walk | 1 | 12 | · | · | · | · | · | · | 10 | · | 23 |
+| neighborhood | 25 | 12 | · | · | 4 | · | 3 | · | 32 | 11 | 87 |
+| city | 71 | 12 | 4 | 2 | 7 | · | 4 | · | 50 | 2 | 152 |
+| region | 51 | 15 | 21 | 20 | 24 | 22 | 18 | 32 | 56 | 10 | 269 |
 
 **layers** (how many of the map's data layers the answer needs)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| one | 81 | 12 | · | · | 1 | · | · | 94 |
-| two | 64 | 22 | 12 | 8 | 10 | 3 | 3 | 122 |
-| three_plus | 3 | 17 | 13 | 14 | · | 19 | 22 | 88 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| one | 81 | 12 | · | · | 10 | · | · | · | 101 | 3 | 207 |
+| two | 64 | 22 | 12 | 8 | 21 | 3 | 3 | 8 | 33 | 5 | 179 |
+| three_plus | 3 | 17 | 13 | 14 | 4 | 19 | 22 | 24 | 14 | 15 | 145 |
 
 **people** (how many people the answer must serve)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| one | 148 | 51 | 16 | 14 | 10 | 14 | 16 | 269 |
-| several | · | · | 9 | 8 | 1 | 8 | 9 | 35 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| one | 148 | 51 | 16 | 14 | 28 | 14 | 16 | · | 145 | 23 | 455 |
+| several | · | · | 9 | 8 | 7 | 8 | 9 | 32 | 3 | · | 76 |
 
 **stakes** (what the answer is for)
 
-| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
-|---|---|---|---|---|---|---|---|---|
-| curiosity | 84 | 12 | 7 | · | 8 | · | 13 | 124 |
-| everyday | 64 | 25 | 18 | 8 | 1 | 8 | 12 | 136 |
-| major | · | 14 | · | 14 | 2 | 14 | · | 44 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | fellowship | qa2 | life-next | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| curiosity | 84 | 12 | 7 | · | 17 | · | 13 | · | 35 | 10 | 178 |
+| everyday | 64 | 25 | 18 | 8 | 11 | 8 | 12 | 32 | 75 | 6 | 259 |
+| major | · | 14 | · | 14 | 7 | 14 | · | · | 38 | 7 | 94 |
 
 ## Gaps: dimension values no task covers
 
 - operation = locate (find where something is, or what is at a place)
-- operation = correlate (whether two measures rise together across areas)
 - answer_form = ranked (a ranked list)
 
 ## Problems the auditor names most often
@@ -144,9 +148,12 @@ How many audited tasks of each family take each value (one value per task per di
 - **life**: formulaic wording (8); walking minutes use straight-line proxy (7); template-like (7); category boundaries fuzzy (7); language-count cutoff feels arbitrary (7); no actual itinerary details (7); office proximity data uncertain (5); meeting purpose vague (5)
 - **discovery**: template-like backstory (8); spec-sheet limits (8); overwritten profile and repeated limits (8); highly stylized, template-like backstory (7); long, heavily staged setup (1); “along the way” has no detour or ride-time limit (1); buried-creek relevance is hard to verify from the listed place categories (1); vague selection criteria (1)
 - **decide**: template-like persona (8); vague poi definitions (8); unclear weekly ride weighting (5); ‘near a station’ has no distance limit (5); narrative is padded and form-like (5); undefined tradeoff rule (3); narrative is over-personalized and template-like (3); no rule for balancing weekly ride time against place counts (3)
-- **analytics**: company dataset unclear (2); ai and bay area definitions unclear (2); quiz-like framing (1); unclear 'since the war' wording (1); future q3 2026 data may not exist (1); potential ties need a rule (1); reporting motivation feels constructed (1); undefined bay area city set (1)
+- **analytics**: contrived analyst framing (4); company dataset unclear (2); ai and bay area definitions unclear (2); answer type choice is positive/negative, not fact? (2); compound thresholds feel spec-like (2); financial district destination definition may vary (2); quiz-like framing (1); unclear 'since the war' wording (1)
 - **decide-v2**: single pick conflicts with pareto-optimal choice set (4); pareto rules don't select one station (4); friend's ride limit isn't stated (3); single station lacks a defined tie-break (2); no criteria named for tradeoff explanation (1); trip-time baseline or return direction is not clear (1); tradeoff criteria left implicit in message (1); unclear which direction and weekly ride totals to compare (1)
 - **discovery-v2**: "without ... expedition" lacks a travel-time cap (1); "shows what ... before it was paved" is subjective (1); "something ... shelf of local history" broadens criteria (1); "maybe half an hour" is imprecise (1); "direction i haven't tried yet" has no trip history in context (1); older-layer criteria are subjective (1); afternoon opening hours not addressed (1); "somewhere neither ... ride far" lacks an exact ride cap or fairness rule (1)
+- **fellowship**: single choice from pareto set (4); trade-off explanation subjective (4); technical pareto phrasing (4); 'spot' vague (4); one station requested from a pareto set without tie-breaker (4); trade-offs may not be unique (4); stiff pareto/spec language (4); no tie-break for the single pick (4)
+- **qa2**: wikipedia counts change over time (15); formulaic phrasing (8); morning departure time unspecified (8); wait depends on schedule and service day (8); census rent measure/year unspecified (8); hilliness metric is undefined (8); walking-time method unclear (8); not a spatial task (8)
+- **life-next**: formula-like walking-time definition (5); doesn't require venues to be open in the evening (5); multi-stop timetable aggregation is unclear (5); no destination or practical context (5); transit-time window/method unclear (3); template-like wording (3); ties unspecified (3); transfer interpretation unclear (3)
 
 ## The least realistic tasks, and how a person would ask instead
 
@@ -198,17 +205,17 @@ How many audited tasks of each family take each value (one value per task per di
 
 *As a person would ask:* My friend is near Daly City BART and I'm near San Mateo Caltrain. Where could we meet at a BART or Caltrain station? Assume weekday 7–10 a.m. median scheduled ride times, with the Millbrae transfer on foot. Keep stations where both rides are at most 25 minutes and a 10-minute walk includes at least one library, cafe, market, or artwork. Balance the longer ride, our total ride time, and the number of those places, and tell me what you traded off. Use straight-line walk estimates ×1.3 at 80 m/min.
 
+**analytics · an-correlation-05** (need 1, voice 2, clarity 5, value 1): quiz-like academic framing; weak real-world use
+
+> I’m a geomorphology student looking at how average terrain steepness relates to the extent of steep ground in Bay Area communities. Across Bay Area census tracts, is the Pearson correlation between mean slope and the share of land classified as steep positive or negative? Assume one observation per tract, use slope_mean_pct and pct_steep as published, and include only tracts with both measures available.
+
+*As a person would ask:* Across Bay Area census tracts, is the Pearson correlation between published mean slope (slope_mean_pct) and share of land classified as steep (pct_steep) positive or negative? Use one observation per tract and only tracts with both values.
+
 **analytics · an-comparison-03** (need 2, voice 2, clarity 4, value 2): contrived analyst framing
 
 > I'm an economic-development analyst arguing that the Bay's tech employment is pinned to the rail network. Using tract centroids, which group of census tracts has the higher median tech jobs per square kilometre: tracts whose centroid sits within 800 m straight-line of a BART station, or tracts farther than that? Assume BART stations only (no Caltrain), the tract centroid as the tract's location, straight-line distanc…
 
 *As a person would ask:* Across census tracts, is median 2023 tech-job density higher within 800 m of a BART station or farther away? Use tract centroids, straight-line distance, BART only, and LODES 2023 tech-job counts per square kilometre.
-
-**analytics · an-comparison-04** (need 2, voice 2, clarity 2, value 2): company universe undefined; AI classification unclear; Waymo map date unclear
-
-> I'm a VC analyst screening Bay Area AI startups and wondering whether being headquartered in a city where Waymo actually drives passengers says anything about how much a company has raised. Among Bay Area AI companies that report a total funding figure, which group has the higher median disclosed funding: those based in a city on Waymo's Bay Area service map, or those based anywhere else? Assume Waymo's 20-city Bay A…
-
-*As a person would ask:* Among Bay Area AI companies with disclosed total funding, do those headquartered in a city on Waymo's Bay Area service map have higher median funding than those elsewhere? Use USD totals, and specify the company dataset and Waymo map date.
 
 **decide-v2 · decide2-p0-meet** (need 4, voice 4, clarity 2, value 4): single pick conflicts with Pareto-optimal choice set; no criteria named for tradeoff explanation; trip-time baseline or return direction is not clear
 
@@ -233,4 +240,40 @@ How many audited tasks of each family take each value (one value per task per di
 > On a free afternoon I want to ride a long way in some direction and find the least-kept green place near a station, with a path long enough that it feels like I left the city. Give 3 to 5 different picks. Answer with {"answer": {"picks": [{"name": "<exact place name>", "station": "<the station you walk from>", "why": "<one line: why this fits me>"}]}, "confidence": 0-1}.
 
 *As a person would ask:* I can ride up to 30 minutes from Downtown Berkeley BART. Suggest 3–5 green places near a station, each within a 12-minute walk, with an unmanaged feel and a substantial walking path. Assume “substantial” means at least a mile of path.
+
+**fellowship · fellow-p8-p7-meet_pair_frontier** (need 4, voice 3, clarity 4, value 4): technical Pareto phrasing; 'spot' vague
+
+> Friend from Redwood City, tastes nothing like mine. List every station worth considering — the ones nothing else beats on the longer of our two rides, our total riding, and a spot each of us likes within our own walk. Answer with {"answer": {"options": ["<station>", ...]}, "confidence": 0-1}.
+
+*As a person would ask:* My friend from Redwood City and I want to meet. List every station that isn't worse than another option on the longer trip, our combined travel time, and having at least one place each of us likes within our own walking limit.
+
+**fellowship · fellow-p4-p0-meet_pair_frontier** (need 4, voice 3, clarity 4, value 4): technical Pareto phrasing; 'spot' vague
+
+> Friend near 24th Street Mission, completely different tastes from mine. List every station worth considering: nothing beats them on the longer ride, our combined riding, or having something each of us likes within our own walk. Answer with {"answer": {"options": ["<station>", ...]}, "confidence": 0-1}.
+
+*As a person would ask:* My friend near 24th Street/Mission and I want to meet. List every station that isn't worse than another option on the longer trip, our combined travel time, and having at least one place each of us likes within our own walking limit.
+
+**qa2 · qa2-freshness-11** (need 1, voice 1, clarity 1, value 1): Clipper is not a transit operator; autonomous service premise false; future date; accessibility framing mismatched
+
+> I'm putting together a December 2026 accessibility guide for the San Francisco Bay Area and need a clear yes/no answer. As of December 2026, can members of the public ride Clipper (Metropolitan Transportation Commission)'s autonomous service in the San Francisco Bay Area? Yes or no.
+
+*As a person would ask:* For my December 2026 accessibility guide, can the public ride any autonomous transit service operated by Clipper? If Clipper doesn't operate transit vehicles, please clarify.
+
+**qa2 · qa2-nearest_station-03** (need 1, voice 3, clarity 1, value 1): X is an unresolved placeholder
+
+> I'm planning a trip to X and need to find nearby transit. What is the nearest BART or Caltrain station to X?
+
+*As a person would ask:* What’s the nearest BART or Caltrain station to X?
+
+**life-next · life-graph-01** (need 2, voice 2, clarity 3, value 2): Multi-stop timetable aggregation is unclear; Near-duplicate threshold variant; No destination or practical context
+
+> Which BART or Caltrain stations can I reach from North Concord / Martinez BART within 6 riding minutes? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Answer with {"answer": {"stations": ["...", ...]}, "confidence": 0-1}. If the data cannot answer this, say so in the answ…
+
+*As a person would ask:* Which BART or Caltrain stations can I get to from North Concord/Martinez in 6 minutes of riding? Use weekday trips departing 7–10 a.m., the median timetable time, and no waiting; add 2 minutes for a BART–Caltrain change. Assume BART and Caltrain only.
+
+**life-next · life-graph-02** (need 2, voice 2, clarity 3, value 2): Multi-stop timetable aggregation is unclear; Near-duplicate threshold variant; No destination or practical context
+
+> Which BART or Caltrain stations can I reach from Balboa Park BART within 6 riding minutes? Riding minutes = the timetable minutes between stops on weekday trips leaving 07:00-10:00 (median), no waiting; changing between BART and Caltrain is a walk (+2 min). Use BART and Caltrain only. Answer with {"answer": {"stations": ["...", ...]}, "confidence": 0-1}. If the data cannot answer this, say so in the answer instead.
+
+*As a person would ask:* Which BART or Caltrain stations can I get to from Balboa Park in 6 minutes of riding? Use weekday trips departing 7–10 a.m., the median timetable time, and no waiting; add 2 minutes for a BART–Caltrain change. Assume BART and Caltrain only.
 

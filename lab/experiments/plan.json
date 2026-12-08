@@ -15,7 +15,10 @@
   "decide": "lab/data/baygeobench_decide_candidates.json",
   "analytics": "lab/data/baygeobench_analytics_candidates.json",
   "decide-v2": "lab/data/baygeobench_decide_v2_candidates.json",
-  "discovery-v2": "lab/data/baygeobench_discovery_v2_candidates.json"
+  "discovery-v2": "lab/data/baygeobench_discovery_v2_candidates.json",
+  "fellowship": "lab/data/baygeobench_fellowship_candidates.json",
+  "qa2": "lab/data/baygeobench_qa2_candidates.json",
+  "life-next": "lab/data/baygeobench_life_next_candidates.json"
  },
  "experiments": [
   {
@@ -386,6 +389,89 @@
      },
      "cap_usd": 0.09,
      "override_gate": "owner, 2026-12-08: 'do all'"
+    }
+   ]
+  },
+  {
+   "id": "X11",
+   "title": "Fellowship: two people, two homes, two sets of tastes",
+   "question": "When two people with different homes, tastes and walking limits need one place to meet, which setups find a choice no other station beats on fairness, total riding and both people's tastes, and which can list every such option?",
+   "hypothesis": "Programs with count_near per person and pareto do best, as on single-person decisions; retrieval misses the second person's limits; memory guesses.",
+   "unknown": "the field's (multi-party, multi-objective agent decisions are rare in benchmarks); the tasks are ours",
+   "sources": [
+    "TravelPlanner, Xie et al. 2024 (read: constraints)",
+    "lab/BENCH.md Fellowship family"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "fellowship",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "decide-memory",
+      "decide-search",
+      "decide-hybrid",
+      "decide-kgrag",
+      "decide-program"
+     ],
+     "tag": "h2",
+     "args": {
+      "harness": 2
+     },
+     "cap_usd": 0.09
+    }
+   ]
+  },
+  {
+   "id": "X12",
+   "title": "Look-ups in a person's words",
+   "question": "Do the look-up results (memory 39-64%, map tools 98-99%) hold when the same questions are asked the way a person would, with a reason and a situation around them?",
+   "hypothesis": "Tools stay near 98%; memory changes little; a few look-ups fail where the extra words distract from the entity.",
+   "unknown": "ours (task format as a variable)",
+   "sources": [
+    "Anthropic, Writing effective tools for agents: realistic tasks (read)"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "qa2",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "closed",
+      "bespoke"
+     ],
+     "cap_usd": 0.06,
+     "override_gate": "owner, 2026-12-08: grow and measure every family (clarity 2.85, auditor uncalibrated)"
+    }
+   ]
+  },
+  {
+   "id": "X13",
+   "title": "GIS analytics, grown to 35 tasks",
+   "question": "On analysts' questions across layers (aggregate, compare groups, correlate, rank under limits, count within a distance, what changed), how far do the bespoke map tools get, and does SQL over every table close the rest?",
+   "hypothesis": "The SQL analyst passes most; the bespoke tools fail where no tool covers the join; memory gets only the groups it can guess.",
+   "unknown": "the field's (GIS analytics by agents); the items are ours",
+   "sources": [
+    "lab/BENCH.md Analytics family"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "analytics",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "closed",
+      "bespoke",
+      "analyst"
+     ],
+     "cap_usd": 0.06,
+     "override_gate": "owner, 2026-12-08: grow and measure every family (auditor uncalibrated)"
     }
    ]
   }

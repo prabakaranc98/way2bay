@@ -1,0 +1,310 @@
+
+### 2026-12-08T11:53:48 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms closed --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_qa2_candidates.json --max-usd 0.06 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 8.57276621, 'limit': 10, 'limit_remaining': 1.4272337900000007, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · closed · 148 items to run (0 done) · ledger $8.4309 of $10.00
+  qa2-containment-01     ✓ Russian Hill                   gold=Russian Hill           answer     calls=0 turns=1 $0.00012 2.2s
+  qa2-containment-02     ✓ Mission                        gold=Mission                answer     calls=0 turns=1 $0.00014 2.2s
+  qa2-containment-03     ✗ SOMA                           gold=Mission                answer     calls=0 turns=1 $0.00034 3.9s
+  qa2-containment-04     ✗ Not in San Francisco (Balboa P gold=Outer Mission          answer     calls=0 turns=1 $0.00040 4.0s
+  qa2-containment-05     ✓ Castro                         gold=Castro/Upper Market    answer     calls=0 turns=1 $0.00020 2.3s
+  qa2-containment-06     ✗ Downtown                       gold=Tenderloin             answer     calls=0 turns=1 $0.00024 2.4s
+  qa2-containment-07     ✓ Bernal Heights                 gold=Bernal Heights         answer     calls=0 turns=1 $0.00011 1.4s
+  qa2-containment-09     ✗ Bayview Hunters Point          gold=Potrero Hill           answer     calls=0 turns=1 $0.00019 1.8s
+  qa2-containment-10     ✗ Dogpatch                       gold=Bayview Hunters Point  answer     calls=0 turns=1 $0.00023 2.4s
+  qa2-containment-08     ✗ Sunset District                gold=Lakeshore              answer     calls=0 turns=1 $0.00027 3.0s
+  qa2-containment-11     ✗ Cow Hollow                     gold=Lone Mountain/USF      answer     calls=0 turns=1 $0.00025 2.6s
+  qa2-containment-12     ✗ Richmond                       gold=Mission                answer     calls=0 turns=1 $0.00017 1.7s
+  qa2-containment-13     ✓ Financial District             gold=Financial District/Sou answer     calls=0 turns=1 $0.00015 2.7s
+  qa2-containment-14     ✗ Fisherman's Wharf              gold=Nob Hill               answer     calls=0 turns=1 $0.00035 3.7s
+  qa2-containment-15     ✗ Fisherman's Wharf              gold=Financial District/Sou answer     calls=0 turns=1 $0.00026 2.8s
+  qa2-walk_time-01       ✗ 30                             gold=19.2                   answer     calls=0 turns=1 $0.00038 4.3s
+  qa2-walk_time-04       ✗ 5                              gold=41.1                   answer     calls=0 turns=1 $0.00014 2.0s
+  qa2-walk_time-02       ✗ 20                             gold=28.0                   answer     calls=0 turns=1 $0.00040 4.9s
+  qa2-walk_time-05       ✓ 35                             gold=42.4                   answer     calls=0 turns=1 $0.00021 2.5s
+  qa2-walk_time-03       ✓ 30                             gold=24.0                   answer     calls=0 turns=1 $0.00036 4.2s
+  qa2-walk_time-06       ✗ 45                             gold=61.1                   answer     calls=0 turns=1 $0.00026 2.4s
+  qa2-walk_time-09       ✓ 35                             gold=38.4                   answer     calls=0 turns=1 $0.00031 3.4s
+  qa2-walk_time-08       ✗ 35                             gold=52.0                   answer     calls=0 turns=1 $0.00027 3.8s
+  qa2-walk_time-07       ✓ 50                             gold=42.6                   answer     calls=0 turns=1 $0.00030 4.4s
+  qa2-walk_time-10       ✗ Mohandas K. Gandhi is a histor gold=47.6                   answer     calls=0 turns=1 $0.00035 4.7s
+  qa2-walk_time-11       ✗ 30                             gold=56.1                   answer     calls=0 turns=1 $0.00013 1.8s
+  qa2-walk_time-12       ✓ 60                             gold=52.7                   answer     calls=0 turns=1 $0.00020 3.2s
+  qa2-walk_time-15       ✗ 25                             gold=39.6                   answer     calls=0 turns=1 $0.00023 3.2s
+  qa2-walk_time-13       ✓ 30                             gold=33.4                   answer     calls=0 turns=1 $0.00031 4.3s
+  qa2-walk_time-14       ✗ Cannot identify 'Ashurbanipal' gold=60.8                   answer     calls=0 turns=1 $0.00045 4.5s
+  qa2-nearest_station-03 ✗ Please provide a specific loca gold=Civic Center / UN Plaz answer     calls=0 turns=1 $0.00015 2.1s
+  qa2-nearest_station-01 ✗ Santa Clara Caltrain station   gold=Lawrence Caltrain      answer     calls=0 turns=1 $0.00025 3.7s
+  qa2-nearest_station-05 ✗ Montgomery BART station        gold=Embarcadero BART       answer     calls=0 turns=1 $0.00015 1.9s
+  qa2-nearest_station-02 ✓ Mountain View Caltrain station gold=Mountain View Caltrain answer     calls=0 turns=1 $0.00043 4.5s
+  qa2-nearest_station-04 ✗ Montgomery Street BART station gold=Embarcadero BART       answer     calls=0 turns=1 $0.00043 4.7s
+  qa2-nearest_station-07 ✗ San Jose Diridon Station       gold=Tamien Caltrain        answer     calls=0 turns=1 $0.00023 2.0s
+  qa2-nearest_station-06 ✓ Redwood City                   gold=Redwood City Caltrain  answer     calls=0 turns=1 $0.00035 4.2s
+  qa2-nearest_station-09 ✗ North Berkeley BART Station    gold=Downtown Berkeley BART answer     calls=0 turns=1 $0.00015 2.5s
+  qa2-nearest_station-11 ✗ Levi's Stadium BART station    gold=Lawrence Caltrain      answer     calls=0 turns=1 $0.00023 2.1s
+  qa2-nearest_station-08 ✗ Embarcadero                    gold=Montgomery Street BART answer     calls=0 turns=1 $0.00034 4.0s
+  qa2-nearest_station-10 ✓ Civic Center/UN Plaza BART sta gold=Civic Center / UN Plaz answer     calls=0 turns=1 $0.00026 3.6s
+  qa2-nearest_station-12 ✗ Daly City BART station         gold=Bayshore Caltrain      answer     calls=0 turns=1 $0.00022 1.9s
+  qa2-nearest_station-15 ✓ Embarcadero BART station       gold=Embarcadero BART       answer     calls=0 turns=1 $0.00013 1.6s
+  qa2-nearest_station-13 ✗ 19th Street Oakland BART Stati gold=12th Street / Oakland  answer     calls=0 turns=1 $0.00022 3.0s
+  qa2-nearest_station-14 ✓ San Jose Diridon Station       gold=San Jose Diridon Caltr answer     calls=0 turns=1 $0.00025 3.5s
+  qa2-transit_time-01    ✓ 65                             gold=61.0                   answer     calls=0 turns=1 $0.00010 1.9s
+  qa2-transit_time-04    ✗ 75                             gold=96.0                   answer     calls=0 turns=1 $0.00024 3.3s
+  qa2-transit_time-05    ✓ 55                             gold=52.0                   answer     calls=0 turns=1 $0.00019 3.2s
+  qa2-transit_time-02    ✓ 85                             gold=93.0                   answer     calls=0 turns=1 $0.00036 4.6s
+  qa2-transit_time-06    ✗ None                           gold=63.0                   format     calls=0 turns=1 $0.00001 0.7s
+  qa2-transit_time-03    ✓ 70                             gold=68.0                   answer     calls=0 turns=1 $0.00039 4.7s
+  qa2-transit_time-09    ✓ 30                             gold=34.0                   answer     calls=0 turns=1 $0.00022 2.7s
+  qa2-transit_time-10    ✗ 60                             gold=93.0                   answer     calls=0 turns=1 $0.00040 4.7s
+  qa2-transit_time-07    ✗ 85                             gold=70.0                   answer     calls=0 turns=1 $0.00051 5.9s
+  qa2-transit_time-08    ✗ 95                             gold=119.0                  answer     calls=0 turns=1 $0.00055 6.7s
+  qa2-transit_time-11    ✗ 60                             gold=103.0                  answer     calls=0 turns=1 $0.00038 4.0s
+  qa2-transit_time-13    ✗ 20                             gold=16.0                   answer     calls=0 turns=1 $0.00017 1.9s
+  qa2-transit_time-14    ✗ None                           gold=81.0                   format     calls=0 turns=1 $0.00001 0.7s
+  qa2-rent_compare-01    ✓ Hayes Valley                   gold=Hayes Valley           answer     calls=0 turns=1 $0.00012 1.4s
+  qa2-transit_time-12    ✗ 35                             gold=51.0                   answer     calls=0 turns=1 $0.00045 4.1s
+  qa2-rent_compare-02    ✓ Bernal Heights                 gold=Bernal Heights         answer     calls=0 turns=1 $0.00022 2.7s
+  qa2-rent_compare-03    ✓ Financial District/South Beach gold=Financial District/Sou answer     calls=0 turns=1 $0.00015 1.6s
+  qa2-transit_time-15    ✗ 120                            gold=78.0                   answer     calls=0 turns=1 $0.00036 3.7s
+  qa2-rent_compare-04    ✓ Treasure Island                gold=Treasure Island        answer     calls=0 turns=1 $0.00017 2.1s
+  qa2-rent_compare-05    ✓ Noe Valley                     gold=Noe Valley             answer     calls=0 turns=1 $0.00013 1.5s
+  qa2-rent_compare-06    ✗ Nob Hill                       gold=Marina                 answer     calls=0 turns=1 $0.00012 1.6s
+  qa2-rent_compare-07    ✓ Mission Bay                    gold=Mission Bay            answer     calls=0 turns=1 $0.00022 2.7s
+  qa2-rent_compare-09    ✓ South of Market                gold=South of Market        answer     calls=0 turns=1 $0.00016 1.9s
+  qa2-rent_compare-08    ✗ Nob Hill                       gold=Hayes Valley           answer     calls=0 turns=1 $0.00019 2.4s
+  qa2-rent_compare-12    ✓ Twin Peaks                     gold=Twin Peaks             answer     calls=0 turns=1 $0.00014 1.8s
+  qa2-rent_compare-11    ✓ Oceanview/Merced/Ingleside     gold=Oceanview/Merced/Ingle answer     calls=0 turns=1 $0.00019 2.2s
+  qa2-rent_compare-13    ✓ Potrero Hill                   gold=Potrero Hill           answer     calls=0 turns=1 $0.00017 2.2s
+  qa2-rent_compare-10    ✓ Haight Ashbury                 gold=Haight Ashbury         answer     calls=0 turns=1 $0.00039 4.7s
+  qa2-hills_compare-02   ✗ Lone Mountain/USF              gold=Noe Valley             answer     calls=0 turns=1 $0.00007 1.1s
+  qa2-rent_compare-14    ✗ Hayes Valley                   gold=West of Twin Peaks     answer     calls=0 turns=1 $0.00021 2.3s
+  qa2-rent_compare-15    ✓ Twin Peaks                     gold=Twin Peaks             answer     calls=0 turns=1 $0.00017 2.3s
+  qa2-hills_compare-01   ✓ Glen Park                      gold=Glen Park              answer     calls=0 turns=1 $0.00015 2.3s
+  qa2-hills_compare-04   ✓ Potrero Hill                   gold=Potrero Hill           answer     calls=0 turns=1 $0.00007 1.0s
+  qa2-hills_compare-05   ✗ Presidio Heights               gold=Seacliff               answer     calls=0 turns=1 $0.00015 1.9s
+  qa2-hills_compare-06   ✓ Russian Hill                   gold=Russian Hill           answer     calls=0 turns=1 $0.00009 1.5s
+  qa2-hills_compare-07   ✓ Noe Valley                     gold=Noe Valley             answer     calls=0 turns=1 $0.00011 1.7s
+  qa2-hills_compare-03   ✓ McLaren Park                   gold=McLaren Park           answer     calls=0 turns=1 $0.00027 3.5s
+  qa2-hills_compare-09   ✓ McLaren Park                   gold=McLaren Park           answer     calls=0 turns=1 $0.00012 1.8s
+  qa2-hills_compare-08   ✓ Portola                        gold=Portola                answer     calls=0 turns=1 $0.00018 2.1s
+  qa2-hills_compare-10   ✓ Seacliff                       gold=Seacliff               answer     calls=0 turns=1 $0.00008 1.9s
+  qa2-hills_compare-11   ✓ Potrero Hill                   gold=Potrero Hill           answer     calls=0 turns=1 $0.00014 1.4s
+  qa2-hills_compare-12   ✗ West of Twin Peaks             gold=Inner Sunset           answer     calls=0 turns=1 $0.00012 1.6s
+  qa2-hills_compare-15   ✓ Nob Hill                       gold=Nob Hill               answer     calls=0 turns=1 $0.00010 1.2s
+  qa2-hills_compare-13   ✓ Lincoln Park                   gold=Lincoln Park           answer     calls=0 turns=1 $0.00013 1.9s
+  qa2-hills_compare-14   ✓ Inner Sunset                   gold=Inner Sunset           answer     calls=0 turns=1 $0.00020 2.3s
+  qa2-count_nearby-01    ✗ 16                             gold=4                      answer     calls=0 turns=1 $0.00023 2.6s
+  qa2-count_nearby-03    ✗ 1                              gold=4                      answer     calls=0 turns=1 $0.00020 2.2s
+  qa2-count_nearby-04    ✗ 6                              gold=0                      answer     calls=0 turns=1 $0.00019 2.3s
+  qa2-count_nearby-02    ✓ 0                              gold=0                      answer     calls=0 turns=1 $0.00029 3.8s
+  qa2-count_nearby-05    ✗ 14                             gold=7                      answer     calls=0 turns=1 $0.00015 1.9s
+  qa2-count_nearby-06    ✓ 1                              gold=0                      answer     calls=0 turns=1 $0.00018 2.2s
+  qa2-count_nearby-07    ✗ 10                             gold=27                     answer     calls=0 turns=1 $0.00013 1.8s
+  qa2-count_nearby-08    ✓ 0                              gold=0                      answer     calls=0 turns=1 $0.00024 2.8s
+  qa2-count_nearby-09    ✓ 0                              gold=0                      answer     calls=0 turns=1 $0.00020 2.8s
+  qa2-count_nearby-10    ✓ 0                              gold=1                      answer     calls=0 turns=1 $0.00030 3.6s
+  qa2-count_nearby-13    ✓ 0                              gold=0                      answer     calls=0 turns=1 $0.00019 2.5s
+  qa2-count_nearby-12    ✓ 0                              gold=0                      answer     calls=0 turns=1 $0.00022 2.7s
+  qa2-fame_compare-01    ✓ Wikimedia Foundation           gold=Wikimedia Foundation   answer     calls=0 turns=1 $0.00014 2.0s
+  qa2-count_nearby-15    ✗ 4                              gold=1                      answer     calls=0 turns=1 $0.00022 2.2s
+  qa2-count_nearby-14    ✓ 1                              gold=0                      answer     calls=0 turns=1 $0.00040 4.3s
+  qa2-fame_compare-02    ✓ Stanford University            gold=Stanford University    answer     calls=0 turns=1 $0.00014 1.3s
+  qa2-fame_compare-03    ✓ San Francisco International Ai gold=San Francisco Internat answer     calls=0 turns=1 $0.00013 1.9s
+  qa2-fame_compare-04    ✓ San Francisco 49ers            gold=San Francisco 49ers    answer     calls=0 turns=1 $0.00015 2.1s
+  qa2-fame_compare-05    ✗ The Fillmore                   gold=East Foothills         answer     calls=0 turns=1 $0.00015 2.1s
+  qa2-fame_compare-06    ✓ Change.org                     gold=Change.org             answer     calls=0 turns=1 $0.00015 1.5s
+  qa2-fame_compare-07    ✓ Candlestick Park               gold=Candlestick Park       answer     calls=0 turns=1 $0.00015 1.8s
+  qa2-fame_compare-09    ✓ Ames Research Center           gold=Ames Research Center   answer     calls=0 turns=1 $0.00019 2.4s
+  qa2-fame_compare-08    ✗ Union Iron Works Office        gold=California Center      answer     calls=0 turns=1 $0.00027 3.3s
+  qa2-fame_compare-10    ✗ Oakland City Hall              gold=Memorial Church        answer     calls=0 turns=1 $0.00021 2.8s
+  qa2-count_nearby-11    ✓ 0                              gold=0                      answer     calls=0 turns=1 $0.00010 14.1s
+  qa2-fame_compare-11    ✓ Ames Research Center           gold=Ames Research Center   answer     calls=0 turns=1 $0.00012 1.8s
+  qa2-fame_compare-12    ✓ Advanced Micro Devices         gold=Advanced Micro Devices answer     calls=0 turns=1 $0.00013 1.8s
+  qa2-fame_compare-14    ✓ Lucasfilm                      gold=Lucasfilm              answer     calls=0 turns=1 $0.00012 1.8s
+  qa2-fame_compare-13    ✓ Electronic Arts                gold=Electronic Arts        answer     calls=0 turns=1 $0.00013 2.0s
+  qa2-fame_compare-15    ✓ San Francisco International Ai gold=San Francisco Internat answer     calls=0 turns=1 $0.00016 1.9s
+  qa2-direction-04       ✓ southeast                      gold=southeast              answer     calls=0 turns=1 $0.00034 3.8s
+  qa2-direction-01       ✗ west                           gold=northwest              answer     calls=0 turns=1 $0.00079 9.7s
+  qa2-direction-02       ✗ None                           gold=west                   length     calls=0 turns=1 $0.00129 11.2s
+  qa2-direction-06       ✓ northwest                      gold=northwest              answer     calls=0 turns=1 $0.00022 3.2s
+  qa2-direction-03       ✓ northeast                      gold=northeast              answer     calls=0 turns=1 $0.00118 12.0s
+  qa2-direction-08       ✓ northwest                      gold=north                  answer     calls=0 turns=1 $0.00022 2.6s
+  qa2-direction-07       ✓ northwest                      gold=northwest              answer     calls=0 turns=1 $0.00034 3.6s
+  qa2-direction-05       ✓ east                           gold=east                   answer     calls=0 turns=1 $0.00103 11.6s
+  qa2-direction-12       ✓ northwest                      gold=northwest              answer     calls=0 turns=1 $0.00014 1.4s
+  qa2-direction-09       ✓ northwest                      gold=northwest              answer     calls=0 turns=1 $0.00053 4.9s
+  qa2-direction-10       ✗ north                          gold=northwest              answer     calls=0 turns=1 $0.00032 3.2s
+  qa2-direction-13       ✓ east                           gold=east                   answer     calls=0 turns=1 $0.00023 2.6s
+  qa2-direction-15       ✓ southeast                      gold=south                  answer     calls=0 turns=1 $0.00024 2.5s
+  qa2-freshness-01       ✓ yes                            gold=yes                    answer     calls=0 turns=1 $0.00021 2.3s
+  qa2-freshness-02       ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00018 2.3s
+  qa2-freshness-03       ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00018 1.8s
+  qa2-freshness-04b      ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00022 2.2s
+  qa2-freshness-05       ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00024 2.6s
+  qa2-freshness-06       ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00022 2.5s
+  qa2-freshness-07       ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00028 2.5s
+  qa2-freshness-09       ✗ yes                            gold=no                     answer     calls=0 turns=1 $0.00016 1.7s
+  qa2-freshness-08       ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00024 3.7s
+  qa2-freshness-10       ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00019 2.0s
+  qa2-direction-11       ✗ None                           gold=southwest              length     calls=0 turns=1 $0.00161 18.3s
+  qa2-freshness-11       ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00024 3.0s
+  qa2-freshness-12       ✓ no                             gold=no                     answer     calls=0 turns=1 $0.00019 2.5s
+  qa2-freshness-13       ✗ yes                            gold=no                     answer     calls=0 turns=1 $0.00017 2.2s
+  qa2-direction-14       ✗ southwest                      gold=west                   answer     calls=0 turns=1 $0.00138 28.0s
+  run spend $0.03877 · ledger $8.5221
+OpenRouter key usage after: {'usage': 8.655668203, 'limit': 10, 'limit_remaining': 1.3443317970000006, 'is_free_tier': False}
+
+### 2026-12-08T11:55:59 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms bespoke --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_qa2_candidates.json --max-usd 0.06 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 8.655668203, 'limit': 10, 'limit_remaining': 1.3443317970000006, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · bespoke · 148 items to run (0 done) · ledger $8.5235 of $10.00
+  qa2-containment-01     ✓ Russian Hill                   gold=Russian Hill           answer     calls=1 turns=2 $0.00011 1.5s
+  qa2-containment-04     ✓ Outer Mission                  gold=Outer Mission          answer     calls=1 turns=2 $0.00006 1.5s
+  qa2-containment-03     ✓ Mission                        gold=Mission                answer     calls=1 turns=2 $0.00008 1.6s
+  qa2-containment-02     ✓ Mission                        gold=Mission                answer     calls=1 turns=2 $0.00007 1.8s
+  qa2-containment-06     ✓ Tenderloin                     gold=Tenderloin             answer     calls=1 turns=2 $0.00006 1.3s
+  qa2-containment-05     ✓ Castro/Upper Market            gold=Castro/Upper Market    answer     calls=1 turns=2 $0.00007 1.3s
+  qa2-containment-08     ✓ Lakeshore                      gold=Lakeshore              answer     calls=1 turns=2 $0.00007 1.1s
+  qa2-containment-07     ✓ Bernal Heights                 gold=Bernal Heights         answer     calls=1 turns=2 $0.00006 1.4s
+  qa2-containment-09     ✓ Potrero Hill                   gold=Potrero Hill           answer     calls=1 turns=2 $0.00007 1.2s
+  qa2-containment-10     ✓ Bayview Hunters Point          gold=Bayview Hunters Point  answer     calls=1 turns=2 $0.00011 1.2s
+  qa2-containment-12     ✓ Mission                        gold=Mission                answer     calls=1 turns=2 $0.00011 1.1s
+  qa2-containment-11     ✓ Lone Mountain/USF              gold=Lone Mountain/USF      answer     calls=1 turns=2 $0.00007 1.3s
+  qa2-containment-13     ✓ Financial District/South Beach gold=Financial District/Sou answer     calls=1 turns=2 $0.00013 1.3s
+  qa2-containment-15     ✓ Financial District/South Beach gold=Financial District/Sou answer     calls=1 turns=2 $0.00007 1.3s
+  qa2-containment-14     ✓ Nob Hill                       gold=Nob Hill               answer     calls=1 turns=2 $0.00007 1.5s
+  qa2-walk_time-01       ✓ 19                             gold=19.2                   answer     calls=1 turns=2 $0.00008 1.5s
+  qa2-walk_time-03       ✓ 24                             gold=24.0                   answer     calls=1 turns=2 $0.00014 1.6s
+  qa2-walk_time-05       ✓ 42                             gold=42.4                   answer     calls=1 turns=2 $0.00009 1.5s
+  qa2-walk_time-02       ✓ 28                             gold=28.0                   answer     calls=3 turns=4 $0.00016 2.6s
+  qa2-walk_time-04       ✓ 41.1                           gold=41.1                   answer     calls=3 turns=4 $0.00017 2.6s
+  qa2-walk_time-06       ✓ 61.1                           gold=61.1                   answer     calls=1 turns=2 $0.00008 1.4s
+  qa2-walk_time-07       ✓ 42.6                           gold=42.6                   answer     calls=1 turns=2 $0.00015 1.5s
+  qa2-walk_time-11       ✓ 56                             gold=56.1                   answer     calls=1 turns=2 $0.00008 1.3s
+  qa2-walk_time-09       ✓ 38                             gold=38.4                   answer     calls=1 turns=2 $0.00016 1.8s
+  qa2-walk_time-08       ✓ 52                             gold=52.0                   answer     calls=3 turns=4 $0.00020 2.9s
+  qa2-walk_time-10       ✓ 48                             gold=47.6                   answer     calls=3 turns=4 $0.00018 2.9s
+  qa2-walk_time-12       ✓ 53                             gold=52.7                   answer     calls=3 turns=4 $0.00015 2.3s
+  qa2-walk_time-13       ✓ 33                             gold=33.4                   answer     calls=3 turns=4 $0.00014 2.4s
+  qa2-walk_time-14       ✓ 61                             gold=60.8                   answer     calls=3 turns=4 $0.00016 2.4s
+  qa2-walk_time-15       ✓ 40                             gold=39.6                   answer     calls=3 turns=4 $0.00014 2.3s
+  qa2-nearest_station-02 ✓ Mountain View Caltrain         gold=Mountain View Caltrain answer     calls=1 turns=2 $0.00008 1.3s
+  qa2-nearest_station-01 ✗ None                           gold=Lawrence Caltrain      format     calls=2 turns=3 $0.00014 2.2s
+  qa2-nearest_station-03 ✗ None                           gold=Civic Center / UN Plaz format     calls=1 turns=2 $0.00012 1.4s
+  qa2-nearest_station-04 ✓ Embarcadero BART               gold=Embarcadero BART       answer     calls=1 turns=2 $0.00007 1.2s
+  qa2-nearest_station-05 ✓ Embarcadero BART (about a 5.4‑ gold=Embarcadero BART       answer     calls=1 turns=2 $0.00005 1.5s
+  qa2-nearest_station-07 ✓ Tamien Caltrain                gold=Tamien Caltrain        answer     calls=1 turns=2 $0.00006 1.1s
+  qa2-nearest_station-08 ✓ Montgomery Street BART         gold=Montgomery Street BART answer     calls=1 turns=2 $0.00010 1.6s
+  qa2-nearest_station-09 ✓ Downtown Berkeley BART (about  gold=Downtown Berkeley BART answer     calls=1 turns=2 $0.00011 1.5s
+  qa2-nearest_station-06 ✓ Redwood City Caltrain          gold=Redwood City Caltrain  answer     calls=1 turns=2 $0.00014 2.2s
+  qa2-nearest_station-10 ✓ Civic Center / UN Plaza BART   gold=Civic Center / UN Plaz answer     calls=1 turns=2 $0.00007 1.1s
+  qa2-nearest_station-11 ✓ Lawrence Caltrain station      gold=Lawrence Caltrain      answer     calls=1 turns=2 $0.00006 1.2s
+  qa2-nearest_station-12 ✓ Bayshore Caltrain station      gold=Bayshore Caltrain      answer     calls=1 turns=2 $0.00010 1.1s
+  qa2-nearest_station-13 ✓ 12th Street / Oakland City Cen gold=12th Street / Oakland  answer     calls=1 turns=2 $0.00006 1.1s
+  qa2-nearest_station-14 ✓ San Jose Diridon Caltrain (24‑ gold=San Jose Diridon Caltr answer     calls=2 turns=3 $0.00011 1.8s
+  qa2-nearest_station-15 ✓ Embarcadero BART               gold=Embarcadero BART       answer     calls=1 turns=2 $0.00005 1.0s
+  qa2-transit_time-02    ✓ 93                             gold=93.0                   answer     calls=1 turns=2 $0.00010 1.4s
+  qa2-transit_time-01    ✓ 61                             gold=61.0                   answer     calls=2 turns=3 $0.00014 2.1s
+  qa2-transit_time-03    ✓ 68                             gold=68.0                   answer     calls=1 turns=2 $0.00007 1.3s
+  qa2-transit_time-04    ✓ 96                             gold=96.0                   answer     calls=1 turns=2 $0.00009 1.4s
+  qa2-transit_time-05    ✓ 52                             gold=52.0                   answer     calls=1 turns=2 $0.00007 1.2s
+  qa2-transit_time-06    ✓ 63                             gold=63.0                   answer     calls=1 turns=2 $0.00008 1.2s
+  qa2-transit_time-07    ✓ 70                             gold=70.0                   answer     calls=1 turns=2 $0.00008 1.3s
+  qa2-transit_time-08    ✓ 119                            gold=119.0                  answer     calls=1 turns=2 $0.00009 1.4s
+  qa2-transit_time-09    ✓ 34                             gold=34.0                   answer     calls=1 turns=2 $0.00007 1.1s
+  qa2-transit_time-11    ✓ 103                            gold=103.0                  answer     calls=1 turns=2 $0.00007 1.2s
+  qa2-transit_time-10    ✓ 93                             gold=93.0                   answer     calls=1 turns=2 $0.00008 1.3s
+  qa2-transit_time-13    ✓ 16                             gold=16.0                   answer     calls=1 turns=2 $0.00013 1.2s
+  qa2-transit_time-12    ✓ 51                             gold=51.0                   answer     calls=1 turns=2 $0.00016 1.6s
+  qa2-transit_time-14    ✓ 81                             gold=81.0                   answer     calls=1 turns=2 $0.00007 1.3s
+  qa2-transit_time-15    ✓ 78                             gold=78.0                   answer     calls=1 turns=2 $0.00010 1.4s
+  qa2-rent_compare-01    ✓ Hayes Valley                   gold=Hayes Valley           answer     calls=2 turns=3 $0.00012 1.8s
+  qa2-rent_compare-02    ✓ Bernal Heights                 gold=Bernal Heights         answer     calls=2 turns=3 $0.00010 1.5s
+  qa2-rent_compare-04    ✓ Treasure Island                gold=Treasure Island        answer     calls=2 turns=3 $0.00011 1.6s
+  qa2-rent_compare-03    ✓ Financial District/South Beach gold=Financial District/Sou answer     calls=2 turns=3 $0.00011 1.8s
+  qa2-rent_compare-05    ✓ Noe Valley                     gold=Noe Valley             answer     calls=2 turns=3 $0.00011 1.6s
+  qa2-rent_compare-06    ✓ Marina                         gold=Marina                 answer     calls=2 turns=3 $0.00009 2.0s
+  qa2-rent_compare-07    ✓ Mission Bay                    gold=Mission Bay            answer     calls=2 turns=3 $0.00011 1.7s
+  qa2-rent_compare-08    ✓ Hayes Valley                   gold=Hayes Valley           answer     calls=2 turns=3 $0.00011 2.3s
+  qa2-rent_compare-09    ✓ South of Market                gold=South of Market        answer     calls=2 turns=3 $0.00015 1.5s
+  qa2-rent_compare-10    ✓ Haight Ashbury                 gold=Haight Ashbury         answer     calls=2 turns=3 $0.00011 1.7s
+  qa2-rent_compare-11    ✓ Oceanview/Merced/Ingleside     gold=Oceanview/Merced/Ingle answer     calls=2 turns=3 $0.00013 2.1s
+  qa2-rent_compare-13    ✓ Potrero Hill                   gold=Potrero Hill           answer     calls=2 turns=3 $0.00010 1.6s
+  qa2-rent_compare-12    ✓ Twin Peaks                     gold=Twin Peaks             answer     calls=2 turns=3 $0.00010 1.7s
+  qa2-rent_compare-14    ✓ West of Twin Peaks             gold=West of Twin Peaks     answer     calls=2 turns=3 $0.00015 1.6s
+  qa2-hills_compare-01   ✓ Glen Park                      gold=Glen Park              answer     calls=2 turns=3 $0.00015 1.5s
+  qa2-rent_compare-15    ✓ Twin Peaks                     gold=Twin Peaks             answer     calls=2 turns=3 $0.00012 1.7s
+  qa2-hills_compare-02   ✓ Noe Valley                     gold=Noe Valley             answer     calls=2 turns=3 $0.00011 1.6s
+  qa2-hills_compare-03   ✓ McLaren Park                   gold=McLaren Park           answer     calls=2 turns=3 $0.00011 1.8s
+  qa2-hills_compare-04   ✓ Potrero Hill                   gold=Potrero Hill           answer     calls=2 turns=3 $0.00010 1.8s
+  qa2-hills_compare-06   ✓ Russian Hill                   gold=Russian Hill           answer     calls=2 turns=3 $0.00010 1.7s
+  qa2-hills_compare-07   ✗ None                           gold=Noe Valley             format     calls=0 turns=1 $0.00008 1.1s
+  qa2-hills_compare-10   ✓ Seacliff                       gold=Seacliff               answer     calls=2 turns=3 $0.00010 1.5s
+  qa2-hills_compare-09   ✓ McLaren Park                   gold=McLaren Park           answer     calls=2 turns=3 $0.00010 1.9s
+  qa2-hills_compare-08   ✓ Portola                        gold=Portola                answer     calls=2 turns=3 $0.00016 2.2s
+  qa2-hills_compare-05   ✓ Seacliff                       gold=Seacliff               answer     calls=2 turns=3 $0.00015 5.1s
+  qa2-hills_compare-11   ✓ Potrero Hill                   gold=Potrero Hill           answer     calls=2 turns=3 $0.00010 1.7s
+  qa2-hills_compare-12   ✓ Inner Sunset                   gold=Inner Sunset           answer     calls=2 turns=3 $0.00016 1.7s
+  qa2-hills_compare-13   ✓ Lincoln Park                   gold=Lincoln Park           answer     calls=2 turns=3 $0.00017 2.0s
+  qa2-count_nearby-01    ✓ 4                              gold=4                      answer     calls=1 turns=2 $0.00006 1.1s
+  qa2-hills_compare-14   ✓ Inner Sunset                   gold=Inner Sunset           answer     calls=2 turns=3 $0.00010 1.7s
+  qa2-hills_compare-15   ✓ Nob Hill                       gold=Nob Hill               answer     calls=2 turns=3 $0.00015 1.6s
+  qa2-count_nearby-02    ✓ 0                              gold=0                      answer     calls=1 turns=2 $0.00007 1.6s
+  qa2-count_nearby-03    ✓ 4                              gold=4                      answer     calls=1 turns=2 $0.00006 1.0s
+  qa2-count_nearby-04    ✓ 0                              gold=0                      answer     calls=1 turns=2 $0.00007 1.2s
+  qa2-count_nearby-05    ✓ 7                              gold=7                      answer     calls=1 turns=2 $0.00006 1.1s
+  qa2-count_nearby-06    ✓ 0                              gold=0                      answer     calls=1 turns=2 $0.00006 1.0s
+  qa2-count_nearby-07    ✓ 27                             gold=27                     answer     calls=1 turns=2 $0.00007 1.0s
+  qa2-count_nearby-09    ✓ 0                              gold=0                      answer     calls=2 turns=3 $0.00016 1.8s
+  qa2-count_nearby-10    ✓ 1                              gold=1                      answer     calls=1 turns=2 $0.00008 1.3s
+  qa2-count_nearby-08    ✓ 0                              gold=0                      answer     calls=3 turns=4 $0.00021 2.8s
+  qa2-count_nearby-11    ✓ 0                              gold=0                      answer     calls=3 turns=4 $0.00013 2.2s
+  qa2-count_nearby-14    ✓ 0                              gold=0                      answer     calls=1 turns=2 $0.00007 1.2s
+  qa2-count_nearby-13    ✓ 0                              gold=0                      answer     calls=2 turns=3 $0.00012 2.3s
+  qa2-count_nearby-15    ✓ 1                              gold=1                      answer     calls=1 turns=2 $0.00007 1.4s
+  qa2-fame_compare-01    ✓ Wikimedia Foundation           gold=Wikimedia Foundation   answer     calls=2 turns=3 $0.00010 1.6s
+  qa2-fame_compare-03    ✓ San Francisco International Ai gold=San Francisco Internat answer     calls=2 turns=3 $0.00015 1.6s
+  qa2-fame_compare-02    ✓ Stanford University            gold=Stanford University    answer     calls=2 turns=3 $0.00008 1.7s
+  qa2-count_nearby-12    ✓ 0                              gold=0                      answer     calls=5 turns=6 $0.00032 4.6s
+  qa2-fame_compare-04    ✓ San Francisco 49ers            gold=San Francisco 49ers    answer     calls=2 turns=3 $0.00009 1.7s
+  qa2-fame_compare-06    ✓ Change.org                     gold=Change.org             answer     calls=2 turns=3 $0.00008 1.6s
+  qa2-fame_compare-07    ✓ Candlestick Park               gold=Candlestick Park       answer     calls=2 turns=3 $0.00009 1.6s
+  qa2-fame_compare-05    ✓ East Foothills                 gold=East Foothills         answer     calls=2 turns=3 $0.00010 2.0s
+  qa2-fame_compare-08    ✓ California Center              gold=California Center      answer     calls=2 turns=3 $0.00010 1.8s
+  qa2-fame_compare-09    ✓ Ames Research Center           gold=Ames Research Center   answer     calls=2 turns=3 $0.00010 1.7s
+  qa2-fame_compare-10    ✓ Memorial Church                gold=Memorial Church        answer     calls=2 turns=3 $0.00013 2.0s
+  qa2-fame_compare-11    ✓ Ames Research Center           gold=Ames Research Center   answer     calls=2 turns=3 $0.00011 2.0s
+  qa2-fame_compare-12    ✓ Advanced Micro Devices         gold=Advanced Micro Devices answer     calls=2 turns=3 $0.00008 1.5s
+  qa2-fame_compare-13    ✓ Electronic Arts                gold=Electronic Arts        answer     calls=2 turns=3 $0.00008 1.6s
+  qa2-fame_compare-15    ✓ San Francisco International Ai gold=San Francisco Internat answer     calls=2 turns=3 $0.00008 1.7s
+  qa2-fame_compare-14    ✓ Lucasfilm                      gold=Lucasfilm              answer     calls=2 turns=3 $0.00009 2.2s
+  qa2-direction-01       ✓ northwest                      gold=northwest              answer     calls=3 turns=4 $0.00023 3.4s
+  qa2-direction-03       ✓ northeast                      gold=northeast              answer     calls=3 turns=4 $0.00018 2.7s
+  qa2-direction-04       ✓ southeast                      gold=southeast              answer     calls=3 turns=4 $0.00015 2.8s
+  qa2-direction-02       ✓ west                           gold=west                   answer     calls=3 turns=4 $0.00019 4.5s
+  qa2-direction-07       ✓ northwest                      gold=northwest              answer     calls=1 turns=2 $0.00009 1.3s
+  qa2-direction-05       ✓ east                           gold=east                   answer     calls=1 turns=2 $0.00014 2.6s
+  qa2-direction-06       ✓ northwest                      gold=northwest              answer     calls=3 turns=4 $0.00017 2.7s
+  qa2-direction-08       ✓ north                          gold=north                  answer     calls=3 turns=4 $0.00017 2.6s
+  qa2-direction-12       ✓ northwest                      gold=northwest              answer     calls=1 turns=2 $0.00012 1.2s
+  qa2-direction-10       ✓ northwest                      gold=northwest              answer     calls=3 turns=4 $0.00015 2.7s
+  qa2-direction-09       ✓ northwest                      gold=northwest              answer     calls=3 turns=4 $0.00024 3.2s
+  qa2-direction-11       ✓ southwest                      gold=southwest              answer     calls=3 turns=4 $0.00021 3.0s
+  qa2-freshness-01       ✓ yes                            gold=yes                    answer     calls=1 turns=2 $0.00012 1.4s
+  qa2-direction-14       ✓ west                           gold=west                   answer     calls=3 turns=4 $0.00019 2.5s
+  qa2-direction-13       ✓ east                           gold=east                   answer     calls=3 turns=4 $0.00020 2.6s
+  qa2-direction-15       ✓ south                          gold=south                  answer     calls=3 turns=4 $0.00019 3.3s
+  qa2-freshness-02       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00014 1.3s
+  qa2-freshness-03       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00006 1.1s
+  qa2-freshness-04b      ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00010 1.2s
+  qa2-freshness-06       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00013 1.1s
+  qa2-freshness-07       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00016 1.4s
+  qa2-freshness-08       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00007 1.3s
+  qa2-freshness-05       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00017 2.0s
+  qa2-freshness-09       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00009 1.4s
+  qa2-freshness-10       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00011 1.5s
+  qa2-freshness-12       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00008 1.3s
+  qa2-freshness-11       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00012 1.9s
+  qa2-freshness-13       ✓ no                             gold=no                     answer     calls=1 turns=2 $0.00013 1.5s
+  run spend $0.01674 · ledger $8.5678
+OpenRouter key usage after: {'usage': 8.709338087, 'limit': 10, 'limit_remaining': 1.2906619129999992, 'is_free_tier': False}

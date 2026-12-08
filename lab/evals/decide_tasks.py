@@ -143,7 +143,75 @@ def main_v2():
     print(f"{len(items)} skeleton tasks -> lab/data/baygeobench_decide_v2_skeleton.json (requests to be written by write_requests.py)")
 
 
+# ------------------------------------------------------------------ fellowship: two people, two homes, two sets of tastes
+def compile_pair(a, b, store):
+    """Two personas meet: each rides from home, each has their own tastes and walking limit. Objectives: the longer of the
+    two rides (fairness), the total riding, and the places each of them likes within their own walk (two objectives, so
+    neither person's tastes are traded away silently). Gold: the engine's Pareto frontier, as for decisions. The asker is a;
+    b's station, tastes and walk come in a's priorities (what a told the assistant), in the three-part format."""
+    cap = min(a["ride_max"], b["ride_max"]) + 10
+    prog = [{"op": "reach", "from": [a["home_station"], b["home_station"]], "max_minutes": cap},
+            {"op": "count_near", "kinds": a["likes"], "max_walk": a["walk_max"], "as": "liked_me"},
+            {"op": "count_near", "kinds": b["likes"], "max_walk": b["walk_max"], "as": "liked_friend"},
+            {"op": "keep", "at_least": {"liked_me": 1, "liked_friend": 1}}]
+    obj = {"ride": "min", "ride_total": "min", "liked_me": "max", "liked_friend": "max"}
+    cands, front = table(prog, obj)
+    items = []
+    for fmt, sk in (("choice", "meet_pair"), ("options", "meet_pair_frontier")):
+        it = {"id": f"fellow-{a['id']}-{b['id']}-{sk}", "family": "fellowship", "skill": sk, "persona": a["id"], "partner": b["id"],
+              "text": None, "answer_type": "plan", "gold": {"frontier": front},
+              "reference": {"choice": front[0]} if fmt == "choice" else {"options": front},
+              "verify": {"family": "decide", "format": fmt, "objectives": obj, "candidates": cands, "frontier": front},
+              "reference_program": prog + [{"op": "pareto", "objectives": obj}],
+              "profile": store.get(a["id"], {}).get("profile"),
+              "priorities": (f"They are meeting a friend who lives near {b['home_station']}, likes {words(b['likes'])}, and walks at "
+                             f"most {b['walk_max']} minutes from a station. Neither of them wants to ride more than {cap} minutes. "
+                             "What matters to them: that neither rides too long (the longer of their two rides), their total riding, "
+                             "and places each of them likes within their own walk of the station, at least one for each."),
+              "assumptions": RULES + " " + JUDGED,
+              "need": {"situation": f"meeting a friend who lives near {b['home_station']} and has different tastes",
+                       "decision": "pick one station to meet at and say what each of us gives up" if fmt == "choice" else
+                                   "list every station worth considering: those no other station beats on everything that matters",
+                       "objectives": ["neither of us rides too long", "our total riding", "places I like near the station",
+                                      "places my friend likes near the station"],
+                       "not_in_profile": None},  # the friend's station, tastes and walk are in the priorities
+              "answer_format": FORMATS[fmt]}
+        items.append((it, len(cands) >= 5 and 2 <= len(front) <= 10, f"{len(cands)} feasible, frontier {len(front)}"))
+    return items
+
+
+def main_fellowship():
+    import itertools
+    import random
+    from evals.verify_decide import check
+    personas = json.loads((LAB / "data" / "discovery_personas.json").read_text())["personas"]
+    store = json.loads((LAB / "data" / "persona_profiles.json").read_text())
+    pairs = [(a, b) for a, b in itertools.permutations(personas, 2) if a["home_station"] != b["home_station"] and a["id"] in store]
+    random.Random(SEED).shuffle(pairs)
+    items, dropped, used = [], [], set()
+    for a, b in pairs:
+        if len(items) >= 32:
+            break
+        if (b["id"], a["id"]) in used:  # one direction per pair
+            continue
+        got = compile_pair(a, b, store)
+        if all(ok for _, ok, _ in got) and all(check(it, it["reference"])[0] for it, _, _ in got):
+            items += [it for it, _, _ in got]
+            used.add((a["id"], b["id"]))
+        else:
+            dropped.append((f"{a['id']}-{b['id']}", got[0][2]))
+    bench = {"name": "BayGeoBench-fellowship", "version": "fellowship-0.1-skeleton", "frozen": None, "seed": SEED,
+             "format": "request (written by the request writer) · profile and priorities (context) · house rules",
+             "curation": "pairs of personas; two homes, two sets of tastes and walks; Pareto frontier over the longer ride, the total "
+                         "ride and each person's liked places, computed by the engine; kept with 5+ feasible stations and a frontier of 2-10",
+             "skills": {k: sum(1 for i in items if i["skill"] == k) for k in ("meet_pair", "meet_pair_frontier")}, "n": len(items), "items": items}
+    (LAB / "data" / "baygeobench_fellowship_skeleton.json").write_text(json.dumps(bench, indent=1))
+    print(f"{len(items)} fellowship tasks from {len(used)} pairs ({len(dropped)} pairs dropped) -> lab/data/baygeobench_fellowship_skeleton.json")
+
+
 def main():
+    if "--fellowship" in sys.argv:
+        return main_fellowship()
     if "--v2" in sys.argv:
         return main_v2()
     from evals.verify_decide import check

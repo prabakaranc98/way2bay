@@ -1,0 +1,910 @@
+{
+ "qa|containment": {
+  "n": 15,
+  "memory": [
+   0.4666666666666667,
+   -0.00027706,
+   7,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.00014407866666666665,
+   15,
+   15,
+   "sql",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa|count_nearby": {
+  "n": 15,
+  "memory": [
+   0.8,
+   -0.000268096,
+   12,
+   15,
+   "closed",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ],
+  "tools": [
+   1.0,
+   -0.00013338866666666666,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa|direction": {
+  "n": 15,
+  "memory": [
+   0.7333333333333333,
+   -0.000595624,
+   11,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.00021151533333333333,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa|fame_compare": {
+  "n": 15,
+  "memory": [
+   0.8,
+   -8.562266666666666e-05,
+   12,
+   15,
+   "closed",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ],
+  "tools": [
+   1.0,
+   -0.00012087666666666667,
+   15,
+   15,
+   "sql",
+   "openrouter:thinkingmachines/inkling-2-mini"
+  ]
+ },
+ "qa|freshness": {
+  "n": 13,
+  "memory": [
+   0.8333333333333334,
+   -0.0002437975,
+   10,
+   12,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -9.422833333333334e-05,
+   12,
+   12,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa|hills_compare": {
+  "n": 15,
+  "memory": [
+   0.8666666666666667,
+   -0.00026681866666666663,
+   13,
+   15,
+   "closed",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ],
+  "tools": [
+   1.0,
+   -0.00012046133333333333,
+   15,
+   15,
+   "sql",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa|nearest_station": {
+  "n": 15,
+  "memory": [
+   0.4666666666666667,
+   -0.000405584,
+   7,
+   15,
+   "closed",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ],
+  "tools": [
+   1.0,
+   -0.00023903333333333333,
+   15,
+   15,
+   "sql",
+   "openrouter:thinkingmachines/inkling-2-mini"
+  ]
+ },
+ "qa|rent_compare": {
+  "n": 15,
+  "memory": [
+   0.9333333333333333,
+   -0.0001572346666666667,
+   14,
+   15,
+   "closed",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ],
+  "tools": [
+   1.0,
+   -0.00016095866666666667,
+   15,
+   15,
+   "sql",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa|transit_time": {
+  "n": 15,
+  "memory": [
+   0.6666666666666666,
+   -0.000256402,
+   10,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.00011323466666666666,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa|walk_time": {
+  "n": 15,
+  "memory": [
+   0.26666666666666666,
+   -0.00033458800000000003,
+   4,
+   15,
+   "closed",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ],
+  "tools": [
+   1.0,
+   -0.00017996333333333332,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "life|abstain": {
+  "n": 8,
+  "memory": [
+   1.0,
+   -0.0001818975,
+   8,
+   8,
+   "closed",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ],
+  "tools": [
+   0.75,
+   -0.00043877125,
+   6,
+   8,
+   "solver",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "life|experience": {
+  "n": 8,
+  "memory": [
+   0.0,
+   -6.241249999999999e-05,
+   0,
+   8,
+   "closed",
+   "openrouter:mistralai/ministral-3b-2512"
+  ],
+  "tools": [
+   1.0,
+   -0.00045036,
+   8,
+   8,
+   "solver",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "life|explore": {
+  "n": 8,
+  "memory": [
+   0.0,
+   -3.55875e-05,
+   0,
+   8,
+   "closed",
+   "openrouter:mistralai/ministral-3b-2512"
+  ],
+  "tools": [
+   1.0,
+   -0.0004565975,
+   8,
+   8,
+   "solver",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "life|living": {
+  "n": 6,
+  "memory": [
+   0.0,
+   -6.258333333333334e-05,
+   0,
+   6,
+   "closed",
+   "openrouter:mistralai/ministral-3b-2512"
+  ],
+  "tools": [
+   1.0,
+   -0.00040193,
+   6,
+   6,
+   "solver",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "life|memory": {
+  "n": 8,
+  "memory": [
+   0.125,
+   -0.00140389125,
+   1,
+   8,
+   "closed",
+   "openrouter:qwen/qwen3.5-9b"
+  ],
+  "tools": [
+   1.0,
+   -0.00041698375,
+   8,
+   8,
+   "solver",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "life|opportunities": {
+  "n": 5,
+  "memory": [
+   0.0,
+   -4.354e-05,
+   0,
+   5,
+   "closed",
+   "openrouter:mistralai/ministral-3b-2512"
+  ],
+  "tools": [
+   1.0,
+   -0.000353494,
+   5,
+   5,
+   "solver",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "life|routine": {
+  "n": 8,
+  "memory": [
+   0.0,
+   -6.03325e-05,
+   0,
+   8,
+   "closed",
+   "openrouter:mistralai/ministral-3b-2512"
+  ],
+  "tools": [
+   1.0,
+   -0.0009595175,
+   8,
+   8,
+   "analyst",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "discovery|meet": {
+  "n": 9,
+  "memory": [
+   0.0,
+   -0.0015685444444444444,
+   0,
+   9,
+   "discover-memory",
+   "openrouter:thinkingmachines/inkling-2-mini"
+  ],
+  "tools": [
+   0.8888888888888888,
+   -0.0031211488888888885,
+   8,
+   9,
+   "discover-loop2",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "discovery|outing": {
+  "n": 9,
+  "memory": [
+   0.0,
+   -0.0016101666666666666,
+   0,
+   9,
+   "discover-memory",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.0008431022222222222,
+   9,
+   9,
+   "discover-program",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "discovery|way_home": {
+  "n": 7,
+  "memory": [
+   0.0,
+   -0.0014537528571428571,
+   0,
+   7,
+   "discover-memory",
+   "openrouter:thinkingmachines/inkling-2-mini"
+  ],
+  "tools": [
+   0.8571428571428571,
+   -0.0023796371428571428,
+   6,
+   7,
+   "discover-loop2",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "decide|live": {
+  "n": 7,
+  "memory": [
+   0.14285714285714285,
+   -0.00132849,
+   1,
+   7,
+   "decide-memory",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.6666666666666666,
+   -0.005669066666666667,
+   4,
+   6,
+   "decide-graph",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "decide|live_frontier": {
+  "n": 7,
+  "memory": [
+   0.0,
+   -0.0013152057142857142,
+   0,
+   7,
+   "decide-memory",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.2857142857142857,
+   -0.001280252857142857,
+   2,
+   7,
+   "decide-program",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "decide|meet": {
+  "n": 8,
+  "memory": [
+   0.0,
+   -0.001070755,
+   0,
+   8,
+   "decide-memory",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.8571428571428571,
+   -0.00479718,
+   6,
+   7,
+   "decide-graph",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "analytics|aggregation": {
+  "n": 6,
+  "memory": [
+   0.3333333333333333,
+   -0.0006471916666666666,
+   2,
+   6,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.8333333333333334,
+   -0.00043798,
+   5,
+   6,
+   "analyst",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "analytics|change": {
+  "n": 7,
+  "memory": [
+   0.14285714285714285,
+   -0.0004974000000000001,
+   1,
+   7,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.0005946242857142858,
+   7,
+   7,
+   "analyst",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "analytics|comparison": {
+  "n": 4,
+  "memory": [
+   1.0,
+   -0.00067782,
+   4,
+   4,
+   "closed",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ],
+  "tools": [
+   1.0,
+   -0.0004866525,
+   4,
+   4,
+   "analyst",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "analytics|constrained_ranking": {
+  "n": 6,
+  "memory": [
+   0.0,
+   -0.0008560400000000001,
+   0,
+   6,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.8333333333333334,
+   -0.0005576116666666667,
+   5,
+   6,
+   "analyst",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "analytics|correlation": {
+  "n": 6,
+  "memory": [
+   0.8333333333333334,
+   -0.00015503666666666667,
+   5,
+   6,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.8333333333333334,
+   -0.00012818166666666667,
+   5,
+   6,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "analytics|spatial_join": {
+  "n": 6,
+  "memory": [
+   0.0,
+   -0.0003527416666666667,
+   0,
+   6,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.00021549833333333332,
+   6,
+   6,
+   "analyst",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "decide-v2|live": {
+  "n": 7,
+  "memory": [
+   0.0,
+   -0.0004981985714285714,
+   0,
+   7,
+   "decide-memory",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.5714285714285714,
+   -0.0009465814285714286,
+   4,
+   7,
+   "decide-program~h2",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "decide-v2|live_frontier": {
+  "n": 7,
+  "memory": [
+   0.0,
+   -0.000365348,
+   0,
+   5,
+   "decide-memory",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.14285714285714285,
+   -0.0010008,
+   1,
+   7,
+   "decide-program",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "decide-v2|meet": {
+  "n": 8,
+  "memory": [
+   0.14285714285714285,
+   -0.00017266,
+   1,
+   7,
+   "decide-memory",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.625,
+   -0.0008657475,
+   5,
+   8,
+   "decide-search",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "discovery-v2|meet": {
+  "n": 9,
+  "memory": null,
+  "tools": [
+   0.6666666666666666,
+   -0.003332917777777778,
+   6,
+   9,
+   "discover-program~h2",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "discovery-v2|outing": {
+  "n": 9,
+  "memory": null,
+  "tools": [
+   0.7777777777777778,
+   -0.0016017366666666666,
+   7,
+   9,
+   "discover-program~h2",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "discovery-v2|way_home": {
+  "n": 7,
+  "memory": null,
+  "tools": [
+   0.2857142857142857,
+   -0.0013669471428571429,
+   2,
+   7,
+   "discover-spatialrag",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "fellowship|meet_pair": {
+  "n": 16,
+  "memory": [
+   0.125,
+   -0.00131351375,
+   2,
+   16,
+   "decide-memory~h2",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.5,
+   -0.00100307375,
+   8,
+   16,
+   "decide-hybrid~h2",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "fellowship|meet_pair_frontier": {
+  "n": 16,
+  "memory": [
+   0.0,
+   -0.00122904875,
+   0,
+   16,
+   "decide-memory~h2",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.0625,
+   -0.00135184875,
+   1,
+   16,
+   "decide-program~h2",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|containment": {
+  "n": 15,
+  "memory": [
+   0.3333333333333333,
+   -0.000229104,
+   5,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -8.222066666666666e-05,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|count_nearby": {
+  "n": 15,
+  "memory": [
+   0.6,
+   -0.00021648733333333334,
+   9,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.00010795866666666667,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|direction": {
+  "n": 15,
+  "memory": [
+   0.6666666666666666,
+   -0.0006570926666666666,
+   10,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.00017501066666666666,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|fame_compare": {
+  "n": 15,
+  "memory": [
+   0.8,
+   -0.00015505133333333334,
+   12,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -9.607999999999999e-05,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|freshness": {
+  "n": 13,
+  "memory": [
+   0.8461538461538461,
+   -0.00021068999999999998,
+   11,
+   13,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.00011298461538461538,
+   13,
+   13,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|hills_compare": {
+  "n": 15,
+  "memory": [
+   0.8,
+   -0.00013199866666666667,
+   12,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.9333333333333333,
+   -0.00012309133333333332,
+   14,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|nearest_station": {
+  "n": 15,
+  "memory": [
+   0.3333333333333333,
+   -0.000252774,
+   5,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   0.8666666666666667,
+   -8.829266666666667e-05,
+   13,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|rent_compare": {
+  "n": 15,
+  "memory": [
+   0.8,
+   -0.00018275666666666668,
+   12,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.000114014,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|transit_time": {
+  "n": 15,
+  "memory": [
+   0.3333333333333333,
+   -0.0002898966666666667,
+   5,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -9.341866666666666e-05,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "qa2|walk_time": {
+  "n": 15,
+  "memory": [
+   0.4,
+   -0.00028699533333333333,
+   6,
+   15,
+   "closed",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ],
+  "tools": [
+   1.0,
+   -0.00013796266666666666,
+   15,
+   15,
+   "bespoke",
+   "openrouter:nvidia/nemotron-3.5-lightning"
+  ]
+ },
+ "life-next|culture": {
+  "n": 8,
+  "memory": null,
+  "tools": [
+   1.0,
+   -0.00188609,
+   8,
+   8,
+   "graph",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "life-next|graph": {
+  "n": 8,
+  "memory": null,
+  "tools": [
+   0.875,
+   -0.000463715,
+   7,
+   8,
+   "graph",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ },
+ "life-next|personal": {
+  "n": 7,
+  "memory": null,
+  "tools": [
+   1.0,
+   -0.0003576957142857143,
+   7,
+   7,
+   "analyst",
+   "openrouter:qwen/qwen4-35b-a3b"
+  ]
+ }
+}

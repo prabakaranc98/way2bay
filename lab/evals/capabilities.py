@@ -1,0 +1,134 @@
+"""What can agents do in the Bay? Every family and skill: the best memory alone does, the best setup with tools, and which
+setup and model that is. Free; reads the stored runs.
+
+    .venv/bin/python lab/evals/capabilities.py    # writes lab/results/CAPABILITIES.md, capabilities.json, docs/figures/capability_map.svg
+
+Rows come from the experiment registry's benches; pass rates are over the items a setup ran (cells that ran fewer than
+60% of a skill's items are left out); QA is graded on v0.1.1. Setup names from the agent registry.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+LAB = Path(__file__).resolve().parents[1]
+ROOT = LAB.parent
+sys.path.insert(0, str(LAB))
+
+from agents.baygeo.agent import system_of  # noqa: E402
+from evals.scoreboard import runs_for  # noqa: E402
+
+OUT = LAB / "results" / "CAPABILITIES.md"
+MEMORY = {"closed", "discover-memory", "decide-memory"}
+FAMILY = {"qa": "Look-ups", "qa2": "Look-ups, in a person's words", "life": "Plans, routines, memory", "life-next": "The Bay as a graph",
+          "decide": "Decisions (Pareto)", "decide-v2": "Decisions, realistic format", "fellowship": "Fellowship (two people)",
+          "analytics": "GIS analytics", "discovery": "Discovery", "discovery-v2": "Discovery, realistic format"}
+SKILL = {"containment": "which neighborhood a place is in", "walk_time": "walking minutes", "nearest_station": "nearest station",
+         "transit_time": "transit minutes", "rent_compare": "compare rents", "hills_compare": "compare hilliness",
+         "count_nearby": "count places nearby", "fame_compare": "compare fame", "direction": "compass direction",
+         "freshness": "recent facts (2026)", "explore": "plan a walk", "routine": "weekly commute vs rent", "living": "choose a neighborhood",
+         "opportunities": "AI companies near transit", "experience": "plan an outing", "memory": "remember earlier sessions",
+         "abstain": "say when the data cannot answer", "reach": "what is reachable", "route": "route and changes", "hop": "best stop on a line",
+         "live": "where to live (one pick)", "live_frontier": "where to live (all options)", "meet": "where to meet a friend",
+         "meet_pair": "two people: one place", "meet_pair_frontier": "two people: all options", "comparison": "compare two groups",
+         "change": "what changed, and where", "aggregation": "aggregate over areas", "correlation": "correlation sign",
+         "constrained_ranking": "rank under limits", "spatial_join": "count within a distance", "way_home": "on the way home",
+         "outing": "a free afternoon", "culture": "culture within a walk", "graph": "reach, route and best stop",
+         "personal": "a neighborhood under personal limits"}
+
+
+def main():
+    P = json.loads((LAB / "experiments" / "plan.json").read_text())
+    rows, data = [], {}
+    for key, path in P["benches"].items():
+        if key == "qa-0.1.1" or not (ROOT / path).exists():
+            continue
+        bench = json.loads((ROOT / path).read_text())
+        items = {i["id"]: i for i in bench["items"]}
+        if key == "qa":
+            from score import correct
+            items = {i["id"]: i for i in json.loads((ROOT / P["benches"]["qa-0.1.1"]).read_text())["items"]}
+        by_skill = defaultdict(list)
+        for i in items.values():
+            by_skill[i.get("skill")].append(i["id"])
+        R = runs_for(key, bench)
+        ties = {}
+        for skill, ids in sorted(by_skill.items()):
+            best_mem, best_tool = None, None
+            for (model, setup), reps in R.items():
+                rs = [r for r in reps.get(1, []) if r["id"] in ids and r.get("stop") != "error"]
+                if len(rs) < 0.6 * len(ids):
+                    continue
+                if key == "qa":
+                    k = sum(bool(correct(items[r["id"]], r.get("answer"))[0]) for r in rs)
+                else:
+                    k = sum(bool(r.get("correct")) for r in rs)
+                cost = sum(r.get("cost_usd") or 0 for r in rs) / len(rs)
+                cand = (k / len(rs), -cost, k, len(rs), setup, model)  # ties: the cheaper setup per item
+                base = setup.split("~")[0]
+                if base in MEMORY:
+                    best_mem = max(best_mem, cand) if best_mem else cand
+                else:
+                    ties.setdefault(skill, []).append(cand[0])
+                    best_tool = max(best_tool, cand) if best_tool else cand
+            if best_mem or best_tool:
+                at_best = sum(1 for q in ties.get(skill, []) if best_tool and q >= best_tool[0])
+                rows.append((key, skill, len(ids), best_mem, best_tool, at_best))
+                data[f"{key}|{skill}"] = {"n": len(ids), "memory": best_mem, "tools": best_tool}
+    L = ["# What can agents do in the Bay? Every family, every skill", "",
+         "*Generated by `lab/evals/capabilities.py` from the stored runs. For each skill: the best pass rate from memory alone "
+         "(any model) and the best with tools (any setup and model), over the items each ran. Development results on candidate "
+         "benches; QA graded on v0.1.1. Per-setup detail: [SCOREBOARD.md](SCOREBOARD.md), [LADDER.md](LADDER.md).*", ""]
+    cur = None
+    for key, skill, n, mem, tool, at_best in rows:
+        if key != cur:
+            cur = key
+            L += ["", f"## {FAMILY.get(key, key)}", "", "| skill | tasks | memory alone | best with tools | setups at that rate | cheapest of them · model |",
+                  "|---|---|---|---|---|---|"]
+        f = lambda c: f"{c[2]}/{c[3]} ({c[0]:.0%})" if c else "—"  # noqa: E731
+        who = f"{system_of(tool[4])[0]} · {tool[5].split('/')[-1]}" if tool else "—"
+        L.append(f"| {SKILL.get(skill, skill)} | {n} | {f(mem)} | {f(tool)} | {at_best if tool else '—'} | {who} |")
+    OUT.write_text("\n".join(L) + "\n")
+    (LAB / "results" / "capabilities.json").write_text(json.dumps(data, indent=1, default=str))
+    fig(rows)
+    try:
+        from evals import nav
+        nav.stamp()
+    except Exception:  # noqa: BLE001
+        pass
+    print(f"{len(rows)} skills over {len({r[0] for r in rows})} families -> {OUT.relative_to(ROOT)}")
+
+
+def fig(rows):
+    """One row per family: the best memory-alone pass rate and the best with tools (means over the family's skills)."""
+    from evals.figures import FONT, FOREST, GRAY, INK, INK2, LINE, PAGE, S1, W, esc, frame, legend
+    fam = defaultdict(lambda: {"mem": [], "tool": []})
+    for key, skill, n, mem, tool, _ in rows:
+        fam[key]["mem"].append(mem[0] if mem else 0.0)
+        fam[key]["tool"].append(tool[0] if tool else 0.0)
+    order = [k for k in FAMILY if k in fam]
+    x0, x1, top, rowh = 230, W - 40, 128, 32
+    body = legend([("memory alone", GRAY, False), ("best with tools", S1, False)], 24, 92)
+    for tick in (0, 0.25, 0.5, 0.75, 1.0):
+        xx = x0 + (x1 - x0) * tick
+        body += (f'<line x1="{xx:.1f}" y1="{top - 4}" x2="{xx:.1f}" y2="{top + rowh * len(order) - 8}" stroke="{LINE}" stroke-width="1" stroke-dasharray="2 4"/>'
+                 f'<text x="{xx:.1f}" y="{top - 12}" {FONT} font-size="11.5" fill="{INK2}" text-anchor="middle">{tick:.0%}</text>')
+    y = top
+    for k in order:
+        m = sum(fam[k]["mem"]) / len(fam[k]["mem"])
+        t = sum(fam[k]["tool"]) / len(fam[k]["tool"])
+        xm, xt = x0 + (x1 - x0) * m, x0 + (x1 - x0) * t
+        body += f'<text x="{x0 - 10}" y="{y + 12}" {FONT} font-size="13" fill="{INK}" text-anchor="end">{esc(FAMILY[k])}</text>'
+        body += f'<line x1="{min(xm, xt):.1f}" y1="{y + 8}" x2="{max(xm, xt):.1f}" y2="{y + 8}" stroke="{LINE}" stroke-width="2"/>'
+        body += (f'<circle cx="{xm:.1f}" cy="{y + 8}" r="7" fill="{GRAY}" stroke="{PAGE}" stroke-width="2"><title>{esc(FAMILY[k])}, memory alone: {m:.0%}</title></circle>'
+                 f'<circle cx="{xt:.1f}" cy="{y + 8}" r="7" fill="{S1}" stroke="{PAGE}" stroke-width="2"><title>{esc(FAMILY[k])}, best with tools: {t:.0%}</title></circle>')
+        y += rowh
+    svg = frame(y + 40, "What agents can do in the Bay, family by family", "Mean over each family's skills: best pass rate from memory alone vs with tools",
+                body, "Best setup per skill, any model; details in lab/results/CAPABILITIES.md.")
+    (ROOT / "docs" / "figures" / "capability_map.svg").write_text(svg)
+
+
+if __name__ == "__main__":
+    main()

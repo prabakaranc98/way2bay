@@ -51,7 +51,8 @@ def render(batch: list[dict]) -> str:
     out = [f"Write {len(batch)} messages."]
     for it in batch:
         n = it["need"]
-        out.append(f"\n--- task {it['id']}\nSaved profile: {it['profile']}\nSituation: {n['situation']}\nThe decision: {n['decision']}\n"
+        extra = f"Also known to the assistant: {it['priorities']}\n" if it.get("priorities") else ""
+        out.append(f"\n--- task {it['id']}\nSaved profile: {it['profile']}\n{extra}Situation: {n['situation']}\nThe decision: {n['decision']}\n"
                    f"Already told the assistant matters: {'; '.join(n['objectives'])}\nThe assistant does not know yet: {n.get('not_in_profile') or 'nothing'}")
     return "\n".join(out)
 

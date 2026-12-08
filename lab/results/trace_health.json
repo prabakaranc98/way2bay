@@ -177,29 +177,31 @@
  },
  {
   "file": "openrouter__nvidia_nemotron-3.5-lightning__analyst@analytics.jsonl",
-  "items": 11,
-  "rows": 11,
+  "items": 35,
+  "rows": 35,
   "missing_traces": 0,
-  "manifests": 1,
-  "model_calls": 22,
-  "tool_calls": 11,
+  "manifests": 2,
+  "model_calls": 97,
+  "tool_calls": 63,
   "usage_share": 1.0,
   "cost_share": 1.0,
   "reasoning_text_share": 1.0,
   "tool_output_share": 1.0,
   "model_s_p50": 0.9,
-  "model_s_p90": 7.0,
+  "model_s_p90": 1.7,
   "tool_s_p50": 0.01,
   "tool_s_p90": 0.01,
-  "tool_chars_per_item": 1100,
+  "tool_chars_per_item": 707,
   "largest_tool_output": 2985,
   "finish": {
-   "stop": 11,
-   "tool_calls": 11
+   "stop": 33,
+   "tool_calls": 63,
+   "length": 1
   },
   "spikes": [
    "an-comparison-03",
-   "an-comparison-02"
+   "an-constrained_ranking-06",
+   "an-correlation-03"
   ]
  },
  {
@@ -278,28 +280,56 @@
  },
  {
   "file": "openrouter__nvidia_nemotron-3.5-lightning__bespoke@analytics.jsonl",
-  "items": 11,
-  "rows": 11,
+  "items": 35,
+  "rows": 35,
+  "missing_traces": 0,
+  "manifests": 2,
+  "model_calls": 151,
+  "tool_calls": 123,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": 1.0,
+  "model_s_p50": 0.7,
+  "model_s_p90": 1.5,
+  "tool_s_p50": 0.01,
+  "tool_s_p90": 0.03,
+  "tool_chars_per_item": 952,
+  "largest_tool_output": 1048,
+  "finish": {
+   "stop": 28,
+   "tool_calls": 123
+  },
+  "spikes": [
+   "an-constrained_ranking-05",
+   "an-constrained_ranking-04",
+   "an-constrained_ranking-02"
+  ]
+ },
+ {
+  "file": "openrouter__nvidia_nemotron-3.5-lightning__bespoke@qa2.jsonl",
+  "items": 148,
+  "rows": 148,
   "missing_traces": 0,
   "manifests": 1,
-  "model_calls": 23,
-  "tool_calls": 13,
+  "model_calls": 392,
+  "tool_calls": 244,
   "usage_share": 1.0,
   "cost_share": 1.0,
   "reasoning_text_share": 1.0,
   "tool_output_share": 1.0,
   "model_s_p50": 0.6,
-  "model_s_p90": 2.4,
-  "tool_s_p50": 0,
-  "tool_s_p90": 0.02,
-  "tool_chars_per_item": 199,
-  "largest_tool_output": 314,
+  "model_s_p90": 0.8,
+  "tool_s_p50": 0.02,
+  "tool_s_p90": 0.05,
+  "tool_chars_per_item": 372,
+  "largest_tool_output": 1116,
   "finish": {
-   "stop": 10,
-   "tool_calls": 13
+   "tool_calls": 244,
+   "stop": 148
   },
   "spikes": [
-   "an-comparison-01"
+   "qa2-count_nearby-12"
   ]
  },
  {
@@ -332,29 +362,30 @@
  },
  {
   "file": "openrouter__nvidia_nemotron-3.5-lightning__closed@analytics.jsonl",
-  "items": 11,
-  "rows": 11,
+  "items": 35,
+  "rows": 35,
   "missing_traces": 0,
-  "manifests": 1,
-  "model_calls": 11,
+  "manifests": 2,
+  "model_calls": 35,
   "tool_calls": 0,
   "usage_share": 1.0,
   "cost_share": 1.0,
   "reasoning_text_share": 1.0,
   "tool_output_share": null,
-  "model_s_p50": 4.0,
-  "model_s_p90": 16.2,
+  "model_s_p50": 3.9,
+  "model_s_p90": 12.2,
   "tool_s_p50": 0,
   "tool_s_p90": 0,
   "tool_chars_per_item": 0,
   "largest_tool_output": 0,
   "finish": {
-   "stop": 10,
-   "length": 1
+   "stop": 31,
+   "length": 4
   },
   "spikes": [
    "an-change-07",
-   "an-change-05"
+   "an-constrained_ranking-01",
+   "an-constrained_ranking-06"
   ]
  },
  {
@@ -383,6 +414,34 @@
    "life-experience-08",
    "life-experience-07",
    "life-experience-02"
+  ]
+ },
+ {
+  "file": "openrouter__nvidia_nemotron-3.5-lightning__closed@qa2.jsonl",
+  "items": 148,
+  "rows": 148,
+  "missing_traces": 0,
+  "manifests": 1,
+  "model_calls": 148,
+  "tool_calls": 0,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": null,
+  "model_s_p50": 2.5,
+  "model_s_p90": 4.7,
+  "tool_s_p50": 0,
+  "tool_s_p90": 0,
+  "tool_chars_per_item": 0,
+  "largest_tool_output": 0,
+  "finish": {
+   "stop": 146,
+   "length": 2
+  },
+  "spikes": [
+   "qa2-direction-11",
+   "qa2-direction-14",
+   "qa2-direction-02"
   ]
  },
  {
@@ -532,6 +591,31 @@
   ]
  },
  {
+  "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-hybrid~h2@fellowship.jsonl",
+  "items": 32,
+  "rows": 32,
+  "missing_traces": 0,
+  "manifests": 1,
+  "model_calls": 230,
+  "tool_calls": 198,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": 1.0,
+  "model_s_p50": 1.0,
+  "model_s_p90": 3.4,
+  "tool_s_p50": 0.01,
+  "tool_s_p90": 0.02,
+  "tool_chars_per_item": 9611,
+  "largest_tool_output": 5534,
+  "finish": {
+   "tool_calls": 198,
+   "stop": 31,
+   "length": 1
+  },
+  "spikes": []
+ },
+ {
   "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-kgrag@decide.jsonl",
   "items": 22,
   "rows": 22,
@@ -580,6 +664,30 @@
   "spikes": [
    "decide2-p1-live_frontier"
   ]
+ },
+ {
+  "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-kgrag~h2@fellowship.jsonl",
+  "items": 32,
+  "rows": 32,
+  "missing_traces": 0,
+  "manifests": 1,
+  "model_calls": 215,
+  "tool_calls": 183,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": 1.0,
+  "model_s_p50": 1.7,
+  "model_s_p90": 3.8,
+  "tool_s_p50": 0.02,
+  "tool_s_p90": 0.02,
+  "tool_chars_per_item": 29554,
+  "largest_tool_output": 17258,
+  "finish": {
+   "tool_calls": 183,
+   "stop": 32
+  },
+  "spikes": []
  },
  {
   "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-memory@decide.jsonl",
@@ -632,6 +740,30 @@
    "decide2-p1-live",
    "decide2-p1-live_frontier"
   ]
+ },
+ {
+  "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-memory~h2@fellowship.jsonl",
+  "items": 32,
+  "rows": 32,
+  "missing_traces": 0,
+  "manifests": 1,
+  "model_calls": 32,
+  "tool_calls": 0,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": null,
+  "model_s_p50": 12.9,
+  "model_s_p90": 16.4,
+  "tool_s_p50": 0,
+  "tool_s_p90": 0,
+  "tool_chars_per_item": 0,
+  "largest_tool_output": 0,
+  "finish": {
+   "length": 23,
+   "stop": 9
+  },
+  "spikes": []
  },
  {
   "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-program@decide.jsonl",
@@ -709,6 +841,31 @@
   ]
  },
  {
+  "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-program~h2@fellowship.jsonl",
+  "items": 32,
+  "rows": 32,
+  "missing_traces": 0,
+  "manifests": 1,
+  "model_calls": 124,
+  "tool_calls": 92,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": 1.0,
+  "model_s_p50": 1.8,
+  "model_s_p90": 5.6,
+  "tool_s_p50": 0,
+  "tool_s_p90": 0.01,
+  "tool_chars_per_item": 5076,
+  "largest_tool_output": 3925,
+  "finish": {
+   "tool_calls": 92,
+   "stop": 31,
+   "length": 1
+  },
+  "spikes": []
+ },
+ {
   "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-search@decide.jsonl",
   "items": 22,
   "rows": 22,
@@ -757,6 +914,31 @@
   "spikes": [
    "decide2-p5-live_frontier"
   ]
+ },
+ {
+  "file": "openrouter__nvidia_nemotron-3.5-lightning__decide-search~h2@fellowship.jsonl",
+  "items": 32,
+  "rows": 32,
+  "missing_traces": 0,
+  "manifests": 1,
+  "model_calls": 309,
+  "tool_calls": 277,
+  "usage_share": 1.0,
+  "cost_share": 1.0,
+  "reasoning_text_share": 1.0,
+  "tool_output_share": 1.0,
+  "model_s_p50": 0.8,
+  "model_s_p90": 3.4,
+  "tool_s_p50": 0.01,
+  "tool_s_p90": 0.02,
+  "tool_chars_per_item": 2640,
+  "largest_tool_output": 1776,
+  "finish": {
+   "tool_calls": 277,
+   "stop": 28,
+   "length": 4
+  },
+  "spikes": []
  },
  {
   "file": "openrouter__nvidia_nemotron-3.5-lightning__discover-agenticrag@discovery.jsonl",

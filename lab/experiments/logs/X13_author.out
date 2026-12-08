@@ -1,0 +1,5 @@
+aggregation            proposed  6 kept  6  $0.0068  80.0s 
+correlation            proposed  6 kept  6  $0.0029  28.8s 
+constrained_ranking    proposed  6 kept  6  $0.0058  55.0s 
+spatial_join           proposed  6 kept  6  $0.0042  47.4s 
+kept 35 candidates total -> lab/data/baygeobench_analytics_candidates.json · run $0.0197 · ledger $8.4935

@@ -138,7 +138,7 @@ async def main_async(a):
         if it["id"] in drafts:
             x = {k: v for k, v in it.items() if k != "need"}
             x.update(text=drafts[it["id"]] + "\n\n" + it["answer_format"], request=drafts[it["id"]], profile=store[it["persona"]]["profile"],
-                     priorities=f"For {it['need']['situation']}, they have said what matters to them: " + "; ".join(it["need"]["objectives"]) + ".",
+                     priorities=it.get("priorities") or (f"For {it['need']['situation']}, they have said what matters to them: " + "; ".join(it["need"]["objectives"]) + "."),
                      need=it["need"], writer=mid)
             out.append(x)
     bench = {**{k: v for k, v in sk.items() if k != "items"}, "version": sk["version"].replace("skeleton", "candidates"), "n": len(out), "items": out}

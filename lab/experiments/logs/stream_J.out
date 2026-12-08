@@ -1,0 +1,7 @@
+budget: ledger left $1.539 · key left 1.4272337900000007 · planning reserve $0.25
+  X12|nemotron|closed|r1|                                      0/148 est $0.045  (this arm and model)
+  X12|nemotron|bespoke|r1|                                     0/148 est $0.023  (this arm and model)
+estimated total $0.068 of $1.427 left
+  [11:55:58] X12|nemotron|closed|r1| → complete
+  [11:57:08] X12|nemotron|bespoke|r1| → complete
+ledger $8.5678 · key {'usage': 8.709338087, 'limit': 10, 'limit_remaining': 1.2906619129999992, 'is_free_tier': False}

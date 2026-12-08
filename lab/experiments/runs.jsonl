@@ -60,3 +60,13 @@
 {"t": "2026-12-08T11:08:48", "cell": "X10|nemotron|decide-program|r1|h2", "estimate_usd": 0.0288, "cost_usd": 0.03182, "done_before": 0, "done_after": 22, "outcome": "complete"}
 {"t": "2026-12-08T11:15:03", "cell": "X10|nemotron|decide-hybrid|r1|h2", "estimate_usd": 0.0345, "cost_usd": 0.02612, "done_before": 0, "done_after": 22, "outcome": "complete"}
 {"t": "2026-12-08T11:15:27", "cell": "X8|nemotron|decide-program|r1|", "estimate_usd": 0.0288, "cost_usd": 0.02085, "done_before": 0, "done_after": 22, "outcome": "complete"}
+{"t": "2026-12-08T11:55:41", "cell": "X11|nemotron|decide-memory|r1|h2", "estimate_usd": 0.0266, "cost_usd": 0.04068, "done_before": 0, "done_after": 32, "outcome": "complete"}
+{"t": "2026-12-08T11:55:58", "cell": "X12|nemotron|closed|r1|", "estimate_usd": 0.0448, "cost_usd": 0.03877, "done_before": 0, "done_after": 148, "outcome": "complete"}
+{"t": "2026-12-08T11:57:08", "cell": "X12|nemotron|bespoke|r1|", "estimate_usd": 0.0228, "cost_usd": 0.01674, "done_before": 0, "done_after": 148, "outcome": "complete"}
+{"t": "2026-12-08T11:58:00", "cell": "X11|nemotron|decide-search|r1|h2", "estimate_usd": 0.0418, "cost_usd": 0.05061, "done_before": 0, "done_after": 32, "outcome": "complete"}
+{"t": "2026-12-08T11:59:42", "cell": "X11|nemotron|decide-hybrid|r1|h2", "estimate_usd": 0.0396, "cost_usd": 0.04726, "done_before": 0, "done_after": 32, "outcome": "complete"}
+{"t": "2026-12-08T12:01:52", "cell": "X11|nemotron|decide-kgrag|r1|h2", "estimate_usd": 0.0607, "cost_usd": 0.07025, "done_before": 0, "done_after": 32, "outcome": "complete"}
+{"t": "2026-12-08T12:03:24", "cell": "X11|nemotron|decide-program|r1|h2", "estimate_usd": 0.0395, "cost_usd": 0.04286, "done_before": 0, "done_after": 32, "outcome": "complete"}
+{"t": "2026-12-08T12:05:56", "cell": "X13|nemotron|closed|r1|", "estimate_usd": 0.007, "cost_usd": 0.01207, "done_before": 11, "done_after": 35, "outcome": "complete"}
+{"t": "2026-12-08T12:06:32", "cell": "X13|nemotron|bespoke|r1|", "estimate_usd": 0.0034, "cost_usd": 0.01064, "done_before": 11, "done_after": 35, "outcome": "complete"}
+{"t": "2026-12-08T12:07:01", "cell": "X13|nemotron|analyst|r1|", "estimate_usd": 0.0351, "cost_usd": 0.01032, "done_before": 11, "done_after": 35, "outcome": "complete"}

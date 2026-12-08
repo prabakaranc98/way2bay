@@ -8,9 +8,9 @@
 
 | setup | model | runs | pass | answered | grounded | recovered | ref ops |
 |---|---|---|---|---|---|---|---|
-| SQL analyst (every table) | nemotron-3.5-lightning | 11 | 5 | 9 | — | 1.00 | — |
-| bespoke map tools | nemotron-3.5-lightning | 11 | 4 | 7 | — | 1.00 | — |
-| memory (no tools) | nemotron-3.5-lightning | 11 | 4 | 9 | — | — | — |
+| SQL analyst (every table) | nemotron-3.5-lightning | 35 | 26 | 31 | — | 1.00 | — |
+| bespoke map tools | nemotron-3.5-lightning | 35 | 9 | 24 | — | 1.00 | — |
+| memory (no tools) | nemotron-3.5-lightning | 35 | 11 | 30 | — | — | — |
 | SQL analyst (every table) | qwen4-35b-a3b | 11 | 11 | 11 | — | 1.00 | — |
 | bespoke map tools | qwen4-35b-a3b | 11 | 4 | 11 | — | 1.00 | — |
 | memory (no tools) | qwen4-35b-a3b | 11 | 5 | 10 | — | — | — |
@@ -113,6 +113,16 @@
 | Spatial-RAG-style ~h2 | nemotron-3.5-lightning | 25 | 12 | 24 | 0.88 | — | — |
 | hybrid search | nemotron-3.5-lightning | 25 | 2 | 9 | 0.84 | 1.00 | — |
 
+## fellowship
+
+| setup | model | runs | pass | answered | grounded | recovered | ref ops |
+|---|---|---|---|---|---|---|---|
+| hybrid search ~h2 | nemotron-3.5-lightning | 32 | 8 | 30 | 0.90 | 1.00 | — |
+| knowledge-graph RAG ~h2 | nemotron-3.5-lightning | 32 | 8 | 32 | 0.89 | — | — |
+| memory (no tools) ~h2 | nemotron-3.5-lightning | 32 | 2 | 7 | — | — | — |
+| graph program ~h2 | nemotron-3.5-lightning | 32 | 8 | 31 | 0.82 | 1.00 | 0.41 |
+| keyword search ~h2 | nemotron-3.5-lightning | 32 | 7 | 24 | 0.96 | 1.00 | — |
+
 ## life
 
 | setup | model | runs | pass | answered | grounded | recovered | ref ops |
@@ -157,6 +167,13 @@
 | memory (no tools) | inkling-2-mini | 148 | 56 | 107 | — | — | — |
 | map tools + SQL | inkling-2-mini | 148 | 142 | 148 | — | 1.00 | — |
 | SQL over places | inkling-2-mini | 148 | 142 | 148 | — | 1.00 | — |
+
+## qa2
+
+| setup | model | runs | pass | answered | grounded | recovered | ref ops |
+|---|---|---|---|---|---|---|---|
+| bespoke map tools | nemotron-3.5-lightning | 148 | 145 | 145 | — | 1.00 | — |
+| memory (no tools) | nemotron-3.5-lightning | 148 | 87 | 144 | — | — | — |
 
 ## The process judges
 
