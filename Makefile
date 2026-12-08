@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 PORT ?= 8000
 
-.PHONY: figures diagrams disc-personas disc-check disc-run disc-judge disc-analyze disc-traces server setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
+.PHONY: replay figures diagrams disc-personas disc-check disc-run disc-judge disc-analyze disc-traces server setup data fetch build eval eval-v1 eval-v1-1 eval-v2 eval-v2-baseline a05 b01-check test serve smoke lab-bench lab-baselines mcp mcp-check lab-check lab-run lab-analyze lab-export lab-pack lab-summary lab-serve
 
 setup:            ## create the Python environment
 	uv venv .venv --python 3.12
@@ -138,3 +138,6 @@ disc-analyze:     ## free: checker measures, unexpectedness, judge, programs -> 
 
 disc-traces:      ## paid: the trace analyst agent reads the traces -> lab/results/TRACE_FINDINGS_DISCOVERY.md
 	$(PY) lab/evals/trace_findings.py $(ARGS)
+
+replay:           ## the discovery replay page's data from the traces; the README GIF (needs `make server`, Playwright, Chrome, ffmpeg)
+	$(PY) lab/evals/export_replay.py && $(PY) lab/evals/replay_gif.py

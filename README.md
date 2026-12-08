@@ -4,7 +4,7 @@
 what AI agents can discover in it.**
 
 [The map](https://pracha.me/way2bay/) · [Tools for agents (MCP)](https://pracha.me/way2bay/site/mcp/) ·
-[The Bay as a graph](https://pracha.me/way2bay/site/graph/) · [The Lab](https://pracha.me/way2bay/lab/) ·
+[The Bay as a graph](https://pracha.me/way2bay/site/graph/) · [Discovery replay](https://pracha.me/way2bay/site/discovery/) · [The Lab](https://pracha.me/way2bay/lab/) ·
 [Discovery study](lab/DISCOVERY.md) · [All results](lab/RESULTS.md)
 
 I started way2bay by stacking GIS data to explore San Francisco and the Bay and find interesting places in and around
@@ -56,12 +56,17 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
 | **plan** a day, a routine, a move? (51 life tasks) | 0-16% | **98%** (Qwen 4 35B) with a symbolic planner | the planner does the search: $0.00043 instead of $0.0011 per pass |
 | **discover** what a person didn't know to ask for? (25 persona tasks) | 0 places | **3.9 new places** per request (Qwen) with graph programs | the engine does the search: 5 calls instead of 22 with a search box |
 
+<p align="center"><a href="https://pracha.me/way2bay/site/discovery/?task=disc-p0-way_home"><img src="docs/figures/replay/p0-way_home.png" alt="One request, two setups, on the map: a persona's way home from Stanford, curious about buried creeks; the graph program's picks (4 of 5 discovered) and the program loop's (3 of 5), with each judge's scores and critique" width="100%"></a></p>
+<p align="center"><i>One persona request, answered by a graph program and by a program loop, with the checker's verdict and both judges' critiques.
+<a href="https://pracha.me/way2bay/site/discovery/">Replay any request</a> · <a href="docs/figures/replay/p0-meet.png">another card</a></i></p>
+
 <p align="center"><img src="docs/figures/program_vs_loop_meet.svg" alt="Program vs program loop on one request: the program is a funnel that narrows from 26 stations to 12 places, 4 of 4 picks discovered; the loop is a tree of hypotheses, each starting from one station, mostly unfiltered, 3 of 5 picks discovered" width="100%"></p>
 
 | Go to | What it is |
 |---|---|
 | [pracha.me/way2bay](https://pracha.me/way2bay/) | the map |
 | [the graph page](https://pracha.me/way2bay/site/graph/) | the Bay as a graph: what you can reach, by rail and on foot |
+| [the discovery replay](https://pracha.me/way2bay/site/discovery/) | watch agents discover, step by step on the map, setup against setup |
 | [the MCP server](https://pracha.me/way2bay/site/mcp/) | the tools, for any agent: `uv run https://pracha.me/way2bay/site/mcp/way2bay_mcp.py` |
 | [the Lab page](https://pracha.me/way2bay/lab/) · [lab/README.md](lab/README.md) | benchmarks, results, and how the code is laid out |
 | [lab/DISCOVERY.md](lab/DISCOVERY.md) · [lab/RESULTS.md](lab/RESULTS.md) | the studies: discovery (C08); retrieval, plans, the solver and the graph (C01-C07) |
@@ -69,6 +74,11 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
 ## Discovery: retrieval or discovery?
 
 *Study C08, pilot 2026-12-07: 3 models × 5 setups × 25 tasks, plus a second round. Full write-up: [lab/DISCOVERY.md](lab/DISCOVERY.md).*
+
+<p align="center"><a href="https://pracha.me/way2bay/site/discovery/"><img src="docs/figures/discovery_replay.gif" alt="Discovery replay on the map: the same request answered by a graph program and by a program loop, step by step: stations touched, places shown (green: worth discovering), and the final picks labelled on the map" width="100%"></a></p>
+<p align="center"><b><a href="https://pracha.me/way2bay/site/discovery/">Open the interactive replay</a></b>: any of the 25 requests, any two setups, any model, step by step on the map.</p>
+<p align="center">Share cards (the picks, the checker's verdict and the judges' critiques): <a href="docs/figures/replay/p0-way_home.png">the way home</a> ·
+<a href="docs/figures/replay/p0-meet.png">meeting a friend</a> (<a href="docs/figures/replay/p0-meet.gif">replay</a>). Recorded by <code>make replay</code>.</p>
 
 ### The problem
 

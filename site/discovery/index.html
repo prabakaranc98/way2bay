@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery replay · way2bay</title>
+<meta name="description" content="Watch AI agents discover places in the Bay Area, step by step, on the map: search box, graph tools, graph programs and a hypothesis loop, side by side.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<style>
+  :root { --page:#ffffff; --zone:#f6f5ef; --line:#dcdccf; --ink:#2b2f28; --ink2:#5d6557; --forest:#1d4a32; --olive:#666c3a;
+          --good:#0f8f76; --known:#3567b0; --out:#c2602a; --none:#a3a79b;
+          --search:#c2602a; --graph:#0f8f76; --program:#b8890f; --loop:#b8588c;
+          --sans:"Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:15px/1.5 var(--sans); }
+  header { max-width:1180px; margin:0 auto; padding:22px 20px 6px; }
+  h1 { margin:0; color:var(--forest); font-size:26px; letter-spacing:-.01em; }
+  .lede { margin:6px 0 0; color:var(--ink2); max-width:860px; }
+  .back { font-size:13px; color:var(--olive); text-decoration:none; }
+  .controls { max-width:1180px; margin:12px auto 0; padding:12px 20px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center;
+              background:var(--zone); border-radius:14px; }
+  .controls label { font-size:12px; color:var(--ink2); display:flex; flex-direction:column; gap:3px; }
+  select, button, input[type=range] { font:inherit; font-size:14px; color:var(--ink); }
+  select { background:#fff; border:1px solid var(--line); border-radius:9px; padding:6px 9px; max-width:420px; }
+  button { background:#fff; border:1px solid var(--line); border-radius:9px; padding:7px 13px; cursor:pointer; }
+  button.primary { background:var(--forest); color:#fff; border-color:var(--forest); min-width:92px; }
+  .stepper { display:flex; align-items:center; gap:8px; flex:1 1 260px; }
+  .stepper input { flex:1; accent-color:var(--forest); }
+  #stepno { font-size:13px; color:var(--ink2); min-width:92px; text-align:right; }
+  .request { max-width:1180px; margin:12px auto 0; padding:0 20px; }
+  .request .q { font-style:italic; }
+  .request .c { color:var(--ink2); font-size:13.5px; margin-top:4px; }
+  .panels { max-width:1180px; margin:14px auto 0; padding:0 20px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width: 860px) { .panels { grid-template-columns:1fr; } }
+  .panel { background:var(--zone); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .phead { display:flex; align-items:center; gap:10px; }
+  .chip { display:inline-flex; align-items:center; gap:7px; font-weight:700; color:var(--forest); font-size:16px; }
+  .chip i { width:12px; height:12px; border-radius:4px; display:inline-block; }
+  .phead select { margin-left:auto; font-size:13px; padding:4px 7px; }
+  .map { height:430px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#eef0ea; }
+  .cap { min-height:104px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13.5px; }
+  .cap .k { font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--olive); font-weight:700; }
+  .cap .l { margin-top:3px; }
+  .cap .n { margin-top:5px; color:var(--ink2); display:flex; align-items:center; gap:8px; }
+  .meter { flex:0 0 120px; height:8px; background:#e4e6dd; border-radius:4px; overflow:hidden; }
+  .meter b { display:block; height:100%; background:var(--good); }
+  .picks { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .pk { font-size:12.5px; padding:3px 9px; border-radius:999px; color:#fff; }
+  .meaning { max-width:1180px; margin:12px auto 0; padding:0 20px; }
+  .meaning div { background:#fff; border:1px solid var(--line); border-left:5px solid var(--good); border-radius:12px; padding:10px 14px; font-size:13.5px; }
+  .meaning b { color:var(--forest); }
+  .how { color:var(--ink2); margin-top:4px; }
+  .verdict { margin-top:9px; padding-top:8px; border-top:1px solid var(--line); }
+  .verdict .k { margin-bottom:4px; }
+  .jrow { display:grid; grid-template-columns: 138px repeat(4, 1fr); gap:6px; align-items:center; font-size:12px; margin:3px 0; }
+  .jrow .nm { font-weight:600; color:var(--ink); }
+  .sc { display:flex; align-items:center; gap:4px; color:var(--ink2); }
+  .sc .bar { flex:1; height:6px; background:#e4e6dd; border-radius:3px; overflow:hidden; }
+  .sc .bar b { display:block; height:100%; background:var(--forest); }
+  .why { font-size:12.5px; color:var(--ink); font-style:italic; margin:2px 0 6px; }
+  .legend { max-width:1180px; margin:12px auto 30px; padding:0 20px; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--ink2); }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .dot { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .ring { width:12px; height:12px; border-radius:50%; display:inline-block; border:2.5px solid var(--ink2); background:#fff; }
+  body.capture header, body.capture .controls, body.capture .phead select { display:none; }
+  body.capture .request { margin-top:14px; }
+  .maplibregl-ctrl-attrib { font-size:10px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../../">← way2bay</a> · <a class="back" href="../../lab/">the Lab</a> · <a class="back" href="https://github.com/prabakaranc98/way2bay/blob/main/lab/DISCOVERY.md">the study</a>
+  <h1>Discovery replay</h1>
+  <p class="lede">A person with a curiosity asks for something they cannot name. Watch the same model answer the same request in two
+  setups, step by step, on the map: the stations it touches, the places it is shown (green: worth discovering for this person),
+  and, at the end, what it picks.</p>
+</header>
+<div class="controls">
+  <label>model<select id="model"></select></label>
+  <label>request<select id="task"></select></label>
+  <button class="primary" id="play">▶ play</button>
+  <button id="prev" aria-label="previous step">◀</button>
+  <button id="next" aria-label="next step">▶</button>
+  <div class="stepper"><input type="range" id="slider" min="0" max="1" value="0" aria-label="step"><span id="stepno"></span></div>
+</div>
+<div class="request"><div class="q" id="req"></div><div class="c" id="cur"></div></div>
+<div class="meaning"><div><b>What counts as discovered.</b> A real place, within this person's limits (the stations the request allows,
+their walk), and new to them: not around their home, and not what a search for their request would return. The checker decides
+that from the data. Whether a list speaks to the curiosity is for the <b>judges</b>: two LLMs from other model families, blind,
+in both orders, scoring 1-5 and writing a short critique.</div></div>
+<div class="panels">
+  <div class="panel" id="P0"><div class="phead"><span class="chip"><i></i><span class="t"></span></span><select></select></div><div class="map"></div><div class="cap"></div></div>
+  <div class="panel" id="P1"><div class="phead"><span class="chip"><i></i><span class="t"></span></span><select></select></div><div class="map"></div><div class="cap"></div></div>
+</div>
+<div class="legend">
+  <span><i class="dot" style="background:#cfe5d9"></i>stations the request allows</span>
+  <span><i class="ring"></i>stations the agent touched</span>
+  <span><i class="dot" style="background:var(--good)"></i>a place shown, worth discovering</span>
+  <span><i class="dot" style="background:var(--none)"></i>a place shown, not (known, famous or outside)</span>
+  <span>picks: <i class="dot" style="background:var(--good)"></i>discovered <i class="dot" style="background:var(--known)"></i>known or searchable <i class="dot" style="background:var(--out)"></i>outside the request</span>
+</div>
+<script>
+const ARMCOL = { "discover-search": "#c2602a", "discover-graph": "#0f8f76", "discover-program": "#b8890f", "discover-loop": "#b8588c" };
+const BRANCH = ["#b8588c", "#6c4fb0", "#3567b0", "#c2602a", "#8a6a1c", "#5d6557", "#d0789f", "#4b7bd0"];
+const HOW = { "discover-search": "A search box: the model guesses where to look and which words to use, one query at a time, and checks every result in its head.",
+  "discover-graph": "Graph tools: the model walks the rail graph one hop per call and keeps the frontier in mind.",
+  "discover-program": "A graph program: the model states the whole request once (where, what, minus what they know, minus the famous, spread) and the engine does the search; then it tightens the program.",
+  "discover-loop": "A program loop: the model splits the curiosity into hypotheses, writes a short program for each, compares what comes back, and picks by hand." };
+const DIMS = [["curiosity", "curiosity"], ["fit", "fit"], ["surprise", "surprise"], ["explanation", "reasons"]];
+const PICK = { discovered: "#0f8f76", lookup: "#3567b0", known: "#3567b0", off_request: "#c2602a", wrong_kind: "#c2602a" };
+const q = new URLSearchParams(location.search);
+const S = { model: q.get("model") || "qwen_qwen4-35b-a3b", task: q.get("task") || "disc-p0-meet",
+            arms: [q.get("left") || "discover-program", q.get("right") || "discover-loop"], step: +(q.get("step") || 0), playing: false };
+if (q.get("capture")) document.body.classList.add("capture");
+let D, NODES, RAIL, maps = [], ready = 0;
+const $ = (s, r = document) => r.querySelector(s);
+
+Promise.all([fetch("../data/discovery_replay.json").then(r => r.json()), fetch("../data/graph_nodes.json").then(r => r.json()),
+             fetch("../data/rail_edges.json").then(r => r.json())]).then(([d, nodes, rail]) => {
+  D = d; NODES = Object.fromEntries(nodes.nodes.map(n => [n.id, n])); RAIL = rail.edges;
+  for (const [k, v] of Object.entries(D.models)) $("#model").add(new Option(v, k, false, k === S.model));
+  fillTasks();
+  ["P0", "P1"].forEach((id, i) => {
+    const sel = $(`#${id} select`);
+    for (const [k, v] of Object.entries(D.arms)) sel.add(new Option(v, k, false, k === S.arms[i]));
+    sel.onchange = () => { S.arms[i] = sel.value; S.step = 0; render(true); };
+    const m = new maplibregl.Map({ container: $(`#${id} .map`), style: "https://tiles.openfreemap.org/styles/positron",
+      bounds: [[-122.55, 37.3], [-121.9, 37.95]], attributionControl: { compact: true }, preserveDrawingBuffer: true, interactive: !q.get("capture") });
+    m.on("load", () => { setup(m); if (++ready === 2) render(true); });
+    maps.push(m);
+  });
+});
+
+function fillTasks() {
+  const sel = $("#task"); sel.innerHTML = "";
+  for (const t of D.tasks) {
+    const label = `${t.persona} · ${t.intent.replace("_", " ")} · ${t.request.slice(0, 60)}…`;
+    sel.add(new Option(label, t.id, false, t.id === S.task));
+  }
+}
+const fc = (features) => ({ type: "FeatureCollection", features });
+const pt = (lon, lat, props = {}) => ({ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] }, properties: props });
+
+function setup(m) {
+  const seen = new Set(), lines = [];
+  for (const e of RAIL) {
+    const a = NODES[e.u], b = NODES[e.v], key = [e.u, e.v].sort().join("|");
+    if (!a || !b || seen.has(key)) continue; seen.add(key);
+    lines.push({ type: "Feature", geometry: { type: "LineString", coordinates: [[a.lon, a.lat], [b.lon, b.lat]] }, properties: {} });
+  }
+  m.addSource("rail", { type: "geojson", data: fc(lines) });
+  m.addLayer({ id: "rail", type: "line", source: "rail", paint: { "line-color": "#8f9488", "line-width": 2, "line-opacity": .55 } });
+  for (const s of ["allowed", "places-old", "places", "touched-old", "touched", "picks"]) m.addSource(s, { type: "geojson", data: fc([]) });
+  m.addLayer({ id: "allowed", type: "circle", source: "allowed", paint: { "circle-radius": 9, "circle-color": "#cfe5d9", "circle-opacity": .9 } });
+  m.addLayer({ id: "places-old", type: "circle", source: "places-old", paint: { "circle-radius": 2.6, "circle-color": ["get", "c"], "circle-opacity": .35 } });
+  m.addLayer({ id: "touched-old", type: "circle", source: "touched-old", paint: { "circle-radius": 5, "circle-color": "#ffffff", "circle-stroke-width": 2, "circle-stroke-color": ["get", "c"], "circle-stroke-opacity": .35, "circle-opacity": .6 } });
+  m.addLayer({ id: "touched", type: "circle", source: "touched", paint: { "circle-radius": 6, "circle-color": "#ffffff", "circle-opacity": .7, "circle-stroke-width": 2.4, "circle-stroke-color": ["get", "c"] } });
+  m.addLayer({ id: "places", type: "circle", source: "places", paint: { "circle-radius": 5.5, "circle-color": ["get", "c"], "circle-stroke-width": 1.5, "circle-stroke-color": "#ffffff" } });
+  m.addLayer({ id: "picks", type: "circle", source: "picks", paint: { "circle-radius": 10, "circle-color": ["get", "c"], "circle-stroke-width": 3, "circle-stroke-color": "#ffffff" } });
+  m.addLayer({ id: "picks-label", type: "symbol", source: "picks", layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12,
+    "text-offset": [0, 1.35], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#1d4a32", "text-halo-color": "#ffffff", "text-halo-width": 2 } });
+}
+
+function verdict(arm) {
+  const J = (((D.judges || {})[S.model] || {})[arm] || {})[S.task];
+  if (!J) return `<div class="verdict"><div class="k">the judges</div><div class="how">not judged for this model and setup</div></div>`;
+  let h = `<div class="verdict"><div class="k">the judges · 1-5, mean of both orders</div>`;
+  for (const [jn, v] of Object.entries(J)) {
+    const note = v.set && v.set !== "main" ? `<div class="how" style="font-size:11.5px">${(D.judge_names || {})[jn] || jn} judged this list in a separate comparison with the round-2 program setups.</div>` : "";
+    h += note + `<div class="jrow"><span class="nm">${(D.judge_names || {})[jn] || jn}</span>` +
+      DIMS.map(([k, lab]) => `<span class="sc" title="${lab}: ${v.scores[k]}">${lab}<span class="bar"><b style="width:${((v.scores[k] - 1) / 4 * 100).toFixed(0)}%"></b></span>${v.scores[k].toFixed(1)}</span>`).join("") + `</div>`;
+    if (v.why && v.why[0]) h += `<div class="why">“${v.why[0]}”</div>`;
+  }
+  return h + `</div>`;
+}
+function run(i) { return (((D.runs[S.model] || {})[S.arms[i]]) || {})[S.task]; }
+function maxStep() { return Math.max(...[0, 1].map(i => (run(i) ? run(i).steps.length : 0))) + 1; }
+
+function render(fit) {
+  if (!D || ready < 2) return;
+  const t = D.tasks.find(x => x.id === S.task);
+  $("#req").textContent = `“${t.request}”`;
+  $("#cur").textContent = `Curiosity: ${t.curiosity}`;
+  const M = maxStep();
+  $("#slider").max = M; $("#slider").value = Math.min(S.step, M);
+  $("#stepno").textContent = S.step === 0 ? "the request" : S.step >= M ? "the picks" : `step ${S.step} of ${M - 1}`;
+  const bounds = new maplibregl.LngLatBounds();
+  t.allowed.forEach(k => bounds.extend(D.stations[k].slice(0, 2)));
+  [0, 1].forEach(i => {
+    const r = run(i), m = maps[i], arm = S.arms[i], col = ARMCOL[arm];
+    const P = $(`#P${i}`);
+    $(".chip i", P).style.background = col; $(".chip .t", P).textContent = D.arms[arm];
+    m.getSource("allowed").setData(fc(t.allowed.map(k => pt(...D.stations[k].slice(0, 2), { name: D.stations[k][2] }))));
+    const cap = $(".cap", P);
+    if (!r) { ["places", "places-old", "touched", "touched-old", "picks"].forEach(s => m.getSource(s).setData(fc([]))); cap.innerHTML = `<div class="k">no run</div>`; return; }
+    const n = r.steps.length, cur = Math.min(S.step, n), done = S.step > n;
+    const colorOf = st => arm === "discover-loop" ? BRANCH[(st.branch || 0) % BRANCH.length] : col;
+    const old = r.steps.slice(0, Math.max(0, cur - 1)), now = cur >= 1 ? r.steps[cur - 1] : null;
+    const placeFeat = (st, big) => st.places.map(([k, g]) => pt(...D.places[k].slice(0, 2), { c: g ? "#0f8f76" : "#a3a79b" }));
+    m.getSource("places-old").setData(fc(old.flatMap(st => placeFeat(st))));
+    m.getSource("touched-old").setData(fc(old.flatMap(st => st.stations.map(k => pt(...D.stations[k].slice(0, 2), { c: colorOf(st) })))));
+    m.getSource("places").setData(fc(now && !done ? placeFeat(now) : []));
+    m.getSource("touched").setData(fc(now && !done ? now.stations.map(k => pt(...D.stations[k].slice(0, 2), { c: colorOf(now) })) : []));
+    m.getSource("picks").setData(fc(done ? r.picks.filter(p => p[0] !== null).map(([k, name, s]) => pt(...D.places[k].slice(0, 2), { c: PICK[s] || "#a3a79b", name })) : []));
+    r.steps.forEach(st => st.places.forEach(([k]) => bounds.extend(D.places[k].slice(0, 2))));
+    r.picks.forEach(([k]) => { if (k !== null) bounds.extend(D.places[k].slice(0, 2)); });
+    if (S.step === 0) {
+      cap.innerHTML = `<div class="k">${n} ${arm === "discover-search" ? "searches" : arm === "discover-graph" ? "hops" : "programs"}</div><div class="l">${HOW[arm]}</div><div class="how">Press play to watch it, one step at a time.</div>`;
+    } else if (done) {
+      const nd = r.picks.filter(p => p[2] === "discovered").length;
+      cap.innerHTML = `<div class="k">the picks · ${nd} of ${r.picks.length} discovered${r.passed ? " · passed" : ""}</div>` +
+        `<div class="picks">${r.picks.map(([k, name, s]) => `<span class="pk" style="background:${PICK[s] || "#a3a79b"}" title="${s}">${name}</span>`).join("") || "<span>no picks (" + r.stop + ")</span>"}</div>` +
+        verdict(arm);
+    } else {
+      const g = now.places.filter(p => p[1]).length, tot = now.places.length;
+      const share = tot ? g / tot : 0;
+      const branch = arm === "discover-loop" ? ` · hypothesis ${(now.branch || 0) + 1}` : "";
+      cap.innerHTML = `<div class="k" style="color:${colorOf(now)}">step ${cur} of ${n}${branch}${now.error ? " · rejected by the engine" : ""}</div>` +
+        `<div class="l">${now.label}</div>` +
+        `<div class="n">${now.count ?? 0} found · ${tot} shown <span class="meter"><b style="width:${(share * 100).toFixed(0)}%"></b></span> ${tot ? Math.round(share * 100) + "% worth discovering" : ""}</div>`;
+    }
+  });
+  if (fit && !bounds.isEmpty()) maps.forEach(m => m.fitBounds(bounds, { padding: 36, duration: 0, maxZoom: 13.5 }));
+  const u = new URL(location); u.searchParams.set("model", S.model); u.searchParams.set("task", S.task);
+  u.searchParams.set("left", S.arms[0]); u.searchParams.set("right", S.arms[1]); u.searchParams.set("step", S.step);
+  if (!q.get("capture")) history.replaceState(null, "", u);
+}
+
+let timer = null;
+function play() {
+  if (timer) { clearInterval(timer); timer = null; $("#play").textContent = "▶ play"; return; }
+  if (S.step >= maxStep()) S.step = 0;
+  $("#play").textContent = "⏸ pause";
+  timer = setInterval(() => { S.step++; render(false); if (S.step >= maxStep()) play(); }, 1500);
+}
+$("#play").onclick = play;
+$("#prev").onclick = () => { S.step = Math.max(0, S.step - 1); render(false); };
+$("#next").onclick = () => { S.step = Math.min(maxStep(), S.step + 1); render(false); };
+$("#slider").oninput = e => { S.step = +e.target.value; render(false); };
+$("#model").onchange = e => { S.model = e.target.value; S.step = 0; render(true); };
+$("#task").onchange = e => { S.task = e.target.value; S.step = 0; render(true); };
+</script>
+</body>
+</html>
