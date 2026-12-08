@@ -170,6 +170,74 @@ reached it, is in [CAPABILITIES.md](lab/results/CAPABILITIES.md).*
 | [lab/DISCOVERY.md](lab/DISCOVERY.md) · [lab/RESULTS.md](lab/RESULTS.md) | the studies: discovery (C08); retrieval, plans, the solver and the graph (C01-C07) |
 | [way2bay-bench](https://huggingface.co/datasets/prabakaranchandran/way2bay-bench) · [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces) | the tasks and every agent run, on Hugging Face |
 
+### This sprint: how the work is set up (2026-12-07 → 2026-12-08)
+
+<p align="center"><img src="docs/lab_loop.svg" alt="The Lab loop: personas become tasks through writer agents and code checks, a task audit gates them; registered experiments run agents whose every call is traced; checkers score outcomes and code plus a blind judge score the process; one scoreboard; traces feed an explorer and datasets; development agents improve the tasks" width="100%"></p>
+
+**Tasks.**
+- Six families, 531 tasks: look-ups, GIS analytics, plans and the Bay as a graph, decisions, fellowship, discovery.
+- Each family has a realistic version: a short request in the person's words, with their profile and priorities in the
+  agent's context and the house rules stated once.
+- Writer agents produce the text; code checks every fact; an auditor rates realism and coverage and gates a bench before
+  agents run on it ([task audit](lab/results/TASK_AUDIT.md), [benchmark spec](lab/BENCH.md)).
+
+**Experiments.**
+- A registry of experiments X1-X14, each with its question, hypothesis, source and cap ([plan](lab/experiments/plan.json)).
+- A runner that prices cells from past costs and runs only what is missing, with models in parallel.
+- Gates stop a model that never answers. Budget checks run before every cell, a watchdog kills runs that hang, and a run
+  never mixes two setups ([status](lab/results/EXPERIMENTS.md)).
+
+**Harness.**
+- Agents use LangChain `create_agent` with tools from the MCP server.
+- Harness v2 adds a final answer step at the call limit and plain working rules. This is the single biggest fix for
+  realistic tasks.
+
+**Evaluation.**
+- Every metric is defined once ([scoreboard](lab/results/SCOREBOARD.md): pass over the items run, pass^k from same-setup
+  repeats, endings, calls, tokens, cost per pass).
+- A [self-check](lab/results/HARNESS_CHECK.md) of every checker, and process evaluation by code and a blind judge
+  ([process](lab/results/PROCESS_EVAL.md)).
+- Judges chosen by a [nine-model panel](lab/results/JUDGE_PANEL.md): GPT-6 Luna audits, Solar Pro 4 judges the process,
+  TypeSafe's Jev is a cheap typed second rater.
+- Our own [eval audit](DECISIONS.md) corrected the claims it overturned.
+
+**Calibration, ready when the owner is.**
+- `make calibration-page` builds a blind rating page with the 40 items every judge rated (local only).
+- `make calibrate` ranks every judge against the owner's ratings.
+
+**Observability.**
+- Every model and tool call is traced: tokens, cost, reasoning, outputs.
+- [Trace health](lab/results/TRACE_HEALTH.md) checks the traces themselves.
+- A local trace explorer (`make traces lab-serve`, then `/lab/trace_explorer/`) shows any item step by step, with two
+  setups side by side.
+
+**Open data.**
+- [way2bay-bench](https://huggingface.co/datasets/prabakaranchandran/way2bay-bench): 520 tasks.
+- [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces): 4,922 runs, in chat
+  format with outcomes.
+
+**Development agents** (`.claude/agents/`, started by skills). Each runs one measured cycle at a time and audits
+against [the field's practices](lab/PRACTICES.md), read from Anthropic's guides, LangChain, LangGraph, LangSmith,
+LangChain Academy, agentevals and DSPy:
+
+| Skill | Agent | What it works on |
+|---|---|---|
+| `/improve-gis` | GIS steward | the map |
+| `/review-harness` | harness reviewer | the agent harness |
+| `/audit-evals` | eval auditor | the evals |
+| `/improve-tasks` | bench curator | the tasks |
+| `/run-experiments` | experiment steward | experiments |
+| `/refresh-reports` | report steward | the write-ups |
+
+**What it cost.** About $9.15 of the $10 OpenRouter budget over the whole project, plus about $0.10 of Jev. Every paid
+call is in the [ledger](lab/results/ledger.jsonl).
+
+**Next.**
+- The owner's blind ratings: they calibrate the judges and the gate.
+- Fellowship on new persona pairs, as a clean held-out check of the people-aware program.
+- The realistic formats on more models.
+- Discovery's open questions in [DISCOVERY_NEXT.md](lab/DISCOVERY_NEXT.md).
+
 ## Discovery: retrieval or discovery?
 
 *Study C08, pilot 2026-12-07: 3 models × 5 setups × 25 tasks, plus a second round. Full write-up: [lab/DISCOVERY.md](lab/DISCOVERY.md).*
