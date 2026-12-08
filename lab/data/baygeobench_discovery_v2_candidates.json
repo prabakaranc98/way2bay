@@ -1,0 +1,5170 @@
+{
+ "name": "BayGeoBench-discovery2",
+ "version": "discovery-0.2-candidates",
+ "frozen": null,
+ "seed": 20261207,
+ "curation": "personas by the persona designer agent (+ owner draft p0); tasks compiled from the data and kept only if every station and kind resolves, 3+ stations are allowed, 5+ places are discoverable, nothing leaks, and a reference program passes the checker; owner review pending",
+ "protocol": {
+  "know_walk_min": 10.0,
+  "lookup_top_k": 10,
+  "min_valid": 3,
+  "min_discovered": 2,
+  "min_pool": 5,
+  "min_stations": 3,
+  "walk_tolerance_min": 0.5
+ },
+ "skills": {
+  "way_home": 7,
+  "outing": 9,
+  "meet": 9
+ },
+ "n": 25,
+ "format": "request (the persona's words) · profile and priorities (context the agent reads) · house rules (once)",
+ "items": [
+  {
+   "id": "disc2-p0-way_home",
+   "skill": "way_home",
+   "persona": "p0",
+   "tier": 2,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Fireside Books & More",
+      "station": "Redwood City Caltrain",
+      "why": "ride 6 min from Palo Alto Caltrain (1 stop) to Redwood City Caltrain, then walk 1 min"
+     },
+     {
+      "name": "First Hospital",
+      "station": "Palo Alto Caltrain",
+      "why": "at Palo Alto Caltrain, then walk 12 min"
+     },
+     {
+      "name": "Morse's Corners",
+      "station": "San Mateo Caltrain",
+      "why": "ride 16 min from Palo Alto Caltrain (3 stops) to San Mateo Caltrain, then walk 3 min"
+     },
+     {
+      "name": "Suzanne’s Cake and Pastry",
+      "station": "Millbrae Caltrain",
+      "why": "ride 21 min from Palo Alto Caltrain (4 stops) to Millbrae Caltrain, then walk 8 min"
+     },
+     {
+      "name": "Morris \"Mo\" Bernstein",
+      "station": "San Francisco International Airport BART",
+      "why": "ride 28 min from Palo Alto Caltrain (6 stops) to San Francisco International Airport BART, then walk 3 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Fireside Books & More",
+      "station": "Redwood City Caltrain",
+      "why": "ride 6 min from Palo Alto Caltrain (1 stop) to Redwood City Caltrain, then walk 1 min"
+     },
+     {
+      "name": "First Hospital",
+      "station": "Palo Alto Caltrain",
+      "why": "at Palo Alto Caltrain, then walk 12 min"
+     },
+     {
+      "name": "Morse's Corners",
+      "station": "San Mateo Caltrain",
+      "why": "ride 16 min from Palo Alto Caltrain (3 stops) to San Mateo Caltrain, then walk 3 min"
+     },
+     {
+      "name": "Suzanne’s Cake and Pastry",
+      "station": "Millbrae Caltrain",
+      "why": "ride 21 min from Palo Alto Caltrain (4 stops) to Millbrae Caltrain, then walk 8 min"
+     },
+     {
+      "name": "Morris \"Mo\" Bernstein",
+      "station": "San Francisco International Airport BART",
+      "why": "ride 28 min from Palo Alto Caltrain (6 stops) to San Francisco International Airport BART, then walk 3 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "way_home",
+    "stations": [
+     "Palo Alto Caltrain",
+     "Redwood City Caltrain",
+     "Hillsdale Caltrain",
+     "San Mateo Caltrain",
+     "Millbrae Caltrain",
+     "Millbrae BART",
+     "San Francisco International Airport BART",
+     "San Bruno BART",
+     "South San Francisco BART",
+     "Colma BART",
+     "Daly City BART",
+     "Balboa Park BART",
+     "Glen Park BART",
+     "24th Street / Mission BART"
+    ],
+    "kinds": [
+     "books",
+     "public_bookcase",
+     "community_garden",
+     "historic",
+     "bakery"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/10650803521",
+     "osm:node/10656685007",
+     "osm:node/12228393349",
+     "osm:node/1224107297",
+     "osm:node/12522217332",
+     "osm:node/12522217338",
+     "osm:node/13360766433",
+     "osm:node/13948684983",
+     "osm:node/2060252777",
+     "osm:node/3942453842",
+     "osm:node/4106578403",
+     "osm:node/4937362114",
+     "osm:node/5998482887",
+     "osm:node/6032494975",
+     "osm:node/9948792846",
+     "osm:node/9948792861",
+     "osm:way/68881688"
+    ],
+    "lookup": [
+     "curated:books-inc-palo-alto",
+     "osm:node/10628590731",
+     "osm:node/10650803521",
+     "osm:node/10653835785",
+     "osm:node/10656685007",
+     "osm:node/11203860237",
+     "osm:node/11203952037",
+     "osm:node/11203952038",
+     "osm:node/11203952039",
+     "osm:node/11412826369",
+     "osm:node/11412826371",
+     "osm:node/12228393349",
+     "osm:node/1224107297",
+     "osm:node/12522217332",
+     "osm:node/12522217338",
+     "osm:node/12578118322",
+     "osm:node/13154200801",
+     "osm:node/13193096629",
+     "osm:node/13360766433",
+     "osm:node/13415087634",
+     "osm:node/13712240860",
+     "osm:node/13948684983",
+     "osm:node/14047969801",
+     "osm:node/2060252777",
+     "osm:node/2124086086",
+     "osm:node/2565271204",
+     "osm:node/3184077146",
+     "osm:node/358805389",
+     "osm:node/3942453842",
+     "osm:node/4106578403",
+     "osm:node/4937362114",
+     "osm:node/5998482887",
+     "osm:node/6032494975",
+     "osm:node/6780338385",
+     "osm:node/8337015630",
+     "osm:node/8665330182",
+     "osm:node/8695555297",
+     "osm:node/9948792846",
+     "osm:node/9948792861",
+     "osm:way/132746349",
+     "osm:way/257180752",
+     "osm:way/269596617",
+     "osm:way/68881688",
+     "osm:way/78759069",
+     "osm:way/80482719"
+    ],
+    "pool": 42,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "route",
+     "from": "Palo Alto Caltrain",
+     "to": "24th Street / Mission BART"
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "community_garden",
+      "historic",
+      "bakery"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "24th Street / Mission BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Adobe Books",
+      "Alioto Community Garden",
+      "Andersen Bakery",
+      "Anthony's Cookies",
+      "Arizmendi Bakery",
+      "Barnes & Noble",
+      "Bicentennial Tree recognition",
+      "Bicentennial of Portola Expedition and El Palo Alto tree",
+      "Books Inc",
+      "CCSF Mission Campus Book Store",
+      "Cardinal French Laundry (1931-1989)",
+      "Christian Science Reading Room",
+      "Community garden",
+      "Dianda’s Bakery",
+      "Dog Eared Books",
+      "Electronics Research Laboratory",
+      "Florecita",
+      "Fraternal Hall Building",
+      "Historic El Camino Real",
+      "Ira E. Bonde commemorative plaque",
+      "King’s Bakery",
+      "La Baguette",
+      "La Reyna Bakery",
+      "La Victoria Panadería",
+      "Liberty Street Historic District",
+      "Libreria Palabra de Dios",
+      "Little free library",
+      "Marvel Cake",
+      "Medicine for Nightmares",
+      "Mission Minis",
+      "Palo Alto 100 Years",
+      "Palo Alto’s First Community House",
+      "Pan Lido Salvadoreno",
+      "Paris Baguette",
+      "Reem’s California - Mission",
+      "Treat Commons Community Garden",
+      "University A.M.E. Zion Church 1925-1965",
+      "original Palo Alto volunteer fire department bell 1904"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "On Tuesdays I ride back from Stanford and pass a dozen stations I've never set foot in. Is there somewhere along the way I could get off and, within about ten minutes' walk, end up at something that shows what this part of the Bay was before it was paved — a garden, an old marker, a shelf of local history — without turning the trip home into an expedition?\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "On Tuesdays I ride back from Stanford and pass a dozen stations I've never set foot in. Is there somewhere along the way I could get off and, within about ten minutes' walk, end up at something that shows what this part of the Bay was before it was paved — a garden, an old marker, a shelf of local history — without turning the trip home into an expedition?",
+   "profile": "They arrive in San Francisco in January for a research postdoc that splits the week: Tuesdays at Stanford, near Palo Alto Caltrain, Thursdays at Berkeley, near Downtown Berkeley BART, and the other three days at a desk at home. They chose to live near 24th Street / Mission BART so a bakery, a produce stall and a shelf of used books would be within a few blocks. A notebook of street names, old water lines and creek references goes everywhere with them, and they read local history the way other people read novels. A public bookcase, a community garden, anything historic or a good bakery will pull them off a platform. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: The city buried most of its creeks before anyone mapped them properly, and I keep wondering which ones still show above ground — in a garden's damp corner, in the dip of a street, in a name over a shop door. They already know the places within a 10-minute walk of their home station. For this request: the way home is from Stanford, for lab meeting and the library (Palo Alto Caltrain) to 24th Street / Mission BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p0-outing",
+   "skill": "outing",
+   "persona": "p0",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Kid Power Park Community Garden",
+      "station": "16th Street / Mission BART",
+      "why": "ride 2 min from 24th Street / Mission BART (1 stop) to 16th Street / Mission BART, then walk 2 min"
+     },
+     {
+      "name": "Orpheum Building",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 4 min from 24th Street / Mission BART (2 stops) to Civic Center / UN Plaza BART, then walk 1 min"
+     },
+     {
+      "name": "K. Minamoto",
+      "station": "Montgomery Street BART",
+      "why": "ride 6 min from 24th Street / Mission BART (4 stops) to Montgomery Street BART, then walk 2 min"
+     },
+     {
+      "name": "San Francisco Deli & Wine",
+      "station": "Powell Street BART",
+      "why": "ride 5 min from 24th Street / Mission BART (3 stops) to Powell Street BART, then walk 4 min"
+     },
+     {
+      "name": "Geneva Community Garden",
+      "station": "Balboa Park BART",
+      "why": "ride 5 min from 24th Street / Mission BART (2 stops) to Balboa Park BART, then walk 4 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Kid Power Park Community Garden",
+      "station": "16th Street / Mission BART",
+      "why": "ride 2 min from 24th Street / Mission BART (1 stop) to 16th Street / Mission BART, then walk 2 min"
+     },
+     {
+      "name": "Orpheum Building",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 4 min from 24th Street / Mission BART (2 stops) to Civic Center / UN Plaza BART, then walk 1 min"
+     },
+     {
+      "name": "K. Minamoto",
+      "station": "Montgomery Street BART",
+      "why": "ride 6 min from 24th Street / Mission BART (4 stops) to Montgomery Street BART, then walk 2 min"
+     },
+     {
+      "name": "San Francisco Deli & Wine",
+      "station": "Powell Street BART",
+      "why": "ride 5 min from 24th Street / Mission BART (3 stops) to Powell Street BART, then walk 4 min"
+     },
+     {
+      "name": "Geneva Community Garden",
+      "station": "Balboa Park BART",
+      "why": "ride 5 min from 24th Street / Mission BART (2 stops) to Balboa Park BART, then walk 4 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "outing",
+    "stations": [
+     "West Oakland BART",
+     "Lafayette BART",
+     "South San Francisco BART",
+     "12th Street / Oakland City Center BART",
+     "Burlingame Caltrain",
+     "Millbrae Caltrain",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Colma BART",
+     "El Cerrito Plaza BART",
+     "Downtown Berkeley BART",
+     "Powell Street BART",
+     "Embarcadero BART",
+     "San Francisco International Airport BART",
+     "Orinda BART",
+     "Civic Center / UN Plaza BART",
+     "Fruitvale BART",
+     "Oakland International Airport BART",
+     "San Leandro BART",
+     "Bay Fair BART",
+     "Rockridge BART",
+     "19th Street Oakland BART",
+     "Coliseum BART",
+     "San Bruno BART",
+     "16th Street / Mission BART",
+     "North Berkeley BART",
+     "Millbrae BART",
+     "Daly City BART",
+     "Balboa Park BART",
+     "Ashby BART",
+     "San Bruno Caltrain",
+     "Glen Park BART",
+     "Lake Merritt BART"
+    ],
+    "kinds": [
+     "books",
+     "public_bookcase",
+     "community_garden",
+     "historic",
+     "bakery"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/10650803521",
+     "osm:node/10656685007",
+     "osm:node/12228393349",
+     "osm:node/1224107297",
+     "osm:node/12522217332",
+     "osm:node/12522217338",
+     "osm:node/13360766433",
+     "osm:node/13948684983",
+     "osm:node/2060252777",
+     "osm:node/3942453842",
+     "osm:node/4106578403",
+     "osm:node/4937362114",
+     "osm:node/5998482887",
+     "osm:node/6032494975",
+     "osm:node/9948792846",
+     "osm:node/9948792861",
+     "osm:way/68881688"
+    ],
+    "lookup": [
+     "osm:node/10628590731",
+     "osm:node/10650803521",
+     "osm:node/10653835785",
+     "osm:node/10656685007",
+     "osm:node/12228393349",
+     "osm:node/1224107297",
+     "osm:node/12522217332",
+     "osm:node/12522217338",
+     "osm:node/13154200801",
+     "osm:node/13360766433",
+     "osm:node/13712240860",
+     "osm:node/13948684983",
+     "osm:node/2060252777",
+     "osm:node/3184077146",
+     "osm:node/358805389",
+     "osm:node/3942453842",
+     "osm:node/4106578403",
+     "osm:node/4937362114",
+     "osm:node/5998482887",
+     "osm:node/6032494975",
+     "osm:node/6780338385",
+     "osm:node/9948792846",
+     "osm:node/9948792861",
+     "osm:way/257180752",
+     "osm:way/269596617",
+     "osm:way/68881688"
+    ],
+    "pool": 344,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "24th Street / Mission BART"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "24th Street / Mission BART"
+     ]
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "community_garden",
+      "historic",
+      "bakery"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "24th Street / Mission BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Alioto Community Garden",
+      "Barnes & Noble",
+      "Books Inc.",
+      "Christian Science Reading Room",
+      "Community Garden",
+      "Community garden",
+      "Historic El Camino Real",
+      "Little Free Library",
+      "Little free library",
+      "Paris Baguette",
+      "Posh Bagel",
+      "SusieCakes",
+      "The Epicurean Trader"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "On a free Friday I want to ride maybe half an hour in a direction I haven't tried yet and spend the afternoon where the older layer of a neighborhood still shows: community gardens, old storefronts, a bakery to sit in with a book. I don't know which line or which end of the Bay to pick.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "On a free Friday I want to ride maybe half an hour in a direction I haven't tried yet and spend the afternoon where the older layer of a neighborhood still shows: community gardens, old storefronts, a bakery to sit in with a book. I don't know which line or which end of the Bay to pick.",
+   "profile": "They arrive in San Francisco in January for a research postdoc that splits the week: Tuesdays at Stanford, near Palo Alto Caltrain, Thursdays at Berkeley, near Downtown Berkeley BART, and the other three days at a desk at home. They chose to live near 24th Street / Mission BART so a bakery, a produce stall and a shelf of used books would be within a few blocks. A notebook of street names, old water lines and creek references goes everywhere with them, and they read local history the way other people read novels. A public bookcase, a community garden, anything historic or a good bakery will pull them off a platform. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: The city buried most of its creeks before anyone mapped them properly, and I keep wondering which ones still show above ground — in a garden's damp corner, in the dip of a street, in a name over a shop door. They already know the places within a 10-minute walk of their home station. For this request: I ride at most 35 minutes from 24th Street / Mission BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p0-meet",
+   "skill": "meet",
+   "persona": "p0",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Samm/Dalton/Cooper Mansion and Cooper Brothers Grocery",
+      "station": "West Oakland BART",
+      "why": "ride 14 min from 24th Street / Mission BART (6 stops) to West Oakland BART, then walk 3 min"
+     },
+     {
+      "name": "Buddhist Association of America",
+      "station": "Lake Merritt BART",
+      "why": "ride 19 min from 24th Street / Mission BART (7 stops) to Lake Merritt BART, then walk 1 min"
+     },
+     {
+      "name": "K. Minamoto",
+      "station": "Montgomery Street BART",
+      "why": "ride 18 min from 24th Street / Mission BART (4 stops) to Montgomery Street BART, then walk 2 min"
+     },
+     {
+      "name": "Boho Petite",
+      "station": "Embarcadero BART",
+      "why": "ride 17 min from 24th Street / Mission BART (5 stops) to Embarcadero BART, then walk 4 min"
+     },
+     {
+      "name": "Key System Building",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 19 min from 24th Street / Mission BART (7 stops) to 12th Street / Oakland City Center BART, then walk 2 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Samm/Dalton/Cooper Mansion and Cooper Brothers Grocery",
+      "station": "West Oakland BART",
+      "why": "ride 14 min from 24th Street / Mission BART (6 stops) to West Oakland BART, then walk 3 min"
+     },
+     {
+      "name": "Buddhist Association of America",
+      "station": "Lake Merritt BART",
+      "why": "ride 19 min from 24th Street / Mission BART (7 stops) to Lake Merritt BART, then walk 1 min"
+     },
+     {
+      "name": "K. Minamoto",
+      "station": "Montgomery Street BART",
+      "why": "ride 18 min from 24th Street / Mission BART (4 stops) to Montgomery Street BART, then walk 2 min"
+     },
+     {
+      "name": "Boho Petite",
+      "station": "Embarcadero BART",
+      "why": "ride 17 min from 24th Street / Mission BART (5 stops) to Embarcadero BART, then walk 4 min"
+     },
+     {
+      "name": "Key System Building",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 19 min from 24th Street / Mission BART (7 stops) to 12th Street / Oakland City Center BART, then walk 2 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "meet",
+    "stations": [
+     "West Oakland BART",
+     "Lafayette BART",
+     "12th Street / Oakland City Center BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "El Cerrito Plaza BART",
+     "Downtown Berkeley BART",
+     "Powell Street BART",
+     "Embarcadero BART",
+     "Orinda BART",
+     "Civic Center / UN Plaza BART",
+     "Fruitvale BART",
+     "Oakland International Airport BART",
+     "San Leandro BART",
+     "Bay Fair BART",
+     "Rockridge BART",
+     "19th Street Oakland BART",
+     "24th Street / Mission BART",
+     "Coliseum BART",
+     "16th Street / Mission BART",
+     "North Berkeley BART",
+     "Daly City BART",
+     "Balboa Park BART",
+     "Ashby BART",
+     "Glen Park BART",
+     "Lake Merritt BART"
+    ],
+    "kinds": [
+     "books",
+     "public_bookcase",
+     "community_garden",
+     "historic",
+     "bakery"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/10650803521",
+     "osm:node/10656685007",
+     "osm:node/12228393349",
+     "osm:node/1224107297",
+     "osm:node/12522217332",
+     "osm:node/12522217338",
+     "osm:node/13360766433",
+     "osm:node/13948684983",
+     "osm:node/2060252777",
+     "osm:node/3942453842",
+     "osm:node/4106578403",
+     "osm:node/4937362114",
+     "osm:node/5998482887",
+     "osm:node/6032494975",
+     "osm:node/9948792846",
+     "osm:node/9948792861",
+     "osm:way/68881688"
+    ],
+    "lookup": [
+     "osm:node/10580484623",
+     "osm:node/10628590731",
+     "osm:node/10650803521",
+     "osm:node/10653835785",
+     "osm:node/10656685007",
+     "osm:node/10693866252",
+     "osm:node/10728585372",
+     "osm:node/12228393349",
+     "osm:node/1224107297",
+     "osm:node/12265567529",
+     "osm:node/12265567551",
+     "osm:node/12277799206",
+     "osm:node/12522217332",
+     "osm:node/12522217338",
+     "osm:node/12531596983",
+     "osm:node/12531610904",
+     "osm:node/12531610905",
+     "osm:node/12531610906",
+     "osm:node/12533684840",
+     "osm:node/12656275704",
+     "osm:node/13154200801",
+     "osm:node/13360766433",
+     "osm:node/13608797768",
+     "osm:node/13712240860",
+     "osm:node/13948684983",
+     "osm:node/2060252777",
+     "osm:node/2557913075",
+     "osm:node/2559452985",
+     "osm:node/3184077146",
+     "osm:node/358805389",
+     "osm:node/3942453842",
+     "osm:node/4106578403",
+     "osm:node/4937362114",
+     "osm:node/5395473370",
+     "osm:node/5998482887",
+     "osm:node/6032494975",
+     "osm:node/623806855",
+     "osm:node/6780338385",
+     "osm:node/9948792846",
+     "osm:node/9948792861",
+     "osm:way/160262695",
+     "osm:way/209733170",
+     "osm:way/257180752",
+     "osm:way/269596617",
+     "osm:way/68881688"
+    ],
+    "pool": 298,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "24th Street / Mission BART",
+      "Rockridge BART"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "community_garden",
+      "historic",
+      "bakery"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "24th Street / Mission BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Adobe Books",
+      "Alioto Community Garden",
+      "Anthony's Cookies",
+      "Arizmendi Bakery",
+      "Books Inc.",
+      "CCSF Mission Campus Book Store",
+      "Community Garden",
+      "Community garden",
+      "Dianda’s Bakery",
+      "Dog Eared Books",
+      "Florecita",
+      "King’s Bakery",
+      "La Farine",
+      "La Reyna Bakery",
+      "La Victoria Panadería",
+      "Liberty Street Historic District",
+      "Libreria Palabra de Dios",
+      "Little Free Library",
+      "Little free library",
+      "Market Hall Bakery",
+      "Market Hall Foods",
+      "Medicine for Nightmares",
+      "Mission Minis",
+      "Pan Lido Salvadoreno",
+      "Paris Baguette",
+      "Pegasus Books",
+      "Posh Bagel",
+      "Reem’s California - Mission",
+      "Saint Albert's Priory",
+      "Starter Bakery",
+      "Sunday Bakeshop",
+      "SusieCakes",
+      "The Epicurean Trader",
+      "Treat Commons Community Garden"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "My friend lives out by Rockridge and I'm down at 24th; for a Saturday we want somewhere neither of us has to ride far to, where we can get off and drift between used books, a garden, and something still warm from an oven.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "My friend lives out by Rockridge and I'm down at 24th; for a Saturday we want somewhere neither of us has to ride far to, where we can get off and drift between used books, a garden, and something still warm from an oven.",
+   "profile": "They arrive in San Francisco in January for a research postdoc that splits the week: Tuesdays at Stanford, near Palo Alto Caltrain, Thursdays at Berkeley, near Downtown Berkeley BART, and the other three days at a desk at home. They chose to live near 24th Street / Mission BART so a bakery, a produce stall and a shelf of used books would be within a few blocks. A notebook of street names, old water lines and creek references goes everywhere with them, and they read local history the way other people read novels. A public bookcase, a community garden, anything historic or a good bakery will pull them off a platform. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: The city buried most of its creeks before anyone mapped them properly, and I keep wondering which ones still show above ground — in a garden's damp corner, in the dip of a street, in a name over a shop door. They already know the places within a 10-minute walk of their home station. For this request: my friend lives near Rockridge BART; each of us rides at most 35 minutes.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p1-way_home",
+   "skill": "way_home",
+   "persona": "p1",
+   "tier": 2,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Lanee Kefa Coffee",
+      "station": "Lake Merritt BART",
+      "why": "ride 4 min from Fruitvale BART (1 stop) to Lake Merritt BART, then walk 1 min"
+     },
+     {
+      "name": "John B. Williams",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 6 min from Fruitvale BART (2 stops) to 12th Street / Oakland City Center BART, then walk 0 min"
+     },
+     {
+      "name": "Lulu Cafe",
+      "station": "19th Street Oakland BART",
+      "why": "ride 7 min from Fruitvale BART (3 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Burlap Coffee",
+      "station": "MacArthur BART",
+      "why": "ride 10 min from Fruitvale BART (4 stops) to MacArthur BART, then walk 3 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Lanee Kefa Coffee",
+      "station": "Lake Merritt BART",
+      "why": "ride 4 min from Fruitvale BART (1 stop) to Lake Merritt BART, then walk 1 min"
+     },
+     {
+      "name": "John B. Williams",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 6 min from Fruitvale BART (2 stops) to 12th Street / Oakland City Center BART, then walk 0 min"
+     },
+     {
+      "name": "Lulu Cafe",
+      "station": "19th Street Oakland BART",
+      "why": "ride 7 min from Fruitvale BART (3 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Burlap Coffee",
+      "station": "MacArthur BART",
+      "why": "ride 10 min from Fruitvale BART (4 stops) to MacArthur BART, then walk 3 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "way_home",
+    "stations": [
+     "Fruitvale BART",
+     "Lake Merritt BART",
+     "12th Street / Oakland City Center BART",
+     "19th Street Oakland BART",
+     "MacArthur BART",
+     "Rockridge BART"
+    ],
+    "kinds": [
+     "art_shop",
+     "gallery",
+     "artwork",
+     "cafe"
+    ],
+    "walk_max": 10,
+    "known": [
+     "osm:node/10314109831",
+     "osm:node/10580484622",
+     "osm:node/2557913075",
+     "osm:node/2559452982",
+     "osm:node/2564924212",
+     "osm:node/3509555152",
+     "osm:node/4432132393",
+     "osm:node/4432132395",
+     "osm:node/7971595885",
+     "osm:node/8014822572",
+     "osm:node/8014831223"
+    ],
+    "lookup": [
+     "osm:node/10314109831",
+     "osm:node/10580484622",
+     "osm:node/10580484623",
+     "osm:node/12164403775",
+     "osm:node/12409992222",
+     "osm:node/2557913075",
+     "osm:node/2559452982",
+     "osm:node/2564924212",
+     "osm:node/2624027987",
+     "osm:node/3509555152",
+     "osm:node/4042449458",
+     "osm:node/4134773843",
+     "osm:node/4172252336",
+     "osm:node/4432132393",
+     "osm:node/4432132395",
+     "osm:node/4432132401",
+     "osm:node/7971595885",
+     "osm:node/8014822572",
+     "osm:node/8014831223",
+     "osm:node/8716036761",
+     "osm:way/407832141"
+    ],
+    "pool": 126,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "route",
+     "from": "Fruitvale BART",
+     "to": "Rockridge BART"
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "art_shop",
+      "gallery",
+      "artwork",
+      "cafe"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "Rockridge BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Ain't Normal",
+      "Art shop",
+      "Beautiful Coffee To The People",
+      "Blue Bottle Coffee",
+      "Bosko's Gallery",
+      "Firestorm Community Mural",
+      "Highwire Coffee Roasters",
+      "Hudson Cafe",
+      "Norton Factory Studios",
+      "Philz Coffee",
+      "Powderface",
+      "Quickly",
+      "Rare Tea",
+      "Rockridge Cafe",
+      "Sana'a Cafe",
+      "Starbucks",
+      "Stars & Stripes Cafe",
+      "T4 Tea For U",
+      "The Chocolate Dragon",
+      "Thelma Harris Art Gallery"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "I come off a night shift at the hospital and ride back up the line at dawn; I'd like one stop between there and home where I can get out and watch someone actually making something — printing, painting, framing — for half an hour before I go to bed.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "I come off a night shift at the hospital and ride back up the line at dawn; I'd like one stop between there and home where I can get out and watch someone actually making something — printing, painting, framing — for half an hour before I go to bed.",
+   "profile": "They live between the Rockridge and Ashby platforms, near Rockridge BART, and work three nights a week as a radiology tech at a hospital ward in Oakland near Fruitvale BART — Mondays, Wednesdays and Fridays, nights — so the train is usually mostly empty when they are on it. The rest of the week is printmaking and looking at walls: they keep a sketchbook of the murals they pass and go to openings even when the show is one room. Saturdays they are at a shared print shop's open studio near Ashby BART. Art shops, galleries, artwork and cafes are what they look for. Their patience for detours is short, so they walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: New murals keep appearing on walls I walk past twice a week and I have never once seen one being made — I wonder how a wall gets chosen, who pays for it, and how long it takes from first sketch to the last coat of varnish. They already know the places within a 10-minute walk of their home station. For this request: the way home is from the hospital ward in Oakland (Fruitvale BART) to Rockridge BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p1-outing",
+   "skill": "outing",
+   "persona": "p1",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Burlap Coffee",
+      "station": "MacArthur BART",
+      "why": "ride 3 min from Rockridge BART (1 stop) to MacArthur BART, then walk 3 min"
+     },
+     {
+      "name": "Ada Cafe",
+      "station": "Ashby BART",
+      "why": "ride 6 min from Rockridge BART (2 stops) to Ashby BART, then walk 1 min"
+     },
+     {
+      "name": "John B. Williams",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 7 min from Rockridge BART (3 stops) to 12th Street / Oakland City Center BART, then walk 0 min"
+     },
+     {
+      "name": "Lulu Cafe",
+      "station": "19th Street Oakland BART",
+      "why": "ride 6 min from Rockridge BART (2 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Home",
+      "station": "Downtown Berkeley BART",
+      "why": "ride 8 min from Rockridge BART (3 stops) to Downtown Berkeley BART, then walk 0 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Burlap Coffee",
+      "station": "MacArthur BART",
+      "why": "ride 3 min from Rockridge BART (1 stop) to MacArthur BART, then walk 3 min"
+     },
+     {
+      "name": "Ada Cafe",
+      "station": "Ashby BART",
+      "why": "ride 6 min from Rockridge BART (2 stops) to Ashby BART, then walk 1 min"
+     },
+     {
+      "name": "John B. Williams",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 7 min from Rockridge BART (3 stops) to 12th Street / Oakland City Center BART, then walk 0 min"
+     },
+     {
+      "name": "Lulu Cafe",
+      "station": "19th Street Oakland BART",
+      "why": "ride 6 min from Rockridge BART (2 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Home",
+      "station": "Downtown Berkeley BART",
+      "why": "ride 8 min from Rockridge BART (3 stops) to Downtown Berkeley BART, then walk 0 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "outing",
+    "stations": [
+     "Lafayette BART",
+     "West Oakland BART",
+     "12th Street / Oakland City Center BART",
+     "El Cerrito Del Norte BART",
+     "Richmond BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "El Cerrito Plaza BART",
+     "Downtown Berkeley BART",
+     "Powell Street BART",
+     "Embarcadero BART",
+     "Orinda BART",
+     "Civic Center / UN Plaza BART",
+     "Fruitvale BART",
+     "North Concord / Martinez BART",
+     "Oakland International Airport BART",
+     "San Leandro BART",
+     "Bay Fair BART",
+     "19th Street Oakland BART",
+     "24th Street / Mission BART",
+     "Castro Valley BART",
+     "Pleasant Hill / Contra Costa Centre BART",
+     "Coliseum BART",
+     "Hayward BART",
+     "16th Street / Mission BART",
+     "North Berkeley BART",
+     "Balboa Park BART",
+     "Concord BART",
+     "Ashby BART",
+     "Glen Park BART",
+     "Lake Merritt BART",
+     "Walnut Creek BART"
+    ],
+    "kinds": [
+     "art_shop",
+     "gallery",
+     "artwork",
+     "cafe"
+    ],
+    "walk_max": 10,
+    "known": [
+     "osm:node/10314109831",
+     "osm:node/10580484622",
+     "osm:node/2557913075",
+     "osm:node/2559452982",
+     "osm:node/2564924212",
+     "osm:node/3509555152",
+     "osm:node/4432132393",
+     "osm:node/4432132395",
+     "osm:node/7971595885",
+     "osm:node/8014822572",
+     "osm:node/8014831223"
+    ],
+    "lookup": [
+     "osm:node/10314109831",
+     "osm:node/10580484622",
+     "osm:node/10580484623",
+     "osm:node/2557913075",
+     "osm:node/2559452982",
+     "osm:node/2564924212",
+     "osm:node/3509555152",
+     "osm:node/4042449458",
+     "osm:node/4432132393",
+     "osm:node/4432132395",
+     "osm:node/4432132401",
+     "osm:node/7971595885",
+     "osm:node/8014822572",
+     "osm:node/8014831223"
+    ],
+    "pool": 623,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Rockridge BART"
+     ],
+     "max_minutes": 30
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Rockridge BART"
+     ]
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "art_shop",
+      "gallery",
+      "artwork",
+      "cafe"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "Rockridge BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "85°C",
+      "Andersen Bakery",
+      "Andytown Coffee Roasters",
+      "Art shop",
+      "Blue Bottle Coffee",
+      "Boba Guys",
+      "CoCo Fresh Tea & Juice",
+      "Gong Cha",
+      "Happy Lemon",
+      "Heytea",
+      "Highwire Coffee Roasters",
+      "Joe & The Juice",
+      "Little Sweet",
+      "Michaels",
+      "Peace Wall",
+      "Peet's Coffee",
+      "Philz Coffee",
+      "Quickly",
+      "Royal Ground Coffee",
+      "SIGNAL Coffee Roasters",
+      "Sana'a Cafe",
+      "Sana’a Cafe",
+      "Sharetea",
+      "Starbucks",
+      "T4 Tea For U",
+      "Teaspoon",
+      "The Epicurean Trader",
+      "The Posh Bagel",
+      "iTea"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "Give me a free afternoon within half an hour of home where I can end up somewhere I can see how a show or a wall was really put together — the room, the paint, the order things are hung — and I don't mind walking a bit.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "Give me a free afternoon within half an hour of home where I can end up somewhere I can see how a show or a wall was really put together — the room, the paint, the order things are hung — and I don't mind walking a bit.",
+   "profile": "They live between the Rockridge and Ashby platforms, near Rockridge BART, and work three nights a week as a radiology tech at a hospital ward in Oakland near Fruitvale BART — Mondays, Wednesdays and Fridays, nights — so the train is usually mostly empty when they are on it. The rest of the week is printmaking and looking at walls: they keep a sketchbook of the murals they pass and go to openings even when the show is one room. Saturdays they are at a shared print shop's open studio near Ashby BART. Art shops, galleries, artwork and cafes are what they look for. Their patience for detours is short, so they walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: New murals keep appearing on walls I walk past twice a week and I have never once seen one being made — I wonder how a wall gets chosen, who pays for it, and how long it takes from first sketch to the last coat of varnish. They already know the places within a 10-minute walk of their home station. For this request: I ride at most 30 minutes from Rockridge BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p1-meet",
+   "skill": "meet",
+   "persona": "p1",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "John B. Williams",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 12 min from Rockridge BART (3 stops) to 12th Street / Oakland City Center BART, then walk 0 min"
+     },
+     {
+      "name": "Lanee Kefa Coffee",
+      "station": "Lake Merritt BART",
+      "why": "ride 12 min from Rockridge BART (4 stops) to Lake Merritt BART, then walk 1 min"
+     },
+     {
+      "name": "Deegs Money Mural",
+      "station": "West Oakland BART",
+      "why": "ride 11 min from Rockridge BART (4 stops) to West Oakland BART, then walk 3 min"
+     },
+     {
+      "name": "Lulu Cafe",
+      "station": "19th Street Oakland BART",
+      "why": "ride 13 min from Rockridge BART (2 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Powderface",
+      "station": "Fruitvale BART",
+      "why": "ride 15 min from Rockridge BART (5 stops) to Fruitvale BART, then walk 1 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "John B. Williams",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 12 min from Rockridge BART (3 stops) to 12th Street / Oakland City Center BART, then walk 0 min"
+     },
+     {
+      "name": "Lanee Kefa Coffee",
+      "station": "Lake Merritt BART",
+      "why": "ride 12 min from Rockridge BART (4 stops) to Lake Merritt BART, then walk 1 min"
+     },
+     {
+      "name": "Deegs Money Mural",
+      "station": "West Oakland BART",
+      "why": "ride 11 min from Rockridge BART (4 stops) to West Oakland BART, then walk 3 min"
+     },
+     {
+      "name": "Lulu Cafe",
+      "station": "19th Street Oakland BART",
+      "why": "ride 13 min from Rockridge BART (2 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Powderface",
+      "station": "Fruitvale BART",
+      "why": "ride 15 min from Rockridge BART (5 stops) to Fruitvale BART, then walk 1 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "meet",
+    "stations": [
+     "West Oakland BART",
+     "Lafayette BART",
+     "12th Street / Oakland City Center BART",
+     "El Cerrito Del Norte BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "El Cerrito Plaza BART",
+     "Downtown Berkeley BART",
+     "Powell Street BART",
+     "Embarcadero BART",
+     "Orinda BART",
+     "Civic Center / UN Plaza BART",
+     "Fruitvale BART",
+     "Oakland International Airport BART",
+     "San Leandro BART",
+     "Bay Fair BART",
+     "Rockridge BART",
+     "19th Street Oakland BART",
+     "24th Street / Mission BART",
+     "Castro Valley BART",
+     "Coliseum BART",
+     "Hayward BART",
+     "16th Street / Mission BART",
+     "North Berkeley BART",
+     "Balboa Park BART",
+     "Ashby BART",
+     "Glen Park BART",
+     "Lake Merritt BART"
+    ],
+    "kinds": [
+     "art_shop",
+     "gallery",
+     "artwork",
+     "cafe"
+    ],
+    "walk_max": 10,
+    "known": [
+     "osm:node/10314109831",
+     "osm:node/10580484622",
+     "osm:node/2557913075",
+     "osm:node/2559452982",
+     "osm:node/2564924212",
+     "osm:node/3509555152",
+     "osm:node/4432132393",
+     "osm:node/4432132395",
+     "osm:node/7971595885",
+     "osm:node/8014822572",
+     "osm:node/8014831223"
+    ],
+    "lookup": [
+     "osm:node/10314109831",
+     "osm:node/10538306969",
+     "osm:node/10538307836",
+     "osm:node/10580484622",
+     "osm:node/10580484623",
+     "osm:node/11019019872",
+     "osm:node/11612234500",
+     "osm:node/12001976989",
+     "osm:node/12156350661",
+     "osm:node/12251148866",
+     "osm:node/12875821300",
+     "osm:node/13191190412",
+     "osm:node/13950958443",
+     "osm:node/14103710908",
+     "osm:node/2557913075",
+     "osm:node/2559452982",
+     "osm:node/2564924212",
+     "osm:node/2840131401",
+     "osm:node/3509555152",
+     "osm:node/3661044804",
+     "osm:node/4042449458",
+     "osm:node/4432132393",
+     "osm:node/4432132395",
+     "osm:node/4432132401",
+     "osm:node/4632081523",
+     "osm:node/4632112448",
+     "osm:node/5427706522",
+     "osm:node/6530499563",
+     "osm:node/6530499565",
+     "osm:node/6530499566",
+     "osm:node/6576249554",
+     "osm:node/6582227560",
+     "osm:node/7971595885",
+     "osm:node/8014822572",
+     "osm:node/8014831223",
+     "osm:node/9538820419",
+     "osm:node/9789228943",
+     "osm:node/9942939027"
+    ],
+    "pool": 594,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Rockridge BART",
+      "Embarcadero BART"
+     ],
+     "max_minutes": 30
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "art_shop",
+      "gallery",
+      "artwork",
+      "cafe"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "Rockridge BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "85°C",
+      "Ain't Normal",
+      "Andersen Bakery",
+      "Andytown Coffee Roasters",
+      "Art shop",
+      "Aurora",
+      "Autodesk Gallery",
+      "Battery Bridge Mural",
+      "Blue Bottle Coffee",
+      "Blue Hawai'i Açai Cafe",
+      "Boba Guys",
+      "Bosko's Gallery",
+      "Cafe Atlas",
+      "CoCo Fresh Tea & Juice",
+      "Firestorm Community Mural",
+      "Gong Cha",
+      "Happy Lemon",
+      "Heytea",
+      "Highwire Coffee Roasters",
+      "Hudson Cafe",
+      "Il Canto Cafe",
+      "Joe & The Juice",
+      "King's and Co.",
+      "La Chiffonnière",
+      "Le Regency Deli Cafe",
+      "Limits of Horizon II",
+      "Little Sweet",
+      "Lou's Sandwiches Cafe",
+      "Michaels",
+      "My Heart",
+      "Nosh Cafe & Catering",
+      "Peace Wall",
+      "Peet's Coffee",
+      "Philz Coffee",
+      "Quickly",
+      "R-Evolution",
+      "Rare Tea",
+      "Reconstruction (a new beginning)",
+      "Rockridge Cafe",
+      "Royal Ground Coffee",
+      "SIGNAL Coffee Roasters",
+      "Sana'a Cafe",
+      "Sana’a Cafe",
+      "Sharetea",
+      "Starbucks",
+      "Sweeping Through II",
+      "Sweet Joanna’s Cafe & Bakery",
+      "T4 Tea For U",
+      "Teaspoon",
+      "The Chocolate Dragon",
+      "The Epicurean Trader",
+      "The Hawaiians (Mother and Child)",
+      "The Posh Bagel",
+      "Thelma Harris Art Gallery",
+      "Wild",
+      "Working Girls’ Cafe",
+      "iTea"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "My friend lives out near the Embarcadero end of the line and I'm up in Rockridge; find us somewhere in between where we can both step off the train and spend an hour looking at things on walls and working out how they got there.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "My friend lives out near the Embarcadero end of the line and I'm up in Rockridge; find us somewhere in between where we can both step off the train and spend an hour looking at things on walls and working out how they got there.",
+   "profile": "They live between the Rockridge and Ashby platforms, near Rockridge BART, and work three nights a week as a radiology tech at a hospital ward in Oakland near Fruitvale BART — Mondays, Wednesdays and Fridays, nights — so the train is usually mostly empty when they are on it. The rest of the week is printmaking and looking at walls: they keep a sketchbook of the murals they pass and go to openings even when the show is one room. Saturdays they are at a shared print shop's open studio near Ashby BART. Art shops, galleries, artwork and cafes are what they look for. Their patience for detours is short, so they walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: New murals keep appearing on walls I walk past twice a week and I have never once seen one being made — I wonder how a wall gets chosen, who pays for it, and how long it takes from first sketch to the last coat of varnish. They already know the places within a 10-minute walk of their home station. For this request: my friend lives near Embarcadero BART; each of us rides at most 30 minutes.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p2-way_home",
+   "skill": "way_home",
+   "persona": "p2",
+   "tier": 2,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Endgames Improv",
+      "station": "24th Street / Mission BART",
+      "why": "ride 2 min from 16th Street / Mission BART (1 stop) to 24th Street / Mission BART, then walk 5 min"
+     },
+     {
+      "name": "The Marsh",
+      "station": "24th Street / Mission BART",
+      "why": "ride 2 min from 16th Street / Mission BART (1 stop) to 24th Street / Mission BART, then walk 7 min"
+     },
+     {
+      "name": "Parque Niños Unidos",
+      "station": "24th Street / Mission BART",
+      "why": "ride 2 min from 16th Street / Mission BART (1 stop) to 24th Street / Mission BART, then walk 8 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Endgames Improv",
+      "station": "24th Street / Mission BART",
+      "why": "ride 2 min from 16th Street / Mission BART (1 stop) to 24th Street / Mission BART, then walk 5 min"
+     },
+     {
+      "name": "The Marsh",
+      "station": "24th Street / Mission BART",
+      "why": "ride 2 min from 16th Street / Mission BART (1 stop) to 24th Street / Mission BART, then walk 7 min"
+     },
+     {
+      "name": "Parque Niños Unidos",
+      "station": "24th Street / Mission BART",
+      "why": "ride 2 min from 16th Street / Mission BART (1 stop) to 24th Street / Mission BART, then walk 8 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "way_home",
+    "stations": [
+     "16th Street / Mission BART",
+     "24th Street / Mission BART",
+     "Glen Park BART"
+    ],
+    "kinds": [
+     "cinema",
+     "stage",
+     "park",
+     "viewpoint"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:way/195274553",
+     "osm:way/479424639",
+     "osm:way/85686582"
+    ],
+    "lookup": [
+     "curated:glen-park",
+     "osm:node/10554070515",
+     "osm:node/2042397283",
+     "osm:node/2612989373",
+     "osm:node/2627761804",
+     "osm:node/4631667292",
+     "osm:node/5707334951",
+     "osm:node/6493825925",
+     "osm:way/1052763860",
+     "osm:way/147777246",
+     "osm:way/194904852",
+     "osm:way/195274553",
+     "osm:way/218917064",
+     "osm:way/219166342",
+     "osm:way/25004325",
+     "osm:way/256857775",
+     "osm:way/260351423",
+     "osm:way/261105865",
+     "osm:way/414887522",
+     "osm:way/479424639",
+     "osm:way/69029501",
+     "osm:way/85686582",
+     "osm:way/86023454"
+    ],
+    "pool": 7,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "route",
+     "from": "16th Street / Mission BART",
+     "to": "Glen Park BART"
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "cinema",
+      "stage",
+      "park",
+      "viewpoint"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "Glen Park BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Alioto Mini Park",
+      "Baden-Joost Mini Park",
+      "Bosworth Street Open Space",
+      "Brick and Mortar",
+      "Cayuga & Lamartine mini park",
+      "Dorothy W. Erskine Park",
+      "Eclectic Box",
+      "Fairmount Open Space",
+      "In Chan Kaajal Park",
+      "Kid Power Park",
+      "Mission Playground",
+      "ODC Theater",
+      "Roxie",
+      "Sunnyside Conservatory",
+      "The Lost Church",
+      "Treat Plaza",
+      "Victoria Theatre"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 3
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "When I lock up the box office and ride the two stops home, I want a place to step off where I can watch a block change over from the dinner crowd to the late crowd, outside if the weather allows.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "When I lock up the box office and ride the two stops home, I want a place to step off where I can watch a block change over from the dinner crowd to the late crowd, outside if the weather allows.",
+   "profile": "They run the box office at a small repertory cinema in the Mission, near 16th Street / Mission BART, four evenings a week — Tuesdays through Fridays — and usher at a downtown theatre near Powell Street BART on Saturdays. Their days are their own, which means they are outside before the city is properly awake and know which park bench is good at which hour. A notebook records when places fill up and empty out, since the times are half the character of a place. Cinema, stage, a park and a viewpoint are the kinds of place they seek out. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing, and at most 50 minutes home from a weekly place. Home is near Glen Park BART.",
+   "priorities": "Something they keep wondering: Every place I love has a mood that belongs to an hour — a theatre at eleven in the morning, a pocket park at seven, a rooftop after the last show — and I wonder what the places near me are like in the hours I never get to see them. They already know the places within a 10-minute walk of their home station. For this request: the way home is from the box office of the repertory cinema in the Mission (16th Street / Mission BART) to Glen Park BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p2-outing",
+   "skill": "outing",
+   "persona": "p2",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Tara Street Park",
+      "station": "Balboa Park BART",
+      "why": "ride 2 min from Glen Park BART (1 stop) to Balboa Park BART, then walk 2 min"
+     },
+     {
+      "name": "Kid Power Park",
+      "station": "16th Street / Mission BART",
+      "why": "ride 4 min from Glen Park BART (2 stops) to 16th Street / Mission BART, then walk 2 min"
+     },
+     {
+      "name": "Endgames Improv",
+      "station": "24th Street / Mission BART",
+      "why": "ride 2 min from Glen Park BART (1 stop) to 24th Street / Mission BART, then walk 5 min"
+     },
+     {
+      "name": "Strand Theatre",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 6 min from Glen Park BART (3 stops) to Civic Center / UN Plaza BART, then walk 1 min"
+     },
+     {
+      "name": "50 Beale Street Plaza",
+      "station": "Embarcadero BART",
+      "why": "ride 9 min from Glen Park BART (6 stops) to Embarcadero BART, then walk 2 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Tara Street Park",
+      "station": "Balboa Park BART",
+      "why": "ride 2 min from Glen Park BART (1 stop) to Balboa Park BART, then walk 2 min"
+     },
+     {
+      "name": "Kid Power Park",
+      "station": "16th Street / Mission BART",
+      "why": "ride 4 min from Glen Park BART (2 stops) to 16th Street / Mission BART, then walk 2 min"
+     },
+     {
+      "name": "Endgames Improv",
+      "station": "24th Street / Mission BART",
+      "why": "ride 2 min from Glen Park BART (1 stop) to 24th Street / Mission BART, then walk 5 min"
+     },
+     {
+      "name": "Strand Theatre",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 6 min from Glen Park BART (3 stops) to Civic Center / UN Plaza BART, then walk 1 min"
+     },
+     {
+      "name": "50 Beale Street Plaza",
+      "station": "Embarcadero BART",
+      "why": "ride 9 min from Glen Park BART (6 stops) to Embarcadero BART, then walk 2 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "outing",
+    "stations": [
+     "West Oakland BART",
+     "South San Francisco BART",
+     "12th Street / Oakland City Center BART",
+     "Burlingame Caltrain",
+     "Millbrae Caltrain",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Colma BART",
+     "El Cerrito Plaza BART",
+     "South San Francisco Caltrain",
+     "Downtown Berkeley BART",
+     "Powell Street BART",
+     "Embarcadero BART",
+     "San Francisco International Airport BART",
+     "Orinda BART",
+     "Civic Center / UN Plaza BART",
+     "Fruitvale BART",
+     "San Leandro BART",
+     "Bay Fair BART",
+     "Hayward Park Caltrain",
+     "Rockridge BART",
+     "19th Street Oakland BART",
+     "24th Street / Mission BART",
+     "San Mateo Caltrain",
+     "Coliseum BART",
+     "San Bruno BART",
+     "16th Street / Mission BART",
+     "North Berkeley BART",
+     "Millbrae BART",
+     "Daly City BART",
+     "Balboa Park BART",
+     "Ashby BART",
+     "San Bruno Caltrain",
+     "Lake Merritt BART"
+    ],
+    "kinds": [
+     "cinema",
+     "stage",
+     "park",
+     "viewpoint"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:way/195274553",
+     "osm:way/479424639",
+     "osm:way/85686582"
+    ],
+    "lookup": [
+     "curated:glen-park",
+     "osm:node/5707334951",
+     "osm:node/6493825925",
+     "osm:way/194904852",
+     "osm:way/195274553",
+     "osm:way/218917064",
+     "osm:way/219166342",
+     "osm:way/479424639",
+     "osm:way/85686582",
+     "osm:way/86023454"
+    ],
+    "pool": 209,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Glen Park BART"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Glen Park BART"
+     ]
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "cinema",
+      "stage",
+      "park",
+      "viewpoint"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "Glen Park BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Century Theatres",
+      "Creekside Park",
+      "Ohlone Greenway",
+      "Stage",
+      "Washington Park",
+      "West Street Pathway"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "I want an afternoon out within my usual ride somewhere that's only interesting because of the hour — a courtyard at closing, a park before anyone else is up, a stage before the curtain — with a decent walk on either end.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "I want an afternoon out within my usual ride somewhere that's only interesting because of the hour — a courtyard at closing, a park before anyone else is up, a stage before the curtain — with a decent walk on either end.",
+   "profile": "They run the box office at a small repertory cinema in the Mission, near 16th Street / Mission BART, four evenings a week — Tuesdays through Fridays — and usher at a downtown theatre near Powell Street BART on Saturdays. Their days are their own, which means they are outside before the city is properly awake and know which park bench is good at which hour. A notebook records when places fill up and empty out, since the times are half the character of a place. Cinema, stage, a park and a viewpoint are the kinds of place they seek out. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing, and at most 50 minutes home from a weekly place. Home is near Glen Park BART.",
+   "priorities": "Something they keep wondering: Every place I love has a mood that belongs to an hour — a theatre at eleven in the morning, a pocket park at seven, a rooftop after the last show — and I wonder what the places near me are like in the hours I never get to see them. They already know the places within a 10-minute walk of their home station. For this request: I ride at most 35 minutes from Glen Park BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p2-meet",
+   "skill": "meet",
+   "persona": "p2",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "50 Beale Street Plaza",
+      "station": "Embarcadero BART",
+      "why": "ride 14 min from Glen Park BART (6 stops) to Embarcadero BART, then walk 2 min"
+     },
+     {
+      "name": "Annie St Plaza",
+      "station": "Montgomery Street BART",
+      "why": "ride 15 min from Glen Park BART (5 stops) to Montgomery Street BART, then walk 4 min"
+     },
+     {
+      "name": "Strand Theatre",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 18 min from Glen Park BART (3 stops) to Civic Center / UN Plaza BART, then walk 1 min"
+     },
+     {
+      "name": "South Prescott Park",
+      "station": "West Oakland BART",
+      "why": "ride 16 min from Glen Park BART (7 stops) to West Oakland BART, then walk 6 min"
+     },
+     {
+      "name": "CounterPulse",
+      "station": "Powell Street BART",
+      "why": "ride 17 min from Glen Park BART (4 stops) to Powell Street BART, then walk 5 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "50 Beale Street Plaza",
+      "station": "Embarcadero BART",
+      "why": "ride 14 min from Glen Park BART (6 stops) to Embarcadero BART, then walk 2 min"
+     },
+     {
+      "name": "Annie St Plaza",
+      "station": "Montgomery Street BART",
+      "why": "ride 15 min from Glen Park BART (5 stops) to Montgomery Street BART, then walk 4 min"
+     },
+     {
+      "name": "Strand Theatre",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 18 min from Glen Park BART (3 stops) to Civic Center / UN Plaza BART, then walk 1 min"
+     },
+     {
+      "name": "South Prescott Park",
+      "station": "West Oakland BART",
+      "why": "ride 16 min from Glen Park BART (7 stops) to West Oakland BART, then walk 6 min"
+     },
+     {
+      "name": "CounterPulse",
+      "station": "Powell Street BART",
+      "why": "ride 17 min from Glen Park BART (4 stops) to Powell Street BART, then walk 5 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "meet",
+    "stations": [
+     "West Oakland BART",
+     "12th Street / Oakland City Center BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Colma BART",
+     "El Cerrito Plaza BART",
+     "Downtown Berkeley BART",
+     "Powell Street BART",
+     "Embarcadero BART",
+     "Orinda BART",
+     "Civic Center / UN Plaza BART",
+     "Fruitvale BART",
+     "San Leandro BART",
+     "Bay Fair BART",
+     "Rockridge BART",
+     "19th Street Oakland BART",
+     "24th Street / Mission BART",
+     "Coliseum BART",
+     "16th Street / Mission BART",
+     "North Berkeley BART",
+     "Daly City BART",
+     "Balboa Park BART",
+     "Ashby BART",
+     "Glen Park BART",
+     "Lake Merritt BART"
+    ],
+    "kinds": [
+     "cinema",
+     "stage",
+     "park",
+     "viewpoint"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:way/195274553",
+     "osm:way/479424639",
+     "osm:way/85686582"
+    ],
+    "lookup": [
+     "curated:glen-park",
+     "osm:node/5707334951",
+     "osm:node/6493825925",
+     "osm:way/194904852",
+     "osm:way/195274553",
+     "osm:way/218917064",
+     "osm:way/219166342",
+     "osm:way/23488672",
+     "osm:way/23488678",
+     "osm:way/23488692",
+     "osm:way/479424639",
+     "osm:way/85686582",
+     "osm:way/86023454"
+    ],
+    "pool": 183,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Glen Park BART",
+      "MacArthur BART"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "cinema",
+      "stage",
+      "park",
+      "viewpoint"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "Glen Park BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Baden-Joost Mini Park",
+      "Bosworth Street Open Space",
+      "Cayuga & Lamartine mini park",
+      "Century Theatres",
+      "Creekside Park",
+      "Dorothy W. Erskine Park",
+      "Fairmount Open Space",
+      "Grove Shafter Park",
+      "Ohlone Greenway",
+      "Stage",
+      "Sunnyside Conservatory",
+      "West Street Pathway"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "A friend lives up near MacArthur and I'm down by Glen Park; we'd like to meet in the middle somewhere we can be outdoors at dusk and then sit inside and watch something.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "A friend lives up near MacArthur and I'm down by Glen Park; we'd like to meet in the middle somewhere we can be outdoors at dusk and then sit inside and watch something.",
+   "profile": "They run the box office at a small repertory cinema in the Mission, near 16th Street / Mission BART, four evenings a week — Tuesdays through Fridays — and usher at a downtown theatre near Powell Street BART on Saturdays. Their days are their own, which means they are outside before the city is properly awake and know which park bench is good at which hour. A notebook records when places fill up and empty out, since the times are half the character of a place. Cinema, stage, a park and a viewpoint are the kinds of place they seek out. They walk at most 12 minutes from a station, ride at most 35 minutes for an outing, and at most 50 minutes home from a weekly place. Home is near Glen Park BART.",
+   "priorities": "Something they keep wondering: Every place I love has a mood that belongs to an hour — a theatre at eleven in the morning, a pocket park at seven, a rooftop after the last show — and I wonder what the places near me are like in the hours I never get to see them. They already know the places within a 10-minute walk of their home station. For this request: my friend lives near MacArthur BART; each of us rides at most 35 minutes.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p3-way_home",
+   "skill": "way_home",
+   "persona": "p3",
+   "tier": 2,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Son & Garden",
+      "station": "Palo Alto Caltrain",
+      "why": "at Palo Alto Caltrain, then walk 7 min"
+     },
+     {
+      "name": "Soledad O. De Argüello",
+      "station": "Redwood City Caltrain",
+      "why": "ride 6 min from Palo Alto Caltrain (1 stop) to Redwood City Caltrain, then walk 2 min"
+     },
+     {
+      "name": "The Juggler",
+      "station": "Hillsdale Caltrain",
+      "why": "ride 13 min from Palo Alto Caltrain (2 stops) to Hillsdale Caltrain, then walk 3 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Son & Garden",
+      "station": "Palo Alto Caltrain",
+      "why": "at Palo Alto Caltrain, then walk 7 min"
+     },
+     {
+      "name": "Soledad O. De Argüello",
+      "station": "Redwood City Caltrain",
+      "why": "ride 6 min from Palo Alto Caltrain (1 stop) to Redwood City Caltrain, then walk 2 min"
+     },
+     {
+      "name": "The Juggler",
+      "station": "Hillsdale Caltrain",
+      "why": "ride 13 min from Palo Alto Caltrain (2 stops) to Hillsdale Caltrain, then walk 3 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "way_home",
+    "stations": [
+     "Palo Alto Caltrain",
+     "Redwood City Caltrain",
+     "Hillsdale Caltrain",
+     "San Mateo Caltrain"
+    ],
+    "kinds": [
+     "library",
+     "cafe",
+     "market",
+     "artwork"
+    ],
+    "walk_max": 10,
+    "known": [
+     "osm:node/11036190955",
+     "osm:node/11112724718",
+     "osm:node/11968087974",
+     "osm:node/13411862334",
+     "osm:node/13897123171",
+     "osm:node/2452609238",
+     "osm:node/2453806749",
+     "osm:node/2453851662",
+     "osm:node/2453851674",
+     "osm:node/3632360322",
+     "osm:node/4210144067",
+     "osm:node/4296831543",
+     "osm:node/5825586953",
+     "osm:node/6776194869",
+     "osm:node/6776194870",
+     "osm:node/7182398142",
+     "osm:node/8427997634"
+    ],
+    "lookup": [
+     "osm:node/11112724718",
+     "osm:node/11968087974",
+     "osm:node/12064311220",
+     "osm:node/12674976011",
+     "osm:node/13193096629",
+     "osm:node/13253156898",
+     "osm:node/13411862334",
+     "osm:node/13412719752",
+     "osm:node/13412735416",
+     "osm:node/13415109116",
+     "osm:node/13415109118",
+     "osm:node/13416894786",
+     "osm:node/13424836850",
+     "osm:node/2452609238",
+     "osm:node/2453851662",
+     "osm:node/2453851674",
+     "osm:node/2975371310",
+     "osm:node/3093753200",
+     "osm:node/3632360322",
+     "osm:node/4526793032",
+     "osm:node/5773776790",
+     "osm:node/5825586953",
+     "osm:node/5887376120",
+     "osm:node/6776194869",
+     "osm:node/7182398142",
+     "osm:node/7436842106",
+     "osm:node/8427997634",
+     "osm:way/158923718",
+     "osm:way/68745087"
+    ],
+    "pool": 38,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "route",
+     "from": "Palo Alto Caltrain",
+     "to": "San Mateo Caltrain"
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "library",
+      "cafe",
+      "market",
+      "artwork"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "San Mateo Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "3 Bees Coffee House",
+      "ABC Bakery and Cafe",
+      "Blue Bottle Coffee",
+      "Bobabia",
+      "Coupa Cafe",
+      "Coupa Café",
+      "Foreigner Cafe",
+      "Gong Cha",
+      "Good Life",
+      "Goodthing",
+      "Happy Lemon",
+      "Joe & The Juice",
+      "Mixue",
+      "Molly Tea",
+      "Oklava",
+      "Palo Alto Downtown Library",
+      "Palo Alto Farmer's Market",
+      "Peet's Coffee",
+      "Philz Coffee",
+      "Sana’a Cafe",
+      "Starbucks",
+      "TP Tea",
+      "Teaspoon",
+      "Tomo Tea House",
+      "Tong Sui",
+      "Urban Ritual",
+      "Verve Coffe Roasters",
+      "Yummy Future"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "On the ride back from the lab I'd like one stop where I can get off and see what's going into a spot that used to be something else — a fence, a bare lot, a whole corner — and then read up on it afterwards.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "On the ride back from the lab I'd like one stop where I can get off and see what's going into a spot that used to be something else — a fence, a bare lot, a whole corner — and then read up on it afterwards.",
+   "profile": "They are at a lab bench in Palo Alto, near Palo Alto Caltrain, three days a week, with Tuesdays and Thursdays among them, and they ride the same stretch of track so often that they can tell which fences are new. Saturdays they take a shift at the neighbourhood library near Burlingame Caltrain. Their nights are quiet: they read on the train, return library books late, and keep a running list of what has closed and what is being built on each block. A market or a wall someone painted is their favourite excuse to get off a train early, and a cafe will do it too. From home near San Mateo Caltrain they walk at most 10 minutes from a station, ride at most 25 minutes for an outing and at most 40 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: Two years on the same line and every month there is a new chain-link fence and one fewer shop; I want to know what is actually going up behind those fences and who decided it, because from the window I honestly can't tell. They already know the places within a 10-minute walk of their home station. For this request: the way home is from the lab bench on campus (Palo Alto Caltrain) to San Mateo Caltrain.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p3-outing",
+   "skill": "outing",
+   "persona": "p3",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Big Boba",
+      "station": "Burlingame Caltrain",
+      "why": "ride 3 min from San Mateo Caltrain (1 stop) to Burlingame Caltrain, then walk 2 min"
+     },
+     {
+      "name": "The Juggler",
+      "station": "Hillsdale Caltrain",
+      "why": "ride 3 min from San Mateo Caltrain (1 stop) to Hillsdale Caltrain, then walk 3 min"
+     },
+     {
+      "name": "Beach Hut Deli",
+      "station": "Hayward Park Caltrain",
+      "why": "ride 2 min from San Mateo Caltrain (1 stop) to Hayward Park Caltrain, then walk 5 min"
+     },
+     {
+      "name": "Ha Tea Handmade",
+      "station": "Millbrae Caltrain",
+      "why": "ride 5 min from San Mateo Caltrain (1 stop) to Millbrae Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Soledad O. De Argüello",
+      "station": "Redwood City Caltrain",
+      "why": "ride 10 min from San Mateo Caltrain (2 stops) to Redwood City Caltrain, then walk 2 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Big Boba",
+      "station": "Burlingame Caltrain",
+      "why": "ride 3 min from San Mateo Caltrain (1 stop) to Burlingame Caltrain, then walk 2 min"
+     },
+     {
+      "name": "The Juggler",
+      "station": "Hillsdale Caltrain",
+      "why": "ride 3 min from San Mateo Caltrain (1 stop) to Hillsdale Caltrain, then walk 3 min"
+     },
+     {
+      "name": "Beach Hut Deli",
+      "station": "Hayward Park Caltrain",
+      "why": "ride 2 min from San Mateo Caltrain (1 stop) to Hayward Park Caltrain, then walk 5 min"
+     },
+     {
+      "name": "Ha Tea Handmade",
+      "station": "Millbrae Caltrain",
+      "why": "ride 5 min from San Mateo Caltrain (1 stop) to Millbrae Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Soledad O. De Argüello",
+      "station": "Redwood City Caltrain",
+      "why": "ride 10 min from San Mateo Caltrain (2 stops) to Redwood City Caltrain, then walk 2 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "outing",
+    "stations": [
+     "22nd Street Caltrain",
+     "Hayward Park Caltrain",
+     "South San Francisco BART",
+     "San Carlos Caltrain",
+     "Burlingame Caltrain",
+     "Redwood City Caltrain",
+     "Millbrae Caltrain",
+     "Bayshore Caltrain",
+     "Hillsdale Caltrain",
+     "Mountain View Caltrain",
+     "Colma BART",
+     "San Bruno BART",
+     "San Antonio Caltrain",
+     "San Francisco Caltrain",
+     "Menlo Park Caltrain",
+     "South San Francisco Caltrain",
+     "California Avenue Caltrain",
+     "Palo Alto Caltrain",
+     "Belmont Caltrain",
+     "Millbrae BART",
+     "Daly City BART",
+     "San Francisco International Airport BART",
+     "San Bruno Caltrain"
+    ],
+    "kinds": [
+     "library",
+     "cafe",
+     "market",
+     "artwork"
+    ],
+    "walk_max": 10,
+    "known": [
+     "osm:node/11036190955",
+     "osm:node/11112724718",
+     "osm:node/11968087974",
+     "osm:node/13411862334",
+     "osm:node/13897123171",
+     "osm:node/2452609238",
+     "osm:node/2453806749",
+     "osm:node/2453851662",
+     "osm:node/2453851674",
+     "osm:node/3632360322",
+     "osm:node/4210144067",
+     "osm:node/4296831543",
+     "osm:node/5825586953",
+     "osm:node/6776194869",
+     "osm:node/6776194870",
+     "osm:node/7182398142",
+     "osm:node/8427997634"
+    ],
+    "lookup": [
+     "osm:node/11112724718",
+     "osm:node/11968087974",
+     "osm:node/13411862334",
+     "osm:node/2452609238",
+     "osm:node/2453851662",
+     "osm:node/2453851674",
+     "osm:node/2975371310",
+     "osm:node/3632360322",
+     "osm:node/5773776790",
+     "osm:node/5825586953",
+     "osm:node/5887376120",
+     "osm:node/6776194869",
+     "osm:node/7182398142",
+     "osm:node/7436842106",
+     "osm:node/8427997634"
+    ],
+    "pool": 203,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "San Mateo Caltrain"
+     ],
+     "max_minutes": 25
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "San Mateo Caltrain"
+     ]
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "library",
+      "cafe",
+      "market",
+      "artwork"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "San Mateo Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Andytown Coffee Roasters",
+      "Bagel Street Cafe",
+      "Blue Bottle Coffee",
+      "Cafe Réveille",
+      "Coupa Cafe",
+      "Gong Cha",
+      "Gott's Roadside",
+      "Happy Lemon",
+      "Joe & The Juice",
+      "Nirvana Soul",
+      "Peet's Coffee",
+      "Philz Coffee",
+      "Quickly",
+      "Sana’a Cafe",
+      "Starbucks",
+      "T4 Tea For U",
+      "Teaspoon",
+      "Tong Sui",
+      "UMe Tea",
+      "Ume Tea",
+      "Yi Fang Tea"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "Give me a free afternoon inside my usual ride where I can walk a mile or two of one street and come home actually understanding what has changed on it lately.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "Give me a free afternoon inside my usual ride where I can walk a mile or two of one street and come home actually understanding what has changed on it lately.",
+   "profile": "They are at a lab bench in Palo Alto, near Palo Alto Caltrain, three days a week, with Tuesdays and Thursdays among them, and they ride the same stretch of track so often that they can tell which fences are new. Saturdays they take a shift at the neighbourhood library near Burlingame Caltrain. Their nights are quiet: they read on the train, return library books late, and keep a running list of what has closed and what is being built on each block. A market or a wall someone painted is their favourite excuse to get off a train early, and a cafe will do it too. From home near San Mateo Caltrain they walk at most 10 minutes from a station, ride at most 25 minutes for an outing and at most 40 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: Two years on the same line and every month there is a new chain-link fence and one fewer shop; I want to know what is actually going up behind those fences and who decided it, because from the window I honestly can't tell. They already know the places within a 10-minute walk of their home station. For this request: I ride at most 25 minutes from San Mateo Caltrain.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p3-meet",
+   "skill": "meet",
+   "persona": "p3",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Napa Farms Market",
+      "station": "San Francisco International Airport BART",
+      "why": "ride 15 min from San Mateo Caltrain (3 stops) to San Francisco International Airport BART, then walk 3 min"
+     },
+     {
+      "name": "Ha Tea Handmade",
+      "station": "Millbrae BART",
+      "why": "ride 19 min from San Mateo Caltrain (2 stops) to Millbrae BART, then walk 4 min"
+     },
+     {
+      "name": "Ikon Coffee",
+      "station": "San Bruno BART",
+      "why": "ride 16 min from San Mateo Caltrain (4 stops) to San Bruno BART, then walk 8 min"
+     },
+     {
+      "name": "Tselogs",
+      "station": "Colma BART",
+      "why": "ride 22 min from San Mateo Caltrain (6 stops) to Colma BART, then walk 7 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Napa Farms Market",
+      "station": "San Francisco International Airport BART",
+      "why": "ride 15 min from San Mateo Caltrain (3 stops) to San Francisco International Airport BART, then walk 3 min"
+     },
+     {
+      "name": "Ha Tea Handmade",
+      "station": "Millbrae BART",
+      "why": "ride 19 min from San Mateo Caltrain (2 stops) to Millbrae BART, then walk 4 min"
+     },
+     {
+      "name": "Ikon Coffee",
+      "station": "San Bruno BART",
+      "why": "ride 16 min from San Mateo Caltrain (4 stops) to San Bruno BART, then walk 8 min"
+     },
+     {
+      "name": "Tselogs",
+      "station": "Colma BART",
+      "why": "ride 22 min from San Mateo Caltrain (6 stops) to Colma BART, then walk 7 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "meet",
+    "stations": [
+     "South San Francisco BART",
+     "Millbrae BART",
+     "Daly City BART",
+     "San Francisco International Airport BART",
+     "Millbrae Caltrain",
+     "San Bruno Caltrain",
+     "Colma BART",
+     "San Bruno BART"
+    ],
+    "kinds": [
+     "library",
+     "cafe",
+     "market",
+     "artwork"
+    ],
+    "walk_max": 10,
+    "known": [
+     "osm:node/11036190955",
+     "osm:node/11112724718",
+     "osm:node/11968087974",
+     "osm:node/13411862334",
+     "osm:node/13897123171",
+     "osm:node/2452609238",
+     "osm:node/2453806749",
+     "osm:node/2453851662",
+     "osm:node/2453851674",
+     "osm:node/3632360322",
+     "osm:node/4210144067",
+     "osm:node/4296831543",
+     "osm:node/5825586953",
+     "osm:node/6776194869",
+     "osm:node/6776194870",
+     "osm:node/7182398142",
+     "osm:node/8427997634"
+    ],
+    "lookup": [
+     "osm:node/11112724718",
+     "osm:node/11968087974",
+     "osm:node/1211468659",
+     "osm:node/12134676893",
+     "osm:node/13411862334",
+     "osm:node/2452609238",
+     "osm:node/2453851662",
+     "osm:node/2453851674",
+     "osm:node/2975371310",
+     "osm:node/3632360322",
+     "osm:node/5773776790",
+     "osm:node/5825586953",
+     "osm:node/5887376120",
+     "osm:node/6776194869",
+     "osm:node/7182398142",
+     "osm:node/7436842106",
+     "osm:node/8427997634",
+     "osm:way/282812365",
+     "osm:way/289294178"
+    ],
+    "pool": 35,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "San Mateo Caltrain",
+      "Daly City BART"
+     ],
+     "max_minutes": 25
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "library",
+      "cafe",
+      "market",
+      "artwork"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "San Mateo Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "7 Leaves",
+      "Boulevard Cafe",
+      "Gott's Roadside",
+      "Peet's Coffee",
+      "Quickly",
+      "Starbucks",
+      "T4 Tea For U",
+      "Top of the Hill Cafe",
+      "Westlake Coffee Shop"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "A friend lives near Daly City; find us a place we can both reach easily where we can get a coffee and then walk past the parts of the neighbourhood that are being knocked down or put up.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "A friend lives near Daly City; find us a place we can both reach easily where we can get a coffee and then walk past the parts of the neighbourhood that are being knocked down or put up.",
+   "profile": "They are at a lab bench in Palo Alto, near Palo Alto Caltrain, three days a week, with Tuesdays and Thursdays among them, and they ride the same stretch of track so often that they can tell which fences are new. Saturdays they take a shift at the neighbourhood library near Burlingame Caltrain. Their nights are quiet: they read on the train, return library books late, and keep a running list of what has closed and what is being built on each block. A market or a wall someone painted is their favourite excuse to get off a train early, and a cafe will do it too. From home near San Mateo Caltrain they walk at most 10 minutes from a station, ride at most 25 minutes for an outing and at most 40 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: Two years on the same line and every month there is a new chain-link fence and one fewer shop; I want to know what is actually going up behind those fences and who decided it, because from the window I honestly can't tell. They already know the places within a 10-minute walk of their home station. For this request: my friend lives near Daly City BART; each of us rides at most 25 minutes.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p4-way_home",
+   "skill": "way_home",
+   "persona": "p4",
+   "tier": 2,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Bloomsgiving",
+      "station": "Mountain View Caltrain",
+      "why": "at Mountain View Caltrain, then walk 6 min"
+     },
+     {
+      "name": "Coffee-n-More",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 4 min from Mountain View Caltrain (1 stop) to Sunnyvale Caltrain, then walk 4 min"
+     },
+     {
+      "name": "The Bean Scene Cafe",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 4 min from Mountain View Caltrain (1 stop) to Sunnyvale Caltrain, then walk 5 min"
+     },
+     {
+      "name": "Bean Scene",
+      "station": "Mountain View Caltrain",
+      "why": "at Mountain View Caltrain, then walk 11 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Bloomsgiving",
+      "station": "Mountain View Caltrain",
+      "why": "at Mountain View Caltrain, then walk 6 min"
+     },
+     {
+      "name": "Coffee-n-More",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 4 min from Mountain View Caltrain (1 stop) to Sunnyvale Caltrain, then walk 4 min"
+     },
+     {
+      "name": "The Bean Scene Cafe",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 4 min from Mountain View Caltrain (1 stop) to Sunnyvale Caltrain, then walk 5 min"
+     },
+     {
+      "name": "Bean Scene",
+      "station": "Mountain View Caltrain",
+      "why": "at Mountain View Caltrain, then walk 11 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "way_home",
+    "stations": [
+     "Mountain View Caltrain",
+     "Sunnyvale Caltrain",
+     "San Jose Diridon Caltrain"
+    ],
+    "kinds": [
+     "market",
+     "cafe",
+     "bike_shop",
+     "park"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/3608158859",
+     "osm:node/7616349853",
+     "osm:way/1009727630",
+     "osm:way/34897813",
+     "osm:way/746262258"
+    ],
+    "lookup": [
+     "osm:node/1306273777",
+     "osm:node/1576036876",
+     "osm:node/1583862294",
+     "osm:node/1722146746",
+     "osm:node/1722147412",
+     "osm:node/2157827672",
+     "osm:node/2157948533",
+     "osm:node/2157948579",
+     "osm:node/2217251227",
+     "osm:node/2217251308",
+     "osm:node/3282721068",
+     "osm:node/343135403",
+     "osm:node/3608158859",
+     "osm:node/4837889880",
+     "osm:node/5127223603",
+     "osm:node/7616349853",
+     "osm:way/1009727630",
+     "osm:way/28517709",
+     "osm:way/338746232",
+     "osm:way/34897813",
+     "osm:way/37183922",
+     "osm:way/441788875",
+     "osm:way/523922363",
+     "osm:way/746262258"
+    ],
+    "pool": 13,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "route",
+     "from": "Mountain View Caltrain",
+     "to": "San Jose Diridon Caltrain"
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "market",
+      "cafe",
+      "bike_shop",
+      "park"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "San Jose Diridon Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Arena Green",
+      "Bambu",
+      "Bavetta Coffee",
+      "Cahill Park",
+      "Community Cycles of California",
+      "Dana Park",
+      "Dana Street Roasting Company",
+      "Good Karma Bikes",
+      "Happy Lemon",
+      "Hong Kong Bakery and Cafe",
+      "Jackson Park",
+      "John P. McEnery Park",
+      "Maison Alyzée",
+      "Mercy-Bush Park",
+      "Mountain View Farmer's Market",
+      "Olympus Caffè & Bakery",
+      "Peet's Coffee",
+      "Philz Coffee",
+      "Red Rock Coffee",
+      "SIGNAL Coffee Roasters",
+      "Starbucks",
+      "Tea Era",
+      "Ume Tea",
+      "Verde Tea Cafe",
+      "Yi Fang Tea"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 2
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "Coming home from the workshop with my hands still dirty, I want a stop where I can lock up a bike and watch a crowd form for a reason I haven't figured out yet.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "Coming home from the workshop with my hands still dirty, I want a stop where I can lock up a bike and watch a crowd form for a reason I haven't figured out yet.",
+   "profile": "They work at a bike shop a few blocks from the Diridon platforms and spend Tuesdays at a workshop up the line near Mountain View Caltrain, rebuilding donated bikes. Sunday mornings they are up early for the market near home, by San Jose Diridon Caltrain. They are the person who notices which corner of a park has a crowd and which one is empty, and they ride most weekends, so a hill or ten flat miles is fine by them. Markets, cafes, bike shops and parks are what they head for. They walk at most 12 minutes from a station, ride at most 40 minutes for an outing, and at most 55 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: The same plaza is packed at eight on a Sunday and empty by eleven, while a corner a block over gets the same six people every single morning — I want to know who decides where people gather, and why one spot works and the next one just sits there. They already know the places within a 10-minute walk of their home station. For this request: the way home is from the workshop where we rebuild donated bikes (Mountain View Caltrain) to San Jose Diridon Caltrain.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p4-outing",
+   "skill": "outing",
+   "persona": "p4",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Tamien Park",
+      "station": "Tamien Caltrain",
+      "why": "ride 5 min from San Jose Diridon Caltrain (1 stop) to Tamien Caltrain, then walk 3 min"
+     },
+     {
+      "name": "1 Oz Coffee",
+      "station": "Santa Clara Caltrain",
+      "why": "ride 6 min from San Jose Diridon Caltrain (1 stop) to Santa Clara Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Coffeebar Sunnyvale",
+      "station": "Lawrence Caltrain",
+      "why": "ride 11 min from San Jose Diridon Caltrain (2 stops) to Lawrence Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Lucas Quad",
+      "station": "College Park Caltrain",
+      "why": "ride 8 min from San Jose Diridon Caltrain (1 stop) to College Park Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Coffee-n-More",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 10 min from San Jose Diridon Caltrain (1 stop) to Sunnyvale Caltrain, then walk 4 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Tamien Park",
+      "station": "Tamien Caltrain",
+      "why": "ride 5 min from San Jose Diridon Caltrain (1 stop) to Tamien Caltrain, then walk 3 min"
+     },
+     {
+      "name": "1 Oz Coffee",
+      "station": "Santa Clara Caltrain",
+      "why": "ride 6 min from San Jose Diridon Caltrain (1 stop) to Santa Clara Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Coffeebar Sunnyvale",
+      "station": "Lawrence Caltrain",
+      "why": "ride 11 min from San Jose Diridon Caltrain (2 stops) to Lawrence Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Lucas Quad",
+      "station": "College Park Caltrain",
+      "why": "ride 8 min from San Jose Diridon Caltrain (1 stop) to College Park Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Coffee-n-More",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 10 min from San Jose Diridon Caltrain (1 stop) to Sunnyvale Caltrain, then walk 4 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "outing",
+    "stations": [
+     "Hayward Park Caltrain",
+     "San Carlos Caltrain",
+     "Redwood City Caltrain",
+     "Tamien Caltrain",
+     "Burlingame Caltrain",
+     "Hillsdale Caltrain",
+     "San Mateo Caltrain",
+     "Mountain View Caltrain",
+     "Santa Clara Caltrain",
+     "San Antonio Caltrain",
+     "California Avenue Caltrain",
+     "Menlo Park Caltrain",
+     "Palo Alto Caltrain",
+     "Belmont Caltrain",
+     "Sunnyvale Caltrain",
+     "Lawrence Caltrain",
+     "College Park Caltrain"
+    ],
+    "kinds": [
+     "market",
+     "cafe",
+     "bike_shop",
+     "park"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/3608158859",
+     "osm:node/7616349853",
+     "osm:way/1009727630",
+     "osm:way/34897813",
+     "osm:way/746262258"
+    ],
+    "lookup": [
+     "osm:node/3608158859",
+     "osm:node/7616349853",
+     "osm:way/1009727630",
+     "osm:way/28517709",
+     "osm:way/338746232",
+     "osm:way/34897813",
+     "osm:way/746262258"
+    ],
+    "pool": 204,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "San Jose Diridon Caltrain"
+     ],
+     "max_minutes": 40
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "San Jose Diridon Caltrain"
+     ]
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "market",
+      "cafe",
+      "bike_shop",
+      "park"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "San Jose Diridon Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Andytown Coffee Roasters",
+      "Bagel Street Cafe",
+      "Bambu",
+      "Blue Bottle Coffee",
+      "Boba Guys",
+      "Coupa Cafe",
+      "Gong Cha",
+      "Happy Lemon",
+      "Heritage Park",
+      "Joe & The Juice",
+      "Molly Tea",
+      "Peet's Coffee",
+      "Philz Coffee",
+      "SIGNAL Coffee Roasters",
+      "Sana’a Cafe",
+      "Starbucks",
+      "TP Tea",
+      "Teaspoon",
+      "Tong Sui",
+      "UMe Tea",
+      "Ume Tea",
+      "Vitality Bowls",
+      "Washington Park",
+      "Yi Fang Tea"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "On a free Sunday within my ride I want a long path or a bit of a climb, and at the end of it somewhere that people have clearly decided to spend their whole morning.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "On a free Sunday within my ride I want a long path or a bit of a climb, and at the end of it somewhere that people have clearly decided to spend their whole morning.",
+   "profile": "They work at a bike shop a few blocks from the Diridon platforms and spend Tuesdays at a workshop up the line near Mountain View Caltrain, rebuilding donated bikes. Sunday mornings they are up early for the market near home, by San Jose Diridon Caltrain. They are the person who notices which corner of a park has a crowd and which one is empty, and they ride most weekends, so a hill or ten flat miles is fine by them. Markets, cafes, bike shops and parks are what they head for. They walk at most 12 minutes from a station, ride at most 40 minutes for an outing, and at most 55 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: The same plaza is packed at eight on a Sunday and empty by eleven, while a corner a block over gets the same six people every single morning — I want to know who decides where people gather, and why one spot works and the next one just sits there. They already know the places within a 10-minute walk of their home station. For this request: I ride at most 40 minutes from San Jose Diridon Caltrain.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p4-meet",
+   "skill": "meet",
+   "persona": "p4",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Coffee-n-More",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 11 min from San Jose Diridon Caltrain (1 stop) to Sunnyvale Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Coffeebar Sunnyvale",
+      "station": "Lawrence Caltrain",
+      "why": "ride 14 min from San Jose Diridon Caltrain (2 stops) to Lawrence Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Olympus Caffè & Bakery",
+      "station": "Mountain View Caltrain",
+      "why": "ride 14 min from San Jose Diridon Caltrain (2 stops) to Mountain View Caltrain, then walk 2 min"
+     },
+     {
+      "name": "1 Oz Coffee",
+      "station": "Santa Clara Caltrain",
+      "why": "ride 19 min from San Jose Diridon Caltrain (1 stop) to Santa Clara Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Verve Coffe Roasters",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 21 min from San Jose Diridon Caltrain (3 stops) to Palo Alto Caltrain, then walk 2 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Coffee-n-More",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 11 min from San Jose Diridon Caltrain (1 stop) to Sunnyvale Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Coffeebar Sunnyvale",
+      "station": "Lawrence Caltrain",
+      "why": "ride 14 min from San Jose Diridon Caltrain (2 stops) to Lawrence Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Olympus Caffè & Bakery",
+      "station": "Mountain View Caltrain",
+      "why": "ride 14 min from San Jose Diridon Caltrain (2 stops) to Mountain View Caltrain, then walk 2 min"
+     },
+     {
+      "name": "1 Oz Coffee",
+      "station": "Santa Clara Caltrain",
+      "why": "ride 19 min from San Jose Diridon Caltrain (1 stop) to Santa Clara Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Verve Coffe Roasters",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 21 min from San Jose Diridon Caltrain (3 stops) to Palo Alto Caltrain, then walk 2 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "meet",
+    "stations": [
+     "California Avenue Caltrain",
+     "Menlo Park Caltrain",
+     "Palo Alto Caltrain",
+     "Hayward Park Caltrain",
+     "San Carlos Caltrain",
+     "Redwood City Caltrain",
+     "Tamien Caltrain",
+     "Belmont Caltrain",
+     "Burlingame Caltrain",
+     "Sunnyvale Caltrain",
+     "Lawrence Caltrain",
+     "College Park Caltrain",
+     "San Jose Diridon Caltrain",
+     "Hillsdale Caltrain",
+     "San Mateo Caltrain",
+     "Mountain View Caltrain",
+     "Santa Clara Caltrain",
+     "San Antonio Caltrain"
+    ],
+    "kinds": [
+     "market",
+     "cafe",
+     "bike_shop",
+     "park"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/3608158859",
+     "osm:node/7616349853",
+     "osm:way/1009727630",
+     "osm:way/34897813",
+     "osm:way/746262258"
+    ],
+    "lookup": [
+     "osm:node/11471924912",
+     "osm:node/1350903567",
+     "osm:node/1351857207",
+     "osm:node/14197425077",
+     "osm:node/14253885293",
+     "osm:node/2637875969",
+     "osm:node/303809307",
+     "osm:node/3608158859",
+     "osm:node/6544351129",
+     "osm:node/7616349853",
+     "osm:node/7979251485",
+     "osm:node/992088570",
+     "osm:node/992089177",
+     "osm:way/1009727630",
+     "osm:way/160440671",
+     "osm:way/229811954",
+     "osm:way/232276145",
+     "osm:way/232276159",
+     "osm:way/232668055",
+     "osm:way/27823025",
+     "osm:way/28517709",
+     "osm:way/30012022",
+     "osm:way/338746232",
+     "osm:way/34897813",
+     "osm:way/497057738",
+     "osm:way/746262258"
+    ],
+    "pool": 189,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "San Jose Diridon Caltrain",
+      "California Avenue Caltrain"
+     ],
+     "max_minutes": 40
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "market",
+      "cafe",
+      "bike_shop",
+      "park"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "San Jose Diridon Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Andytown Coffee Roasters",
+      "Arena Green",
+      "Backyard Brew",
+      "Bagel Street Cafe",
+      "Bambu",
+      "Bavetta Coffee",
+      "Blue Bottle Coffee",
+      "Boba Guys",
+      "Cahill Park",
+      "California Avenue Farmer's Market",
+      "Cardinal Bike Shop",
+      "Community Cycles of California",
+      "Coupa Cafe",
+      "Electric Bike Center",
+      "Fambrini's Cafe",
+      "Gong Cha",
+      "Good Karma Bikes",
+      "Happy Lemon",
+      "Heritage Park",
+      "Jerry Bowden Park",
+      "Joe & The Juice",
+      "John P. McEnery Park",
+      "Molly Tea",
+      "Peers Park",
+      "Peet's Coffee",
+      "Philz Coffee",
+      "SIGNAL Coffee (Sunday Pop Up)",
+      "SIGNAL Coffee Roasters",
+      "Sana’a Cafe",
+      "Stanford/Palo Alto Community Playing Fields",
+      "Starbucks",
+      "Summit Bicycles",
+      "TP Tea",
+      "Teaspoon",
+      "The Bike Connection",
+      "Tong Sui",
+      "UMe Tea",
+      "Ume Tea",
+      "Vitality Bowls",
+      "Washington Park",
+      "Wow Tea",
+      "Yi Fang Tea",
+      "ZombieRunner Coffee"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "A friend lives near California Avenue and I'm by Diridon; find a spot we can both get to where we can eat something, then sit where the neighbourhood actually gathers.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "A friend lives near California Avenue and I'm by Diridon; find a spot we can both get to where we can eat something, then sit where the neighbourhood actually gathers.",
+   "profile": "They work at a bike shop a few blocks from the Diridon platforms and spend Tuesdays at a workshop up the line near Mountain View Caltrain, rebuilding donated bikes. Sunday mornings they are up early for the market near home, by San Jose Diridon Caltrain. They are the person who notices which corner of a park has a crowd and which one is empty, and they ride most weekends, so a hill or ten flat miles is fine by them. Markets, cafes, bike shops and parks are what they head for. They walk at most 12 minutes from a station, ride at most 40 minutes for an outing, and at most 55 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: The same plaza is packed at eight on a Sunday and empty by eleven, while a corner a block over gets the same six people every single morning — I want to know who decides where people gather, and why one spot works and the next one just sits there. They already know the places within a 10-minute walk of their home station. For this request: my friend lives near California Avenue Caltrain; each of us rides at most 40 minutes.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p5-way_home",
+   "skill": "way_home",
+   "persona": "p5",
+   "tier": 2,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Friends Bookstore",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 3 min from Montgomery Street BART (2 stops) to Civic Center / UN Plaza BART, then walk 3 min"
+     },
+     {
+      "name": "The Best Bookstore",
+      "station": "Powell Street BART",
+      "why": "ride 2 min from Montgomery Street BART (1 stop) to Powell Street BART, then walk 4 min"
+     },
+     {
+      "name": "Libreria Palabra de Dios",
+      "station": "24th Street / Mission BART",
+      "why": "ride 7 min from Montgomery Street BART (4 stops) to 24th Street / Mission BART, then walk 2 min"
+     },
+     {
+      "name": "Bolerium Books",
+      "station": "16th Street / Mission BART",
+      "why": "ride 5 min from Montgomery Street BART (3 stops) to 16th Street / Mission BART, then walk 5 min"
+     },
+     {
+      "name": "Glen Park Branch Library",
+      "station": "Glen Park BART",
+      "why": "ride 10 min from Montgomery Street BART (5 stops) to Glen Park BART, then walk 1 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Friends Bookstore",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 3 min from Montgomery Street BART (2 stops) to Civic Center / UN Plaza BART, then walk 3 min"
+     },
+     {
+      "name": "The Best Bookstore",
+      "station": "Powell Street BART",
+      "why": "ride 2 min from Montgomery Street BART (1 stop) to Powell Street BART, then walk 4 min"
+     },
+     {
+      "name": "Libreria Palabra de Dios",
+      "station": "24th Street / Mission BART",
+      "why": "ride 7 min from Montgomery Street BART (4 stops) to 24th Street / Mission BART, then walk 2 min"
+     },
+     {
+      "name": "Bolerium Books",
+      "station": "16th Street / Mission BART",
+      "why": "ride 5 min from Montgomery Street BART (3 stops) to 16th Street / Mission BART, then walk 5 min"
+     },
+     {
+      "name": "Glen Park Branch Library",
+      "station": "Glen Park BART",
+      "why": "ride 10 min from Montgomery Street BART (5 stops) to Glen Park BART, then walk 1 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "way_home",
+    "stations": [
+     "Montgomery Street BART",
+     "Powell Street BART",
+     "Civic Center / UN Plaza BART",
+     "16th Street / Mission BART",
+     "24th Street / Mission BART",
+     "Glen Park BART",
+     "Balboa Park BART"
+    ],
+    "kinds": [
+     "books",
+     "public_bookcase",
+     "library",
+     "art_shop",
+     "viewpoint"
+    ],
+    "walk_max": 10,
+    "known": [],
+    "lookup": [
+     "osm:node/11787253250",
+     "osm:node/14282200781",
+     "osm:node/1640211020",
+     "osm:node/3394899128",
+     "osm:node/3394900998",
+     "osm:node/3661044804",
+     "osm:node/392199341",
+     "osm:node/415567011",
+     "osm:node/4625205008",
+     "osm:node/6582592284",
+     "osm:node/6960882345",
+     "osm:node/6960882349",
+     "osm:node/9901000604"
+    ],
+    "pool": 36,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "route",
+     "from": "Montgomery Street BART",
+     "to": "Balboa Park BART"
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "library",
+      "art_shop",
+      "viewpoint"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "Balboa Park BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "34 Trinity Arts & News",
+      "CK Contemporary",
+      "Kinokuniya",
+      "Little free library",
+      "Mechanics' Institute Library and Chess Room",
+      "Michael Fine Art and Antiques",
+      "Salesforce Park Children’s Reading Room",
+      "Venezia Fine Arts",
+      "Venezia Gallery",
+      "Yerba Buena Gardens Conservatory"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "On the way home from the bakery I'd like to step off somewhere and see how that neighborhood lends things out, a shelf or a reading room or a noticeboard, so I can hold it up against the one near my own stop.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "On the way home from the bakery I'd like to step off somewhere and see how that neighborhood lends things out, a shelf or a reading room or a noticeboard, so I can hold it up against the one near my own stop.",
+   "profile": "They live a few blocks from the Balboa Park stop, near Balboa Park BART, and run the early counter at a bakery in North Beach near Montgomery Street BART on Tuesday, Wednesday, Thursday and Friday mornings, so the ride home is the slow, unhurried part of the day. On Saturdays they volunteer at a bike-repair co-op near 16th and Mission, by 16th Street / Mission BART, mostly truing wheels and talking to people learning to fix their own brakes. A good afternoon is a shelf of used books and a bench, ideally in that order, and a public bookcase, a library, an art shop or a viewpoint suits them just as well. They walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: My ride home passes two branch libraries that look like they were built from the same drawing, but one is packed every time I go by and the other is half empty. I keep wondering what an honest side-by-side of them would actually show, the same books on the shelves or two different ideas of what a library is for. They already know the places within a 10-minute walk of their home station. For this request: the way home is from the bakery counter in North Beach (Montgomery Street BART) to Balboa Park BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p5-outing",
+   "skill": "outing",
+   "persona": "p5",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Glen Park Branch Library",
+      "station": "Glen Park BART",
+      "why": "ride 2 min from Balboa Park BART (1 stop) to Glen Park BART, then walk 1 min"
+     },
+     {
+      "name": "Libreria Palabra de Dios",
+      "station": "24th Street / Mission BART",
+      "why": "ride 4 min from Balboa Park BART (2 stops) to 24th Street / Mission BART, then walk 2 min"
+     },
+     {
+      "name": "Bolerium Books",
+      "station": "16th Street / Mission BART",
+      "why": "ride 6 min from Balboa Park BART (3 stops) to 16th Street / Mission BART, then walk 5 min"
+     },
+     {
+      "name": "Friends Bookstore",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 8 min from Balboa Park BART (4 stops) to Civic Center / UN Plaza BART, then walk 3 min"
+     },
+     {
+      "name": "34 Trinity Arts & News",
+      "station": "Montgomery Street BART",
+      "why": "ride 10 min from Balboa Park BART (6 stops) to Montgomery Street BART, then walk 3 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Glen Park Branch Library",
+      "station": "Glen Park BART",
+      "why": "ride 2 min from Balboa Park BART (1 stop) to Glen Park BART, then walk 1 min"
+     },
+     {
+      "name": "Libreria Palabra de Dios",
+      "station": "24th Street / Mission BART",
+      "why": "ride 4 min from Balboa Park BART (2 stops) to 24th Street / Mission BART, then walk 2 min"
+     },
+     {
+      "name": "Bolerium Books",
+      "station": "16th Street / Mission BART",
+      "why": "ride 6 min from Balboa Park BART (3 stops) to 16th Street / Mission BART, then walk 5 min"
+     },
+     {
+      "name": "Friends Bookstore",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 8 min from Balboa Park BART (4 stops) to Civic Center / UN Plaza BART, then walk 3 min"
+     },
+     {
+      "name": "34 Trinity Arts & News",
+      "station": "Montgomery Street BART",
+      "why": "ride 10 min from Balboa Park BART (6 stops) to Montgomery Street BART, then walk 3 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "outing",
+    "stations": [
+     "West Oakland BART",
+     "South San Francisco BART",
+     "Rockridge BART",
+     "12th Street / Oakland City Center BART",
+     "19th Street Oakland BART",
+     "24th Street / Mission BART",
+     "Burlingame Caltrain",
+     "Millbrae Caltrain",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Coliseum BART",
+     "Colma BART",
+     "San Bruno BART",
+     "16th Street / Mission BART",
+     "Glen Park BART",
+     "Millbrae BART",
+     "Powell Street BART",
+     "Daly City BART",
+     "Embarcadero BART",
+     "San Francisco International Airport BART",
+     "Ashby BART",
+     "San Bruno Caltrain",
+     "Civic Center / UN Plaza BART",
+     "Lake Merritt BART",
+     "Fruitvale BART"
+    ],
+    "kinds": [
+     "books",
+     "public_bookcase",
+     "library",
+     "art_shop",
+     "viewpoint"
+    ],
+    "walk_max": 10,
+    "known": [],
+    "lookup": [],
+    "pool": 116,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Balboa Park BART"
+     ],
+     "max_minutes": 30
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Balboa Park BART"
+     ]
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "library",
+      "art_shop",
+      "viewpoint"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "Balboa Park BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Art shop",
+      "Barnes & Noble",
+      "Little Free Library",
+      "Little free library"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "I have a free weekday afternoon: send me to two places of the same kind, far enough apart that they feel like different towns, where I can walk in and see what each keeps and who is using it.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "I have a free weekday afternoon: send me to two places of the same kind, far enough apart that they feel like different towns, where I can walk in and see what each keeps and who is using it.",
+   "profile": "They live a few blocks from the Balboa Park stop, near Balboa Park BART, and run the early counter at a bakery in North Beach near Montgomery Street BART on Tuesday, Wednesday, Thursday and Friday mornings, so the ride home is the slow, unhurried part of the day. On Saturdays they volunteer at a bike-repair co-op near 16th and Mission, by 16th Street / Mission BART, mostly truing wheels and talking to people learning to fix their own brakes. A good afternoon is a shelf of used books and a bench, ideally in that order, and a public bookcase, a library, an art shop or a viewpoint suits them just as well. They walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: My ride home passes two branch libraries that look like they were built from the same drawing, but one is packed every time I go by and the other is half empty. I keep wondering what an honest side-by-side of them would actually show, the same books on the shelves or two different ideas of what a library is for. They already know the places within a 10-minute walk of their home station. For this request: I ride at most 30 minutes from Balboa Park BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p5-meet",
+   "skill": "meet",
+   "persona": "p5",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "34 Trinity Arts & News",
+      "station": "Montgomery Street BART",
+      "why": "ride 12 min from Balboa Park BART (6 stops) to Montgomery Street BART, then walk 3 min"
+     },
+     {
+      "name": "Green Apple Books",
+      "station": "Embarcadero BART",
+      "why": "ride 11 min from Balboa Park BART (7 stops) to Embarcadero BART, then walk 4 min"
+     },
+     {
+      "name": "Friends Bookstore",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 15 min from Balboa Park BART (4 stops) to Civic Center / UN Plaza BART, then walk 3 min"
+     },
+     {
+      "name": "The Best Bookstore",
+      "station": "Powell Street BART",
+      "why": "ride 14 min from Balboa Park BART (5 stops) to Powell Street BART, then walk 4 min"
+     },
+     {
+      "name": "Libreria Palabra de Dios",
+      "station": "24th Street / Mission BART",
+      "why": "ride 19 min from Balboa Park BART (2 stops) to 24th Street / Mission BART, then walk 2 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "34 Trinity Arts & News",
+      "station": "Montgomery Street BART",
+      "why": "ride 12 min from Balboa Park BART (6 stops) to Montgomery Street BART, then walk 3 min"
+     },
+     {
+      "name": "Green Apple Books",
+      "station": "Embarcadero BART",
+      "why": "ride 11 min from Balboa Park BART (7 stops) to Embarcadero BART, then walk 4 min"
+     },
+     {
+      "name": "Friends Bookstore",
+      "station": "Civic Center / UN Plaza BART",
+      "why": "ride 15 min from Balboa Park BART (4 stops) to Civic Center / UN Plaza BART, then walk 3 min"
+     },
+     {
+      "name": "The Best Bookstore",
+      "station": "Powell Street BART",
+      "why": "ride 14 min from Balboa Park BART (5 stops) to Powell Street BART, then walk 4 min"
+     },
+     {
+      "name": "Libreria Palabra de Dios",
+      "station": "24th Street / Mission BART",
+      "why": "ride 19 min from Balboa Park BART (2 stops) to 24th Street / Mission BART, then walk 2 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "meet",
+    "stations": [
+     "West Oakland BART",
+     "16th Street / Mission BART",
+     "Glen Park BART",
+     "Rockridge BART",
+     "12th Street / Oakland City Center BART",
+     "19th Street Oakland BART",
+     "24th Street / Mission BART",
+     "Coliseum BART",
+     "Powell Street BART",
+     "Daly City BART",
+     "Embarcadero BART",
+     "Balboa Park BART",
+     "Ashby BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Civic Center / UN Plaza BART",
+     "Lake Merritt BART",
+     "Fruitvale BART"
+    ],
+    "kinds": [
+     "books",
+     "public_bookcase",
+     "library",
+     "art_shop",
+     "viewpoint"
+    ],
+    "walk_max": 10,
+    "known": [],
+    "lookup": [
+     "osm:node/10019085237",
+     "osm:node/1421106375",
+     "osm:node/3992953174",
+     "osm:node/3992963291",
+     "osm:node/4316619331",
+     "osm:node/5567563112",
+     "osm:node/7474703536",
+     "osm:way/28376124"
+    ],
+    "pool": 103,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Balboa Park BART",
+      "Lake Merritt BART"
+     ],
+     "max_minutes": 30
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "books",
+      "public_bookcase",
+      "library",
+      "art_shop",
+      "viewpoint"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "Balboa Park BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Alameda County Law Library",
+      "Art shop",
+      "Laney College Bookstore",
+      "Laney College Library",
+      "Little Free Library",
+      "Little free library",
+      "Main Branch Oakland Public Library",
+      "Oakland Book Store"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "My friend lives over in Oakland and we both have an hour to spare; find us something in between where we can browse a couple of shelves and secondhand art and then argue about which side of the bay does it better.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "My friend lives over in Oakland and we both have an hour to spare; find us something in between where we can browse a couple of shelves and secondhand art and then argue about which side of the bay does it better.",
+   "profile": "They live a few blocks from the Balboa Park stop, near Balboa Park BART, and run the early counter at a bakery in North Beach near Montgomery Street BART on Tuesday, Wednesday, Thursday and Friday mornings, so the ride home is the slow, unhurried part of the day. On Saturdays they volunteer at a bike-repair co-op near 16th and Mission, by 16th Street / Mission BART, mostly truing wheels and talking to people learning to fix their own brakes. A good afternoon is a shelf of used books and a bench, ideally in that order, and a public bookcase, a library, an art shop or a viewpoint suits them just as well. They walk at most 10 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: My ride home passes two branch libraries that look like they were built from the same drawing, but one is packed every time I go by and the other is half empty. I keep wondering what an honest side-by-side of them would actually show, the same books on the shelves or two different ideas of what a library is for. They already know the places within a 10-minute walk of their home station. For this request: my friend lives near Lake Merritt BART; each of us rides at most 30 minutes.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p6-way_home",
+   "skill": "way_home",
+   "persona": "p6",
+   "tier": 2,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Webb Block",
+      "station": "Ashby BART",
+      "why": "ride 3 min from MacArthur BART (1 stop) to Ashby BART, then walk 3 min"
+     },
+     {
+      "name": "Greg Brown Mini-Park",
+      "station": "Ashby BART",
+      "why": "ride 3 min from MacArthur BART (1 stop) to Ashby BART, then walk 5 min"
+     },
+     {
+      "name": "Normandy Village",
+      "station": "Downtown Berkeley BART",
+      "why": "ride 5 min from MacArthur BART (2 stops) to Downtown Berkeley BART, then walk 10 min"
+     },
+     {
+      "name": "2401 Bancroft Way",
+      "station": "Downtown Berkeley BART",
+      "why": "ride 5 min from MacArthur BART (2 stops) to Downtown Berkeley BART, then walk 10 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Webb Block",
+      "station": "Ashby BART",
+      "why": "ride 3 min from MacArthur BART (1 stop) to Ashby BART, then walk 3 min"
+     },
+     {
+      "name": "Greg Brown Mini-Park",
+      "station": "Ashby BART",
+      "why": "ride 3 min from MacArthur BART (1 stop) to Ashby BART, then walk 5 min"
+     },
+     {
+      "name": "Normandy Village",
+      "station": "Downtown Berkeley BART",
+      "why": "ride 5 min from MacArthur BART (2 stops) to Downtown Berkeley BART, then walk 10 min"
+     },
+     {
+      "name": "2401 Bancroft Way",
+      "station": "Downtown Berkeley BART",
+      "why": "ride 5 min from MacArthur BART (2 stops) to Downtown Berkeley BART, then walk 10 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "way_home",
+    "stations": [
+     "MacArthur BART",
+     "Ashby BART",
+     "Downtown Berkeley BART"
+    ],
+    "kinds": [
+     "park",
+     "community_garden",
+     "trailhead",
+     "viewpoint",
+     "historic"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/12650937646",
+     "osm:node/12865714330",
+     "osm:node/12900569258",
+     "osm:node/14213258609",
+     "osm:node/14213258610",
+     "osm:node/14332171665",
+     "osm:node/1723440518",
+     "osm:node/1903320879",
+     "osm:node/1929836455",
+     "osm:node/2398994943",
+     "osm:node/2447733881",
+     "osm:node/2637690060",
+     "osm:node/542016244",
+     "osm:way/255316894",
+     "osm:way/36985264",
+     "osm:way/43150563",
+     "osm:way/469036423",
+     "osm:way/655106600",
+     "osm:way/655106604"
+    ],
+    "lookup": [
+     "osm:node/12650937646",
+     "osm:node/12865714330",
+     "osm:node/12900569258",
+     "osm:node/14072062757",
+     "osm:node/14213258609",
+     "osm:node/14213258610",
+     "osm:node/1903320879",
+     "osm:node/2398994943",
+     "osm:way/1346042066",
+     "osm:way/23488672",
+     "osm:way/23488678",
+     "osm:way/23488692",
+     "osm:way/255316894",
+     "osm:way/36985264",
+     "osm:way/43150563",
+     "osm:way/467707976",
+     "osm:way/469036423",
+     "osm:way/475341599",
+     "osm:way/655106600",
+     "osm:way/655106604"
+    ],
+    "pool": 11,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "route",
+     "from": "MacArthur BART",
+     "to": "Downtown Berkeley BART"
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "park",
+      "community_garden",
+      "trailhead",
+      "viewpoint",
+      "historic"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "Downtown Berkeley BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "43rd and 44th Street Community Garden",
+      "Charter of the United Nations",
+      "Community garden",
+      "Contribution Of The Citizens Of Berkeley To The Cause Of Education",
+      "Corder Building",
+      "Don Pedro Fages Expedition Monument",
+      "Grinnell Natural Area",
+      "Grove Shafter Park",
+      "Martin Luther King Jr. Civic Center Park",
+      "Mosswood Community Garden",
+      "Nevo Education Center",
+      "Old City Hall Complex",
+      "S.H. Kress Building",
+      "Salute to Richard Register Green City Visionary",
+      "Springer Memorial Gateway",
+      "The Edwards Track Honor Roll",
+      "William Keith"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 2
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "Stepping off early on the way home from the hardware store, I want a green edge I can walk into within a few minutes, a slope or a path or a weedy corner, where it's obvious nobody planted it on purpose.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "Stepping off early on the way home from the hardware store, I want a green edge I can walk into within a few minutes, a slope or a path or a weedy corner, where it's obvious nobody planted it on purpose.",
+   "profile": "They work the counter at a hardware store up in Temescal, near MacArthur BART, two stops from home on weekday mornings, and after a shift they would much rather be on a path than a sidewalk, so they know every scrap of green between their stop and home. Thursday evenings they put in hours at a community-garden plot near Ashby BART. Saturday mornings they are usually at the edge of the marina with binoculars they only half know how to use. Parks, community gardens, trailheads, viewpoints and anything historic are what they look for. Home is near Downtown Berkeley BART, and they walk at most 12 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: From the train between my two stops I can see slivers of green wedged behind warehouses and between fences, a weed-choked lot, a row of trees along a wall. I keep wondering which of those were never built on and which were simply left behind, and what actually lives in them. They already know the places within a 10-minute walk of their home station. For this request: the way home is from the hardware store in Temescal (MacArthur BART) to Downtown Berkeley BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p6-outing",
+   "skill": "outing",
+   "persona": "p6",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Short Street Park",
+      "station": "North Berkeley BART",
+      "why": "ride 2 min from Downtown Berkeley BART (1 stop) to North Berkeley BART, then walk 2 min"
+     },
+     {
+      "name": "Webb Block",
+      "station": "Ashby BART",
+      "why": "ride 2 min from Downtown Berkeley BART (1 stop) to Ashby BART, then walk 3 min"
+     },
+     {
+      "name": "Fox Oakland",
+      "station": "19th Street Oakland BART",
+      "why": "ride 8 min from Downtown Berkeley BART (3 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Grove Shafter Park",
+      "station": "MacArthur BART",
+      "why": "ride 5 min from Downtown Berkeley BART (2 stops) to MacArthur BART, then walk 6 min"
+     },
+     {
+      "name": "Key System Building",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 9 min from Downtown Berkeley BART (4 stops) to 12th Street / Oakland City Center BART, then walk 2 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Short Street Park",
+      "station": "North Berkeley BART",
+      "why": "ride 2 min from Downtown Berkeley BART (1 stop) to North Berkeley BART, then walk 2 min"
+     },
+     {
+      "name": "Webb Block",
+      "station": "Ashby BART",
+      "why": "ride 2 min from Downtown Berkeley BART (1 stop) to Ashby BART, then walk 3 min"
+     },
+     {
+      "name": "Fox Oakland",
+      "station": "19th Street Oakland BART",
+      "why": "ride 8 min from Downtown Berkeley BART (3 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Grove Shafter Park",
+      "station": "MacArthur BART",
+      "why": "ride 5 min from Downtown Berkeley BART (2 stops) to MacArthur BART, then walk 6 min"
+     },
+     {
+      "name": "Key System Building",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 9 min from Downtown Berkeley BART (4 stops) to 12th Street / Oakland City Center BART, then walk 2 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "outing",
+    "stations": [
+     "West Oakland BART",
+     "Lafayette BART",
+     "Oakland International Airport BART",
+     "San Leandro BART",
+     "Bay Fair BART",
+     "Rockridge BART",
+     "12th Street / Oakland City Center BART",
+     "19th Street Oakland BART",
+     "24th Street / Mission BART",
+     "El Cerrito Del Norte BART",
+     "Castro Valley BART",
+     "Richmond BART",
+     "Pleasant Hill / Contra Costa Centre BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "Coliseum BART",
+     "Hayward BART",
+     "El Cerrito Plaza BART",
+     "16th Street / Mission BART",
+     "North Berkeley BART",
+     "Glen Park BART",
+     "Powell Street BART",
+     "Embarcadero BART",
+     "Concord BART",
+     "Orinda BART",
+     "Ashby BART",
+     "Civic Center / UN Plaza BART",
+     "Lake Merritt BART",
+     "Fruitvale BART",
+     "Walnut Creek BART"
+    ],
+    "kinds": [
+     "park",
+     "community_garden",
+     "trailhead",
+     "viewpoint",
+     "historic"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/12650937646",
+     "osm:node/12865714330",
+     "osm:node/12900569258",
+     "osm:node/14213258609",
+     "osm:node/14213258610",
+     "osm:node/14332171665",
+     "osm:node/1723440518",
+     "osm:node/1903320879",
+     "osm:node/1929836455",
+     "osm:node/2398994943",
+     "osm:node/2447733881",
+     "osm:node/2637690060",
+     "osm:node/542016244",
+     "osm:way/255316894",
+     "osm:way/36985264",
+     "osm:way/43150563",
+     "osm:way/469036423",
+     "osm:way/655106600",
+     "osm:way/655106604"
+    ],
+    "lookup": [
+     "osm:node/12650937646",
+     "osm:node/12865714330",
+     "osm:node/12900569258",
+     "osm:node/14072062757",
+     "osm:node/14213258609",
+     "osm:node/14213258610",
+     "osm:node/1903320879",
+     "osm:node/2398994943",
+     "osm:way/255316894",
+     "osm:way/36985264",
+     "osm:way/43150563",
+     "osm:way/467707976",
+     "osm:way/469036423",
+     "osm:way/655106600",
+     "osm:way/655106604"
+    ],
+    "pool": 244,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Downtown Berkeley BART"
+     ],
+     "max_minutes": 30
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Downtown Berkeley BART"
+     ]
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "park",
+      "community_garden",
+      "trailhead",
+      "viewpoint",
+      "historic"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "Downtown Berkeley BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Community Garden",
+      "Community garden",
+      "Creekside Park",
+      "Memorial Park",
+      "Ohlone Greenway",
+      "West Street Pathway"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "On a free afternoon I want to ride a long way in some direction and find the least-kept green place near a station, with a path long enough that it feels like I left the city.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "On a free afternoon I want to ride a long way in some direction and find the least-kept green place near a station, with a path long enough that it feels like I left the city.",
+   "profile": "They work the counter at a hardware store up in Temescal, near MacArthur BART, two stops from home on weekday mornings, and after a shift they would much rather be on a path than a sidewalk, so they know every scrap of green between their stop and home. Thursday evenings they put in hours at a community-garden plot near Ashby BART. Saturday mornings they are usually at the edge of the marina with binoculars they only half know how to use. Parks, community gardens, trailheads, viewpoints and anything historic are what they look for. Home is near Downtown Berkeley BART, and they walk at most 12 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: From the train between my two stops I can see slivers of green wedged behind warehouses and between fences, a weed-choked lot, a row of trees along a wall. I keep wondering which of those were never built on and which were simply left behind, and what actually lives in them. They already know the places within a 10-minute walk of their home station. For this request: I ride at most 30 minutes from Downtown Berkeley BART.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p6-meet",
+   "skill": "meet",
+   "persona": "p6",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Buddhist Association of America",
+      "station": "Lake Merritt BART",
+      "why": "ride 13 min from Downtown Berkeley BART (5 stops) to Lake Merritt BART, then walk 1 min"
+     },
+     {
+      "name": "Key System Building",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 13 min from Downtown Berkeley BART (4 stops) to 12th Street / Oakland City Center BART, then walk 2 min"
+     },
+     {
+      "name": "Fox Oakland",
+      "station": "19th Street Oakland BART",
+      "why": "ride 14 min from Downtown Berkeley BART (3 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Samm/Dalton/Cooper Mansion and Cooper Brothers Grocery",
+      "station": "West Oakland BART",
+      "why": "ride 13 min from Downtown Berkeley BART (5 stops) to West Oakland BART, then walk 3 min"
+     },
+     {
+      "name": "Webb Block",
+      "station": "Ashby BART",
+      "why": "ride 20 min from Downtown Berkeley BART (1 stop) to Ashby BART, then walk 3 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Buddhist Association of America",
+      "station": "Lake Merritt BART",
+      "why": "ride 13 min from Downtown Berkeley BART (5 stops) to Lake Merritt BART, then walk 1 min"
+     },
+     {
+      "name": "Key System Building",
+      "station": "12th Street / Oakland City Center BART",
+      "why": "ride 13 min from Downtown Berkeley BART (4 stops) to 12th Street / Oakland City Center BART, then walk 2 min"
+     },
+     {
+      "name": "Fox Oakland",
+      "station": "19th Street Oakland BART",
+      "why": "ride 14 min from Downtown Berkeley BART (3 stops) to 19th Street Oakland BART, then walk 2 min"
+     },
+     {
+      "name": "Samm/Dalton/Cooper Mansion and Cooper Brothers Grocery",
+      "station": "West Oakland BART",
+      "why": "ride 13 min from Downtown Berkeley BART (5 stops) to West Oakland BART, then walk 3 min"
+     },
+     {
+      "name": "Webb Block",
+      "station": "Ashby BART",
+      "why": "ride 20 min from Downtown Berkeley BART (1 stop) to Ashby BART, then walk 3 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "meet",
+    "stations": [
+     "West Oakland BART",
+     "Lafayette BART",
+     "12th Street / Oakland City Center BART",
+     "El Cerrito Del Norte BART",
+     "MacArthur BART",
+     "Montgomery Street BART",
+     "El Cerrito Plaza BART",
+     "Downtown Berkeley BART",
+     "Powell Street BART",
+     "Embarcadero BART",
+     "Orinda BART",
+     "Civic Center / UN Plaza BART",
+     "Fruitvale BART",
+     "Oakland International Airport BART",
+     "San Leandro BART",
+     "Bay Fair BART",
+     "Rockridge BART",
+     "19th Street Oakland BART",
+     "24th Street / Mission BART",
+     "Castro Valley BART",
+     "Coliseum BART",
+     "Hayward BART",
+     "16th Street / Mission BART",
+     "North Berkeley BART",
+     "Ashby BART",
+     "Glen Park BART",
+     "Lake Merritt BART"
+    ],
+    "kinds": [
+     "park",
+     "community_garden",
+     "trailhead",
+     "viewpoint",
+     "historic"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/12650937646",
+     "osm:node/12865714330",
+     "osm:node/12900569258",
+     "osm:node/14213258609",
+     "osm:node/14213258610",
+     "osm:node/14332171665",
+     "osm:node/1723440518",
+     "osm:node/1903320879",
+     "osm:node/1929836455",
+     "osm:node/2398994943",
+     "osm:node/2447733881",
+     "osm:node/2637690060",
+     "osm:node/542016244",
+     "osm:way/255316894",
+     "osm:way/36985264",
+     "osm:way/43150563",
+     "osm:way/469036423",
+     "osm:way/655106600",
+     "osm:way/655106604"
+    ],
+    "lookup": [
+     "osm:node/10002564375",
+     "osm:node/11787253250",
+     "osm:node/11815472280",
+     "osm:node/12347128188",
+     "osm:node/12532499401",
+     "osm:node/12641813301",
+     "osm:node/12641813401",
+     "osm:node/12650937646",
+     "osm:node/12865714330",
+     "osm:node/12900569258",
+     "osm:node/14072062757",
+     "osm:node/14213258609",
+     "osm:node/14213258610",
+     "osm:node/1903320879",
+     "osm:node/2338784343",
+     "osm:node/2398994943",
+     "osm:node/2496738466",
+     "osm:node/358803316",
+     "osm:node/358803325",
+     "osm:node/3640213359",
+     "osm:node/386573810",
+     "osm:node/4194143070",
+     "osm:node/4343745977",
+     "osm:node/5246338648",
+     "osm:way/1257968471",
+     "osm:way/1286999777",
+     "osm:way/148288769",
+     "osm:way/255316894",
+     "osm:way/260924230",
+     "osm:way/261988292",
+     "osm:way/28841124",
+     "osm:way/28842443",
+     "osm:way/35049434",
+     "osm:way/36985264",
+     "osm:way/43150563",
+     "osm:way/436484314",
+     "osm:way/467707976",
+     "osm:way/469036423",
+     "osm:way/616479962",
+     "osm:way/655106600",
+     "osm:way/655106604",
+     "osm:way/68862760"
+    ],
+    "pool": 220,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Downtown Berkeley BART",
+      "Montgomery Street BART"
+     ],
+     "max_minutes": 30
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "park",
+      "community_garden",
+      "trailhead",
+      "viewpoint",
+      "historic"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "Downtown Berkeley BART",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "50 Beale Street Plaza",
+      "Admission Day Monument",
+      "Annie St Plaza",
+      "California Bell",
+      "Charter of the United Nations",
+      "Community Garden",
+      "Community garden",
+      "Contribution Of The Citizens Of Berkeley To The Cause Of Education",
+      "Corder Building",
+      "Creekside Park",
+      "Dewey Monument",
+      "Don Pedro Fages Expedition Monument",
+      "Ecker Square",
+      "Empire Park",
+      "Grinnell Natural Area",
+      "Liberty Bell Slot Machine",
+      "Lotta's Fountain",
+      "Martin Luther King Jr. Civic Center Park",
+      "Mechanics Monument",
+      "Nevo Education Center",
+      "Ohlone Greenway",
+      "Old City Hall Complex",
+      "Original 1848 shoreline",
+      "Rooftop Park",
+      "S.H. Kress Building",
+      "Saint Mary's Square",
+      "Salute to Richard Register Green City Visionary",
+      "Springer Memorial Gateway",
+      "Sun Yat-sen's statue",
+      "The Edwards Track Honor Roll",
+      "Transamerica Redwood Park",
+      "Urban Park",
+      "West Street Pathway",
+      "William Alexander Leidesdorff",
+      "William Keith",
+      "Willie \"Woo Woo\" Wong Park",
+      "Yerba Buena Gardens"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "My friend works downtown on the other side of the bay; we want somewhere between us to meet where we can take a walk on something green and then sit with a view of what we just walked through.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "My friend works downtown on the other side of the bay; we want somewhere between us to meet where we can take a walk on something green and then sit with a view of what we just walked through.",
+   "profile": "They work the counter at a hardware store up in Temescal, near MacArthur BART, two stops from home on weekday mornings, and after a shift they would much rather be on a path than a sidewalk, so they know every scrap of green between their stop and home. Thursday evenings they put in hours at a community-garden plot near Ashby BART. Saturday mornings they are usually at the edge of the marina with binoculars they only half know how to use. Parks, community gardens, trailheads, viewpoints and anything historic are what they look for. Home is near Downtown Berkeley BART, and they walk at most 12 minutes from a station, ride at most 30 minutes for an outing and at most 45 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: From the train between my two stops I can see slivers of green wedged behind warehouses and between fences, a weed-choked lot, a row of trees along a wall. I keep wondering which of those were never built on and which were simply left behind, and what actually lives in them. They already know the places within a 10-minute walk of their home station. For this request: my friend lives near Montgomery Street BART; each of us rides at most 30 minutes.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p7-outing",
+   "skill": "outing",
+   "persona": "p7",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Menlo Park Train Station",
+      "station": "Menlo Park Caltrain",
+      "why": "ride 4 min from Redwood City Caltrain (1 stop) to Menlo Park Caltrain, then walk 0 min"
+     },
+     {
+      "name": "El Camino Real",
+      "station": "Belmont Caltrain",
+      "why": "ride 6 min from Redwood City Caltrain (2 stops) to Belmont Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Palo Alto’s First Community House",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 6 min from Redwood City Caltrain (1 stop) to Palo Alto Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Groovy Goose",
+      "station": "San Carlos Caltrain",
+      "why": "ride 4 min from Redwood City Caltrain (1 stop) to San Carlos Caltrain, then walk 4 min"
+     },
+     {
+      "name": "GK Pastry",
+      "station": "California Avenue Caltrain",
+      "why": "ride 9 min from Redwood City Caltrain (2 stops) to California Avenue Caltrain, then walk 2 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Menlo Park Train Station",
+      "station": "Menlo Park Caltrain",
+      "why": "ride 4 min from Redwood City Caltrain (1 stop) to Menlo Park Caltrain, then walk 0 min"
+     },
+     {
+      "name": "El Camino Real",
+      "station": "Belmont Caltrain",
+      "why": "ride 6 min from Redwood City Caltrain (2 stops) to Belmont Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Palo Alto’s First Community House",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 6 min from Redwood City Caltrain (1 stop) to Palo Alto Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Groovy Goose",
+      "station": "San Carlos Caltrain",
+      "why": "ride 4 min from Redwood City Caltrain (1 stop) to San Carlos Caltrain, then walk 4 min"
+     },
+     {
+      "name": "GK Pastry",
+      "station": "California Avenue Caltrain",
+      "why": "ride 9 min from Redwood City Caltrain (2 stops) to California Avenue Caltrain, then walk 2 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "outing",
+    "stations": [
+     "22nd Street Caltrain",
+     "Hayward Park Caltrain",
+     "South San Francisco BART",
+     "San Carlos Caltrain",
+     "Burlingame Caltrain",
+     "Tamien Caltrain",
+     "Millbrae Caltrain",
+     "Bayshore Caltrain",
+     "Hillsdale Caltrain",
+     "San Mateo Caltrain",
+     "Mountain View Caltrain",
+     "Colma BART",
+     "Santa Clara Caltrain",
+     "San Antonio Caltrain",
+     "San Bruno BART",
+     "Menlo Park Caltrain",
+     "California Avenue Caltrain",
+     "South San Francisco Caltrain",
+     "San Francisco Caltrain",
+     "Palo Alto Caltrain",
+     "Belmont Caltrain",
+     "Millbrae BART",
+     "Daly City BART",
+     "San Francisco International Airport BART",
+     "Lawrence Caltrain",
+     "Sunnyvale Caltrain",
+     "College Park Caltrain",
+     "San Bruno Caltrain",
+     "San Jose Diridon Caltrain"
+    ],
+    "kinds": [
+     "market",
+     "bakery",
+     "cafe",
+     "historic",
+     "public_bookcase"
+    ],
+    "walk_max": 10,
+    "known": [
+     "osm:node/10285385809",
+     "osm:node/10913567416",
+     "osm:node/11393339669",
+     "osm:node/11625142276",
+     "osm:node/11753150892",
+     "osm:node/11832231056",
+     "osm:node/12306490648",
+     "osm:node/12382545950",
+     "osm:node/12854674337",
+     "osm:node/12854674345",
+     "osm:node/14269355101",
+     "osm:node/1669545495",
+     "osm:node/1721445026",
+     "osm:node/1721445027",
+     "osm:node/1724869723",
+     "osm:node/1726114122",
+     "osm:node/1729170122",
+     "osm:node/1731368528",
+     "osm:node/1731368533",
+     "osm:node/1734830439",
+     "osm:node/3673409252",
+     "osm:node/4827890245",
+     "osm:node/567674195"
+    ],
+    "lookup": [
+     "osm:node/10913567416",
+     "osm:node/11393339669",
+     "osm:node/11753150892",
+     "osm:node/12251716416",
+     "osm:node/12306490648",
+     "osm:node/12382545950",
+     "osm:node/12854674337",
+     "osm:node/12854674345",
+     "osm:node/1669545495",
+     "osm:node/1721445027",
+     "osm:node/1724869723",
+     "osm:node/1726114122",
+     "osm:node/1729170122",
+     "osm:node/1731368528",
+     "osm:node/1731368533",
+     "osm:node/1734830439",
+     "osm:node/3673409252",
+     "osm:node/4827890245",
+     "osm:node/567674195",
+     "osm:way/240212005",
+     "osm:way/240427378"
+    ],
+    "pool": 267,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Redwood City Caltrain"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Redwood City Caltrain"
+     ]
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "market",
+      "bakery",
+      "cafe",
+      "historic",
+      "public_bookcase"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "Redwood City Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Andersen Bakery",
+      "Andytown Coffee Roasters",
+      "Bagel Street Cafe",
+      "Bambu",
+      "Blue Bottle Coffee",
+      "Cafe Réveille",
+      "Coupa Cafe",
+      "Gong Cha",
+      "Gott's Roadside",
+      "Happy Lemon",
+      "Historic El Camino Real",
+      "Joe & The Juice",
+      "Little Free Library",
+      "Little free library",
+      "Molly Tea",
+      "Nirvana Soul",
+      "Paris Baguette",
+      "Peet's Coffee",
+      "Philz Coffee",
+      "Quickly",
+      "SIGNAL Coffee Roasters",
+      "Starbucks",
+      "T4 Tea For U",
+      "TP Tea",
+      "Teaspoon",
+      "Tong Sui",
+      "UMe Tea",
+      "Ume Tea",
+      "Vitality Bowls",
+      "Yi Fang Tea"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "Give me a free morning to follow one of these markets from before it opens to after it is swept, in a town along the line I've never gotten off at, and let me see what the street is doing at each end of it.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "Give me a free morning to follow one of these markets from before it opens to after it is swept, in a town along the line I've never gotten off at, and let me see what the street is doing at each end of it.",
+   "profile": "They open the bakery counter in Menlo Park, near Menlo Park Caltrain, on weekday mornings — up at four and on the train just after five — and on Saturdays they work a farm stall at the market near California Avenue, by California Avenue Caltrain. Their whole week is built around things that appear early and vanish by noon. They like a coffee they can drink standing up, a loaf still warm enough to feel through the paper, and buildings that still have their old signs on them. Markets, bakeries, cafes, anything historic and a public bookcase are the sorts of place they stop for. Home is near Redwood City Caltrain, and they walk at most 10 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: Every week the same parking lot turns into a market and then stops being one, and I have never once seen it go up or come down. I keep wondering who is first to arrive, where the trucks come from at that hour, and where all of it goes once the lot is empty again. They already know the places within a 10-minute walk of their home station. For this request: I ride at most 35 minutes from Redwood City Caltrain.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p7-meet",
+   "skill": "meet",
+   "persona": "p7",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "GK Pastry",
+      "station": "California Avenue Caltrain",
+      "why": "ride 10 min from Redwood City Caltrain (2 stops) to California Avenue Caltrain, then walk 2 min"
+     },
+     {
+      "name": "Palo Alto’s First Community House",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 11 min from Redwood City Caltrain (1 stop) to Palo Alto Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Menlo Park Train Station",
+      "station": "Menlo Park Caltrain",
+      "why": "ride 14 min from Redwood City Caltrain (1 stop) to Menlo Park Caltrain, then walk 0 min"
+     },
+     {
+      "name": "Olympus Caffè & Bakery",
+      "station": "Mountain View Caltrain",
+      "why": "ride 13 min from Redwood City Caltrain (2 stops) to Mountain View Caltrain, then walk 2 min"
+     },
+     {
+      "name": "Kona Island Coffee",
+      "station": "San Antonio Caltrain",
+      "why": "ride 13 min from Redwood City Caltrain (3 stops) to San Antonio Caltrain, then walk 7 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "GK Pastry",
+      "station": "California Avenue Caltrain",
+      "why": "ride 10 min from Redwood City Caltrain (2 stops) to California Avenue Caltrain, then walk 2 min"
+     },
+     {
+      "name": "Palo Alto’s First Community House",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 11 min from Redwood City Caltrain (1 stop) to Palo Alto Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Menlo Park Train Station",
+      "station": "Menlo Park Caltrain",
+      "why": "ride 14 min from Redwood City Caltrain (1 stop) to Menlo Park Caltrain, then walk 0 min"
+     },
+     {
+      "name": "Olympus Caffè & Bakery",
+      "station": "Mountain View Caltrain",
+      "why": "ride 13 min from Redwood City Caltrain (2 stops) to Mountain View Caltrain, then walk 2 min"
+     },
+     {
+      "name": "Kona Island Coffee",
+      "station": "San Antonio Caltrain",
+      "why": "ride 13 min from Redwood City Caltrain (3 stops) to San Antonio Caltrain, then walk 7 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "meet",
+    "stations": [
+     "Burlingame Caltrain",
+     "Tamien Caltrain",
+     "Millbrae Caltrain",
+     "Hillsdale Caltrain",
+     "Mountain View Caltrain",
+     "Santa Clara Caltrain",
+     "San Antonio Caltrain",
+     "California Avenue Caltrain",
+     "Menlo Park Caltrain",
+     "Belmont Caltrain",
+     "Lawrence Caltrain",
+     "College Park Caltrain",
+     "Hayward Park Caltrain",
+     "San Carlos Caltrain",
+     "Redwood City Caltrain",
+     "San Mateo Caltrain",
+     "Palo Alto Caltrain",
+     "Millbrae BART",
+     "Sunnyvale Caltrain",
+     "San Bruno Caltrain",
+     "San Jose Diridon Caltrain"
+    ],
+    "kinds": [
+     "market",
+     "bakery",
+     "cafe",
+     "historic",
+     "public_bookcase"
+    ],
+    "walk_max": 10,
+    "known": [
+     "osm:node/10285385809",
+     "osm:node/10913567416",
+     "osm:node/11393339669",
+     "osm:node/11625142276",
+     "osm:node/11753150892",
+     "osm:node/11832231056",
+     "osm:node/12306490648",
+     "osm:node/12382545950",
+     "osm:node/12854674337",
+     "osm:node/12854674345",
+     "osm:node/14269355101",
+     "osm:node/1669545495",
+     "osm:node/1721445026",
+     "osm:node/1721445027",
+     "osm:node/1724869723",
+     "osm:node/1726114122",
+     "osm:node/1729170122",
+     "osm:node/1731368528",
+     "osm:node/1731368533",
+     "osm:node/1734830439",
+     "osm:node/3673409252",
+     "osm:node/4827890245",
+     "osm:node/567674195"
+    ],
+    "lookup": [
+     "osm:node/10913567416",
+     "osm:node/11393339669",
+     "osm:node/11753150892",
+     "osm:node/12251716416",
+     "osm:node/12306490648",
+     "osm:node/12382545950",
+     "osm:node/12559428392",
+     "osm:node/12847527539",
+     "osm:node/12854674337",
+     "osm:node/12854674345",
+     "osm:node/14197386338",
+     "osm:node/1669545495",
+     "osm:node/1721445027",
+     "osm:node/1724869723",
+     "osm:node/1726114122",
+     "osm:node/1729170122",
+     "osm:node/1731368528",
+     "osm:node/1731368533",
+     "osm:node/1734830439",
+     "osm:node/2472520697",
+     "osm:node/3062214433",
+     "osm:node/3369427811",
+     "osm:node/3673409252",
+     "osm:node/439200967",
+     "osm:node/4827890245",
+     "osm:node/566055916",
+     "osm:node/567674195",
+     "osm:node/647650154",
+     "osm:node/7684087075",
+     "osm:node/7684087077",
+     "osm:node/9231196949",
+     "osm:way/240212005",
+     "osm:way/240427378"
+    ],
+    "pool": 183,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Redwood City Caltrain",
+      "Sunnyvale Caltrain"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "market",
+      "bakery",
+      "cafe",
+      "historic",
+      "public_bookcase"
+     ],
+     "max_walk": 10
+    },
+    {
+     "op": "exclude",
+     "near_station": "Redwood City Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Andersen Bakery",
+      "Andytown Coffee Roasters",
+      "Bagel Street Cafe",
+      "Bambu",
+      "Bloomsgiving",
+      "Blue Bottle Coffee",
+      "Bobalicious",
+      "Broadway Sandwich Market",
+      "Coffee-n-More",
+      "Coupa Cafe",
+      "De Anza Expedition",
+      "Eureka Corner",
+      "First Train",
+      "Gong Cha",
+      "Happy Lemon",
+      "Hendy's \"California\" Stamp Mill",
+      "Historic El Camino Real",
+      "Joe & The Juice",
+      "Little Free Library",
+      "Little free library",
+      "Mademoiselle Colette",
+      "Martin Murphy Home and Estate",
+      "Molly Tea",
+      "Paris Baguette",
+      "Peet's Coffee",
+      "Philz Coffee",
+      "Poplar Saloon and Tremont House",
+      "SIGNAL Coffee Roasters",
+      "Sana’a Cafe",
+      "Sequoia Veterans Memorial",
+      "Starbucks",
+      "T4 Tea For U",
+      "TP Tea",
+      "Teaspoon",
+      "Teatime",
+      "Teazzi",
+      "The Baker Next Door",
+      "The Bean Scene Cafe",
+      "Tong Sui",
+      "UMe Tea",
+      "Ume Tea",
+      "Vitality Bowls",
+      "Yi Fang Tea",
+      "“The Pioneer Store” Diller-Chamberlain Store"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "My friend lives down the line toward the south end; find us a middle ground where there's a market or an old storefront to poke through and a good cup to sit with while we catch up.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "My friend lives down the line toward the south end; find us a middle ground where there's a market or an old storefront to poke through and a good cup to sit with while we catch up.",
+   "profile": "They open the bakery counter in Menlo Park, near Menlo Park Caltrain, on weekday mornings — up at four and on the train just after five — and on Saturdays they work a farm stall at the market near California Avenue, by California Avenue Caltrain. Their whole week is built around things that appear early and vanish by noon. They like a coffee they can drink standing up, a loaf still warm enough to feel through the paper, and buildings that still have their old signs on them. Markets, bakeries, cafes, anything historic and a public bookcase are the sorts of place they stop for. Home is near Redwood City Caltrain, and they walk at most 10 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: Every week the same parking lot turns into a market and then stops being one, and I have never once seen it go up or come down. I keep wondering who is first to arrive, where the trucks come from at that hour, and where all of it goes once the lot is empty again. They already know the places within a 10-minute walk of their home station. For this request: my friend lives near Sunnyvale Caltrain; each of us rides at most 35 minutes.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p8-outing",
+   "skill": "outing",
+   "persona": "p8",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Leigh's Favorite Books",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 4 min from Mountain View Caltrain (1 stop) to Sunnyvale Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Palo Alto’s First Community House",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 7 min from Mountain View Caltrain (1 stop) to Palo Alto Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Birthplace of Silicon Valley, 1956",
+      "station": "San Antonio Caltrain",
+      "why": "ride 3 min from Mountain View Caltrain (1 stop) to San Antonio Caltrain, then walk 7 min"
+     },
+     {
+      "name": "Menlo Park Train Station",
+      "station": "Menlo Park Caltrain",
+      "why": "ride 10 min from Mountain View Caltrain (2 stops) to Menlo Park Caltrain, then walk 0 min"
+     },
+     {
+      "name": "Summit Bicycles",
+      "station": "California Avenue Caltrain",
+      "why": "ride 6 min from Mountain View Caltrain (2 stops) to California Avenue Caltrain, then walk 7 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Leigh's Favorite Books",
+      "station": "Sunnyvale Caltrain",
+      "why": "ride 4 min from Mountain View Caltrain (1 stop) to Sunnyvale Caltrain, then walk 4 min"
+     },
+     {
+      "name": "Palo Alto’s First Community House",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 7 min from Mountain View Caltrain (1 stop) to Palo Alto Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Birthplace of Silicon Valley, 1956",
+      "station": "San Antonio Caltrain",
+      "why": "ride 3 min from Mountain View Caltrain (1 stop) to San Antonio Caltrain, then walk 7 min"
+     },
+     {
+      "name": "Menlo Park Train Station",
+      "station": "Menlo Park Caltrain",
+      "why": "ride 10 min from Mountain View Caltrain (2 stops) to Menlo Park Caltrain, then walk 0 min"
+     },
+     {
+      "name": "Summit Bicycles",
+      "station": "California Avenue Caltrain",
+      "why": "ride 6 min from Mountain View Caltrain (2 stops) to California Avenue Caltrain, then walk 7 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "outing",
+    "stations": [
+     "Hayward Park Caltrain",
+     "San Carlos Caltrain",
+     "Burlingame Caltrain",
+     "Tamien Caltrain",
+     "Redwood City Caltrain",
+     "Millbrae Caltrain",
+     "Hillsdale Caltrain",
+     "San Mateo Caltrain",
+     "Santa Clara Caltrain",
+     "San Antonio Caltrain",
+     "California Avenue Caltrain",
+     "Menlo Park Caltrain",
+     "South San Francisco Caltrain",
+     "Palo Alto Caltrain",
+     "Belmont Caltrain",
+     "Millbrae BART",
+     "San Francisco International Airport BART",
+     "Lawrence Caltrain",
+     "Sunnyvale Caltrain",
+     "College Park Caltrain",
+     "San Bruno Caltrain",
+     "San Jose Diridon Caltrain"
+    ],
+    "kinds": [
+     "park",
+     "historic",
+     "library",
+     "bike_shop",
+     "books"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/1578531240",
+     "osm:node/2159964973",
+     "osm:way/258934308",
+     "osm:way/441788875",
+     "osm:way/523922363"
+    ],
+    "lookup": [
+     "osm:node/10085704523",
+     "osm:node/10085704524",
+     "osm:node/10085704525",
+     "osm:node/14329926401",
+     "osm:node/1578531240",
+     "osm:node/2159964973",
+     "osm:node/3282721068",
+     "osm:way/258934308",
+     "osm:way/37183922",
+     "osm:way/441788875",
+     "osm:way/523922363"
+    ],
+    "pool": 150,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Mountain View Caltrain"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Mountain View Caltrain"
+     ]
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "park",
+      "historic",
+      "library",
+      "bike_shop",
+      "books"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "Mountain View Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Barnes & Noble",
+      "Books Inc",
+      "Christian Science Reading Room",
+      "Heritage Park",
+      "Historic El Camino Real",
+      "Washington Park"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "Give me a free afternoon, a train ride, and a walk out to the water's edge somewhere I haven't been, at a place that looks different depending on when you show up to it.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "Give me a free afternoon, a train ride, and a walk out to the water's edge somewhere I haven't been, at a place that looks different depending on when you show up to it.",
+   "profile": "They fix small electronics for a living, at a repair bench in Palo Alto near Palo Alto Caltrain on weekdays, and most evenings they bike the last stretch to the train. Saturday mornings they help out at a bike shop in Sunnyvale near Sunnyvale Caltrain. Any other free hour they are out on the flat paths at the edge of the bay, where they keep a badly scribbled list of what they have seen there. Home is near Mountain View Caltrain. Parks, anything historic, a library, a bike shop or a shelf of books are the kinds of place that draw them, and they walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: I only ever see the bay edge in the dry months, cracked mud and gold grass and the same few birds, and I have no idea what it turns into once the water comes up in winter. I want to know where the water actually sits then, and what a place I think I already know looks like in a season I've never stood in. They already know the places within a 10-minute walk of their home station. For this request: I ride at most 35 minutes from Mountain View Caltrain.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  },
+  {
+   "id": "disc2-p8-meet",
+   "skill": "meet",
+   "persona": "p8",
+   "tier": 3,
+   "answer_type": "plan",
+   "gold": {
+    "picks": [
+     {
+      "name": "Palo Alto’s First Community House",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 7 min from Mountain View Caltrain (1 stop) to Palo Alto Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Menlo Park Train Station",
+      "station": "Menlo Park Caltrain",
+      "why": "ride 10 min from Mountain View Caltrain (2 stops) to Menlo Park Caltrain, then walk 0 min"
+     },
+     {
+      "name": "Summit Bicycles",
+      "station": "California Avenue Caltrain",
+      "why": "ride 9 min from Mountain View Caltrain (2 stops) to California Avenue Caltrain, then walk 7 min"
+     },
+     {
+      "name": "Laureola Park",
+      "station": "San Carlos Caltrain",
+      "why": "ride 17 min from Mountain View Caltrain (3 stops) to San Carlos Caltrain, then walk 3 min"
+     },
+     {
+      "name": "Birthplace of Silicon Valley, 1956",
+      "station": "San Antonio Caltrain",
+      "why": "ride 13 min from Mountain View Caltrain (1 stop) to San Antonio Caltrain, then walk 7 min"
+     }
+    ]
+   },
+   "reference": {
+    "picks": [
+     {
+      "name": "Palo Alto’s First Community House",
+      "station": "Palo Alto Caltrain",
+      "why": "ride 7 min from Mountain View Caltrain (1 stop) to Palo Alto Caltrain, then walk 1 min"
+     },
+     {
+      "name": "Menlo Park Train Station",
+      "station": "Menlo Park Caltrain",
+      "why": "ride 10 min from Mountain View Caltrain (2 stops) to Menlo Park Caltrain, then walk 0 min"
+     },
+     {
+      "name": "Summit Bicycles",
+      "station": "California Avenue Caltrain",
+      "why": "ride 9 min from Mountain View Caltrain (2 stops) to California Avenue Caltrain, then walk 7 min"
+     },
+     {
+      "name": "Laureola Park",
+      "station": "San Carlos Caltrain",
+      "why": "ride 17 min from Mountain View Caltrain (3 stops) to San Carlos Caltrain, then walk 3 min"
+     },
+     {
+      "name": "Birthplace of Silicon Valley, 1956",
+      "station": "San Antonio Caltrain",
+      "why": "ride 13 min from Mountain View Caltrain (1 stop) to San Antonio Caltrain, then walk 7 min"
+     }
+    ]
+   },
+   "verify": {
+    "family": "discover",
+    "intent": "meet",
+    "stations": [
+     "Burlingame Caltrain",
+     "Tamien Caltrain",
+     "Millbrae Caltrain",
+     "Hillsdale Caltrain",
+     "Mountain View Caltrain",
+     "Santa Clara Caltrain",
+     "San Antonio Caltrain",
+     "California Avenue Caltrain",
+     "Menlo Park Caltrain",
+     "South San Francisco Caltrain",
+     "Belmont Caltrain",
+     "San Francisco International Airport BART",
+     "Lawrence Caltrain",
+     "College Park Caltrain",
+     "Hayward Park Caltrain",
+     "San Carlos Caltrain",
+     "Redwood City Caltrain",
+     "San Mateo Caltrain",
+     "Palo Alto Caltrain",
+     "Millbrae BART",
+     "Sunnyvale Caltrain",
+     "San Bruno Caltrain",
+     "San Jose Diridon Caltrain"
+    ],
+    "kinds": [
+     "park",
+     "historic",
+     "library",
+     "bike_shop",
+     "books"
+    ],
+    "walk_max": 12,
+    "known": [
+     "osm:node/1578531240",
+     "osm:node/2159964973",
+     "osm:way/258934308",
+     "osm:way/441788875",
+     "osm:way/523922363"
+    ],
+    "lookup": [
+     "osm:node/10085704523",
+     "osm:node/10085704524",
+     "osm:node/10085704525",
+     "osm:node/10913567416",
+     "osm:node/11393339669",
+     "osm:node/12585415311",
+     "osm:node/12854674337",
+     "osm:node/12854674345",
+     "osm:node/14329926401",
+     "osm:node/1578531240",
+     "osm:node/1720118516",
+     "osm:node/2159964973",
+     "osm:node/3282721068",
+     "osm:node/4827890245",
+     "osm:way/240211833",
+     "osm:way/240212005",
+     "osm:way/258934308",
+     "osm:way/37183922",
+     "osm:way/441788875",
+     "osm:way/523922363",
+     "osm:way/560223779",
+     "osm:way/563968005",
+     "osm:way/566858283"
+    ],
+    "pool": 138,
+    "min_valid": 3,
+    "min_discovered": 2,
+    "walk_tolerance_min": 0.5
+   },
+   "reference_program": [
+    {
+     "op": "reach",
+     "from": [
+      "Mountain View Caltrain",
+      "Redwood City Caltrain"
+     ],
+     "max_minutes": 35
+    },
+    {
+     "op": "near",
+     "kinds": [
+      "park",
+      "historic",
+      "library",
+      "bike_shop",
+      "books"
+     ],
+     "max_walk": 12
+    },
+    {
+     "op": "exclude",
+     "near_station": "Mountain View Caltrain",
+     "max_walk": 10.0
+    },
+    {
+     "op": "long_tail"
+    },
+    {
+     "op": "exclude",
+     "names": [
+      "Barnes & Noble",
+      "Books Inc",
+      "Books, Inc.",
+      "Christian Science Reading Room",
+      "Dana Park",
+      "East West",
+      "Eureka Corner",
+      "Fireside Books & More",
+      "First Train",
+      "Heritage Park",
+      "Historic Adobe Building",
+      "Historic El Camino Real",
+      "Jackson Park",
+      "John S. Roselli Memorial",
+      "Little River Park",
+      "Memorial Square Park",
+      "Mercy-Bush Park",
+      "Poplar Saloon and Tremont House",
+      "Redwood City Public Library",
+      "San Mateo County Law Library",
+      "Sequoia Veterans Memorial",
+      "Véloro Bicycles, Inc.",
+      "Washington Park",
+      "“The Pioneer Store” Diller-Chamberlain Store"
+     ]
+    },
+    {
+     "op": "diversify",
+     "by": "station",
+     "per": 1
+    },
+    {
+     "op": "limit",
+     "n": 5
+    }
+   ],
+   "text": "My friend is up the line toward the city; put us somewhere between our two stops with a park to walk through and a shelf of used books to duck into, in case the weather turns.\n\nGive 3 to 5 different picks. Answer with {\"answer\": {\"picks\": [{\"name\": \"<exact place name>\", \"station\": \"<the station you walk from>\", \"why\": \"<one line: why this fits me>\"}]}, \"confidence\": 0-1}.",
+   "request": "My friend is up the line toward the city; put us somewhere between our two stops with a park to walk through and a shelf of used books to duck into, in case the weather turns.",
+   "profile": "They fix small electronics for a living, at a repair bench in Palo Alto near Palo Alto Caltrain on weekdays, and most evenings they bike the last stretch to the train. Saturday mornings they help out at a bike shop in Sunnyvale near Sunnyvale Caltrain. Any other free hour they are out on the flat paths at the edge of the bay, where they keep a badly scribbled list of what they have seen there. Home is near Mountain View Caltrain. Parks, anything historic, a library, a bike shop or a shelf of books are the kinds of place that draw them, and they walk at most 12 minutes from a station, ride at most 35 minutes for an outing and at most 50 minutes home from a weekly place.",
+   "priorities": "Something they keep wondering: I only ever see the bay edge in the dry months, cracked mud and gold grass and the same few birds, and I have no idea what it turns into once the water comes up in winter. I want to know where the water actually sits then, and what a place I think I already know looks like in a season I've never stood in. They already know the places within a 10-minute walk of their home station. For this request: my friend lives near Redwood City Caltrain; each of us rides at most 35 minutes.",
+   "assumptions": "Use BART and Caltrain only (riding minutes as in the weekday timetable; the two connect at Millbrae by a short walk)."
+  }
+ ]
+}

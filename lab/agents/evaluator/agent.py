@@ -9,11 +9,12 @@ from __future__ import annotations
 from typing import Literal
 
 from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
 from langchain.agents.middleware import ModelCallLimitMiddleware
 from pydantic import BaseModel, Field
 
 from agents.evaluator.prompts import AUTHOR, FAMILIES
-from agents.middleware import TraceMiddleware
+from agents.middleware import FinalAnswerMiddleware, TraceMiddleware
 from sqltool import ATLAS_DOC
 
 Family = Literal[tuple(FAMILIES)]  # type: ignore[valid-type]
@@ -43,8 +44,12 @@ MAX_CALLS = 30
 def build_author(model, model_id: str, tools: list):
     tracer = TraceMiddleware(model_id, MAX_CALLS)
     agent = create_agent(model, tools=tools, system_prompt=AUTHOR.format(atlas_doc=ATLAS_DOC), name="way2bay-evaluator",
-                         response_format=TaskBatch,
-                         middleware=[tracer, ModelCallLimitMiddleware(run_limit=MAX_CALLS, exit_behavior="end")])
+                         response_format=ToolStrategy(TaskBatch),  # a bare schema picks the provider's native JSON, enforced
+                         # on the first reply, which leaves no room to explore with tools (2026-12-08: empty batches in 1 call)
+                         middleware=[tracer, FinalAnswerMiddleware(MAX_CALLS, "No more tool calls. Submit now, with the output tool, the "
+                                                                   "tasks whose gold query you ran and saw; leave out the rest."),
+                                     ModelCallLimitMiddleware(run_limit=MAX_CALLS + 1, exit_behavior="end")])
+    # 2026-12-08: at 30 calls the author was cut off mid-exploration and submitted nothing (3 of 4 empty families)
     return tracer, agent
 
 

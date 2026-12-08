@@ -34,7 +34,7 @@ BENCH = LAB / "data" / "baygeobench_discovery_candidates.json"
 ARMS = ["discover-memory", "discover-search", "discover-bm25", "discover-dense", "discover-vector", "discover-kgrag", "discover-spatialrag", "discover-agenticrag", "discover-graph", "discover-program", "discover-loop", "discover-program2", "discover-loop2"]
 SHORT = {"discover-spatialrag": "Spatial-RAG-style", "discover-agenticrag": "agentic RAG", "discover-vector": "hybrid search", "discover-bm25": "BM25 search", "discover-dense": "dense search", "discover-kgrag": "knowledge-graph RAG", "discover-program2": "program + match + request check", "discover-loop2": "loop + match + request check", "discover-memory": "memory", "discover-search": "search", "discover-graph": "graph tools",
          "discover-program": "program", "discover-loop": "program loop"}
-STATUSES = ["discovered", "lookup", "known", "off_request", "wrong_kind", "ambiguous", "invented", "duplicate"]
+STATUSES = ["discovered", "lookup", "known", "chain", "off_request", "wrong_kind", "ambiguous", "invented", "duplicate"]
 OPS = list(D.OPS)
 PRIMARY_JUDGE = "anthropic/claude-haiku-5.5"  # a different family from every agent; DeepSeek V4.1 Flash is the second judge on Nemotron
 
@@ -136,7 +136,11 @@ def traces(model, arm):
     p = LAB / "traces" / f"{prov}__{mid.replace('/', '_')}__{arm}@discovery.jsonl"
     if not p.exists():
         return []
-    return [t for t in map(json.loads, p.read_text().splitlines()) if t.get("type") == "item"]
+    latest = {}
+    for t in map(json.loads, p.read_text().splitlines()):
+        if t.get("type") == "item" and t.get("stop") != "error":
+            latest[t["id"]] = t  # one trace per item: the latest that did not hit a harness error (eval audit, 2026-12-08)
+    return list(latest.values())
 
 
 def program_analysis(model, arm, items):
@@ -358,7 +362,7 @@ def judge_quality(judge, runs, items):
             mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
             vx, vy = sum((a - mx) ** 2 for a in xs), sum((b - my) ** 2 for b in ys)
             return round(sum((a - mx) * (b - my) for a, b in zip(xs, ys)) / math.sqrt(vx * vy), 2) if vx and vy else None
-        xs, ys, xt, yt = [], [], [], []
+        xs, ys, xt, yt, zt = [], [], [], [], []
         for j in judge:
             if j["judge"] != jn:
                 continue
@@ -370,12 +374,19 @@ def judge_quality(judge, runs, items):
                     ys.append(sc["surprise"])
                     if arm != "discover-memory":
                         xt.append(xs[-1]); yt.append(ys[-1])
+                        zt.append(sum(1 for d in picks_of(r) if d.get("status") in ("known", "lookup", "discovered", "chain")))
         corr, corr_tools = pearson(xs, ys), pearson(xt, yt)
+        # The judge sees which picks are invented, off the request or of the wrong kind (fit), but not which are known or
+        # lookups. Agreement that survives holding fit fixed is agreement on the blind part.
+        rxz, ryz = pearson(xt, zt), pearson(yt, zt)
+        partial = (round((corr_tools - rxz * ryz) / math.sqrt((1 - rxz ** 2) * (1 - ryz ** 2)), 2)
+                   if None not in (corr_tools, rxz, ryz) and abs(rxz) < 1 and abs(ryz) < 1 else None)
         last = sum(1 for j in rows if j["order"].get(chr(64 + len(j["order"]))) == j["best"])
         out[jn] = {"verdicts": len(rows), "order_consistent": f"{sum(v[1] == v[2] for v in pairs)}/{len(pairs)}",
                    "first_list_chosen": round(first / len(rows), 3) if rows else None, "chance": round(1 / nlists, 3) if nlists else None,
                    "last_list_chosen": round(last / len(rows), 3) if rows else None,
-                   "surprise_vs_discovered_r": corr, "surprise_vs_discovered_r_tool_arms": corr_tools, "pairs_scored": len(xs)}
+                   "surprise_vs_discovered_r": corr, "surprise_vs_discovered_r_tool_arms": corr_tools,
+                   "surprise_vs_discovered_partial_given_fit": partial, "pairs_scored": len(xs)}
     return out
 
 
@@ -534,8 +545,9 @@ def md(bench, rows, sit, progs, tools, judge, pairs=(), calls=None, jq=None):
         L.append("")
     if pairs:
         L += ["## Paired comparisons: the program arm against each other arm, on the same tasks", "",
-              f"McNemar exact test on pass; sign test on discovered picks per task. {len(pairs)} tests: with a Bonferroni correction a "
-              f"difference needs p < {0.05 / len(pairs):.4f}; p-values above that are suggestive, not findings.", "",
+              f"McNemar exact test on pass; sign test on discovered picks per task. {2 * len(pairs)} p-values (two per row): with a "
+              f"Bonferroni correction a difference needs p < {0.05 / (2 * len(pairs)):.5f}; p-values above that are suggestive, not "
+              "findings. Every row compares the first run of each setup.", "",
               "| model | program vs | tasks | pass: program only · other only | McNemar p | discovered: more · fewer · tie | sign p |", "|---|---|---|---|---|---|---|"]
         for q in pairs:
             L.append(f"| {q['model'].split('/')[-1]} | {SHORT[q['other']]} | {q['n']} | {q['program_only']} · {q['other_only']} | {q['mcnemar_p']} | "
@@ -556,7 +568,7 @@ def md(bench, rows, sit, progs, tools, judge, pairs=(), calls=None, jq=None):
               "| judge | verdicts | same best list in both orders | first · last list chosen (chance) | surprise vs checker's discovered count, r (without memory) |", "|---|---|---|---|---|"]
         for jn, q in jq.items():
             L.append(f"| {jn} | {q['verdicts']} | {q['order_consistent']} | {q['first_list_chosen']:.0%} · {q['last_list_chosen']:.0%} ({q['chance']:.0%}) | "
-                     f"{q['surprise_vs_discovered_r']} ({q['surprise_vs_discovered_r_tool_arms']}) · n={q['pairs_scored']} |")
+                     f"{q['surprise_vs_discovered_r']} ({q['surprise_vs_discovered_r_tool_arms']}; holding fit fixed: {q.get('surprise_vs_discovered_partial_given_fit')}) · n={q['pairs_scored']} |")
         L.append("")
     LIMIT = lambda a: any(v[:1] in "tc" and v[1:2].isdigit() for v in a.split("~")[1:])  # noqa: E731  ~t32k, ~c28
     lim = [r for r in rows if "~" in r["arm"] and LIMIT(r["arm"])]
@@ -592,12 +604,20 @@ def md(bench, rows, sit, progs, tools, judge, pairs=(), calls=None, jq=None):
     if reps:
         L += ["## Repeats: how reliable is one run?", "",
               "The same setup, model and requests run again (files `arm~r2`, `arm~r3`). pass^k = share of requests that pass in all "
-              "k runs (τ-bench); discovered / task per run.", "",
+              "k runs (τ-bench); discovered / task per run. Only runs with the same prompt, tools and limits are folded together "
+              "(lab/evals/manifests.py).", "",
               "| model | setup | runs | pass per run | pass^k | discovered / task per run |", "|---|---|---|---|---|---|"]
         for m in sorted({r["model"] for r in reps}):
             for base_arm in sorted({r["arm"].split("~")[0] for r in reps if r["model"] == m}):
                 xs = [x for x in rows if x["model"] == m and (x["arm"] == base_arm or x["arm"].startswith(base_arm + "~r"))]
                 xs.sort(key=lambda x: x["arm"])
+                from evals.manifests import consistent_reps
+                from evals.run import file_of
+                rep_of = lambda arm: int(arm.split("~r")[1]) if "~r" in arm else 1  # noqa: E731
+                keep, note = consistent_reps({rep_of(x["arm"]): file_of(m, x["arm"] + "@discovery", "traces") for x in xs})
+                xs = [x for x in xs if rep_of(x["arm"]) in keep]
+                if note:
+                    L.append(f"| {m.split('/')[-1]} | {SHORT.get(base_arm, base_arm)} | — | {note} | | |")
                 R = [runs_cache.get((m, x["arm"]), {}) for x in xs]
                 ids = set.intersection(*(set(r_) for r_ in R)) if R else set()
                 allp = sum(1 for i in ids if all(r_[i].get("correct") for r_ in R))
@@ -682,16 +702,20 @@ def main():
     if judge_ladder:
         agg = defaultdict(lambda: defaultdict(list))
         best = defaultdict(lambda: defaultdict(int))
+        won = {}
         for j in judge_ladder:
             for arm, v in (j.get("scores") or {}).items():
                 for k in ("curiosity", "fit", "surprise", "explanation"):
                     agg[(j["judge"], j["agent_model"], arm)][k].append(v[k])
             if j.get("best"):
-                best[(j["judge"], j["agent_model"])][j["best"]] += 1
+                won.setdefault((j["judge"], j["agent_model"], j["task"]), {})[j["pass"]] = j["best"]
+        for (jn_, m_, _), v in won.items():
+            if v.get(1) and v.get(1) == v.get(2):  # a win that holds in both orders
+                best[(jn_, m_)][v[1]] += 1
         T = ["## The ladder judged: every retrieval rung against programs", "",
              "Eight setups' picks for the same request judged together (blind labels, both orders), as a separate set. The checker's "
              "discovered / task is beside the judges' scores for comparison.", "",
-             "| judge | model | setup | curiosity | fit | surprise | explanation | best list (times) | discovered / task (checker) | n |", "|---|---|---|---|---|---|---|---|---|---|"]
+             "| judge | model | setup | curiosity | fit | surprise | explanation | best in both orders | discovered / task (checker) | n |", "|---|---|---|---|---|---|---|---|---|---|"]
         for (jn, m, arm), d in sorted(agg.items(), key=lambda kv: (kv[0][0], kv[0][1], -sum(kv[1]["surprise"]) / len(kv[1]["surprise"]))):
             chk = next((r["discovered_per_task"] for r in rows if r["model"] == m and r["arm"] == arm), "—")
             T.append(f"| {jn.split('/')[-1]} | {m.split('/')[-1]} | {SHORT.get(arm, arm)} | " +

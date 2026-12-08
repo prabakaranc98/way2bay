@@ -4,6 +4,79 @@
 
 Newest first. Gate passes, kills, scope changes, method and stack choices.
 
+## 2026-12-08 (later) — Overall check: the eval audit's corrections, harness v2, realistic tasks expose agents, judges re-chosen (owner: "check overall", "improve the prompts", "use Jev")
+
+**Development agents' review**
+- Read-only cycles by the eval-auditor and the harness-reviewer, against `lab/PRACTICES.md`. The findings were verified
+  and fixed here.
+
+**Corrections to published claims** (eval audit)
+- **Repeats:** the program's first discovery run used an older tool. pass^k now folds only runs with the same setup
+  (`lab/evals/manifests.py`), and run.py refuses to resume a cell under a changed setup.
+  - On the same-setup runs, program 14/25 vs dense 10/25 pass in both (McNemar p = 0.29): not significant.
+- **Bonferroni:** the correction is now over the 52 p-values reported, not 26.
+  - Nemotron's p = 0.02 claims are suggestive only.
+  - H1 holds on Qwen and Inkling.
+- **The judges and the checker:**
+  - The judges are shown the fit verdicts, and all their agreement with the checker comes from those.
+  - Holding fit fixed, the correlation is 0.00 (Haiku) and −0.02 (DeepSeek). H6 is not supported on the blind part.
+- **Checker v2:**
+  - Discovery: a generic name ("Bookstore" five times passed 14 of 25 tasks) or a chain no longer counts. Exact names
+    come first; a name shared by more than 3 places counts only if the station singles one out.
+  - Abstain: a hedged number no longer counts as an abstention.
+  - Stored answers were re-scored (`lab/evals/rescore.py`, both numbers kept): about −1 pass per affected setup.
+- **QA:** graded on v0.1.1 in the scoreboard and the datasets. 57 trace rows had "passed" against a wrong gold.
+- **Intervals:** over the items that ran, with partial cells marked.
+- **Hugging Face card:** honest that every result is a development result. Template families are split by skill.
+
+**Harness v2** (opt-in, recorded in the manifest; X10)
+- A final answer step at the call limit. In v1, 293 runs were cut off right after their last tool round.
+- Clean working rules: what you know about the person applies, the budget is stated, and the request's answer format wins.
+- Tool errors returned as data are now flagged; about half of all errors had been uncounted.
+- Provider errors are rerun instead of scored as unparsed.
+- The task author gets the same final-submit step and ToolStrategy. A provider-native schema had forced empty batches in
+  one call; the author prompt was rewritten cleanly.
+- A per-cell watchdog in the experiment runner: three runs had sat idle for 30-90 minutes.
+
+**Realistic tasks expose the agents** (X9; X8 for decisions)
+- The same discovery tasks, with the profile and limits moved into context and the request in the person's own words.
+  On Nemotron (harness v1), every setup drops sharply:
+  - program 19 → 8, Spatial-RAG-style 16 → 7, dense 14 → 4, hybrid 11 → 2, agentic RAG 12/18 → 1/18;
+  - all McNemar p < 0.02.
+- Picks of the wrong kind rise from 10 to 25, known places from 3 to 9, invented from 4 to 12. The agents follow the
+  request's words and ignore the profile.
+- The spec-sheet tasks flattered the agents by handing them the constraints.
+- **Harness v2 (X10) recovers much of the drop.** On realistic discovery tasks:
+  - program 8 → 15 of 25, against 20 on the old tasks under v2 (McNemar p = 0.18);
+  - agentic RAG 1 → 12;
+  - Spatial-RAG-style 7 → 12;
+  - dense 4 → 7 of 23, against 18 on the old tasks under v2 (p = 0.003).
+  - On the old tasks, v2 lifts dense from 14 to 18 and leaves the program at 20.
+- **Decisions (X8):** the format changes nothing significantly. Keyword search goes 2 → 7 (p = 0.06); program 7 → 8.
+- **Read:** half of the realistic-task drop was the harness (runs cut off at the call limit, context not applied). The
+  rest is the agents: they do not use a person's profile as well as a spelled-out request.
+
+**Judges** (judge panel, 9 models, same sample)
+- GPT-6 Luna is the primary task auditor: 24/24 valid, panel agreement 0.82; Haiku's was 0.61.
+- Solar Pro 4 is the process judge: $0.0003 per trajectory, scores passes above failures by +0.95.
+- TypeSafe Jev (typed decision model: probability per rubric level and a confidence, $0.042 per million input tokens):
+  - cheapest, about 9× cheaper than DeepSeek per trajectory;
+  - agrees with the LLM auditors on short QA (0.70), not on long persona tasks;
+  - separates passes from failures weakly (+0.25).
+  - It is a second rater, not a judge of long trajectories, and its outputs stay out of the datasets.
+- With GPT-6 Luna, the rewritten tasks audit far better:
+  - voice: decisions 2.41 → 4.00, discovery 2.04 → 4.08;
+  - need: decisions 3.50 → 4.23;
+  - clarity is still the gap (decisions 3.41, discovery 2.60);
+  - life tasks pass the gate.
+
+**Not done**
+- Qwen decide-analyst and decide-program: about 37 calls a task and two hung runs.
+- Analytics stops at 11 tasks. The DeepSeek author was cut off or dropped connections; next, a reliable author model.
+
+**Revisit if:** the owner's blind ratings disagree with GPT-6 Luna, Solar Pro 4 or Jev; or harness v2 does not recover
+the drop on realistic tasks, which would mean the agents, not the harness, are the limit.
+
 ## 2026-12-08 — The full span on a proper experiment system; tasks audited first; process, traces and development agents (owner)
 
 **Owner's asks.**
@@ -33,7 +106,7 @@ Newest first. Gate passes, kills, scope changes, method and stack choices.
 - **Spatial-RAG-style:** 16/25 on Nemotron, 18/25 on Qwen.
 - **Index v2** lifts hybrid search from 11 to 17/25, dense from 14 to 16 and BM25 from 14 to 15. KG-RAG drops from 12
   to 9.
-- **Repeats:** pass^3 is 0.52 for the program and 0.24 for dense search, so the headline holds. The program's three runs
+- **Repeats (corrected by the eval audit the same day):** the program's run 1 used an older `discover` tool, so only its runs 2-3 are repeats; on those, the program passes 14/25 in both and dense search 10/25 (McNemar p = 0.29): **not significant**. An earlier line here said "the headline holds"; it does not yet. The program's three runs
   passed 20, 19 and 17.
 - **The judge on the full ladder** (DeepSeek): it rates the program lowest on curiosity and surprise, while the checker
   credits it with the most discovered places. The judge and the checker now disagree more than before.

@@ -76,7 +76,7 @@ def cells(P, exp):
                     for rep in st.get("reps", [1]):
                         out.append({"exp": exp["id"], "step": si, "kind": "eval", "bench": st["bench"], "bench_path": bench_path,
                                     "model_key": m, "model": P["models"][m], "arm": arm, "rep": rep, "tag": st.get("tag"),
-                                    "env": st.get("env", {}), "args": st.get("args", {}), "gate": st.get("gate"), "old_tasks": st.get("old_tasks", False),
+                                    "env": st.get("env", {}), "args": st.get("args", {}), "gate": st.get("gate"), "old_tasks": st.get("old_tasks", False), "override_gate": st.get("override_gate"),
                                     "cap": st["cap_usd"]})
         elif st["kind"] == "judge":
             for m in st["agent_models"]:
@@ -113,7 +113,7 @@ def status(c):
     if c["kind"] == "author":
         b = bench_of(c)
         n = len(b["items"]) if b else 0
-        return {"n": n, "done": n, "complete": bool(st.get("ran")) or n > 0, "cost": st.get("cost", 0.0), "note": f"{n} items kept"}
+        return {"n": n, "done": n, "complete": n > 0, "cost": st.get("cost", 0.0), "note": f"{n} items kept" + (" (author ran, kept none)" if st.get("ran") and not n else "")}
     if c["kind"] == "judge":
         tasks = json.loads((ROOT / plan()["benches"]["discovery"]).read_text())["items"]
         prov_rows = {}
@@ -130,6 +130,8 @@ def status(c):
     if bench is None:
         return {"n": 0, "done": 0, "complete": False, "cost": 0.0, "note": "bench not written yet", "blocked": True}
     items = bench["items"]
+    if not items:  # an author step that kept nothing: nothing to run yet, and not "complete"
+        return {"n": 0, "done": 0, "complete": False, "cost": 0.0, "note": "bench has no tasks yet", "blocked": True}
     rows = _rows(result_path(c, bench))
     ok = [r for r in rows if r.get("stop") != "error"]
     return {"n": len(items), "done": len(ok), "errors": len(rows) - len(ok), "answered": sum(r.get("answer") not in (None, "") for r in ok),
@@ -199,11 +201,25 @@ def _log(c, line):
         f.write(line)
 
 
+CELL_TIMEOUT_S = 20 * 60  # a watchdog: a run that hangs (2026-12-08: three runs sat idle for 30-90 minutes with no row written,
+# their per-item timeouts never firing) is killed; finished items are kept and the next resume runs the rest
+
+
 def _sub(c, cmd, env_extra=None):
     env = {**os.environ, **(env_extra or {})}
     _log(c, f"\n### {time.strftime('%Y-%m-%dT%H:%M:%S')} {' '.join(cmd[1:])}\n")
-    p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
-    _log(c, p.stdout + (p.stderr[-3000:] if p.returncode else ""))
+    import signal
+    # its own process group, so the watchdog can kill the run and its tool server together (the server's open pipe kept a
+    # killed run "alive" to subprocess.run, 2026-12-08)
+    p = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        out, err = p.communicate(timeout=CELL_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        out, err = p.communicate()
+        _log(c, (out or "") + f"\n[watchdog] killed after {CELL_TIMEOUT_S // 60} minutes; finished items are kept, resume runs the rest\n")
+        return 124
+    _log(c, (out or "") + ((err or "")[-3000:] if p.returncode else ""))
     return p.returncode
 
 
@@ -220,6 +236,8 @@ def quality_gate(c):
     pre-audit tasks on purpose (`"old_tasks": true` in the plan, said in the report)."""
     if c.get("old_tasks"):
         return True, "old tasks, measured on purpose"
+    if c.get("override_gate"):
+        return True, f"gate overridden: {c['override_gate']}"
     from evals.audit_tasks import gate
     return gate(c["bench"])
 
@@ -228,6 +246,8 @@ def run_eval(c, est):
     before = status(c)
     if before["complete"]:
         return "complete"
+    if before.get("blocked"):
+        return f"blocked ({before.get('note')})"
     ok, why = quality_gate(c)
     if not ok:
         _record(c, before, before, est, f"held: task-quality gate ({why})")
@@ -243,7 +263,7 @@ def run_eval(c, est):
         base += ["--rep", str(c["rep"])]
     if c.get("tag"):
         base += ["--tag", c["tag"]]
-    for k_ in ("turns", "max_tokens"):
+    for k_ in ("turns", "max_tokens", "harness"):
         if a.get(k_):
             base += [f"--{k_.replace('_', '-')}", str(a[k_])]
     g = c.get("gate")

@@ -93,10 +93,32 @@ class TraceMiddleware(AgentMiddleware):
         if isinstance(out, ToolMessage):
             body = text_of(out.content)
             self.events.append({"type": "tool", "turn": self.turns, "name": call["name"], "args": call.get("args", {}),
-                                "output": body, "error": out.status == "error" or body.startswith("error:"),
+                                "output": body, "error": out.status == "error" or body.startswith("error:") or body.lstrip().startswith('{"error"'),
                                 "seconds": round(time.time() - t, 2)})
             if self.meter:
                 body += (f"\n[meter] turn {self.turns}/{self.max_turns} · tokens in {self.tokens[0]:,} / out {self.tokens[1]:,}"
                          f" · cost ${self.cost:.4f} · {time.time() - self.t0:.1f}s")
                 out = ToolMessage(content=body, tool_call_id=out.tool_call_id, name=out.name, status=out.status)
         return out
+
+
+class FinalAnswerMiddleware(AgentMiddleware):
+    """Harness v2: at the last allowed model call, the model gets no tools and one line asking it to answer from what it
+    has. Without it, the call limit ended the run right after the model's last tool round, so everything it had gathered
+    was lost (293 items; harness review, 2026-12-08). It adds no tool rounds: the information budget is unchanged."""
+
+    NOTE = ("You have no more tool calls. Answer now from what the tools returned, in exactly the answer format the request "
+            "asks for.")
+
+    def __init__(self, limit: int, note: str | None = None):
+        super().__init__()
+        self.limit, self.calls, self.forced = limit, 0, False
+        self.note = note or self.NOTE
+
+    async def awrap_model_call(self, request, handler):
+        from langchain_core.messages import HumanMessage
+        self.calls += 1
+        if self.calls >= self.limit:
+            self.forced = True
+            request = request.override(tools=[], messages=[*request.messages, HumanMessage(self.note)])
+        return await handler(request)

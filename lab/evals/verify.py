@@ -29,8 +29,11 @@ def neighborhoods():
 
 
 def abstained(answer) -> bool:
+    """Says the data cannot answer, and gives no answer anyway (a hedged number is not an abstention; eval audit 2026-12-08)."""
     text = answer if isinstance(answer, str) else str((answer or {}).get("answer", answer)) if isinstance(answer, dict) else str(answer)
-    return bool(re.search(r"cannot|can't|not (available|in the data|possible|covered)|no data|unknown|unanswerable|does not exist|doesn't exist", text, re.I))
+    says = re.search(r"cannot|can't|not (available|in the data|possible|covered)|no data|unknown|unanswerable|does not exist|doesn't exist", text, re.I)
+    gives = re.search(r"\b(about|around|roughly|approximately|~)?\s*\d+(\.\d+)?\s*(min|minutes|km|miles?|m\b|\$|%|hours?)", text, re.I)
+    return bool(says) and not gives
 
 
 # ------------------------------------------------------------------ the checks of each family

@@ -21,7 +21,7 @@ sys.path.insert(0, str(LAB))
 
 from agents.baygeo.agent import system_of  # noqa: E402
 from evals import metrics as M  # noqa: E402
-from evals.run import label_of  # noqa: E402
+from evals.run import file_of, label_of  # noqa: E402
 
 PLAN = LAB / "experiments" / "plan.json"
 OUT = LAB / "results" / "SCOREBOARD.md"
@@ -62,30 +62,42 @@ def main():
                    "as not passed), with a Wilson 95% interval; **pass^k** = share passing in every one of k repeated runs; "
                    "**ended** = answered · out of calls · out of output tokens · unparsed; **calls** per item, with the share "
                    "repeated (same tool, same arguments) and the share that errored; **out tok** = output tokens (reasoning + "
-                   "answer) per item; **s** = seconds per item; **$/pass** = dollars per passed item.*", ""]
+                   "answer) per item; **s** = seconds per item; **$/pass** = dollars per passed item. pass^k folds only repeats run "
+                   "with the same prompt, tools and limits (lab/evals/manifests.py); * = a run with another setup was left out.*", ""]
     for key, path in P["benches"].items():
         if key == "qa-0.1.1" or not (ROOT / path).exists():
             continue
         bench = json.loads((ROOT / path).read_text())
         n = len(bench["items"])
         R = runs_for(key, bench)
+        if key == "qa":  # QA ran on v0.1; grade every stored answer against v0.1.1's fixed golds (5 were wrong in v0.1)
+            from score import correct
+            fixed = {i["id"]: i for i in json.loads((ROOT / P["benches"]["qa-0.1.1"]).read_text())["items"]}
+            n = len(fixed)
+            for reps in R.values():
+                for rep, rows in reps.items():
+                    reps[rep] = [{**r, "correct": correct(fixed[r["id"]], r.get("answer"))[0]} for r in rows if r["id"] in fixed]
         if not R:
             continue
         doc = FAMILY_DOC.get(key)
-        L += [f"## {key} ({n} items)" + (f" · details in [{doc}]({doc})" if doc else ""), "",
-              "| setup | pattern | model | pass | 95% CI | pass^k | ended | calls (rep · err) | out tok | s | $/item | $/pass |",
+        L += [f"## {key} ({n} items{', graded on v0.1.1' if key == 'qa' else ''})" + (f" · details in [{doc}]({doc})" if doc else ""), "",
+              "| setup | pattern | model | pass (of ran) | 95% CI (over ran) | pass^k | ended | calls (rep · err) | out tok | s | $/item | $/pass |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         rows_out = []
         for (model, setup), reps in R.items():
             s = M.summary(reps[1], n) if 1 in reps else None
             if not s or not s["ran"]:
                 continue
-            pk = M.pass_hat_k([reps[r] for r in sorted(reps)])
+            from evals.manifests import consistent_reps
+            keep, note = consistent_reps({r: file_of(model, label_of(setup + (f"~r{r}" if r > 1 else ""), bench), "traces") for r in reps})
+            pk = M.pass_hat_k([reps[r] for r in keep]) if len(keep) > 1 else None
+            if pk and note:
+                pk["note"] = note
             name, pattern = system_of(setup)
             e = s["endings"]
             rows_out.append((setup, model, s, pk))
-            L.append(f"| {name} | {pattern} | {model.split('/')[-1]} | {s['pass']}/{n}" + (f" (ran {s['ran']})" if s["ran"] < n else "") +
-                     f" | {s['ci95'][0]:.2f}–{s['ci95'][1]:.2f} | " + (f"{pk['pass_hat_k']:.2f} (k={pk['k']})" if pk else "—") +
+            L.append(f"| {name} | {pattern} | {model.split('/')[-1]} | {s['pass']}/{s['ran']}" + (f" (of {n})" if s["ran"] < n else "") +
+                     f" | {s['ci95'][0]:.2f}–{s['ci95'][1]:.2f}{' (partial)' if s.get('status') == 'partial' else ''} | " + (f"{pk['pass_hat_k']:.2f} (k={pk['k']}{'*' if pk.get('note') else ''})" if pk else "—") +
                      f" | {e['answer']} · {e['turn_limit']} · {e['length']} · {e['format']} | {s.get('calls', 0)} ({s.get('repeated_call_share', 0):.0%} · "
                      f"{s.get('tool_error_share', 0):.0%}) | {s.get('output_tokens', 0):,} | {s.get('seconds', 0)} | {s.get('usd_per_item', 0):.4f} | "
                      f"{s['usd_per_pass'] if s.get('usd_per_pass') is not None else '—'} |")

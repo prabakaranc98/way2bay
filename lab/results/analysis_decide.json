@@ -313,19 +313,20 @@
    },
    "decide-hybrid": {
     "n": 22,
-    "ran": 21,
+    "ran": 22,
     "pass": 7,
     "ci95": [
      0.164,
      0.527
     ],
-    "answered": 15,
+    "answered": 16,
     "fails": {
      "dominated": 7,
      "list loose and short": 1,
      "pass": 7,
      "no answer: ran out of calls": 1,
-     "no answer: ran out of tokens": 5
+     "no answer: ran out of tokens": 5,
+     "list too loose": 1
     },
     "by_skill": {
      "live": [
@@ -342,9 +343,77 @@
      ]
     },
     "precision": 0.75,
-    "recall": 0.51,
-    "cost_per_task": 0.007686930476190477,
-    "calls_per_task": 19.19047619047619
+    "recall": 0.63,
+    "cost_per_task": 0.008045384545454545,
+    "calls_per_task": 20.181818181818183
+   },
+   "decide-kgrag": {
+    "n": 22,
+    "ran": 22,
+    "pass": 9,
+    "ci95": [
+     0.233,
+     0.613
+    ],
+    "answered": 14,
+    "fails": {
+     "pass": 9,
+     "dominated": 5,
+     "no answer: ran out of tokens": 7,
+     "no answer: ran out of calls": 1
+    },
+    "by_skill": {
+     "live": [
+      4,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      5,
+      8
+     ]
+    },
+    "precision": null,
+    "recall": null,
+    "cost_per_task": 0.009601551818181819,
+    "calls_per_task": 19.136363636363637
+   },
+   "decide-graph": {
+    "n": 22,
+    "ran": 16,
+    "pass": 10,
+    "ci95": [
+     0.269,
+     0.653
+    ],
+    "answered": 13,
+    "fails": {
+     "dominated": 3,
+     "pass": 10,
+     "no answer": 1,
+     "no answer: ran out of calls": 2
+    },
+    "by_skill": {
+     "live": [
+      4,
+      7
+     ],
+     "live_frontier": [
+      0,
+      7
+     ],
+     "meet": [
+      6,
+      8
+     ]
+    },
+    "precision": null,
+    "recall": null,
+    "cost_per_task": 0.008918035,
+    "calls_per_task": 35.25
    }
   }
  },

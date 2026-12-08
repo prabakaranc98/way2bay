@@ -1,0 +1,54 @@
+
+### 2026-12-08T07:57:14 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms closed --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_analytics_candidates.json --max-usd 0.12 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 7.863982428, 'limit': 10, 'limit_remaining': 2.136017572, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · closed · 11 items to run (0 done) · ledger $7.7563 of $10.00
+  an-comparison-04       ✓ Companies in cities on Waymo's gold=Companies in cities on answer     calls=0 turns=1 $0.00029 8.0s
+  an-change-01           ✓ San Francisco                  gold=San Francisco          answer     calls=0 turns=1 $0.00016 2.8s
+  an-comparison-01       ✓ Cities within an hour of Stanf gold=Cities within an hour  answer     calls=0 turns=1 $0.00080 12.3s
+  an-comparison-02       ✓ Neighborhoods with less than 3 gold=Neighborhoods with les answer     calls=0 turns=1 $0.00067 14.7s
+  an-comparison-03       ✓ Tracts within 800 m of a BART  gold=Tracts within 800 m of answer     calls=0 turns=1 $0.00095 15.6s
+  an-change-04           ✗ Diamond Heights                gold=Mission Bay            answer     calls=0 turns=1 $0.00035 6.1s
+  an-change-03           ✗ 2                              gold=5                      answer     calls=0 turns=1 $0.00119 15.1s
+  an-change-02           ✗ 70.0                           gold=75.1                   answer     calls=0 turns=1 $0.00134 18.8s
+  an-change-06           ✗ Bayview Hunters Point (unverif gold=Mission                answer     calls=0 turns=1 $0.00046 12.2s
+  an-change-05           ✗ None                           gold=San Martin             length     calls=0 turns=1 $0.00241 31.7s
+  an-change-07           ✗ 3                              gold=5                      answer     calls=0 turns=1 $0.00173 23.1s
+  run spend $0.01035 · ledger $7.8188
+OpenRouter key usage after: {'usage': 7.915843804, 'limit': 10, 'limit_remaining': 2.0841561960000003, 'is_free_tier': False}
+
+### 2026-12-08T07:58:06 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms bespoke --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_analytics_candidates.json --max-usd 0.12 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 7.915843804, 'limit': 10, 'limit_remaining': 2.0841561960000003, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · bespoke · 11 items to run (0 done) · ledger $7.8188 of $10.00
+  an-comparison-04       ✓ Companies in cities on Waymo's gold=Companies in cities on answer     calls=1 turns=2 $0.00048 9.4s
+  an-comparison-03       ✓ Tracts within 800 m of a BART  gold=Tracts within 800 m of answer     calls=0 turns=1 $0.00045 9.8s
+  an-change-01           ✗ None                           gold=San Francisco          answer     calls=0 turns=1 $0.00027 4.7s
+  an-comparison-02       ✓ Neighborhoods with less than 3 gold=Neighborhoods with les answer     calls=2 turns=2 $0.00067 15.9s
+  an-change-03           ✗ 1 (unverified — no earthquake  gold=5                      answer     calls=0 turns=1 $0.00048 7.5s
+  an-change-02           ✗ Cannot be determined with the  gold=75.1                   answer     calls=2 turns=2 $0.00050 13.3s
+  an-change-04           ✗ Cannot determine — none of the gold=Mission Bay            answer     calls=5 turns=3 $0.00075 10.2s
+  an-change-06           ✗ Cannot be determined — no acce gold=Mission                answer     calls=2 turns=2 $0.00053 12.0s
+  an-change-05           ✗ Cannot be determined with the  gold=San Martin             answer     calls=2 turns=2 $0.00109 18.0s
+  an-change-07           ✗ 1                              gold=5                      answer     calls=3 turns=2 $0.00102 24.0s
+  an-comparison-01       ✓ Cities within an hour of Stanf gold=Cities within an hour  answer     calls=60 turns=10 $0.00739 105.4s
+  run spend $0.01364 · ledger $7.9485
+OpenRouter key usage after: {'usage': 8.067103539, 'limit': 10, 'limit_remaining': 1.9328964610000003, 'is_free_tier': False}
+
+### 2026-12-08T07:59:55 lab/evals/run.py --model openrouter:qwen/qwen4-35b-a3b --arms analyst --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_analytics_candidates.json --max-usd 0.12 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 8.067103539, 'limit': 10, 'limit_remaining': 1.9328964610000003, 'is_free_tier': False}
+
+== openrouter:qwen/qwen4-35b-a3b · analyst · 11 items to run (0 done) · ledger $7.9485 of $10.00
+  an-comparison-01       ✓ Cities within an hour of Stanf gold=Cities within an hour  answer     calls=1 turns=2 $0.00047 3.1s
+  an-comparison-04       ✓ Companies in cities on Waymo's gold=Companies in cities on answer     calls=2 turns=3 $0.00057 4.7s
+  an-comparison-02       ✓ Neighborhoods with less than 3 gold=Neighborhoods with les answer     calls=2 turns=3 $0.00061 6.5s
+  an-comparison-03       ✓ Tracts within 800 m of a BART  gold=Tracts within 800 m of answer     calls=1 turns=2 $0.00029 9.2s
+  an-change-02           ✓ 75.2                           gold=75.1                   answer     calls=4 turns=5 $0.00059 6.8s
+  an-change-01           ✓ San Francisco                  gold=San Francisco          answer     calls=2 turns=3 $0.00075 9.7s
+  an-change-03           ✓ 5                              gold=5                      answer     calls=2 turns=3 $0.00064 10.2s
+  an-change-04           ✓ Mission Bay                    gold=Mission Bay            answer     calls=2 turns=3 $0.00042 10.1s
+  an-change-05           ✓ San Martin                     gold=San Martin             answer     calls=2 turns=3 $0.00103 9.2s
+  an-change-06           ✓ Mission                        gold=Mission                answer     calls=3 turns=3 $0.00028 9.9s
+  an-change-07           ✓ 5                              gold=5                      answer     calls=3 turns=3 $0.00045 7.9s
+  run spend $0.00611 · ledger $7.9846
+OpenRouter key usage after: {'usage': 8.102691373, 'limit': 10, 'limit_remaining': 1.8973086269999992, 'is_free_tier': False}

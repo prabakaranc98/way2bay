@@ -1,0 +1,154 @@
+
+### 2026-12-08T07:38:53 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms discover-program --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_v2_candidates.json --max-usd 0.06 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 6.882213109, 'limit': 10, 'limit_remaining': 3.1177868909999997, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · discover-program · 25 items to run (0 done) · ledger $6.7944 of $10.00
+  disc2-p0-way_home      ✓ {'picks': [{'name': 'original  gold={'picks': [{'name': 'F answer     calls=3 turns=4 $0.00161 8.8s
+  disc2-p0-outing        ✗ None                           gold={'picks': [{'name': 'K turn_limit calls=10 turns=10 $0.00387 12.5s
+  disc2-p0-meet          ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=10 turns=10 $0.00338 12.6s
+  disc2-p1-outing        ✓ {'picks': [{'name': 'John B. W gold={'picks': [{'name': 'B answer     calls=1 turns=2 $0.00056 4.6s
+  disc2-p2-way_home      ✗ {'picks': [{'name': 'Chile Lin gold={'picks': [{'name': 'E answer     calls=1 turns=2 $0.00080 6.0s
+  disc2-p1-way_home      ✗ {'picks': [{'name': 'Laney Col gold={'picks': [{'name': 'L answer     calls=4 turns=5 $0.00217 19.8s
+  disc2-p2-outing        ✗ None                           gold={'picks': [{'name': 'T turn_limit calls=10 turns=10 $0.00364 9.2s
+  disc2-p1-meet          ✓ {'picks': [{'name': 'LOVE OVER gold={'picks': [{'name': 'J answer     calls=2 turns=3 $0.00183 13.6s
+  disc2-p2-meet          ✗ {'picks': [{'name': 'Dolores\u gold={'picks': [{'name': '5 answer     calls=0 turns=1 $0.00075 8.1s
+  disc2-p3-outing        ✗ {'picks': [{'name': 'Good Life gold={'picks': [{'name': 'B answer     calls=1 turns=2 $0.00052 5.0s
+  disc2-p3-way_home      ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=10 turns=10 $0.00209 8.4s
+  disc2-p4-way_home      ✗ {'picks': [{'name': 'Olympus C gold={'picks': [{'name': 'B answer     calls=1 turns=2 $0.00045 3.6s
+  disc2-p4-outing        ✓ {'picks': [{'name': "Californi gold={'picks': [{'name': 'T answer     calls=4 turns=5 $0.00132 7.5s
+  disc2-p3-meet          ✓ {'picks': [{'name': 'Westlake  gold={'picks': [{'name': 'N answer     calls=5 turns=6 $0.00174 10.5s
+  disc2-p4-meet          ✗ {'picks': [{'name': 'Philz Cof gold={'picks': [{'name': 'C answer     calls=7 turns=8 $0.00209 10.5s
+  disc2-p5-way_home      ✗ None                           gold={'picks': [{'name': 'F turn_limit calls=10 turns=10 $0.00324 9.6s
+  disc2-p5-meet          ✓ {'picks': [{'name': '34 Trinit gold={'picks': [{'name': '3 answer     calls=1 turns=2 $0.00087 7.9s
+  disc2-p5-outing        ✗ None                           gold={'picks': [{'name': 'G turn_limit calls=10 turns=10 $0.00307 9.9s
+  disc2-p6-outing        ✓ {'picks': [{'name': 'Short Str gold={'picks': [{'name': 'S answer     calls=3 turns=4 $0.00078 5.2s
+  disc2-p6-way_home      ✗ None                           gold={'picks': [{'name': 'W turn_limit calls=10 turns=10 $0.00203 10.8s
+  disc2-p7-outing        ✓ {'picks': [{'name': 'Menlo Par gold={'picks': [{'name': 'M answer     calls=1 turns=2 $0.00063 5.2s
+  disc2-p7-meet          ✗ None                           gold={'picks': [{'name': 'G turn_limit calls=10 turns=10 $0.00290 9.7s
+  disc2-p6-meet          ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=10 turns=10 $0.00303 10.5s
+  disc2-p8-outing        ✗ {'picks': [{'name': 'Bayside P gold={'picks': [{'name': "L answer     calls=3 turns=4 $0.00148 8.2s
+  disc2-p8-meet          ✗ None                           gold={'picks': [{'name': 'P turn_limit calls=10 turns=10 $0.00351 9.6s
+  run spend $0.04837 · ledger $6.8714
+OpenRouter key usage after: {'usage': 6.92664157, 'limit': 10, 'limit_remaining': 3.07335843, 'is_free_tier': False}
+
+### 2026-12-08T07:39:57 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms discover-agenticrag --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_v2_candidates.json --max-usd 0.06 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 6.92664157, 'limit': 10, 'limit_remaining': 3.07335843, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · discover-agenticrag · 25 items to run (0 done) · ledger $6.8735 of $10.00
+  disc2-p0-meet          ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=16 turns=16 $0.00338 14.4s
+  disc2-p1-way_home      ✗ None                           gold={'picks': [{'name': 'L turn_limit calls=16 turns=16 $0.00561 17.1s
+  disc2-p0-way_home      ✗ {'picks': [{'name': 'Secundino gold={'picks': [{'name': 'F answer     calls=11 turns=12 $0.00431 20.4s
+  disc2-p2-way_home      ✗ None                           gold={'picks': [{'name': 'E turn_limit calls=16 turns=16 $0.00351 9.9s
+  disc2-p1-meet          ✗ None                           gold={'picks': [{'name': 'J turn_limit calls=16 turns=16 $0.00511 17.0s
+  disc2-p0-outing        ✓ {'picks': [{'name': 'Arsicault gold={'picks': [{'name': 'K answer     calls=10 turns=11 $0.00203 34.2s
+  disc2-p2-outing        ✗ None                           gold={'picks': [{'name': 'T turn_limit calls=16 turns=16 $0.00346 12.2s
+  disc2-p3-way_home      ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=16 turns=16 $0.00702 12.9s
+  disc2-p2-meet          ✗ None                           gold={'picks': [{'name': '5 turn_limit calls=16 turns=16 $0.00399 16.4s
+  disc2-p3-outing        ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=16 turns=16 $0.00484 14.9s
+  disc2-p3-meet          ✗ None                           gold={'picks': [{'name': 'N turn_limit calls=16 turns=16 $0.00343 11.0s
+  disc2-p4-way_home      ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=16 turns=16 $0.00401 14.3s
+  disc2-p4-outing        ✗ None                           gold={'picks': [{'name': 'T turn_limit calls=16 turns=16 $0.00536 14.3s
+  disc2-p5-way_home      ✗ {'picks': [{'name': 'Salesforc gold={'picks': [{'name': 'F answer     calls=8 turns=9 $0.00140 7.6s
+  disc2-p4-meet          ✗ None                           gold={'picks': [{'name': 'C turn_limit calls=16 turns=16 $0.00449 18.3s
+  disc2-p5-meet          ✗ None                           gold={'picks': [{'name': '3 format     calls=9 turns=10 $0.00219 10.3s
+  disc2-p5-outing        ✗ None                           gold={'picks': [{'name': 'G turn_limit calls=16 turns=16 $0.00320 11.5s
+  disc2-p1-outing        ✗ None                           gold={'picks': [{'name': 'B length     calls=13 turns=14 $0.00488 152.5s
+  stopped: --max-usd 0.06 reached ($0.0619)
+  run spend $0.07222 · ledger $7.0366
+OpenRouter key usage after: {'usage': 7.127858156, 'limit': 10, 'limit_remaining': 2.8721418439999997, 'is_free_tier': False}
+
+### 2026-12-08T07:42:47 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms discover-spatialrag --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_v2_candidates.json --max-usd 0.06 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 7.136087321, 'limit': 10, 'limit_remaining': 2.8639126790000002, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · discover-spatialrag · 25 items to run (0 done) · ledger $7.0366 of $10.00
+  disc2-p0-meet          ✗ {'picks': [{'name': 'Adobe Boo gold={'picks': [{'name': 'S answer     calls=2 turns=3 $0.00083 8.6s
+  disc2-p0-way_home      ✗ None                           gold={'picks': [{'name': 'F format     calls=1 turns=2 $0.00083 9.5s
+  disc2-p1-meet          ✓ {'picks': [{'name': 'Black Pan gold={'picks': [{'name': 'J answer     calls=1 turns=2 $0.00056 6.1s
+  disc2-p0-outing        ✗ {'picks': [{'name': 'Bird & Be gold={'picks': [{'name': 'K answer     calls=7 turns=8 $0.00359 15.7s
+  disc2-p1-way_home      ✓ {'picks': [{'name': 'Norton Fa gold={'picks': [{'name': 'L answer     calls=9 turns=10 $0.00552 15.8s
+  disc2-p1-outing        ✗ {'picks': [{'name': 'Firestorm gold={'picks': [{'name': 'B answer     calls=5 turns=6 $0.00197 10.0s
+  disc2-p2-way_home      ✗ {'picks': [{'name': 'Treat Pla gold={'picks': [{'name': 'E answer     calls=1 turns=2 $0.00058 4.5s
+  disc2-p2-outing        ✓ {'picks': [{'name': 'Endgames  gold={'picks': [{'name': 'T answer     calls=7 turns=8 $0.00341 9.3s
+  disc2-p2-meet          ✗ {'picks': [{'name': 'Lake Merr gold={'picks': [{'name': '5 answer     calls=1 turns=2 $0.00030 9.6s
+  disc2-p3-way_home      ✗ {'picks': [{'name': 'Eureka Co gold={'picks': [{'name': 'S answer     calls=3 turns=4 $0.00155 9.6s
+  disc2-p4-way_home      ✗ {'picks': [{'name': "Mountain  gold={'picks': [{'name': 'B answer     calls=1 turns=2 $0.00032 3.4s
+  disc2-p3-outing        ✗ {'picks': [{'name': 'Good Life gold={'picks': [{'name': 'B answer     calls=3 turns=4 $0.00110 9.0s
+  disc2-p3-meet          ✗ {'picks': [{'name': 'Westlake  gold={'picks': [{'name': 'N answer     calls=1 turns=2 $0.00061 5.3s
+  disc2-p5-way_home      ✓ {'picks': [{'name': "Mechanics gold={'picks': [{'name': 'F answer     calls=1 turns=2 $0.00045 4.4s
+  disc2-p4-meet          ✗ {'picks': [{'name': 'HOME EAT' gold={'picks': [{'name': 'C answer     calls=1 turns=2 $0.00052 4.9s
+  disc2-p4-outing        ✓ {'picks': [{'name': "Belmont F gold={'picks': [{'name': 'T answer     calls=2 turns=3 $0.00075 5.5s
+  disc2-p6-way_home      ✗ {'picks': [{'name': 'Salute to gold={'picks': [{'name': 'W answer     calls=1 turns=2 $0.00033 3.5s
+  disc2-p5-outing        ✗ {'picks': [{'name': 'Glen Park gold={'picks': [{'name': 'G answer     calls=5 turns=6 $0.00241 7.8s
+  disc2-p5-meet          ✗ {'picks': [{'name': 'Oakland B gold={'picks': [{'name': '3 answer     calls=5 turns=6 $0.00229 8.7s
+  disc2-p6-meet          ✗ {'picks': [{'name': 'The Cross gold={'picks': [{'name': 'B answer     calls=3 turns=4 $0.00115 6.1s
+  disc2-p6-outing        ✓ {'picks': [{'name': 'Grinnell  gold={'picks': [{'name': 'S answer     calls=10 turns=11 $0.00510 11.6s
+  disc2-p8-outing        ✗ {'picks': [{'name': 'Falling W gold={'picks': [{'name': "L answer     calls=3 turns=4 $0.00103 6.1s
+  disc2-p7-outing        ✓ {'picks': [{'name': 'Menlo Par gold={'picks': [{'name': 'M answer     calls=2 turns=3 $0.00077 11.4s
+  disc2-p7-meet          ✓ {'picks': [{'name': "Mountain  gold={'picks': [{'name': 'G answer     calls=3 turns=4 $0.00133 8.1s
+  disc2-p8-meet          ✗ {'picks': [{'name': "Christoph gold={'picks': [{'name': 'P answer     calls=1 turns=2 $0.00038 28.4s
+  run spend $0.03767 · ledger $7.0881
+OpenRouter key usage after: {'usage': 7.206688891, 'limit': 10, 'limit_remaining': 2.7933111090000002, 'is_free_tier': False}
+
+### 2026-12-08T07:44:05 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms discover-dense --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_v2_candidates.json --max-usd 0.06 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 7.212390825, 'limit': 10, 'limit_remaining': 2.787609175, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · discover-dense · 25 items to run (0 done) · ledger $7.0881 of $10.00
+  disc2-p0-outing        ✗ {'picks': [{'name': 'Peralta P gold={'picks': [{'name': 'K answer     calls=5 turns=6 $0.00117 11.9s
+  disc2-p0-way_home      ✗ None                           gold={'picks': [{'name': 'F turn_limit calls=12 turns=12 $0.00326 14.4s
+  disc2-p0-meet          ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=12 turns=12 $0.00353 14.4s
+  disc2-p1-way_home      ✗ None                           gold={'picks': [{'name': 'L turn_limit calls=12 turns=12 $0.00349 15.2s
+  disc2-p1-outing        ✓ {'picks': [{'name': 'Precita E gold={'picks': [{'name': 'B answer     calls=6 turns=7 $0.00198 11.3s
+  disc2-p1-meet          ✗ None                           gold={'picks': [{'name': 'J turn_limit calls=12 turns=12 $0.00440 10.2s
+  disc2-p2-outing        ✗ None                           gold={'picks': [{'name': 'T turn_limit calls=12 turns=12 $0.00378 9.3s
+  disc2-p2-way_home      ✗ None                           gold={'picks': [{'name': 'E turn_limit calls=12 turns=12 $0.00407 10.2s
+  disc2-p3-meet          ✗ {'picks': [{'name': 'Westlake  gold={'picks': [{'name': 'N answer     calls=5 turns=6 $0.00123 7.8s
+  disc2-p2-meet          ✗ None                           gold={'picks': [{'name': '5 turn_limit calls=12 turns=12 $0.00278 9.9s
+  disc2-p3-outing        ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=12 turns=12 $0.00541 11.4s
+  disc2-p3-way_home      ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=12 turns=12 $0.00519 11.5s
+  disc2-p4-way_home      ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=12 turns=12 $0.00337 10.2s
+  disc2-p4-meet          ✗ {'picks': [{'name': 'Bavetta C gold={'picks': [{'name': 'C answer     calls=5 turns=6 $0.00101 7.3s
+  disc2-p5-way_home      ✓ {'picks': [{'name': "Mechanics gold={'picks': [{'name': 'F answer     calls=11 turns=12 $0.00149 12.6s
+  disc2-p4-outing        ✓ {'picks': [{'name': 'SIGNAL Co gold={'picks': [{'name': 'T answer     calls=5 turns=6 $0.00109 20.1s
+  disc2-p5-outing        ✗ {'picks': [{'name': 'Glen Park gold={'picks': [{'name': 'G answer     calls=8 turns=9 $0.00251 15.7s
+  disc2-p6-way_home      ✗ None                           gold={'picks': [{'name': 'W turn_limit calls=12 turns=12 $0.00316 9.7s
+  disc2-p6-outing        ✗ {'picks': [{'name': 'Miraflore gold={'picks': [{'name': 'S answer     calls=4 turns=5 $0.00101 7.5s
+  disc2-p7-outing        ✗ {'picks': [{'name': 'Menlo Par gold={'picks': [{'name': 'M answer     calls=7 turns=8 $0.00149 11.2s
+  disc2-p6-meet          ✗ {'picks': [{'name': 'Annie St  gold={'picks': [{'name': 'B answer     calls=9 turns=10 $0.00427 12.5s
+  disc2-p7-meet          ✓ {'picks': [{'name': "Palo Alto gold={'picks': [{'name': 'G answer     calls=8 turns=9 $0.00295 13.5s
+  disc2-p8-meet          ✗ None                           gold={'picks': [{'name': 'P turn_limit calls=12 turns=12 $0.00303 9.4s
+  disc2-p8-outing        ✗ None                           gold={'picks': [{'name': "L turn_limit calls=12 turns=12 $0.00295 11.6s
+  disc2-p5-meet          ✗ {'picks': [{'name': 'San Franc gold={'picks': [{'name': '3 answer     calls=6 turns=7 $0.00087 42.8s
+  run spend $0.06950 · ledger $7.1982
+OpenRouter key usage after: {'usage': 7.318320066, 'limit': 10, 'limit_remaining': 2.681679934, 'is_free_tier': False}
+
+### 2026-12-08T07:45:35 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms discover-vector --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_discovery_v2_candidates.json --max-usd 0.06 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 7.318320066, 'limit': 10, 'limit_remaining': 2.681679934, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · discover-vector · 25 items to run (0 done) · ledger $7.1982 of $10.00
+  disc2-p0-outing        ✗ {'picks': [{'name': 'Arlington gold={'picks': [{'name': 'K answer     calls=5 turns=6 $0.00105 17.3s
+  disc2-p1-way_home      ✗ None                           gold={'picks': [{'name': 'L turn_limit calls=12 turns=12 $0.00299 17.3s
+  disc2-p0-way_home      ✗ None                           gold={'picks': [{'name': 'F turn_limit calls=12 turns=12 $0.00361 23.6s
+  disc2-p1-outing        ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=12 turns=12 $0.00164 11.9s
+  disc2-p0-meet          ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=12 turns=12 $0.00197 33.3s
+  disc2-p2-way_home      ✗ {'picks': [{'name': 'Fairmount gold={'picks': [{'name': 'E answer     calls=4 turns=5 $0.00144 10.4s
+  disc2-p1-meet          ✓ {'picks': [{'name': 'Battery B gold={'picks': [{'name': 'J answer     calls=10 turns=11 $0.00302 17.0s
+  disc2-p2-outing        ✗ None                           gold={'picks': [{'name': 'T turn_limit calls=12 turns=12 $0.00401 7.9s
+  disc2-p2-meet          ✓ {'picks': [{'name': 'Wilma Cha gold={'picks': [{'name': '5 answer     calls=1 turns=2 $0.00044 5.0s
+  disc2-p3-way_home      ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=12 turns=12 $0.00469 10.6s
+  disc2-p3-outing        ✗ {'picks': [{'name': 'B Street  gold={'picks': [{'name': 'B answer     calls=11 turns=12 $0.00370 12.7s
+  disc2-p3-meet          ✗ None                           gold={'picks': [{'name': 'N turn_limit calls=12 turns=12 $0.00361 10.1s
+  disc2-p4-way_home      ✗ None                           gold={'picks': [{'name': 'B turn_limit calls=12 turns=12 $0.00312 8.9s
+  disc2-p4-meet          ✗ None                           gold={'picks': [{'name': 'C turn_limit calls=12 turns=12 $0.00302 8.8s
+  disc2-p4-outing        ✗ None                           gold={'picks': [{'name': 'T turn_limit calls=12 turns=12 $0.00300 12.0s
+  disc2-p5-way_home      ✗ None                           gold={'picks': [{'name': 'F turn_limit calls=12 turns=12 $0.00246 10.1s
+  disc2-p5-outing        ✗ {'picks': [{'name': 'Excelsior gold={'picks': [{'name': 'G answer     calls=11 turns=12 $0.00293 11.6s
+  disc2-p6-outing        ✗ None                           gold={'picks': [{'name': 'S turn_limit calls=12 turns=12 $0.00409 8.2s
+  disc2-p5-meet          ✗ {'picks': [{'name': 'Oakland B gold={'picks': [{'name': '3 answer     calls=10 turns=11 $0.00411 9.7s
+  disc2-p7-meet          ✗ None                           gold={'picks': [{'name': 'G turn_limit calls=12 turns=12 $0.00269 7.7s
+  disc2-p7-outing        ✗ None                           gold={'picks': [{'name': 'M turn_limit calls=12 turns=12 $0.00223 8.5s
+  disc2-p6-meet          ✗ {'picks': [{'name': 'Grand Vie gold={'picks': [{'name': 'B answer     calls=8 turns=9 $0.00213 17.8s
+  disc2-p8-meet          ✗ None                           gold={'picks': [{'name': 'P turn_limit calls=12 turns=12 $0.00284 6.6s
+  disc2-p8-outing        ✗ None                           gold={'picks': [{'name': "L turn_limit calls=12 turns=12 $0.00143 11.7s
+  disc2-p6-way_home      ✗ {'picks': [{'name': 'Hillside  gold={'picks': [{'name': 'W answer     calls=7 turns=8 $0.00084 30.8s
+  run spend $0.06705 · ledger $7.3362
+OpenRouter key usage after: {'usage': 7.45505097, 'limit': 10, 'limit_remaining': 2.5449490299999997, 'is_free_tier': False}

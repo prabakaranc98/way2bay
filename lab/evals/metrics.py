@@ -2,7 +2,8 @@
 
 A *row* is one item's result as run.py writes it: correct, answer, stop (answer | turn_limit | length | format | error),
 calls [{tool, args, error}], tokens [input, output], cost_usd, seconds. Rows that errored (the harness, not the model)
-are left out of every metric and run again; an item with no row is counted as not passed (the denominator is the bench).
+are left out of every metric and run again. Pass rate and its Wilson interval are over the items that ran; a cell that
+did not run every item is marked partial (an unrun item is unknown, not a failure).
 
 Beyond accuracy, following what the field measures for tool-using agents (lab/PRACTICES.md: [T] tool calls, tokens,
 runtime and tool errors; [LG]/tau-bench repeats): ending kinds, calls, repeated calls, tool errors, tokens, seconds,
@@ -25,7 +26,7 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     d = 1 + z * z / n
     c = (p + z * z / (2 * n)) / d
     h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return (round(c - h, 3), round(c + h, 3))
+    return (round(max(0.0, c - h), 3), round(min(1.0, c + h), 3))
 
 
 def binom_two_sided(k: int, n: int) -> float:
@@ -44,7 +45,10 @@ def ok_rows(rows) -> dict:
 def pass_rate(rows, n_items: int) -> dict:
     R = ok_rows(rows)
     k = sum(bool(r.get("correct")) for r in R.values())
-    return {"pass": k, "n": n_items, "ran": len(R), "rate": round(k / n_items, 3) if n_items else 0.0, "ci95": wilson(k, n_items)}
+    ran = len(R)
+    status = "complete" if ran >= n_items else "partial" if ran else "not run"
+    # the interval is over the items that ran: an item never run is unknown, not a failure (eval audit, 2026-12-08)
+    return {"pass": k, "n": n_items, "ran": ran, "status": status, "rate": round(k / ran, 3) if ran else 0.0, "ci95": wilson(k, ran)}
 
 
 def pass_hat_k(reps: list) -> dict | None:

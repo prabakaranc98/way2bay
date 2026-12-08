@@ -1,0 +1,276 @@
+{
+ "results": {
+  "openrouter:nvidia/nemotron-3.5-lightning": {
+   "closed": {
+    "pass": 4,
+    "n": 11,
+    "ran": 11,
+    "ci95": [
+     0.152,
+     0.646
+    ],
+    "by_kind": {
+     "change": [
+      1,
+      7
+     ],
+     "comparison": [
+      3,
+      4
+     ]
+    },
+    "stops": {
+     "format": 1,
+     "answer": 9,
+     "length": 1
+    },
+    "cost_per_item": 0.0004400036363636364,
+    "calls_per_item": 0.0
+   },
+   "bespoke": {
+    "pass": 4,
+    "n": 11,
+    "ran": 11,
+    "ci95": [
+     0.152,
+     0.646
+    ],
+    "by_kind": {
+     "change": [
+      1,
+      7
+     ],
+     "comparison": [
+      3,
+      4
+     ]
+    },
+    "stops": {
+     "answer": 7,
+     "format": 3,
+     "turn_limit": 1
+    },
+    "cost_per_item": 0.00020126363636363637,
+    "calls_per_item": 1.1818181818181819
+   },
+   "analyst": {
+    "pass": 5,
+    "n": 11,
+    "ran": 11,
+    "ci95": [
+     0.213,
+     0.72
+    ],
+    "by_kind": {
+     "change": [
+      3,
+      7
+     ],
+     "comparison": [
+      2,
+      4
+     ]
+    },
+    "stops": {
+     "answer": 9,
+     "format": 2
+    },
+    "cost_per_item": 0.0006375700000000001,
+    "calls_per_item": 1.0
+   }
+  },
+  "openrouter:qwen/qwen4-35b-a3b": {
+   "closed": {
+    "pass": 5,
+    "n": 11,
+    "ran": 11,
+    "ci95": [
+     0.213,
+     0.72
+    ],
+    "by_kind": {
+     "change": [
+      1,
+      7
+     ],
+     "comparison": [
+      4,
+      4
+     ]
+    },
+    "stops": {
+     "answer": 10,
+     "length": 1
+    },
+    "cost_per_item": 0.0009406636363636364,
+    "calls_per_item": 0.0
+   },
+   "bespoke": {
+    "pass": 4,
+    "n": 11,
+    "ran": 11,
+    "ci95": [
+     0.152,
+     0.646
+    ],
+    "by_kind": {
+     "change": [
+      0,
+      7
+     ],
+     "comparison": [
+      4,
+      4
+     ]
+    },
+    "stops": {
+     "answer": 11
+    },
+    "cost_per_item": 0.0012397936363636364,
+    "calls_per_item": 7.0
+   },
+   "analyst": {
+    "pass": 11,
+    "n": 11,
+    "ran": 11,
+    "ci95": [
+     0.741,
+     1.0
+    ],
+    "by_kind": {
+     "change": [
+      7,
+      7
+     ],
+     "comparison": [
+      4,
+      4
+     ]
+    },
+    "stops": {
+     "answer": 11
+    },
+    "cost_per_item": 0.0005553618181818182,
+    "calls_per_item": 2.1818181818181817
+   }
+  },
+  "openrouter:thinkingmachines/inkling-2-mini": {
+   "closed": {
+    "pass": 3,
+    "n": 11,
+    "ran": 11,
+    "ci95": [
+     0.097,
+     0.566
+    ],
+    "by_kind": {
+     "change": [
+      1,
+      7
+     ],
+     "comparison": [
+      2,
+      4
+     ]
+    },
+    "stops": {
+     "answer": 8,
+     "length": 3
+    },
+    "cost_per_item": 0.0016647163636363635,
+    "calls_per_item": 0.0
+   },
+   "bespoke": {
+    "pass": 1,
+    "n": 11,
+    "ran": 8,
+    "ci95": [
+     0.016,
+     0.377
+    ],
+    "by_kind": {
+     "change": [
+      0,
+      4
+     ],
+     "comparison": [
+      1,
+      4
+     ]
+    },
+    "stops": {
+     "answer": 3,
+     "turn_limit": 5
+    },
+    "cost_per_item": 0.00192082,
+    "calls_per_item": 7.75
+   },
+   "analyst": {
+    "pass": 10,
+    "n": 11,
+    "ran": 10,
+    "ci95": [
+     0.623,
+     0.984
+    ],
+    "by_kind": {
+     "change": [
+      6,
+      6
+     ],
+     "comparison": [
+      4,
+      4
+     ]
+    },
+    "stops": {
+     "answer": 10
+    },
+    "cost_per_item": 0.0008202890000000001,
+    "calls_per_item": 3.9
+   }
+  }
+ },
+ "paired": [
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "other": "bespoke",
+   "n": 11,
+   "analyst_only": 2,
+   "other_only": 1,
+   "p": 1.0
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "other": "closed",
+   "n": 11,
+   "analyst_only": 3,
+   "other_only": 2,
+   "p": 1.0
+  },
+  {
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "other": "bespoke",
+   "n": 11,
+   "analyst_only": 7,
+   "other_only": 0,
+   "p": 0.0156
+  },
+  {
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "other": "closed",
+   "n": 11,
+   "analyst_only": 6,
+   "other_only": 0,
+   "p": 0.0312
+  },
+  {
+   "model": "openrouter:thinkingmachines/inkling-2-mini",
+   "other": "closed",
+   "n": 10,
+   "analyst_only": 7,
+   "other_only": 0,
+   "p": 0.0156
+  }
+ ]
+}

@@ -1,0 +1,1039 @@
+{
+ "decide|nemotron|decide-graph": {
+  "n": 22,
+  "v1": {
+   "pass": 3,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.136,
+   "ci95": [
+    0.047,
+    0.333
+   ],
+   "answered": 10,
+   "endings": {
+    "answer": 10,
+    "turn_limit": 12,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 11.45,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3857,
+   "input_tokens": 67376,
+   "seconds": 13.2,
+   "usd_per_item": 0.00191,
+   "usd_per_pass": 0.014
+  },
+  "v2": {
+   "pass": 2,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.091,
+   "ci95": [
+    0.025,
+    0.278
+   ],
+   "answered": 14,
+   "endings": {
+    "answer": 14,
+    "turn_limit": 8,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 10.82,
+   "repeated_call_share": 0.013,
+   "tool_error_share": 0.067,
+   "output_tokens": 3201,
+   "input_tokens": 54716,
+   "seconds": 13.5,
+   "usd_per_item": 0.00149,
+   "usd_per_pass": 0.0164
+  },
+  "mcnemar": {
+   "items": 22,
+   "a_only": 2,
+   "b_only": 1,
+   "p": 1.0
+  }
+ },
+ "decide|nemotron|decide-hybrid": {
+  "n": 22,
+  "v1": {
+   "pass": 7,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.318,
+   "ci95": [
+    0.164,
+    0.527
+   ],
+   "answered": 20,
+   "endings": {
+    "answer": 20,
+    "turn_limit": 2,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 6.68,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 4131,
+   "input_tokens": 44116,
+   "seconds": 11.3,
+   "usd_per_item": 0.00157,
+   "usd_per_pass": 0.0049
+  },
+  "v2": {
+   "pass": 5,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.227,
+   "ci95": [
+    0.101,
+    0.434
+   ],
+   "answered": 22,
+   "endings": {
+    "answer": 22,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 4.05,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 2766,
+   "input_tokens": 21823,
+   "seconds": 9.1,
+   "usd_per_item": 0.00096,
+   "usd_per_pass": 0.0042
+  },
+  "mcnemar": {
+   "items": 22,
+   "a_only": 3,
+   "b_only": 1,
+   "p": 0.625
+  }
+ },
+ "decide|nemotron|decide-hybrid~h2": {
+  "n": 22,
+  "v1": {
+   "pass": 7,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.318,
+   "ci95": [
+    0.164,
+    0.527
+   ],
+   "answered": 20,
+   "endings": {
+    "answer": 20,
+    "turn_limit": 2,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 6.68,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 4131,
+   "input_tokens": 44116,
+   "seconds": 11.3,
+   "usd_per_item": 0.00157,
+   "usd_per_pass": 0.0049
+  },
+  "v2": {
+   "pass": 5,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.227,
+   "ci95": [
+    0.101,
+    0.434
+   ],
+   "answered": 20,
+   "endings": {
+    "answer": 20,
+    "turn_limit": 0,
+    "length": 2,
+    "format": 0
+   },
+   "calls": 4.91,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3491,
+   "input_tokens": 28859,
+   "seconds": 61.8,
+   "usd_per_item": 0.00119,
+   "usd_per_pass": 0.0052
+  },
+  "mcnemar": {
+   "items": 22,
+   "a_only": 4,
+   "b_only": 2,
+   "p": 0.6875
+  }
+ },
+ "decide|nemotron|decide-kgrag": {
+  "n": 22,
+  "v1": {
+   "pass": 4,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.182,
+   "ci95": [
+    0.073,
+    0.385
+   ],
+   "answered": 21,
+   "endings": {
+    "answer": 21,
+    "turn_limit": 1,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 7.23,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 4684,
+   "input_tokens": 79889,
+   "seconds": 17.3,
+   "usd_per_item": 0.00231,
+   "usd_per_pass": 0.0127
+  },
+  "v2": {
+   "pass": 5,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.227,
+   "ci95": [
+    0.101,
+    0.434
+   ],
+   "answered": 22,
+   "endings": {
+    "answer": 22,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 4.14,
+   "repeated_call_share": 0.055,
+   "tool_error_share": 0.0,
+   "output_tokens": 3358,
+   "input_tokens": 40154,
+   "seconds": 9.7,
+   "usd_per_item": 0.00148,
+   "usd_per_pass": 0.0065
+  },
+  "mcnemar": {
+   "items": 22,
+   "a_only": 3,
+   "b_only": 4,
+   "p": 1.0
+  }
+ },
+ "decide|nemotron|decide-memory": {
+  "n": 19,
+  "v1": {
+   "pass": 1,
+   "n": 19,
+   "ran": 19,
+   "status": "complete",
+   "rate": 0.053,
+   "ci95": [
+    0.009,
+    0.246
+   ],
+   "answered": 7,
+   "endings": {
+    "answer": 7,
+    "turn_limit": 0,
+    "length": 12,
+    "format": 0
+   },
+   "calls": 0.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 7093,
+   "input_tokens": 442,
+   "seconds": 11.7,
+   "usd_per_item": 0.00125,
+   "usd_per_pass": 0.0237
+  },
+  "v2": {
+   "pass": 1,
+   "n": 19,
+   "ran": 19,
+   "status": "complete",
+   "rate": 0.053,
+   "ci95": [
+    0.009,
+    0.246
+   ],
+   "answered": 14,
+   "endings": {
+    "answer": 14,
+    "turn_limit": 0,
+    "length": 3,
+    "format": 2
+   },
+   "calls": 0.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 1549,
+   "input_tokens": 597,
+   "seconds": 6.0,
+   "usd_per_item": 0.00034,
+   "usd_per_pass": 0.0065
+  },
+  "mcnemar": {
+   "items": 19,
+   "a_only": 1,
+   "b_only": 1,
+   "p": 1.0
+  }
+ },
+ "decide|nemotron|decide-program": {
+  "n": 22,
+  "v1": {
+   "pass": 7,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.318,
+   "ci95": [
+    0.164,
+    0.527
+   ],
+   "answered": 21,
+   "endings": {
+    "answer": 21,
+    "turn_limit": 1,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 3.5,
+   "repeated_call_share": 0.065,
+   "tool_error_share": 0.026,
+   "output_tokens": 4382,
+   "input_tokens": 24963,
+   "seconds": 11.0,
+   "usd_per_item": 0.00131,
+   "usd_per_pass": 0.0041
+  },
+  "v2": {
+   "pass": 8,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.364,
+   "ci95": [
+    0.197,
+    0.57
+   ],
+   "answered": 21,
+   "endings": {
+    "answer": 21,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 2.18,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.438,
+   "output_tokens": 3580,
+   "input_tokens": 12480,
+   "seconds": 71.9,
+   "usd_per_item": 0.00095,
+   "usd_per_pass": 0.0026
+  },
+  "mcnemar": {
+   "items": 22,
+   "a_only": 4,
+   "b_only": 5,
+   "p": 1.0
+  }
+ },
+ "decide|nemotron|decide-program~h2": {
+  "n": 22,
+  "v1": {
+   "pass": 7,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.318,
+   "ci95": [
+    0.164,
+    0.527
+   ],
+   "answered": 21,
+   "endings": {
+    "answer": 21,
+    "turn_limit": 1,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 3.5,
+   "repeated_call_share": 0.065,
+   "tool_error_share": 0.026,
+   "output_tokens": 4382,
+   "input_tokens": 24963,
+   "seconds": 11.0,
+   "usd_per_item": 0.00131,
+   "usd_per_pass": 0.0041
+  },
+  "v2": {
+   "pass": 8,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.364,
+   "ci95": [
+    0.197,
+    0.57
+   ],
+   "answered": 19,
+   "endings": {
+    "answer": 19,
+    "turn_limit": 0,
+    "length": 3,
+    "format": 0
+   },
+   "calls": 2.05,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.378,
+   "output_tokens": 6490,
+   "input_tokens": 15578,
+   "seconds": 13.4,
+   "usd_per_item": 0.00145,
+   "usd_per_pass": 0.004
+  },
+  "mcnemar": {
+   "items": 22,
+   "a_only": 3,
+   "b_only": 4,
+   "p": 1.0
+  }
+ },
+ "decide|nemotron|decide-search": {
+  "n": 22,
+  "v1": {
+   "pass": 2,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.091,
+   "ci95": [
+    0.025,
+    0.278
+   ],
+   "answered": 8,
+   "endings": {
+    "answer": 8,
+    "turn_limit": 12,
+    "length": 0,
+    "format": 2
+   },
+   "calls": 10.82,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3851,
+   "input_tokens": 48292,
+   "seconds": 18.7,
+   "usd_per_item": 0.00146,
+   "usd_per_pass": 0.0161
+  },
+  "v2": {
+   "pass": 7,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.318,
+   "ci95": [
+    0.164,
+    0.527
+   ],
+   "answered": 14,
+   "endings": {
+    "answer": 14,
+    "turn_limit": 8,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 9.09,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.005,
+   "output_tokens": 2833,
+   "input_tokens": 35032,
+   "seconds": 12.2,
+   "usd_per_item": 0.00115,
+   "usd_per_pass": 0.0036
+  },
+  "mcnemar": {
+   "items": 22,
+   "a_only": 0,
+   "b_only": 5,
+   "p": 0.0625
+  }
+ },
+ "discovery|nemotron|discover-agenticrag": {
+  "n": 18,
+  "v1": {
+   "pass": 12,
+   "n": 18,
+   "ran": 18,
+   "status": "complete",
+   "rate": 0.667,
+   "ci95": [
+    0.437,
+    0.837
+   ],
+   "answered": 16,
+   "endings": {
+    "answer": 16,
+    "turn_limit": 1,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 9.83,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3747,
+   "input_tokens": 56575,
+   "seconds": 16.0,
+   "usd_per_item": 0.00163,
+   "usd_per_pass": 0.0024
+  },
+  "v2": {
+   "pass": 1,
+   "n": 18,
+   "ran": 18,
+   "status": "complete",
+   "rate": 0.056,
+   "ci95": [
+    0.01,
+    0.258
+   ],
+   "answered": 3,
+   "endings": {
+    "answer": 3,
+    "turn_limit": 13,
+    "length": 1,
+    "format": 1
+   },
+   "calls": 14.39,
+   "repeated_call_share": 0.019,
+   "tool_error_share": 0.004,
+   "output_tokens": 2106,
+   "input_tokens": 76969,
+   "seconds": 22.7,
+   "usd_per_item": 0.00401,
+   "usd_per_pass": 0.0722
+  },
+  "mcnemar": {
+   "items": 18,
+   "a_only": 11,
+   "b_only": 0,
+   "p": 0.001
+  }
+ },
+ "discovery|nemotron|discover-agenticrag~h2": {
+  "n": 25,
+  "v1": {
+   "pass": 18,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.72,
+   "ci95": [
+    0.524,
+    0.857
+   ],
+   "answered": 23,
+   "endings": {
+    "answer": 23,
+    "turn_limit": 1,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 9.6,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3681,
+   "input_tokens": 55828,
+   "seconds": 14.9,
+   "usd_per_item": 0.0016,
+   "usd_per_pass": 0.0022
+  },
+  "v2": {
+   "pass": 12,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.48,
+   "ci95": [
+    0.3,
+    0.665
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 10.08,
+   "repeated_call_share": 0.012,
+   "tool_error_share": 0.012,
+   "output_tokens": 3068,
+   "input_tokens": 61424,
+   "seconds": 15.1,
+   "usd_per_item": 0.0023,
+   "usd_per_pass": 0.0048
+  },
+  "mcnemar": {
+   "items": 25,
+   "a_only": 7,
+   "b_only": 1,
+   "p": 0.0703
+  }
+ },
+ "discovery|nemotron|discover-dense": {
+  "n": 25,
+  "v1": {
+   "pass": 14,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.56,
+   "ci95": [
+    0.371,
+    0.733
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 1,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 6.72,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3794,
+   "input_tokens": 36160,
+   "seconds": 11.6,
+   "usd_per_item": 0.00139,
+   "usd_per_pass": 0.0025
+  },
+  "v2": {
+   "pass": 4,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.16,
+   "ci95": [
+    0.064,
+    0.347
+   ],
+   "answered": 12,
+   "endings": {
+    "answer": 12,
+    "turn_limit": 13,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 9.4,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 1823,
+   "input_tokens": 52200,
+   "seconds": 12.9,
+   "usd_per_item": 0.00278,
+   "usd_per_pass": 0.0174
+  },
+  "mcnemar": {
+   "items": 25,
+   "a_only": 10,
+   "b_only": 0,
+   "p": 0.002
+  }
+ },
+ "discovery|nemotron|discover-dense~h2": {
+  "n": 23,
+  "v1": {
+   "pass": 18,
+   "n": 23,
+   "ran": 23,
+   "status": "complete",
+   "rate": 0.783,
+   "ci95": [
+    0.581,
+    0.903
+   ],
+   "answered": 23,
+   "endings": {
+    "answer": 23,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 5.26,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3646,
+   "input_tokens": 27883,
+   "seconds": 10.0,
+   "usd_per_item": 0.00116,
+   "usd_per_pass": 0.0015
+  },
+  "v2": {
+   "pass": 7,
+   "n": 23,
+   "ran": 23,
+   "status": "complete",
+   "rate": 0.304,
+   "ci95": [
+    0.156,
+    0.509
+   ],
+   "answered": 20,
+   "endings": {
+    "answer": 20,
+    "turn_limit": 0,
+    "length": 1,
+    "format": 2
+   },
+   "calls": 9.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.039,
+   "output_tokens": 2707,
+   "input_tokens": 51625,
+   "seconds": 20.2,
+   "usd_per_item": 0.00282,
+   "usd_per_pass": 0.0093
+  },
+  "mcnemar": {
+   "items": 23,
+   "a_only": 12,
+   "b_only": 1,
+   "p": 0.0034
+  }
+ },
+ "discovery|nemotron|discover-program": {
+  "n": 25,
+  "v1": {
+   "pass": 19,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.76,
+   "ci95": [
+    0.566,
+    0.885
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 2.68,
+   "repeated_call_share": 0.06,
+   "tool_error_share": 0.0,
+   "output_tokens": 3650,
+   "input_tokens": 15025,
+   "seconds": 12.3,
+   "usd_per_item": 0.0011,
+   "usd_per_pass": 0.0014
+  },
+  "v2": {
+   "pass": 8,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.32,
+   "ci95": [
+    0.172,
+    0.516
+   ],
+   "answered": 15,
+   "endings": {
+    "answer": 15,
+    "turn_limit": 10,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 5.48,
+   "repeated_call_share": 0.124,
+   "tool_error_share": 0.0,
+   "output_tokens": 2348,
+   "input_tokens": 29466,
+   "seconds": 9.1,
+   "usd_per_item": 0.00193,
+   "usd_per_pass": 0.006
+  },
+  "mcnemar": {
+   "items": 25,
+   "a_only": 12,
+   "b_only": 1,
+   "p": 0.0034
+  }
+ },
+ "discovery|nemotron|discover-program~h2": {
+  "n": 25,
+  "v1": {
+   "pass": 20,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.8,
+   "ci95": [
+    0.609,
+    0.911
+   ],
+   "answered": 25,
+   "endings": {
+    "answer": 25,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 2.76,
+   "repeated_call_share": 0.087,
+   "tool_error_share": 0.058,
+   "output_tokens": 4192,
+   "input_tokens": 17782,
+   "seconds": 9.4,
+   "usd_per_item": 0.00112,
+   "usd_per_pass": 0.0014
+  },
+  "v2": {
+   "pass": 15,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.6,
+   "ci95": [
+    0.407,
+    0.766
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 0,
+    "length": 1,
+    "format": 0
+   },
+   "calls": 5.64,
+   "repeated_call_share": 0.191,
+   "tool_error_share": 0.121,
+   "output_tokens": 3030,
+   "input_tokens": 34769,
+   "seconds": 17.2,
+   "usd_per_item": 0.00233,
+   "usd_per_pass": 0.0039
+  },
+  "mcnemar": {
+   "items": 25,
+   "a_only": 7,
+   "b_only": 2,
+   "p": 0.1797
+  }
+ },
+ "discovery|nemotron|discover-spatialrag": {
+  "n": 25,
+  "v1": {
+   "pass": 16,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.64,
+   "ci95": [
+    0.445,
+    0.798
+   ],
+   "answered": 25,
+   "endings": {
+    "answer": 25,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 2.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3127,
+   "input_tokens": 11600,
+   "seconds": 8.8,
+   "usd_per_item": 0.0009,
+   "usd_per_pass": 0.0014
+  },
+  "v2": {
+   "pass": 7,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.28,
+   "ci95": [
+    0.143,
+    0.476
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 3.16,
+   "repeated_call_share": 0.025,
+   "tool_error_share": 0.0,
+   "output_tokens": 1535,
+   "input_tokens": 25551,
+   "seconds": 8.9,
+   "usd_per_item": 0.00151,
+   "usd_per_pass": 0.0054
+  },
+  "mcnemar": {
+   "items": 25,
+   "a_only": 10,
+   "b_only": 1,
+   "p": 0.0117
+  }
+ },
+ "discovery|nemotron|discover-spatialrag~h2": {
+  "n": 25,
+  "v1": {
+   "pass": 16,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.64,
+   "ci95": [
+    0.445,
+    0.798
+   ],
+   "answered": 25,
+   "endings": {
+    "answer": 25,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 2.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3127,
+   "input_tokens": 11600,
+   "seconds": 8.8,
+   "usd_per_item": 0.0009,
+   "usd_per_pass": 0.0014
+  },
+  "v2": {
+   "pass": 12,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.48,
+   "ci95": [
+    0.3,
+    0.665
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 5.8,
+   "repeated_call_share": 0.041,
+   "tool_error_share": 0.0,
+   "output_tokens": 3567,
+   "input_tokens": 60262,
+   "seconds": 21.8,
+   "usd_per_item": 0.0033,
+   "usd_per_pass": 0.0069
+  },
+  "mcnemar": {
+   "items": 25,
+   "a_only": 6,
+   "b_only": 2,
+   "p": 0.2891
+  }
+ },
+ "discovery|nemotron|discover-vector": {
+  "n": 25,
+  "v1": {
+   "pass": 11,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.44,
+   "ci95": [
+    0.267,
+    0.629
+   ],
+   "answered": 22,
+   "endings": {
+    "answer": 22,
+    "turn_limit": 1,
+    "length": 0,
+    "format": 2
+   },
+   "calls": 6.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3716,
+   "input_tokens": 31479,
+   "seconds": 11.1,
+   "usd_per_item": 0.00137,
+   "usd_per_pass": 0.0031
+  },
+  "v2": {
+   "pass": 2,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.08,
+   "ci95": [
+    0.022,
+    0.25
+   ],
+   "answered": 9,
+   "endings": {
+    "answer": 9,
+    "turn_limit": 16,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 10.36,
+   "repeated_call_share": 0.008,
+   "tool_error_share": 0.008,
+   "output_tokens": 1863,
+   "input_tokens": 53855,
+   "seconds": 13.2,
+   "usd_per_item": 0.00268,
+   "usd_per_pass": 0.0335
+  },
+  "mcnemar": {
+   "items": 25,
+   "a_only": 9,
+   "b_only": 0,
+   "p": 0.0039
+  }
+ }
+}

@@ -1,0 +1,33 @@
+budget: ledger left $3.290 · key left 3.229830863 · planning reserve $0.25
+  X4|nemotron|decide-memory|r1|                               22/22  est $0.000  (done)
+  X4|nemotron|decide-search|r1|                               22/22  est $0.000  (done)
+  X4|nemotron|decide-hybrid|r1|                               22/22  est $0.000  (done)
+  X4|nemotron|decide-kgrag|r1|                                22/22  est $0.000  (done)
+  X4|nemotron|decide-graph|r1|                                22/22  est $0.000  (done)
+  X4|nemotron|decide-analyst|r1|                               3/22  est $0.000  (done)  gate: 0 of 3 first items answered (< 1)
+  X4|nemotron|decide-program|r1|                              22/22  est $0.000  (done)
+  X4|qwen|decide-memory|r1|                                    3/22  est $0.000  (done)  gate: 0 of 3 first items answered (< 1)
+  X4|qwen|decide-search|r1|                                   22/22  est $0.000  (done)
+  X4|qwen|decide-hybrid|r1|                                   21/22  est $0.009  (this arm and model)
+  X4|qwen|decide-kgrag|r1|                                     0/22  est $0.121  (model average on the bench family × 1.3; gated at 3)
+  X4|qwen|decide-graph|r1|                                     0/22  est $0.121  (model average on the bench family × 1.3; gated at 3)
+  X4|qwen|decide-analyst|r1|                                   0/22  est $0.121  (model average on the bench family × 1.3; gated at 3)
+  X4|qwen|decide-program|r1|                                   0/22  est $0.121  (model average on the bench family × 1.3; gated at 3)
+  X8|nemotron|decide-memory|r1|                                0/22  est $0.027  (this arm and model)
+  X8|nemotron|decide-search|r1|                                0/22  est $0.032  (this arm and model)
+  X8|nemotron|decide-hybrid|r1|                                0/22  est $0.034  (this arm and model)
+  X8|nemotron|decide-kgrag|r1|                                 0/22  est $0.051  (this arm and model)
+  X8|nemotron|decide-graph|r1|                                 0/22  est $0.042  (this arm and model)
+  X8|nemotron|decide-program|r1|                               0/22  est $0.029  (this arm and model)
+estimated total $0.707 of $3.230 left
+  [07:33:09] X4|qwen|decide-memory|r1| → complete
+  [07:33:09] X4|nemotron|decide-memory|r1| → complete
+  [07:33:09] X4|qwen|decide-search|r1| → complete
+  [07:33:09] X4|nemotron|decide-search|r1| → complete
+  [07:33:10] X4|nemotron|decide-hybrid|r1| → complete
+  [07:33:10] X4|nemotron|decide-kgrag|r1| → complete
+  [07:33:10] X4|nemotron|decide-graph|r1| → complete
+  [07:33:10] X4|nemotron|decide-analyst|r1| → complete
+  [07:33:11] X4|nemotron|decide-program|r1| → complete
+  [07:36:39] X4|qwen|decide-hybrid|r1| → complete
+  [07:48:19] X4|qwen|decide-kgrag|r1| → complete

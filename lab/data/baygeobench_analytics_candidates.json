@@ -1,0 +1,241 @@
+{
+ "name": "BayGeoBench-analytics",
+ "version": "analytics-0.1-candidates",
+ "frozen": null,
+ "skills": [
+  "aggregation",
+  "comparison",
+  "correlation",
+  "constrained_ranking",
+  "spatial_join",
+  "change"
+ ],
+ "items": [
+  {
+   "skill": "comparison",
+   "text": "I'm starting a research job at Stanford next month and my partner and I are trying to pick a city to rent in. Among Bay Area cities that actually have a weekday-morning transit connection to the Stanford campus, which group has the higher median rent: the cities where that trip takes an hour or less, or the cities where it takes more than an hour? Assume each city's published median gross rent for all renters, the typical weekday-morning transit time to Stanford including waiting (cities with no connection at all are excluded from the comparison), and a 60-minute cutoff.",
+   "answer_type": "choice",
+   "gold": "Cities within an hour of Stanford",
+   "options": [
+    "Cities within an hour of Stanford",
+    "Cities more than an hour from Stanford"
+   ],
+   "gold_sql": "WITH g AS (\n  SELECT city, rent_median,\n    CASE WHEN min_stanford <= 60 THEN 'Cities within an hour of Stanford' ELSE 'Cities more than an hour from Stanford' END AS grp\n  FROM cities WHERE min_stanford IS NOT NULL AND rent_median IS NOT NULL)\nSELECT grp, median(rent_median) AS med_rent, count(*) AS n_cities FROM g GROUP BY grp ORDER BY med_rent DESC LIMIT 1",
+   "steps": [
+    "Keep only the cities that have a non-null weekday-morning transit time to Stanford (43 of the 121 Bay Area cities).",
+    "Split them at 60 minutes: 12 cities at or under an hour, 31 over an hour.",
+    "Take the median of the city-level median gross rent within each group (3029.5 vs 2614.6).",
+    "Report the group with the higher median rent: the cities within an hour."
+   ],
+   "tables": [
+    "cities"
+   ],
+   "why": "The agent has to notice that many cities have no transit connection and exclude them, then aggregate a city-level median within two transit-defined groups rather than comparing individual cities.",
+   "id": "an-comparison-01",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "comparison",
+   "text": "I run seismic retrofit outreach for the city and I keep hearing that our oldest wooden buildings are concentrated on the filled, liquefaction-prone ground near the bay shore. Among San Francisco Analysis Neighborhoods, which group has the higher median share of its housing built before 1940: the neighborhoods where at least 30% of the land is mapped as high or very-high liquefaction susceptibility, or the neighborhoods below that threshold? Assume the neighborhood-level pre-1940 housing share and mapped high/very-high liquefaction land share, and a 30% liquefaction cutoff.",
+   "answer_type": "choice",
+   "gold": "Neighborhoods with less than 30% high-liquefaction land",
+   "options": [
+    "Neighborhoods with at least 30% of land mapped high-liquefaction",
+    "Neighborhoods with less than 30% high-liquefaction land"
+   ],
+   "gold_sql": "WITH g AS (\n  SELECT neighborhood, pct_pre1940,\n    CASE WHEN pct_liq_high >= 0.3 THEN 'Neighborhoods with at least 30% of land mapped high-liquefaction' ELSE 'Neighborhoods with less than 30% high-liquefaction land' END AS grp\n  FROM neighborhoods WHERE pct_pre1940 IS NOT NULL)\nSELECT grp, median(pct_pre1940) AS med_pre1940, count(*) AS n FROM g GROUP BY grp ORDER BY med_pre1940 DESC LIMIT 1",
+   "steps": [
+    "Restrict to the 40 SF Analysis Neighborhoods that have a pre-1940 housing share (Lincoln Park has none).",
+    "Split them by the liquefaction overlay at pct_liq_high >= 0.30, giving 9 filled-ground neighborhoods and 31 others.",
+    "Take the median of the pre-1940 share in each group: about 0.26 on the filled ground versus about 0.52 elsewhere.",
+    "The neighborhoods below the threshold have the higher median share, so the 'old buildings on fill' hunch is backwards."
+   ],
+   "tables": [
+    "neighborhoods"
+   ],
+   "why": "It tests a threshold split on one spatial-hazard attribute and then a median of a different attribute, including handling a neighborhood with missing data and resisting the intuitive but wrong answer.",
+   "id": "an-comparison-02",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "comparison",
+   "text": "I'm an economic-development analyst arguing that the Bay's tech employment is pinned to the rail network. Using tract centroids, which group of census tracts has the higher median tech jobs per square kilometre: tracts whose centroid sits within 800 m straight-line of a BART station, or tracts farther than that? Assume BART stations only (no Caltrain), the tract centroid as the tract's location, straight-line distance in metres, and LODES 2023 tech job counts per km\u00b2.",
+   "answer_type": "choice",
+   "gold": "Tracts within 800 m of a BART station",
+   "options": [
+    "Tracts within 800 m of a BART station",
+    "Tracts more than 800 m from a BART station"
+   ],
+   "gold_sql": "WITH b AS (SELECT lon, lat FROM stations WHERE system = 'bart'),\nd AS (SELECT t.id, t.tech_per_km2, (SELECT min(dist_m(t.lon, t.lat, b.lon, b.lat)) FROM b) AS m FROM tracts t)\nSELECT CASE WHEN m <= 800 THEN 'Tracts within 800 m of a BART station' ELSE 'Tracts more than 800 m from a BART station' END AS grp,\n       median(tech_per_km2) AS med_tech_per_km2, count(*) AS n_tracts\nFROM d GROUP BY grp ORDER BY med_tech_per_km2 DESC LIMIT 1",
+   "steps": [
+    "For each of the 1,765 tract centroids, compute the minimum straight-line distance to any BART station using the dist_m macro over the stations table filtered to system = 'bart'.",
+    "Flag tracts at or under 800 m: 111 tracts near a station versus 1,654 farther away.",
+    "Take the median tech jobs per km\u00b2 in each group (249 versus 24).",
+    "Report the near-station group as the one with the higher median."
+   ],
+   "tables": [
+    "tracts",
+    "stations"
+   ],
+   "why": "It requires a nearest-neighbour spatial join (point-to-station minimum distance via a macro) before any grouping, so a solver must build the accessibility measure itself rather than read a precomputed column.",
+   "id": "an-comparison-03",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "comparison",
+   "text": "I'm a VC analyst screening Bay Area AI startups and wondering whether being headquartered in a city where Waymo actually drives passengers says anything about how much a company has raised. Among Bay Area AI companies that report a total funding figure, which group has the higher median disclosed funding: those based in a city on Waymo's Bay Area service map, or those based anywhere else? Assume Waymo's 20-city Bay Area service map as the grouping and total disclosed funding in USD as the funding measure.",
+   "answer_type": "choice",
+   "gold": "Companies in cities on Waymo's service map",
+   "options": [
+    "Companies in cities on Waymo's service map",
+    "Companies in other cities"
+   ],
+   "gold_sql": "WITH g AS (\n  SELECT a.name, a.funding_usd,\n    CASE WHEN w.city IS NOT NULL THEN 'Companies in cities on Waymo''s service map' ELSE 'Companies in other cities' END AS grp\n  FROM ai_companies a LEFT JOIN waymo_cities w ON w.city = a.city\n  WHERE a.funding_usd IS NOT NULL)\nSELECT grp, median(funding_usd) AS med_funding_usd, count(*) AS n FROM g GROUP BY grp ORDER BY med_funding_usd DESC LIMIT 1",
+   "steps": [
+    "Join the 150 AI companies to the Waymo service-map city list on city name with a left join so non-matching cities fall into the 'other' group.",
+    "Drop companies with no disclosed funding, leaving 93 companies.",
+    "Take the median disclosed funding per group: $385M across the 87 companies in Waymo cities versus $139M across the 6 elsewhere.",
+    "Report the Waymo-map group as having the higher median funding."
+   ],
+   "tables": [
+    "ai_companies",
+    "waymo_cities"
+   ],
+   "why": "It combines an attribute join across two unrelated tables with a missing-value filter and a within-group median, testing whether the agent defines group membership correctly instead of assuming company location from a coordinate.",
+   "id": "an-comparison-04",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "change",
+   "text": "I edit a weekly funding round-up for a Bay Area tech newsletter and I'm describing where the first half of 2026's AI money actually landed. Looking only at Bay Area AI companies whose most recent disclosed funding round closed between January 1 and June 30, 2026, which city's companies together raised the most in those rounds? Assume the dated last round is the company's most recent round, the disclosed last-round amount in USD is that round's size, and each company counts once in the city it is headquartered in.",
+   "answer_type": "name",
+   "gold": "San Francisco",
+   "gold_sql": "SELECT city, sum(last_round_usd) AS tot FROM ai_companies WHERE last_round_date >= '2026-01-01' AND last_round_date <= '2026-06-30' GROUP BY city ORDER BY tot DESC LIMIT 1",
+   "steps": [
+    "Filter ai_companies to rows whose last_round_date falls in the first half of 2026",
+    "Sum last_round_usd by city",
+    "Pick the city with the largest total and confirm the runner-up is smaller"
+   ],
+   "tables": [
+    "ai_companies"
+   ],
+   "why": "Tests date-window filtering on a string-dated funding field, aggregation by place, and a ranking without leaking the winner.",
+   "id": "an-change-01",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "change",
+   "text": "I'm a policy researcher studying how concentrated Bay Area AI capital was during the last full calendar year. For AI companies whose most recent disclosed round closed at some point in 2025, what share of the disclosed round dollars raised that year went to companies headquartered in San Francisco? Give the percentage to one decimal place. Assume the dated last round is the company's most recent round, the disclosed last-round amount in USD is the round size, and companies with no disclosed amount drop out of both numerator and denominator.",
+   "answer_type": "number",
+   "gold": 75.1,
+   "tolerance_rel": 0.02,
+   "gold_sql": "SELECT round(100.0 * sum(CASE WHEN city = 'San Francisco' THEN last_round_usd END) / sum(last_round_usd), 1) AS share_pct, sum(last_round_usd) AS tot FROM ai_companies WHERE last_round_date >= '2025-01-01' AND last_round_date <= '2025-12-31'",
+   "steps": [
+    "Restrict ai_companies to rounds dated in calendar 2025",
+    "Sum disclosed last_round_usd overall and separately for San Francisco-headquartered companies",
+    "Express the San Francisco total as a percentage of the overall total and round to one decimal"
+   ],
+   "tables": [
+    "ai_companies"
+   ],
+   "why": "Requires a conditioned share-of-total computation on dated records rather than a simple lookup, with correct handling of missing amounts.",
+   "id": "an-change-02",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "change",
+   "text": "I'm a seismology hobbyist in San Jose trying to get a feel for how shaky the 20th century really was here. How many earthquakes of magnitude 6.0 or greater in the historic catalogue were epicentred within 50 km straight-line of downtown San Jose between January 1, 1900 and December 31, 1999? Assume epicentre coordinates exactly as recorded in the quake catalogue, downtown San Jose at 37.3382\u00b0 N and 121.8863\u00b0 W, and straight-line distance in metres.",
+   "answer_type": "number",
+   "gold": 5,
+   "tolerance_rel": 0.05,
+   "gold_sql": "SELECT count(*) AS n FROM quakes WHERE mag >= 6.0 AND time >= '1900-01-01' AND time <= '1999-12-31' AND dist_m(-121.8863, 37.3382, lon, lat) <= 50000",
+   "steps": [
+    "Filter quakes to magnitude 6.0+ and times inside the 20th century",
+    "Compute straight-line distance from each epicentre to the given downtown San Jose point",
+    "Count those within 50,000 m, watching the near-miss events just outside the radius"
+   ],
+   "tables": [
+    "quakes"
+   ],
+   "why": "Combines a time-window filter, a magnitude threshold and a spatial radius test on point data, where several events sit close to the cutoff.",
+   "id": "an-change-03",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "change",
+   "text": "I'm writing about which San Francisco neighborhoods were already densely built before the war and which were filled in later. Using census tracts, which SF Analysis Neighborhood has the lowest population-weighted share of its housing built before 1940? Assume each tract's pre-1940 share of housing and its population, that a neighborhood's value is the population-weighted average across its tracts, and that tracts with no pre-1940 figure are dropped.",
+   "answer_type": "name",
+   "gold": "Mission Bay",
+   "gold_sql": "SELECT neighborhood, round(100.0 * sum(pop * pct_pre1940) / sum(pop), 2) AS wavg_pct FROM tracts WHERE neighborhood IS NOT NULL AND pct_pre1940 IS NOT NULL GROUP BY neighborhood ORDER BY wavg_pct ASC LIMIT 1",
+   "steps": [
+    "Keep tracts that carry an SF neighborhood label and a pre-1940 housing share",
+    "Compute a population-weighted average of the pre-1940 share within each neighborhood",
+    "Rank neighborhoods ascending and take the lowest, checking that the second-lowest is distinct"
+   ],
+   "tables": [
+    "tracts"
+   ],
+   "why": "Needs a weighted aggregation of tract-level housing-age shares up to neighborhood level, not a direct neighborhood table lookup.",
+   "id": "an-change-04",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "change",
+   "text": "I'm mapping where the region's rail infrastructure sits relative to recorded seismicity since the war. Among earthquakes of magnitude 5.5 or greater recorded from January 1, 1950 onward, which BART or Caltrain station is closest to any of their epicentres? Assume epicentre coordinates from the historic quake catalogue, station coordinates from the stations table, and straight-line distance in metres.",
+   "answer_type": "name",
+   "gold": "San Martin",
+   "gold_sql": "SELECT station, round(m/1000.0, 1) AS km FROM (SELECT s.name AS station, min(dist_m(q.lon, q.lat, s.lon, s.lat)) AS m FROM quakes q CROSS JOIN stations s WHERE q.time >= '1950-01-01' AND q.mag >= 5.5 GROUP BY s.name) ORDER BY m ASC LIMIT 1",
+   "steps": [
+    "Filter quakes to magnitude 5.5+ with dates from 1950 onward",
+    "For every station, find the minimum straight-line distance to any of those epicentres",
+    "Take the station with the smallest of those minimum distances and verify no tie"
+   ],
+   "tables": [
+    "quakes",
+    "stations"
+   ],
+   "why": "A pairwise nearest-neighbour problem between two point sets with a distance-aggregation step, far beyond a single spatial lookup.",
+   "id": "an-change-05",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "change",
+   "text": "I'm a transportation reporter covering the robotaxi safety filings, and I want to say which part of the city the reports actually come from. In the CPUC Q3 2026 collision counts by census tract, which San Francisco Analysis Neighborhood accounted for the most reported collisions in that quarter? Assume the tract-level Q3 2026 collision counts, the tract-to-neighborhood assignment from the census tract table, and that only tracts carrying a San Francisco neighborhood count (everything else is excluded).",
+   "answer_type": "name",
+   "gold": "Mission",
+   "gold_sql": "SELECT neighborhood, sum(e.collisions) AS c FROM waymo_evidence e JOIN tracts t ON e.tract = t.id WHERE t.neighborhood IS NOT NULL GROUP BY neighborhood ORDER BY c DESC LIMIT 1",
+   "steps": [
+    "Join the tract-level Q3 2026 collision counts to the tract table by tract id",
+    "Drop tracts that are not inside an SF Analysis Neighborhood",
+    "Sum collisions per neighborhood and take the highest total, confirming the runner-up is lower"
+   ],
+   "tables": [
+    "waymo_evidence",
+    "tracts"
+   ],
+   "why": "Requires joining a periodic count to a geography table, filtering to a sub-region, and aggregating small units into neighborhoods before ranking.",
+   "id": "an-change-06",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  {
+   "skill": "change",
+   "text": "I'm a housing demographer comparing how recently the Bay Area's larger cities were built out. Among Bay Area cities with at least 70,000 residents, how many have a median year of construction of 1980 or later? Assume each city's published median year built for its housing stock and the city population totals in the cities table.",
+   "answer_type": "number",
+   "gold": 5,
+   "tolerance_rel": 0.05,
+   "gold_sql": "SELECT count(*) AS n FROM cities WHERE pop >= 70000 AND year_built_median >= 1980",
+   "steps": [
+    "Filter the cities table to cities with population of 70,000 or more",
+    "Among those, keep cities whose median year built is 1980 or later",
+    "Count the survivors"
+   ],
+   "tables": [
+    "cities"
+   ],
+   "why": "Tests combining a population threshold with a period-based housing-age condition and counting a filtered set rather than ranking it.",
+   "id": "an-change-07",
+   "author": "deepseek/deepseek-v4.1-flash-1017"
+  }
+ ],
+ "n": 11
+}

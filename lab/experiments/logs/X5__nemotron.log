@@ -1,0 +1,54 @@
+
+### 2026-12-08T07:57:14 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms closed --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_analytics_candidates.json --max-usd 0.12 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 7.863982428, 'limit': 10, 'limit_remaining': 2.136017572, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · closed · 11 items to run (0 done) · ledger $7.7563 of $10.00
+  an-comparison-02       ✗ None                           gold=Neighborhoods with les format     calls=0 turns=1 $0.00002 0.8s
+  an-change-01           ✓ San Francisco                  gold=San Francisco          answer     calls=0 turns=1 $0.00017 2.4s
+  an-comparison-03       ✓ Tracts within 800 m of a BART  gold=Tracts within 800 m of answer     calls=0 turns=1 $0.00027 4.2s
+  an-comparison-04       ✓ Companies in cities on Waymo's gold=Companies in cities on answer     calls=0 turns=1 $0.00029 4.4s
+  an-change-04           ✗ Presidio Heights               gold=Mission Bay            answer     calls=0 turns=1 $0.00001 0.5s
+  an-change-02           ✗ No 2025 AI funding data is ava gold=75.1                   answer     calls=0 turns=1 $0.00028 3.4s
+  an-change-06           ✗ Bayview                        gold=Mission                answer     calls=0 turns=1 $0.00001 0.5s
+  an-comparison-01       ✓ Cities within an hour of Stanf gold=Cities within an hour  answer     calls=0 turns=1 $0.00078 10.2s
+  an-change-05           ✗ Daly City                      gold=San Martin             answer     calls=0 turns=1 $0.00087 10.9s
+  an-change-07           ✗ None                           gold=5                      length     calls=0 turns=1 $0.00161 16.2s
+  an-change-03           ✗ 2                              gold=5                      answer     calls=0 turns=1 $0.00053 45.4s
+  run spend $0.00484 · ledger $7.8156
+OpenRouter key usage after: {'usage': 7.915843804, 'limit': 10, 'limit_remaining': 2.0841561960000003, 'is_free_tier': False}
+
+### 2026-12-08T07:58:06 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms bespoke --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_analytics_candidates.json --max-usd 0.12 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 7.915843804, 'limit': 10, 'limit_remaining': 2.0841561960000003, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · bespoke · 11 items to run (0 done) · ledger $7.8188 of $10.00
+  an-comparison-04       ✓ Companies in cities on Waymo's gold=Companies in cities on answer     calls=0 turns=1 $0.00008 1.2s
+  an-change-01           ✓ San Francisco                  gold=San Francisco          answer     calls=0 turns=1 $0.00008 0.5s
+  an-comparison-03       ✓ Tracts within 800 m of a BART  gold=Tracts within 800 m of answer     calls=2 turns=3 $0.00029 3.5s
+  an-change-02           ✗ None                           gold=75.1                   format     calls=0 turns=1 $0.00011 2.0s
+  an-comparison-02       ✓ Neighborhoods with less than 3 gold=Neighborhoods with les answer     calls=0 turns=1 $0.00017 4.3s
+  an-change-03           ✗ None                           gold=5                      format     calls=0 turns=1 $0.00010 1.3s
+  an-change-04           ✗ Bayview-Hunters Point          gold=Mission Bay            answer     calls=1 turns=2 $0.00024 2.3s
+  an-change-05           ✗ Unable to determine without ea gold=San Martin             answer     calls=0 turns=1 $0.00020 1.9s
+  an-change-07           ✗ None                           gold=5                      format     calls=0 turns=1 $0.00008 0.4s
+  an-change-06           ✗ Unknown                        gold=Mission                answer     calls=0 turns=1 $0.00018 1.6s
+  an-comparison-01       ✗ None                           gold=Cities within an hour  turn_limit calls=10 turns=10 $0.00068 7.5s
+  run spend $0.00221 · ledger $7.8269
+OpenRouter key usage after: {'usage': 7.936185299, 'limit': 10, 'limit_remaining': 2.063814701, 'is_free_tier': False}
+
+### 2026-12-08T07:58:17 lab/evals/run.py --model openrouter:nvidia/nemotron-3.5-lightning --arms analyst --bench /Users/pchandran/Desktop/Products&Solutions/way2bay/lab/data/baygeobench_analytics_candidates.json --max-usd 0.12 --concurrency 4 --timeout 300
+OpenRouter key usage before: {'usage': 7.936185299, 'limit': 10, 'limit_remaining': 2.063814701, 'is_free_tier': False}
+
+== openrouter:nvidia/nemotron-3.5-lightning · analyst · 11 items to run (0 done) · ledger $7.8274 of $10.00
+  an-comparison-01       ✗ Cities more than an hour from  gold=Cities within an hour  answer     calls=0 turns=1 $0.00021 0.9s
+  an-comparison-04       ✗ None                           gold=Companies in cities on format     calls=0 turns=1 $0.00021 0.9s
+  an-change-02           ✗ 27.6                           gold=75.1                   answer     calls=0 turns=1 $0.00020 0.5s
+  an-change-01           ✓ San Francisco                  gold=San Francisco          answer     calls=0 turns=1 $0.00020 0.6s
+  an-change-03           ✓ 5                              gold=5                      answer     calls=0 turns=1 $0.00021 0.7s
+  an-change-04           ✗ Sunnyside                      gold=Mission Bay            answer     calls=0 turns=1 $0.00020 0.7s
+  an-change-05           ✗ None                           gold=San Martin             format     calls=0 turns=1 $0.00021 0.9s
+  an-change-07           ✗ 45                             gold=5                      answer     calls=0 turns=1 $0.00020 0.6s
+  an-comparison-02       ✓ Neighborhoods with less than 3 gold=Neighborhoods with les answer     calls=1 turns=2 $0.00110 8.2s
+  an-change-06           ✓ Mission                        gold=Mission                answer     calls=2 turns=3 $0.00061 13.5s
+  an-comparison-03       ✓ Tracts within 800 m of a BART  gold=Tracts within 800 m of answer     calls=8 turns=9 $0.00366 22.8s
+  run spend $0.00701 · ledger $7.8782
+OpenRouter key usage after: {'usage': 7.993562367, 'limit': 10, 'limit_remaining': 2.006437633, 'is_free_tier': False}

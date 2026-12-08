@@ -1,0 +1,13 @@
+budget: ledger left $3.176 · key left 3.1177868909999997 · planning reserve $0.25
+  X9|nemotron|discover-program|r1|                             0/25  est $0.027  (this arm and model)
+  X9|nemotron|discover-agenticrag|r1|                          0/25  est $0.040  (this arm and model)
+  X9|nemotron|discover-spatialrag|r1|                          0/25  est $0.023  (this arm and model)
+  X9|nemotron|discover-dense|r1|                               0/25  est $0.033  (this arm and model)
+  X9|nemotron|discover-vector|r1|                              0/25  est $0.033  (this arm and model)
+estimated total $0.156 of $3.118 left
+  [07:39:56] X9|nemotron|discover-program|r1| → complete
+  [07:42:47] X9|nemotron|discover-agenticrag|r1| → partial
+  [07:44:04] X9|nemotron|discover-spatialrag|r1| → complete
+  [07:45:35] X9|nemotron|discover-dense|r1| → complete
+  [07:47:06] X9|nemotron|discover-vector|r1| → complete
+ledger $7.3362 · key {'usage': 7.45505097, 'limit': 10, 'limit_remaining': 2.5449490299999997, 'is_free_tier': False}

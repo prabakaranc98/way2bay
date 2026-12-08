@@ -145,3 +145,28 @@ def compile_persona(p: dict, kept_personas: list[dict]) -> tuple[list[dict], lis
             dropped.append({"persona": q["id"], "intent": intent, "why": why}); continue
         items.append(item)
     return items, dropped
+
+
+# ------------------------------------------------------------------ v2: request · profile and priorities · house rules
+def compile_v2(bench: dict, personas: dict, profiles: dict) -> dict:
+    """The same tasks, checker and gold in three parts (lab/PRACTICES.md, the task redesign): the request is the persona's
+    own words (written by the persona designer), the profile is the prose an assistant keeps about them (written by the
+    profile writer and fact-checked, lab/evals/write_requests.py), the priorities hold their curiosity and this request's
+    limits, and the house rules are stated once. Tasks whose persona has no checked profile are left out."""
+    out = []
+    for it in bench["items"]:
+        p = personas.get(it["persona"])
+        prof = profiles.get(it["persona"], {}).get("profile")
+        if not p or not prof:
+            continue
+        req = next((r["text"] for r in p.get("requests") or [] if r["intent"] == it["skill"]), None)
+        if not req:
+            continue
+        _, _, limits = plan(p, it["skill"])
+        prio = ((f"Something they keep wondering: {p['curiosity']} " if p.get("curiosity") else "") +
+                f"They already know the places within a {KNOW_WALK:g}-minute walk of their home station. For this request: {limits}.")
+        out.append({**{k: v for k, v in it.items() if k != "text"}, "id": it["id"].replace("disc-", "disc2-"),
+                    "text": f"{req}\n\n{FORMAT}", "request": req, "profile": prof, "priorities": prio, "assumptions": RULES})
+    return {**{k: v for k, v in bench.items() if k != "items"}, "name": "BayGeoBench-discovery2", "version": "discovery-0.2-candidates",
+            "format": "request (the persona's words) · profile and priorities (context the agent reads) · house rules (once)",
+            "n": len(out), "items": out}

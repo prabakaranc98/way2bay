@@ -2,7 +2,7 @@
  "qa-0.1.1": {
   "gate": [
    false,
-   "clarity 2.70 < 3.5; need 2.01 < 3.0"
+   "clarity 2.78 < 3.5; need 1.91 < 3.0"
   ],
   "text": {
    "similarity": 0.9117972972972973,
@@ -12,8 +12,8 @@
  },
  "life": {
   "gate": [
-   false,
-   "7 of 51 tasks not audited"
+   true,
+   "passes: clarity 3.78, need 3.12"
   ],
   "text": {
    "similarity": 0.8831764705882353,
@@ -24,7 +24,7 @@
  "discovery": {
   "gate": [
    false,
-   "clarity 2.20 < 3.5; need 2.44 < 3.0"
+   "clarity 2.60 < 3.5"
   ],
   "text": {
    "similarity": 0.692,
@@ -35,7 +35,7 @@
  "decide": {
   "gate": [
    false,
-   "clarity 3.09 < 3.5"
+   "clarity 2.55 < 3.5"
   ],
   "text": {
    "similarity": 0.7136363636363636,
@@ -43,15 +43,37 @@
    "words": 219.9090909090909
   }
  },
+ "analytics": {
+  "gate": [
+   false,
+   "clarity 3.00 < 3.5; need 2.36 < 3.0"
+  ],
+  "text": {
+   "similarity": 0.05809090909090909,
+   "boilerplate": 0.0,
+   "words": 78.18181818181819
+  }
+ },
  "decide-v2": {
   "gate": [
    false,
-   "clarity 2.41 < 3.5"
+   "clarity 3.41 < 3.5"
   ],
   "text": {
-   "similarity": 0.23854545454545456,
+   "similarity": 0.24022727272727273,
    "boilerplate": 0.0,
-   "words": 49.27272727272727
+   "words": 39.90909090909091
+  }
+ },
+ "discovery-v2": {
+  "gate": [
+   false,
+   "clarity 2.60 < 3.5"
+  ],
+  "text": {
+   "similarity": 0.0414,
+   "boilerplate": 0.0,
+   "words": 41.44
   }
  }
 }

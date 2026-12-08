@@ -217,3 +217,17 @@ famous). Work as an agentic retriever:
 3. **Check** each candidate with `place_facts` against the limits: the kinds they like, the walk, the stations allowed,
    not famous, not around their home.
 4. **Revise**: drop what fails, retrieve again where a facet or a stretch of the request has nothing, then choose."""
+
+
+# Harness v2 (2026-12-08): one block of working rules appended to every setup's prompt. It replaces nothing above, so v1
+# runs stay reproducible; v2 runs record it in their manifest (a different prompt hash and a `harness` limit).
+WORKING_RULES = """
+
+## Working rules
+- **What you already know applies.** If you were given this person's saved profile, what they told you earlier, or house
+  rules, they hold for every request: home, weekly places, the kinds of place they like, how far they walk and ride, and
+  what they already know. A request in their own words rarely repeats them; apply them anyway.
+- **Budget.** You have at most {turns} model calls. When you have enough to answer, stop and answer; your last call has no
+  tools.
+- **Answer.** Finish with one JSON object on its own line, exactly in the format the request asks for, and nothing after
+  it."""

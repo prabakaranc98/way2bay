@@ -6,11 +6,25 @@
 
 | Family | Tasks | Audited | Need | Voice | Clarity | Value | Template similarity (median) | Boilerplate share (mean) | Words (median) | Gate |
 |---|---|---|---|---|---|---|---|---|---|---|
-| qa-0.1.1 | 148 | 148 | 2.01 | 1.94 | 2.70 | 1.66 | 1.00 | 0% | 15 | ✗ clarity 2.70 < 3.5; need 2.01 < 3.0 |
-| life | 51 | 44 | 2.55 | 2.11 | 2.84 | 2.43 | 0.91 | 43% | 85 | ✗ 7 of 51 tasks not audited |
-| discovery | 25 | 25 | 2.44 | 2.16 | 2.20 | 2.36 | 0.70 | 38% | 307 | ✗ clarity 2.20 < 3.5; need 2.44 < 3.0 |
-| decide | 22 | 22 | 3.18 | 2.27 | 3.09 | 3.77 | 0.85 | 54% | 224 | ✗ clarity 3.09 < 3.5 |
-| decide-v2 | 22 | 22 | 3.36 | 2.73 | 2.41 | 3.68 | 0.24 | 0% | 48 | ✗ clarity 2.41 < 3.5 |
+| qa-0.1.1 | 148 | 148 | 1.91 | 2.84 | 2.78 | 1.97 | 1.00 | 0% | 15 | ✗ clarity 2.78 < 3.5; need 1.91 < 3.0 |
+| life | 51 | 51 | 3.12 | 3.06 | 3.78 | 3.41 | 0.91 | 43% | 85 | ✓ |
+| discovery | 25 | 25 | 3.24 | 2.04 | 2.60 | 3.32 | 0.70 | 38% | 307 | ✗ clarity 2.60 < 3.5 |
+| decide | 22 | 22 | 3.50 | 2.41 | 2.55 | 3.91 | 0.85 | 54% | 224 | ✗ clarity 2.55 < 3.5 |
+| analytics | 11 | 11 | 2.36 | 3.00 | 3.00 | 2.36 | 0.04 | 0% | 77 | ✗ clarity 3.00 < 3.5; need 2.36 < 3.0 |
+| decide-v2 | 22 | 22 | 4.23 | 4.00 | 3.41 | 4.64 | 0.24 | 0% | 39 | ✗ clarity 3.41 < 3.5 |
+| discovery-v2 | 25 | 25 | 3.48 | 4.08 | 2.60 | 3.48 | 0.04 | 0% | 41 | ✗ clarity 2.60 < 3.5 |
+
+**Second rater: Jev** (a typed decision model: each scale is a score question with five ordered levels, so it returns an expected score and a confidence from 0 to 1; low confidence marks tasks worth a human look):
+
+| Family | Rated | Need | Voice | Clarity | Value | Mean confidence | Agreement with the primary auditor (Spearman, total) |
+|---|---|---|---|---|---|---|---|
+| qa-0.1.1 | 148 | 2.40 | 2.66 | 3.19 | 2.35 | 0.27 | 0.67 |
+| life | 51 | 3.79 | 2.35 | 2.66 | 4.35 | 0.35 | 0.03 |
+| discovery | 25 | 4.28 | 3.69 | 1.92 | 4.39 | 0.42 | 0.27 |
+| decide | 22 | 4.06 | 3.10 | 2.25 | 4.62 | 0.42 | -0.55 |
+| analytics | 11 | 3.70 | 3.24 | 2.91 | 3.13 | 0.38 | 0.07 |
+| decide-v2 | 22 | 4.32 | 3.00 | 2.34 | 4.38 | 0.26 | -0.4 |
+| discovery-v2 | 25 | 4.52 | 3.62 | 1.85 | 4.35 | 0.35 | 0.76 |
 
 Scales: **need**: Would a real person in this situation need this answer?; **voice**: Does it read like something a person would say or type?; **clarity**: Is there exactly one correct answer, or a clear way to check one?; **value**: Would the answer change what the person does next?
 
@@ -20,179 +34,203 @@ How many audited tasks of each family take each value (one value per task per di
 
 **operation** (the main spatial or reasoning operation the task needs)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| locate | 1 | 1 | · | · | · | 2 |
-| nearest | 15 | 2 | · | · | · | 17 |
-| measure | 45 | 6 | · | · | · | 51 |
-| contain | 15 | · | · | · | · | 15 |
-| reach | · | · | · | · | · | 0 |
-| route | · | · | · | · | · | 0 |
-| join_buffer | 8 | 5 | · | · | · | 13 |
-| aggregate | 7 | · | · | · | · | 7 |
-| compare_groups | 45 | · | 1 | · | · | 46 |
-| correlate | · | · | · | · | · | 0 |
-| rank_constrained | · | 5 | 5 | · | 1 | 11 |
-| tradeoff | · | · | 1 | 15 | 16 | 32 |
-| plan_sequence | · | 15 | 5 | · | · | 20 |
-| coordinate_people | · | · | 7 | 7 | 5 | 19 |
-| explore | · | 1 | 6 | · | · | 7 |
-| recall_history | · | 8 | · | · | · | 8 |
-| change_time | · | · | · | · | · | 0 |
-| abstain | 12 | 1 | · | · | · | 13 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| locate | · | · | · | · | · | · | · | 0 |
+| nearest | 15 | 2 | · | · | 1 | · | · | 18 |
+| measure | 45 | · | · | · | · | · | · | 45 |
+| contain | 15 | · | · | · | · | · | · | 15 |
+| reach | 9 | · | · | · | · | · | · | 9 |
+| route | · | · | 2 | · | · | · | · | 2 |
+| join_buffer | · | 9 | · | · | · | · | · | 9 |
+| aggregate | 6 | · | · | · | 4 | · | · | 10 |
+| compare_groups | 38 | · | 1 | · | 4 | · | 1 | 44 |
+| correlate | · | · | · | · | · | · | · | 0 |
+| rank_constrained | · | 8 | · | 3 | 2 | · | · | 13 |
+| tradeoff | · | · | · | 14 | · | 19 | · | 33 |
+| plan_sequence | · | 16 | 2 | · | · | · | 2 | 20 |
+| coordinate_people | · | · | 9 | 5 | · | 3 | 8 | 25 |
+| explore | · | · | 10 | · | · | · | 12 | 22 |
+| recall_history | · | 8 | · | · | · | · | · | 8 |
+| change_time | · | · | 1 | · | · | · | 2 | 3 |
+| abstain | 20 | 8 | · | · | · | · | · | 28 |
 
 **constraints** (how many hard limits the answer must satisfy)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| none | 81 | · | · | · | · | 81 |
-| one | 48 | 2 | · | · | · | 50 |
-| two_three | 19 | 11 | · | · | 2 | 32 |
-| four_plus | · | 31 | 25 | 22 | 20 | 98 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| none | 50 | 4 | · | · | 4 | · | · | 58 |
+| one | 95 | 12 | · | · | 5 | · | 2 | 114 |
+| two_three | 3 | 14 | 5 | 13 | 2 | 8 | 13 | 58 |
+| four_plus | · | 21 | 20 | 9 | · | 14 | 10 | 74 |
 
 **persona** (how much the task depends on who is asking)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| none | 148 | 23 | · | · | · | 171 |
-| stated | · | 21 | 23 | 22 | 6 | 72 |
-| inferred | · | · | 2 | · | 16 | 18 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| none | 148 | 21 | · | · | 8 | · | · | 177 |
+| stated | · | 30 | 25 | 17 | 3 | 16 | 21 | 112 |
+| inferred | · | · | · | 5 | · | 6 | 4 | 15 |
 
 **answer_form** (what a correct answer looks like)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| fact | 103 | 5 | · | · | 1 | 109 |
-| number | 45 | 7 | · | · | · | 52 |
-| set | · | 5 | · | 7 | 5 | 17 |
-| ranked | · | · | · | · | · | 0 |
-| plan | · | 27 | 14 | 15 | 14 | 70 |
-| frontier | · | · | · | · | 2 | 2 |
-| open | · | · | 11 | · | · | 11 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| fact | 103 | 16 | · | 15 | 8 | 11 | · | 153 |
+| number | 45 | 1 | · | · | 3 | · | · | 49 |
+| set | · | 18 | 13 | · | · | · | 17 | 48 |
+| ranked | · | · | · | · | · | · | · | 0 |
+| plan | · | 16 | 12 | · | · | 4 | 1 | 33 |
+| frontier | · | · | · | 7 | · | 7 | · | 14 |
+| open | · | · | · | · | · | · | 7 | 7 |
 
 **specification** (how completely the task states what it needs)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| full | 17 | 13 | 2 | · | 4 | 36 |
-| underspecified | 118 | 29 | 23 | 22 | 18 | 210 |
-| unanswerable | 13 | 2 | · | · | · | 15 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| full | 12 | 35 | 1 | · | 5 | 10 | · | 63 |
+| underspecified | 119 | 9 | 22 | 22 | 6 | 12 | 25 | 215 |
+| unanswerable | 17 | 7 | 2 | · | · | · | · | 26 |
 
 **time** (whether time matters)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| static | 94 | 29 | 3 | · | · | 126 |
-| time_of_day | 15 | 6 | 21 | 22 | 22 | 86 |
-| dated | 39 | 9 | 1 | · | · | 49 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| static | 93 | 44 | 9 | · | 4 | · | 11 | 161 |
+| time_of_day | 15 | 5 | 12 | 22 | 1 | 22 | 10 | 87 |
+| dated | 40 | 2 | 4 | · | 6 | · | 4 | 56 |
 
 **scale** (the spatial extent the task covers)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| walk | 7 | 2 | · | · | · | 9 |
-| neighborhood | 22 | 16 | 2 | · | · | 40 |
-| city | 84 | 14 | 4 | · | · | 102 |
-| region | 35 | 12 | 19 | 22 | 22 | 110 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| walk | 1 | 12 | · | · | · | · | · | 13 |
+| neighborhood | 25 | 12 | · | · | · | · | 3 | 40 |
+| city | 71 | 12 | 4 | 2 | 3 | · | 4 | 96 |
+| region | 51 | 15 | 21 | 20 | 8 | 22 | 18 | 155 |
 
 **layers** (how many of the map's data layers the answer needs)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| one | 78 | 1 | · | · | · | 79 |
-| two | 70 | 29 | 2 | · | · | 101 |
-| three_plus | · | 14 | 23 | 22 | 22 | 81 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| one | 81 | 12 | · | · | 1 | · | · | 94 |
+| two | 64 | 22 | 12 | 8 | 10 | 3 | 3 | 122 |
+| three_plus | 3 | 17 | 13 | 14 | · | 19 | 22 | 88 |
 
 **people** (how many people the answer must serve)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| one | 148 | 44 | 16 | 14 | 14 | 236 |
-| several | · | · | 9 | 8 | 8 | 25 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| one | 148 | 51 | 16 | 14 | 10 | 14 | 16 | 269 |
+| several | · | · | 9 | 8 | 1 | 8 | 9 | 35 |
 
 **stakes** (what the answer is for)
 
-| value | qa-0.1.1 | life | discovery | decide | decide-v2 | all |
-|---|---|---|---|---|---|---|
-| curiosity | 123 | 24 | 21 | · | · | 168 |
-| everyday | 25 | 14 | 4 | 8 | 8 | 59 |
-| major | · | 6 | · | 14 | 14 | 34 |
+| value | qa-0.1.1 | life | discovery | decide | analytics | decide-v2 | discovery-v2 | all |
+|---|---|---|---|---|---|---|---|---|
+| curiosity | 84 | 12 | 7 | · | 8 | · | 13 | 124 |
+| everyday | 64 | 25 | 18 | 8 | 1 | 8 | 12 | 136 |
+| major | · | 14 | · | 14 | 2 | 14 | · | 44 |
 
 ## Gaps: dimension values no task covers
 
-- operation = reach (everything reachable within a time or distance (an isochrone))
-- operation = route (how to get from one place to another, and through where)
+- operation = locate (find where something is, or what is at a place)
 - operation = correlate (whether two measures rise together across areas)
-- operation = change_time (what changed, opened, was funded or recorded in a period)
 - answer_form = ranked (a ranked list)
 
 ## Problems the auditor names most often
 
-- **qa-0.1.1**: template phrasing (42); template wording (21); census vintage not stated (12); template-like phrasing (10); neighborhood boundaries not specified (10); 'about' gives no tolerance (8); 'hillier on average' undefined metric (8); trivia-level value (8)
-- **life**: walk-time formula is a spec, not speech (7); template-like constraint stacking (6); depends on earlier-session memory (6); wikipedia language-count criterion not checkable with map tools (5); walking formula spelled out as spec (5); stage filter reads like a database field (5); home location approximate (5); format is harness-driven (5)
-- **discovery**: overloaded persona and limits block (2); overloaded limits (2); backstory repeated (2); long padded persona with a lot of irrelevant detail (1); overlaps with the home-station exclusion rule, which is confusing (1); mixes limits in two places and says they may conflict (1); hard to check discovery picks against a single answer (1); persona-heavy prose buries the actual ask (1)
-- **decide**: persona preamble padding (4); persona preamble heavy (2); persona-heavy preamble irrelevant to the answer (1); spec-like parameter list with many thresholds (1); 'places i like' (library, cafe, market, artwork) undefined beyond list; artwork and walk-time data hard to verify (1); 'pick one station' with trade-off text is judged loosely (1); walk-time and amenity definitions must be assumed (1); persona preamble irrelevant to matching (1)
-- **decide-v2**: single pick hides pareto set (3); profile-dependent limits (3); one pick plus tradeoff line for a pareto set (2); friend's station only loosely given (2); relies on profile for taste kinds and limits (2); limits and place kinds rest on profile (2); friend's tastes unstated (2); spec-like wording (2)
+- **qa-0.1.1**: template-like wording (16); quiz-like trivia (15); asks about a future date (9); quiz-like wording (8); template-like phrasing (8); walking pace and route unspecified (8); morning departure time unspecified (8); wait varies by departure (8)
+- **life**: formulaic wording (8); walking minutes use straight-line proxy (7); template-like (7); category boundaries fuzzy (7); language-count cutoff feels arbitrary (7); no actual itinerary details (7); office proximity data uncertain (5); meeting purpose vague (5)
+- **discovery**: template-like backstory (8); spec-sheet limits (8); overwritten profile and repeated limits (8); highly stylized, template-like backstory (7); long, heavily staged setup (1); “along the way” has no detour or ride-time limit (1); buried-creek relevance is hard to verify from the listed place categories (1); vague selection criteria (1)
+- **decide**: template-like persona (8); vague poi definitions (8); unclear weekly ride weighting (5); ‘near a station’ has no distance limit (5); narrative is padded and form-like (5); undefined tradeoff rule (3); narrative is over-personalized and template-like (3); no rule for balancing weekly ride time against place counts (3)
+- **analytics**: company dataset unclear (2); ai and bay area definitions unclear (2); quiz-like framing (1); unclear 'since the war' wording (1); future q3 2026 data may not exist (1); potential ties need a rule (1); reporting motivation feels constructed (1); undefined bay area city set (1)
+- **decide-v2**: single pick conflicts with pareto-optimal choice set (4); pareto rules don't select one station (4); friend's ride limit isn't stated (3); single station lacks a defined tie-break (2); no criteria named for tradeoff explanation (1); trip-time baseline or return direction is not clear (1); tradeoff criteria left implicit in message (1); unclear which direction and weekly ride totals to compare (1)
+- **discovery-v2**: "without ... expedition" lacks a travel-time cap (1); "shows what ... before it was paved" is subjective (1); "something ... shelf of local history" broadens criteria (1); "maybe half an hour" is imprecise (1); "direction i haven't tried yet" has no trip history in context (1); older-layer criteria are subjective (1); afternoon opening hours not addressed (1); "somewhere neither ... ride far" lacks an exact ride cap or fairness rule (1)
 
 ## The least realistic tasks, and how a person would ask instead
 
-**qa-0.1.1 · fame_compare-01** (need 1, voice 1, clarity 2, value 1): Wikipedia language-edition counts change over time and are not map data; Template comparison of trivia; Not a map task
+**qa-0.1.1 · nearest_station-03** (need 1, voice 1, clarity 1, value 1): X is an unspecified destination
 
-> Which is written about in more Wikipedia languages: East Palo Alto City Hall or Wikimedia Foundation?
+> What is the nearest BART or Caltrain station to X?
 
-*As a person would ask:* Which has more Wikipedia language editions, East Palo Alto City Hall or the Wikimedia Foundation? Assume current interlanguage link counts.
+*As a person would ask:* Which BART or Caltrain station is closest to X? (I’d need to know what X refers to.)
 
-**qa-0.1.1 · fame_compare-02** (need 1, voice 1, clarity 2, value 1): Wikipedia language counts are not map data; Quiz-like trivia comparison; Snapshot date not stated
+**qa-0.1.1 · containment-01** (need 1, voice 2, clarity 1, value 1): street spans neighborhoods; no point or segment specified; quiz-like wording
 
-> Which is written about in more Wikipedia languages: Stanford University or San Francisco International Airport?
+> Which San Francisco neighborhood (DataSF Analysis Neighborhoods) is Lombard Street in?
 
-*As a person would ask:* Which has more Wikipedia language editions, Stanford University or San Francisco International Airport? Assume current interlanguage link counts.
+*As a person would ask:* Which DataSF Analysis Neighborhoods does Lombard Street pass through? If you mean one specific spot, tell me which address or stretch.
 
-**life · life-explore-01** (need 2, voice 2, clarity 3, value 2): walking-time formula reads like a spec sheet; 'way2bay data' is a system reference, not a person's words; answer may depend on which park and library exist in data; no stated reason for the walk
+**life · life-experience-02** (need 2, voice 2, clarity 3, value 3): template-like; category boundaries fuzzy; language-count cutoff feels arbitrary; no actual itinerary details
 
-> Starting from 16th Street / Mission BART, plan a walk that visits a park and a library (in any order you choose; the walk ends at the last stop). No leg may be longer than 15 walking minutes, and the whole walk at most 26. Walking minutes = straight-line distance × 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {"answer": {"stops": [{"name": "...", "id": "..."}, ...]}, "confidence": 0-1}, giving th…
+> Plan my first weekend from Powell Street BART: an art gallery, a park and a theater or music venue, each with Wikipedia articles in at least 5 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 6 km (straight line) of Powell Street BART. Answer with {"answer": {"stops": [{"name": "...", "id": "..."}, ...]}, "confidence": 0-1}, giving the id whenever a tool showed one…
 
-*As a person would ask:* I'm at 16th St Mission BART with an hour free. Can you map a walk through a park and a library and back to a stop I can end at, keeping each leg under 15 minutes?
+*As a person would ask:* Help me plan a first weekend around San Francisco with an art gallery, a park, and a theater or music venue. Each should have a Wikipedia article in at least 5 languages, be in a different DataSF Analysis Neighborhood, and be within 6 km straight-line of Powell Street BART.
 
-**life · life-explore-02** (need 2, voice 2, clarity 3, value 2): walking-time formula reads like a spec sheet; 'way2bay data' is a system reference, not a person's words; 'historic site' is vague and category-dependent; no stated reason for the walk
+**life · life-experience-03** (need 2, voice 2, clarity 3, value 3): template-like; category boundaries fuzzy; language-count cutoff feels arbitrary; no actual itinerary details
 
-> Starting from Civic Center / UN Plaza BART, plan a walk that visits a museum, a historic site and a bakery (in any order you choose; the walk ends at the last stop). No leg may be longer than 15 walking minutes, and the whole walk at most 38. Walking minutes = straight-line distance × 1.3 at 80 m per minute. Use places in way2bay's data. Answer with {"answer": {"stops": [{"name": "...", "id": "..."}, ...]}, "confiden…
+> Plan my first weekend from 24th Street / Mission BART: a museum, a park and a viewpoint, each with Wikipedia articles in at least 2 languages, each in a different San Francisco neighborhood (DataSF Analysis Neighborhoods), all within 6 km (straight line) of 24th Street / Mission BART. Answer with {"answer": {"stops": [{"name": "...", "id": "..."}, ...]}, "confidence": 0-1}, giving the id whenever a tool showed one. I…
 
-*As a person would ask:* Starting at Civic Center, can you plan a walk past a museum, a historic site and a bakery, ending at the last one, with no leg longer than 15 minutes?
+*As a person would ask:* Help me plan a first weekend around San Francisco with a museum, a park, and a viewpoint. Each should have a Wikipedia article in at least 2 languages, be in a different DataSF Analysis Neighborhood, and be within 6 km straight-line of 24th Street / Mission BART.
 
-**discovery · disc-p2-outing** (need 2, voice 2, clarity 2, value 2): 'Only interesting because of the hour' is subjective and not checkable; Hours of operation data not provided; Open-ended picks judged by a judge
-
-> I run the box office at a small repertory cinema in the Mission four evenings a week and usher at a downtown theatre on Saturdays. My days are my own, which means I'm outside before the city is properly awake and I know which park bench is good at which hour. I keep a notebook of when places fill up and empty out; the times are half the character of a place. Something I keep wondering: Every place I love has a mood t…
-
-*As a person would ask:* What places within 35 minutes of Glen Park BART are best to visit at a specific hour, like a courtyard at closing time, a park at dawn, or a stage before the curtain? Walk 12 minutes max from the station.
-
-**discovery · disc-p3-way_home** (need 2, voice 2, clarity 2, value 2): Quiz-like limit list and JSON format padding; Asks for who decided and what is going up, which no map layer can answer; Vague 'what's going into a spot' with no defined data source; Persona details are a long sequence of constraints
-
-> I'm at a lab bench in Palo Alto three days a week and I ride the same stretch of track so often that I can tell which fences are new. My nights are quiet: I read on the train, I return library books late, and I keep a running list of what has closed and what is being built on each block. A market and a wall someone painted are my favourite excuses to get off a train early. Something I keep wondering: Two years on the…
-
-*As a person would ask:* I ride Caltrain from Palo Alto back to San Mateo after lab days. Is there a stop on the way where I can get off and see what's going into a spot that used to be a fence or empty lot, and read up on it later? Assume I walk at most 10 minutes from the station and only use BART and Caltrain.
-
-**decide · decide-p0-meet** (need 3, voice 2, clarity 3, value 3): Spec-sheet phrasing with many hard limits; Persona padding irrelevant to the answer; Single-station answer for a multi-objective trade-off; Walking and ride-time rules are formula-driven
+**discovery · disc-p0-outing** (need 3, voice 2, clarity 3, value 3): template-like backstory; spec-sheet limits; vague selection criteria
 
 > I'm arriving in San Francisco in January for a research postdoc that splits my week: Tuesdays at Stanford, Thursdays at Berkeley, and the other three days at my desk at home. I chose to live down by 24th Street because I'd rather have a bakery, a produce stall and a shelf of used books within a few blocks than live anywhere sleek. I keep a notebook of street names, old water lines and creek references, and I read loc…
 
-*As a person would ask:* My friend lives near Rockridge and I'm near 24th Street/Mission BART. Where should we meet by train? Keep both rides under 35 minutes, and we'd like a bakery, used bookshop or garden within a short walk. Assume weekday morning train times.
+*As a person would ask:* I’m near 24th Street/Mission BART and love local history, books, community gardens, and bakeries. For a free Friday, suggest 3–5 different afternoon stops that show an older neighborhood layer, each within a 12-minute walk of a station and a 35-minute BART/Caltrain ride from home. Skip places within a 10-minute walk of home; use weekday timetable ride times.
 
-**decide · decide-p1-live** (need 3, voice 2, clarity 3, value 4): Dense spec with formula for walking and timetable rules; Places of interest not mapped to a defined layer; Answer must reconcile many weekly rides into one choice; Persona text is long and template-like
+**discovery · disc-p0-meet** (need 3, voice 2, clarity 3, value 4): template-like backstory; spec-sheet limits; vague fit criteria
 
-> I live between the Rockridge and Ashby platforms and work three nights a week as a radiology tech at a hospital down the line, so I'm usually on the train when it's mostly empty. The rest of my week is printmaking and looking at walls: I keep a sketchbook of the murals I pass and go to openings even when the show is one room. My patience for detours is short, so anything past a ten-minute walk from a platform has to …
+> I'm arriving in San Francisco in January for a research postdoc that splits my week: Tuesdays at Stanford, Thursdays at Berkeley, and the other three days at my desk at home. I chose to live down by 24th Street because I'd rather have a bakery, a produce stall and a shelf of used books within a few blocks than live anywhere sleek. I keep a notebook of street names, old water lines and creek references, and I read loc…
 
-*As a person would ask:* I work nights at a hospital in Oakland and do a Saturday print studio in Ashby. Which BART station near Rockridge or Ashby should I live by, so my weekly trips home are short and there's an art shop, gallery and cafe nearby? Assume weekday morning timetable.
+*As a person would ask:* My friend is near Rockridge BART and I’m near 24th Street/Mission BART. Suggest 3–5 places for Saturday where we can wander among used books, a community garden, and a bakery. Each of us should ride no more than 35 minutes and walk no more than 12 minutes from our station. Skip places within a 10-minute walk of my home; use weekday timetable ride times.
 
-**decide-v2 · decide2-p0-meet** (need 3, voice 2, clarity 2, value 3): Spec-like profile padding; Friend's tastes and station set not stated; Several hard limits in hidden profile; 'Places I like' kinds implicit
+**decide · decide-p3-live_frontier** (need 3, voice 2, clarity 3, value 4): template-like persona; unclear weekly ride weighting; vague POI definitions; walking proxy simplified
+
+> I'm at a lab bench in Palo Alto three days a week and I ride the same stretch of track so often that I can tell which fences are new. My nights are quiet: I read on the train, I return library books late, and I keep a running list of what has closed and what is being built on each block. A market and a wall someone painted are my favourite excuses to get off a train early. I'm deciding where to live, near a BART or C…
+
+*As a person would ask:* I'm choosing somewhere to live near BART or Caltrain. Compare stations I can reach from Palo Alto on Tuesdays and Thursdays and from Burlingame on Saturdays. Assume weekday 7–10 a.m. median scheduled ride times, count each trip once, and allow the Millbrae transfer on foot. Keep stations where neither trip exceeds 40 minutes and where a 10-minute walk covers at least one favorite place (library, cafe, market, artwork) and one essential (grocery, pharmacy, laundromat). Show the Pareto options for total ride time, favorite places, and essentials; estimate walks as straight-line distance ×1.3 at 80 m/min.
+
+**decide · decide-p3-meet** (need 3, voice 2, clarity 3, value 3): template-like persona; undefined tradeoff rule; vague POI definitions; weekday timetable mismatches Saturday context
+
+> I'm at a lab bench in Palo Alto three days a week and I ride the same stretch of track so often that I can tell which fences are new. My nights are quiet: I read on the train, I return library books late, and I keep a running list of what has closed and what is being built on each block. A market and a wall someone painted are my favourite excuses to get off a train early. A friend lives near Daly City BART; I live n…
+
+*As a person would ask:* My friend is near Daly City BART and I'm near San Mateo Caltrain. Where could we meet at a BART or Caltrain station? Assume weekday 7–10 a.m. median scheduled ride times, with the Millbrae transfer on foot. Keep stations where both rides are at most 25 minutes and a 10-minute walk includes at least one library, cafe, market, or artwork. Balance the longer ride, our total ride time, and the number of those places, and tell me what you traded off. Use straight-line walk estimates ×1.3 at 80 m/min.
+
+**analytics · an-comparison-03** (need 2, voice 2, clarity 4, value 2): contrived analyst framing
+
+> I'm an economic-development analyst arguing that the Bay's tech employment is pinned to the rail network. Using tract centroids, which group of census tracts has the higher median tech jobs per square kilometre: tracts whose centroid sits within 800 m straight-line of a BART station, or tracts farther than that? Assume BART stations only (no Caltrain), the tract centroid as the tract's location, straight-line distanc…
+
+*As a person would ask:* Across census tracts, is median 2023 tech-job density higher within 800 m of a BART station or farther away? Use tract centroids, straight-line distance, BART only, and LODES 2023 tech-job counts per square kilometre.
+
+**analytics · an-comparison-04** (need 2, voice 2, clarity 2, value 2): company universe undefined; AI classification unclear; Waymo map date unclear
+
+> I'm a VC analyst screening Bay Area AI startups and wondering whether being headquartered in a city where Waymo actually drives passengers says anything about how much a company has raised. Among Bay Area AI companies that report a total funding figure, which group has the higher median disclosed funding: those based in a city on Waymo's Bay Area service map, or those based anywhere else? Assume Waymo's 20-city Bay A…
+
+*As a person would ask:* Among Bay Area AI companies with disclosed total funding, do those headquartered in a city on Waymo's Bay Area service map have higher median funding than those elsewhere? Use USD totals, and specify the company dataset and Waymo map date.
+
+**decide-v2 · decide2-p0-meet** (need 4, voice 4, clarity 2, value 4): single pick conflicts with Pareto-optimal choice set; no criteria named for tradeoff explanation; trip-time baseline or return direction is not clear
 
 > Meeting a friend who lives near Rockridge BART — pick one station for us and tell me what we'd give up. You know my week and the kinds of places I'll walk to. Answer with {"answer": {"choice": "<station>", "traded_off": "<one line>"}, "confidence": 0-1}.
 
-*As a person would ask:* Meeting a friend near Rockridge BART, where should we meet? Pick one station and tell me what we give up. I'll walk to places I like, and we'd like neither ride too long. Assume the weekday timetable.
+*As a person would ask:* Meeting my friend near Rockridge BART, choose one station for us and briefly say what we'd trade off. Use what you know about my preferences and week; compare both riders' weekday 7–10 a.m. median BART/Caltrain ride times and the places I like within my 12-minute walk. Assume walking time is straight-line distance × 1.3 at 80 m/min, and explain the choice among the non-dominated stations.
 
-**decide-v2 · decide2-p1-meet** (need 3, voice 2, clarity 2, value 3): Friend's tastes unstated; Profile-dependent limits; Spec-like wording; Several hidden constraints
+**decide-v2 · decide2-p1-live** (need 4, voice 4, clarity 2, value 5): single pick conflicts with Pareto-optimal choice set; tradeoff criteria left implicit in message; unclear which direction and weekly ride totals to compare
 
-> Meeting a friend who lives near Embarcadero BART — pick one station for us and say what we give up. Neither of us should ride too long, and I need something I'd actually like within my walk. Answer with {"answer": {"choice": "<station>", "traded_off": "<one line>"}, "confidence": 0-1}.
+> Where should I live near a station? Pick one and tell me what I give up. You know my nights at Fruitvale, the print shop, and that I want art and the everyday stuff within a short walk. Answer with {"answer": {"choice": "<station>", "traded_off": "<one line>"}, "confidence": 0-1}.
 
-*As a person would ask:* My friend lives near Embarcadero BART. Where should we meet? Pick one station, say what we give up. Neither of us should ride too long, and I want something I'd like within a short walk. Assume weekday timetable.
+*As a person would ask:* Where should I live near a BART or Caltrain station? Pick one and say what I give up, using my Fruitvale work shifts, Ashby print-shop visits, and preferences. Compare total weekday 7–10 a.m. median ride time home from those weekly places, the number of art places and cafes within a 10-minute walk, and nearby grocery, pharmacy, and laundromat access; require at least one liked place and one essential. Use the stated walking-time rule and explain the choice among non-dominated stations.
+
+**discovery-v2 · disc2-p5-outing** (need 3, voice 3, clarity 2, value 3): “far enough” is subjective; No measure for seeing who uses a library; Each pick needs to identify a pair
+
+> I have a free weekday afternoon: send me to two places of the same kind, far enough apart that they feel like different towns, where I can walk in and see what each keeps and who is using it. Give 3 to 5 different picks. Answer with {"answer": {"picks": [{"name": "<exact place name>", "station": "<the station you walk from>", "why": "<one line: why this fits me>"}]}, "confidence": 0-1}.
+
+*As a person would ask:* I have a weekday afternoon and can ride up to 30 minutes from Balboa Park BART. Suggest 3–5 pairs of libraries I can visit, each within a 10-minute walk of a station and far enough apart to feel like different towns. I want to compare their collections and how people use them.
+
+**discovery-v2 · disc2-p6-outing** (need 3, voice 3, clarity 2, value 3): “Long way” conflicts with the 30-minute cap; “Least-kept” and “long enough” lack thresholds; “Feels like I left the city” is subjective
+
+> On a free afternoon I want to ride a long way in some direction and find the least-kept green place near a station, with a path long enough that it feels like I left the city. Give 3 to 5 different picks. Answer with {"answer": {"picks": [{"name": "<exact place name>", "station": "<the station you walk from>", "why": "<one line: why this fits me>"}]}, "confidence": 0-1}.
+
+*As a person would ask:* I can ride up to 30 minutes from Downtown Berkeley BART. Suggest 3–5 green places near a station, each within a 12-minute walk, with an unmanaged feel and a substantial walking path. Assume “substantial” means at least a mile of path.
 

@@ -36,12 +36,12 @@ the measure, and the one thing the design varies to isolate it. Status as of 202
 
 | | Hypothesis | Comparison | Measure | What the design varies to isolate it | Status (2026-12-07; three models, 25 tasks each) |
 |---|---|---|---|---|---|
-| H1 | Handing more of the search to symbols yields more discovery: memory < search < graph tools ≤ program | arms 1-4, same model | discovered picks per task; pass | only the toolset and one prompt paragraph | **Supported on all three.** Qwen 0 · 2.2 · 3.4 · 3.9; Nemotron 0 · 2.1 · 1.8 (2.8 at 2× calls) · 3.4; Inkling 0.1 · 0 · 0.5 · 2.3. Program > search on the same tasks (sign test Qwen p < 0.001, Nemotron p = 0.02) |
+| H1 | Handing more of the search to symbols yields more discovery: memory < search < graph tools ≤ program | arms 1-4, same model | discovered picks per task; pass | only the toolset and one prompt paragraph | **Supported on Qwen and Inkling; suggestive on Nemotron** (its p = 0.02 does not survive the correction over 52 p-values; two same-setup repeats: program 14/25 vs dense 10/25 in both runs, p = 0.29). Qwen 0 · 2.2 · 3.4 · 3.9; Nemotron 0 · 2.1 · 1.8 (2.8 at 2× calls) · 3.4; Inkling 0.1 · 0 · 0.5 · 2.3. Program > search on the same tasks (sign test Qwen p < 0.001, Nemotron p = 0.02) |
 | H2 | Memory invents places and stays famous | arm 1 | invented share; long tail | no tools | **A different failure:** models run out of output deliberating (Qwen 25/25, Nemotron 24/25); with 4× tokens they answer but nothing passes (Nemotron 0/25) |
 | H3 | Search stays near the stations the person named | arm 2 | lookup share; where it searched | the lookup set is what the box returns near named stations | **Not supported:** search looks elsewhere, often *outside* the request (Qwen 31% of calls, Inkling 43%) |
 | H4 | Programs are cheaper per discovery than graph tools | arms 3 vs 4 | $ per discovered pick; calls | the same graph, as hop tools or one program | **Supported:** Qwen 5.3 vs 28.7 calls per task; Nemotron $0.00033 vs $0.00098 per discovery |
 | H5 | The loop raises quality (judge), not quantity | arms 4 vs 5 | judge scores; discovered | only the loop paragraph | **Mixed:** fewer discoveries (Nemotron 3.4 → 2.6; Qwen 3.9 → 3.5); both judges score the loop's picks higher on curiosity for Nemotron |
-| H6 | The judge agrees with the checker in direction | judge vs checker | surprise vs discovered count | the judge never sees known or lookup labels | **Weakly:** r = 0.28 (Haiku) and 0.43 (DeepSeek) without memory; the judges prefer search's picks on curiosity |
+| H6 | The judge agrees with the checker in direction | judge vs checker | surprise vs discovered count | the judge never sees known or lookup labels | **Not supported on the blind part.** r = 0.54 (Haiku) and 0.44 (DeepSeek) without memory, but 0.00 and −0.02 holding fixed the fit verdicts the judge is shown: the judge never sees known or lookup labels, and that is exactly where it does not agree (eval audit, 2026-12-08) |
 | H7 | Structure narrows the gap between models | arms 2 vs 4 across models | spread of pass rates | same tasks and limits | **Supported:** search passes 15 · 14 · 0 (Qwen, Nemotron, Inkling); programs 22 · 20 · 12 |
 
 **New, from the pilot (post hoc; to test, not yet tested):**
@@ -222,7 +222,7 @@ varies is their status.
 
 **What the judging can and cannot tell us.** Haiku's single "best list" flips with order (same in both orders 14 of 50;
 never the first list, 37% the last, chance 20%); DeepSeek is steadier (13 of 19). Scores averaged over both orders agree
-within one point on 89% of surprise scores, and track the checker weakly to moderately (r 0.28 and 0.43 without memory).
+within one point on 89% of surprise scores, and track the checker only through the fit verdicts they are shown (r 0.54 and 0.44 without memory; 0.00 and −0.02 holding fit fixed).
 The judges prefer the search box's and the loop's picks on curiosity; the checker counts more discoveries for programs.
 
 ## 9. Limits

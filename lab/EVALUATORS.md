@@ -21,8 +21,9 @@ the tuning can be planned and measured rather than improvised. Evidence: [ANALYS
   "best list" held in both orders only 14 of 50 times. DeepSeek was steadier (13 of 19; 20% first, 25% last).
 - **Scores are steadier than verdicts.** Scores averaged over both orders agree between the two judges within one point on
   89% of surprise scores; single "best list" verdicts do not.
-- **Weak link to the checker.** Surprise tracks the checker's discovered count at r = 0.28 (Haiku) and 0.43 (DeepSeek),
-  without memory's empty lists. The judges prefer the search box's and the loop's picks on curiosity; the checker counts
+- **No link to the checker on the blind part.** Surprise tracks the checker's discovered count at r = 0.54 (Haiku) and
+  0.44 (DeepSeek) without memory's empty lists, but 0.00 and −0.02 once the fit verdicts the judge is shown are held fixed
+  (eval audit, 2026-12-08). Next judging: raw facts (kind, nearest allowed station, walk) instead of verdict strings. The judges prefer the search box's and the loop's picks on curiosity; the checker counts
   more discoveries for programs. Either the definitions differ (likely: words in names vs kinds of place), or the judges
   reward wording.
 - **Blinding leaks.** The loop's reasons name their hypothesis ("From the creek hypothesis: …"), which identifies its lists;
@@ -35,6 +36,39 @@ the tuning can be planned and measured rather than improvised. Evidence: [ANALYS
   within 10 minutes of home) and "lookup" (our search box's top 10) are proxies; names resolve leniently.
 - **The persona designer copied its prompt's example** once (7 of 9 curiosities); fixed by asking for a spread of
   curiosity kinds, and measured (word overlap 0.076 → 0.039).
+
+## Which model judges (judge panel, 2026-12-08)
+
+Nine models were given the same prompts, schemas and seeded sample: 24 tasks for the task audit and 16 decision
+trajectories for the process judge, half of them passed. Details are in [JUDGE_PANEL.md](results/JUDGE_PANEL.md). There is
+no gold yet, so "agreement" means agreement with the rest of the panel; the owner's blind ratings decide.
+
+**Task audit**
+- **GPT-6 Luna** returned a valid verdict for all 24 tasks, agreed with the panel at 0.82 and cost $0.0004 a task. It is
+  now the primary auditor.
+- **Muse Ember** agreed most (0.95) but cost twice as much.
+- **Haiku**, the auditor until today, agreed least among the reliable models (0.61).
+- **Solar Pro 4** was cheapest ($0.0002) but agreed at only 0.45.
+- **GLM-5.3 Flash and HY4 Flash** lost a batch of 8; **MiMo** failed every audit.
+
+**Process judge**
+- **Solar Pro 4** returned all 16 verdicts, cost $0.0003 a trajectory, took 2 s, and scored passes above failures by
+  +0.95, the widest gap. It is now the default.
+- **GPT-6 Luna** (+0.58) and **Muse Ember** (+0.60) agreed most with the panel (0.86-0.87).
+- **DeepSeek** separated passes from failures well (+0.52) but took 22 s a trajectory and cost $0.0016.
+
+**Jev** (TypeSafe's typed decision model)
+- It answers each rubric scale as a score question over five ordered levels. The answer is a probability per level, an
+  expected score and a confidence, in one pass with no text.
+- It is by far the cheapest: $0.00007 a task, $0.00013 a trajectory ($0.042 per million input tokens).
+- It agrees with the LLM auditors on short QA tasks (0.70 with Haiku), but not on long persona tasks or across the
+  panel's audit sample (−0.11).
+- It separates passes from failures weakly (+0.25), and it reports low confidence on most rubrics.
+- Read: a cheap screen with an honest "unsure" flag for short items, not yet a judge of long trajectories. Its outputs stay
+  out of training data and out of the published datasets.
+
+**Choice now:** GPT-6 Luna audits tasks, Solar Pro 4 judges processes, and Haiku and Jev are kept as second raters. All of
+them are uncalibrated until the owner rates a sample; the panel narrows the choice, it does not settle it.
 
 ## How to tune them (in order)
 

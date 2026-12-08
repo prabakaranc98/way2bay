@@ -1,0 +1,9 @@
+
+### 2026-12-08T07:39:11 lab/evals/author.py --set analytics --model openrouter:deepseek/deepseek-v4.1-flash-1017 --per-family 7 --max-usd 0.3
+aggregation            proposed  0 kept  0  $0.0003  1.3s 
+comparison             proposed  0 kept  0  $0.0005  2.7s 
+correlation            proposed  0 kept  0  $0.0006  7.2s 
+constrained_ranking    proposed  5 kept  0  $0.0063  40.3s 
+spatial_join           proposed  0 kept  0  $0.0001  0.7s 
+change                 proposed  0 kept  0  $0.0012  4.0s 
+kept 0 candidates total -> lab/data/baygeobench_analytics_candidates.json · run $0.0091 · ledger $6.8857

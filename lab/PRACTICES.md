@@ -32,19 +32,22 @@ Not read: LangChain's testing page, LangGraph persistence and reducers, the Acad
 | Workflows for well-defined tasks, agents when the path is unpredictable | W, LG | ◐ programs are a workflow-like engine called by an agent; the loop is evaluator-optimizer | name each setup's pattern in BENCH.md |
 | Evaluator-optimizer needs clear criteria and a loop until accepted | LG, W | ✓ the program loop with a request check (hard critic) | soft critic for curiosity (backlog) |
 | Parallelization for confidence: run the same task several times | LG | ✓ repeats and pass^k (X6) | repeats for every headline claim |
-| Stopping conditions (max iterations) | W, LA | ✓ ModelCallLimitMiddleware(run_limit, exit "end") and a recursion limit; endings recorded as `turn_limit` | — |
+| Stopping conditions (max iterations) | W, LA | ◐ v1: ModelCallLimitMiddleware(exit "end") cut 293 runs off after their last tool round, losing what they had gathered; ✓ harness v2 adds a final answer step with no tools at the limit (FinalAnswerMiddleware), also for the task author | v2 measured in X10 |
 
 ## 2. Harness: LangChain and LangGraph
 
 | Practice | Source | way2bay now | Next |
 |---|---|---|---|
-| Structured output through `response_format`: ProviderStrategy where the provider supports it, else ToolStrategy, with retry on validation errors | LS | ◐ judges and auditor use ToolStrategy; **the agents under test answer in free text parsed by `parse_answer`**, so `format`/`length` endings count as failures | a variant with `response_format` (ToolStrategy) as its own setup files; compare unparsed endings |
-| Tool errors become messages the model can act on; retries inside, error handler outside | LM, T | ◐ the discovery engine returns `{error, fix}`; other tools vary | audit every tool's error text against "specific and actionable" |
-| Model refusals come back as success unless refusal middleware is used | LM | ✗ not checked | count refusals in traces before adding middleware |
+| Structured output through `response_format`: ProviderStrategy where the provider supports it, else ToolStrategy, with retry on validation errors (a provider-enforced schema leaves no room for tool calls first: the task author returned empty batches in one call until it moved to ToolStrategy, 2026-12-08) | LS | ◐ judges and auditor use ToolStrategy; **the agents under test answer in free text parsed by `parse_answer`**, so `format`/`length` endings count as failures | a variant with `response_format` (ToolStrategy) as its own setup files; compare unparsed endings |
+| Tool errors become messages the model can act on; retries inside, error handler outside | LM, T | ◐ the discovery engine returns `{error, fix}` with closest names; the geo tools say only "not found" (447 calls) and reject the ids their own outputs return (165 calls); errors returned as `{"error"}` data were not counted until 2026-12-08 (now flagged) | suggestions in "not found"; accept own ids |
+| Model refusals come back as success unless refusal middleware is used | LM | ✓ checked 2026-12-08: no refusal-like replies in any trace | — |
 | A tool call limit (per tool, `continue`) lets the model adapt instead of ending | LM | ✗ only model-call limits; graph tools and keyword search spent 21-36 calls | try a per-tool limit on the setups that loop |
 | Test within call budgets | LM | ✓ limits are part of each setup; raised limits are separate variants (`~cN`, `~tNk`) | — |
 | Long-term memory as a profile schema in a store, loaded when needed | AC (module 5), LA, C | ✗ persona facts are pasted into every request (the auditor's top complaint) | the task redesign: persona as a profile the agent reads |
 | Trace every step; compare patterns on traces | LA, LG | ✓ own TraceMiddleware: every model and tool call with tokens, cost, reasoning; JSONL + Parquet | — |
+
+| Reasoning tokens count against the output budget; cap them per model (`reasoning.max_tokens` or `effort`, support varies) | OpenRouter reasoning-tokens guide (read by the harness reviewer, 2026-12-08) | ✗ 192 items ran out of output tokens while reasoning, most of the memory baselines | a capped-reasoning variant after a 3-item check per model |
+| Repeats and resumed runs must share one setup (prompt, tools, limits) | SM (versioned datasets and pinned experiments) | ✓ since 2026-12-08: `lab/evals/manifests.py` signatures; run.py refuses a resume under a changed setup; pass^k folds only same-setup runs | — |
 
 ## 3. Tools
 

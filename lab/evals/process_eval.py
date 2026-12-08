@@ -92,6 +92,31 @@ def runs():
         yield (fam or "qa"), mid.replace("_", "/", 1), arm, {i: compact(t) for i, t in latest.items()}
 
 
+def judge_jev(a, items):
+    """The same rubric through Jev (score questions over five ordered levels): every trajectory in the sample, cheaply."""
+    from agents.evaluator.jev_judge import Jev, process_questions
+    from agents.evaluator.process_judge import render
+    jev, jid = Jev(), "typesafe/jev-latest"
+    done = {(r["model"], r["setup"], r["item"], r["judge"]) for r in map(json.loads, STORE.read_text().splitlines()) if r.get("verdict")} if STORE.exists() else set()
+    want = None if a.sample == "all" else [tuple(x.split(":")[:2]) + (s_,) for x in a.sample.split(";") for s_ in x.split(":")[2].split(",")]
+    spent, n = 0.0, 0
+    with STORE.open("a") as f:
+        for fam, mid, arm, T in runs():
+            if want is not None and (fam, mid, arm) not in want:
+                continue
+            for t in T.values():
+                if (mid, arm, t["id"], jid) in done:
+                    continue
+                ans, cost = jev.ask(render(t["question"], t["steps"], t["answer"]), process_questions())
+                spent += cost
+                n += 1
+                v = {k: ans[k] for k in ("understanding", "plan", "grounding", "adaptation", "honesty")}
+                v |= {"went_well": "", "went_wrong": "", "confidence": {k: ans.get(f"{k}_confidence") for k in v}}
+                f.write(json.dumps({"model": mid, "setup": arm, "item": t["id"], "judge": jid, "verdict": v, "error": None,
+                                    "passed": t["correct"], "cost_usd": cost, "family": fam}) + "\n")
+    print(f"Jev judged {n} trajectories: ${spent:.4f} ({jev.tokens:,} input tokens; TypeSafe, not the OpenRouter ledger)")
+
+
 async def judge(a, items):
     from agents.evaluator.process_judge import build_process_judge, render
     from agents.models import make_model
@@ -157,20 +182,26 @@ def report(items):
     J = [j for j in J if j.get("verdict")]
     if J:
         keys = ["understanding", "plan", "grounding", "adaptation", "honesty"]
-        L += ["## The process judge (sample)", "", f"Judge: {', '.join(sorted({j['judge'] for j in J}))}; uncalibrated.", "",
-              "| family | setup | model | n | " + " | ".join(keys) + " | passed: mean · failed: mean |", "|---|---|---|---|" + "---|" * len(keys) + "---|"]
+        L += ["## The process judges", "", "Uncalibrated until the owner rates a sample. DeepSeek V4.1 Flash is an LLM judge reading the "
+              "trajectory; Jev is a typed decision model answering each scale as a score question over five ordered levels (an "
+              "expected score with a confidence).", ""]
         by = defaultdict(list)
         for j in J:
-            by[(j["setup"], j["model"])].append(j)
-        for (arm, mid), js in sorted(by.items()):
+            by[(j["judge"], j["setup"], j["model"])].append(j)
+        cur = None
+        for (jn, arm, mid), js in sorted(by.items()):
+            if jn != cur:
+                cur = jn
+                L += ["", f"**{jn}**", "", "| family | setup | model | n | " + " | ".join(keys) + " | passed: mean · failed: mean |",
+                      "|---|---|---|---|" + "---|" * len(keys) + "---|"]
             tot = lambda j: sum(j["verdict"][k] for k in keys) / len(keys)  # noqa: E731
             p, f = [tot(j) for j in js if j["passed"]], [tot(j) for j in js if not j["passed"]]
             fam = {"decide": "decide", "discover": "discovery"}.get(arm.split("-")[0], "qa/life")
             L.append(f"| {fam} | {system_of(arm)[0]} | {mid.split('/')[-1]} | {len(js)} | " + " | ".join(m([j['verdict'][k] for j in js]) for k in keys) +
                      f" | {m(p)} · {m(f)} |")
-        lucky = [j for j in J if j["passed"] and j["verdict"]["grounding"] <= 2]
-        near = [j for j in J if not j["passed"] and min(j["verdict"][k] for k in keys) >= 4]
-        L += ["", f"**Lucky passes** (passed, judged grounding ≤ 2): {len(lucky)}. **Near misses** (failed, every scale ≥ 4): {len(near)}.", ""]
+        lucky = [j for j in J if j["passed"] and j["verdict"]["grounding"] <= 2 and "jev" not in j["judge"]]
+        near = [j for j in J if not j["passed"] and min(j["verdict"][k] for k in keys) >= 4 and "jev" not in j["judge"]]
+        L += ["", f"**Lucky passes** (passed, judged grounding ≤ 2, LLM judge): {len(lucky)}. **Near misses** (failed, every scale ≥ 4): {len(near)}.", ""]
         for j in (lucky[:3] + near[:3]):
             L.append(f"- `{j['item']}` · {system_of(j['setup'])[0]} · {'passed' if j['passed'] else 'failed'}: went wrong: {j['verdict']['went_wrong']}")
     OUT.write_text("\n".join(L) + "\n")
@@ -185,14 +216,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--judge", action="store_true")
     ap.add_argument("--sample", default="decide:nvidia/nemotron-3.5-lightning:decide-program,decide-hybrid")
-    ap.add_argument("--model", default="openrouter:deepseek/deepseek-v4.1-flash-1017")
+    ap.add_argument("--model", default="openrouter:upstage/solar-pro-4-contributor")  # judge panel 2026-12-08: $0.0003 per
+    # trajectory, 16/16 valid, passes vs failures +0.95 (the panel's widest); DeepSeek and Jev kept as second raters
     ap.add_argument("--max-usd", type=float, default=0.05)
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--timeout", type=float, default=300)
     a = ap.parse_args()
     items = load_items()
     if a.judge:
-        asyncio.run(judge(a, items))
+        if a.model.startswith("typesafe/"):
+            judge_jev(a, items)
+        else:
+            asyncio.run(judge(a, items))
     report(items)
     print(OUT.read_text()[:1500])
 

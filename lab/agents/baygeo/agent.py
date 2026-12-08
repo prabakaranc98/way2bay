@@ -73,11 +73,21 @@ def system_of(arm: str) -> tuple[str, str]:
     return (f"{name} ~{variant}" if variant else name), pattern
 
 
-def build_agent(arm: str, model, model_id: str, tools: list, turns: int | None = None):
-    """turns: the model-call limit; defaults to the arm's, and a run may override it (run.py --turns)."""
+def build_agent(arm: str, model, model_id: str, tools: list, turns: int | None = None, context: str | None = None,
+                harness: int = 1):
+    """turns: the model-call limit; defaults to the arm's, and a run may override it (run.py --turns).
+    context: what the assistant already knows for this task (three-part tasks: the person's saved profile, what they said
+    matters, the house rules), appended to the system prompt as memory, the way an assistant holds a user's profile."""
     cfg = ARMS[arm]
     turns = turns or cfg["turns"]
     tracer = TraceMiddleware(model_id, turns, cfg["meter"])
-    agent = create_agent(model, tools=tools, system_prompt=cfg["prompt"], name=f"way2bay-{arm}",
-                         middleware=[tracer, ModelCallLimitMiddleware(run_limit=turns, exit_behavior="end")])
+    prompt = cfg["prompt"] + (prompts.WORKING_RULES.format(turns=turns) if harness >= 2 else "") + (f"\n\n{context}" if context else "")
+    if harness >= 2:  # v2: the last call answers instead of being cut off
+        from agents.middleware import FinalAnswerMiddleware
+        final = FinalAnswerMiddleware(turns)
+        tracer.final = final
+        mw = [tracer, final, ModelCallLimitMiddleware(run_limit=turns + 1, exit_behavior="end")]
+    else:
+        mw = [tracer, ModelCallLimitMiddleware(run_limit=turns, exit_behavior="end")]
+    agent = create_agent(model, tools=tools, system_prompt=prompt, name=f"way2bay-{arm}", middleware=mw)
     return tracer, agent

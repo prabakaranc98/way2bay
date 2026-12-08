@@ -36,15 +36,19 @@ How each task ended:
 |---|---|---|---|---|---|---|---|---|---|
 | memory | 0/22 (ran 3) | 0.00–0.15 | 0 | 0/7 | 0/7 | 0/8 | — · — | 0.00291 | 0.0 |
 | keyword search | 9/22 | 0.23–0.61 | 17 | 3/7 | 2/7 | 4/8 | 0.83 · 0.5 | 0.00663 | 37.5 |
-| hybrid search | 7/22 (ran 21) | 0.16–0.53 | 15 | 1/7 | 2/7 | 4/8 | 0.75 · 0.51 | 0.00769 | 19.2 |
+| hybrid search | 7/22 | 0.16–0.53 | 16 | 1/7 | 2/7 | 4/8 | 0.75 · 0.63 | 0.00805 | 20.2 |
+| knowledge-graph RAG | 9/22 | 0.23–0.61 | 14 | 4/7 | 0/7 | 5/8 | — · — | 0.00960 | 19.1 |
+| graph tools | 10/22 (ran 16) | 0.27–0.65 | 13 | 4/7 | 0/7 | 6/8 | — · — | 0.00892 | 35.2 |
 
 How each task ended:
 
-| setup | pass | dominated | list too short | list loose and short | no answer: ran out of tokens | no answer: ran out of calls |
-|---|---|---|---|---|---|---|
-| memory | 0 | 0 | 0 | 0 | 3 | 0 |
-| keyword search | 9 | 6 | 1 | 1 | 5 | 0 |
-| hybrid search | 7 | 7 | 0 | 1 | 5 | 1 |
+| setup | pass | dominated | list too loose | list too short | list loose and short | no answer: ran out of tokens | no answer: ran out of calls | no answer |
+|---|---|---|---|---|---|---|---|---|
+| memory | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| keyword search | 9 | 6 | 0 | 1 | 1 | 5 | 0 | 0 |
+| hybrid search | 7 | 7 | 1 | 0 | 1 | 5 | 1 | 0 |
+| knowledge-graph RAG | 9 | 5 | 0 | 0 | 0 | 7 | 1 | 0 |
+| graph tools | 10 | 3 | 0 | 0 | 0 | 0 | 2 | 1 |
 
 ## Paired: the program against each setup (same tasks)
 

@@ -13,9 +13,11 @@
 | life | 51 | 51/51 | 43/51 | 51/51 | — |
 | discovery | 25 | 25/25 | 24/25 | 25/25 | — |
 | decide | 22 | 22/22 | 19/22 | 22/22 | — |
+| analytics | 11 | 11/11 | 11/11 | 11/11 | — |
 | decide-v2 | 22 | 22/22 | 19/22 | 22/22 | — |
+| discovery-v2 | 25 | 25/25 | 24/25 | 25/25 | — |
 
-Lenient checks (59): an item that accepts another item's reference. Not always a bug (two items can share a right answer), but each is worth a look:
+Lenient checks (60): an item that accepts another item's reference. Not always a bug (two items can share a right answer), but each is worth a look:
 
 - qa: walk_time-05 accepts the reference of walk_time-12
 - qa: walk_time-06 accepts the reference of walk_time-11
@@ -32,7 +34,7 @@ Lenient checks (59): an item that accepts another item's reference. Not always a
 - qa: transit_time-07 accepts the reference of transit_time-06
 - qa: transit_time-08 accepts the reference of transit_time-04
 - qa: transit_time-10 accepts the reference of transit_time-04
-- … 44 more
+- … 45 more
 
 ## Stored runs
 
@@ -60,5 +62,5 @@ Every toolset a setup uses is served.
 
 ## Budget
 
-Ledger $6.5818; OpenRouter key usage $6.6719 of 10 (difference $0.0902: calls in flight when a run was stopped, and calls outside the Lab, are not in the ledger).
+Ledger $8.3716; OpenRouter key usage $8.5130 of 10 (difference $0.1414: calls in flight when a run was stopped, and calls outside the Lab, are not in the ledger).
 

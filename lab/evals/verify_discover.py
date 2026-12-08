@@ -16,9 +16,15 @@ before any run, 2026-12-07). Names resolve leniently, as in verify.py: any recor
 from __future__ import annotations
 
 import discover as D
+import geo
 from solver import matches, walk_min
 
-FITS = ("known", "lookup", "discovered")
+CHECKER = "discover-check-2 (2026-12-08)"  # v1 matched names by substring and let a station rescue a generic name:
+# "Bookstore" x5 at allowed stations passed 14 of 25 tasks (eval audit, 2026-12-08). v2: exact names first; a name shared
+# by more than SHARED places counts only when exactly one of them is within the walk of the stated station; a chain
+# (more than CHAIN places share the name) fits but is never a discovery.
+SHARED, CHAIN = 3, 20
+FITS = ("known", "lookup", "discovered", "chain")
 
 
 def _pick_status(p, v, allowed, seen):
@@ -29,9 +35,11 @@ def _pick_status(p, v, allowed, seen):
     out = {"name": name, "station": st["name"] if st else (p.get("station") if isinstance(p, dict) else None)}
     if not cands:
         return out | {"status": "invented"}
+    exact = [m for m in cands if geo.norm(m["name"]) == geo.norm(name or "")]
+    cands = exact or cands  # a name, not a fragment of many names
     near = [m for m in cands if st and walk_min(st, m) <= w]
     pool = near or cands
-    if len(pool) > 3 and not near:
+    if len(cands) > SHARED and len(near) != 1:
         return out | {"status": "ambiguous", "matches": len(cands)}
     liked = [m for m in pool if m["cat"] in v["kinds"]]
     if not liked:
@@ -43,7 +51,8 @@ def _pick_status(p, v, allowed, seen):
     novel = [m for m in fits if str(m["id"]) not in known and str(m["id"]) not in lookup]
     m = (novel or fits)[0]
     key = str(m["id"])
-    status = "duplicate" if key in seen else "discovered" if novel else "known" if key in known else "lookup"
+    status = ("duplicate" if key in seen else "chain" if len(exact) > CHAIN else
+              "discovered" if novel else "known" if key in known else "lookup")
     seen.add(key)
     return out | {"status": status, "id": key, "kind": m["cat"], "fame": m.get("fame") or 0, "long_tail": not (m.get("fame") or 0),
                   "path_ok": bool(st) and st["id"] in {s["id"] for s in allowed} and walk_min(st, m) <= w,

@@ -14,5 +14,9 @@
  "X1|inkling|discover-dense|r1|": {
   "gated_out": true,
   "why": "gate: 0 of 5 first items answered (< 2)"
+ },
+ "X5|author|analytics": {
+  "ran": true,
+  "cost": 0.07069
  }
 }

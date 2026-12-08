@@ -59,6 +59,41 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
 | **plan** a day, a routine, a move? (51 life tasks) | 0-16% | **98%** (Qwen 4 35B) with a symbolic planner | the planner does the search: $0.00043 instead of $0.0011 per pass |
 | **discover** what a person didn't know to ask for? (25 persona tasks) | 0 places | **3.9 new places** per request (Qwen) with graph programs | the engine does the search: 5 calls instead of 22 with a search box |
 
+### Latest (2026-12-08): realistic tasks, a better harness, and corrected claims
+
+- **Realistic tasks expose the agents.** We rewrote the discovery tasks the way a person talks to an assistant that knows
+  them: the profile and limits sit in context, and the request is in the person's own words.
+  - Same checker and gold; Nemotron, harness v1. Every setup drops: program 19 → 8 of 25, Spatial-RAG-style 16 → 7,
+    dense 14 → 4.
+  - The agents follow the request's words and ignore the profile: picks of the wrong kind 10 → 25, already-known places
+    3 → 9.
+  - The spec-sheet tasks had handed them the constraints. Decisions are not affected the same way.
+  - [Format comparison](lab/results/FORMAT_COMPARE.md).
+- **Harness v2 recovers much of it.** v2 adds a final answer step at the call limit (v1 cut off 293 runs mid-search) and
+  plain working rules (what you know about the person applies).
+  - Realistic discovery: program 8 → 15, agentic RAG 1 → 12, Spatial-RAG-style 7 → 12.
+  - Old tasks: dense 14 → 18.
+- **Claims corrected by our own eval audit.**
+  - The repeats compared two versions of the program; same-setup repeats show program 14/25 vs dense 10/25, **not
+    significant** (p = 0.29).
+  - Nemotron's p = 0.02 results do not survive a correction over all 52 tests.
+  - The LLM judges agree with the checker only through the fit verdicts they are shown (0.00 holding fit fixed).
+  - The discovery checker no longer accepts generic names; stored answers were re-scored (about −1 pass per setup).
+- **Judges chosen by a panel of nine models.**
+  - GPT-6 Luna audits tasks; Solar Pro 4 judges the process ($0.0003 a trajectory).
+  - TypeSafe's Jev, a typed decision model with a probability for every rubric level, is the cheapest second rater.
+  - [Judge panel](lab/results/JUDGE_PANEL.md).
+- **Everything is measured the same way.** A [scoreboard](lab/results/SCOREBOARD.md) for every family (pass over the
+  items run, pass^k from same-setup repeats, endings, calls, tokens, cost per pass). Also a
+  [task audit](lab/results/TASK_AUDIT.md), [process evaluation](lab/results/PROCESS_EVAL.md),
+  [trace health](lab/results/TRACE_HEALTH.md), the [experiment registry](lab/results/EXPERIMENTS.md), and the field's
+  [practices](lab/PRACTICES.md) that our development agents audit against.
+- **Open datasets on Hugging Face:**
+  - [way2bay-bench](https://huggingface.co/datasets/prabakaranchandran/way2bay-bench): 295 tasks with checkers and golds.
+  - [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces): 4,186 agent runs in
+    chat format with outcomes, for distillation and process supervision.
+  - Both are development results; dev/test split by persona.
+
 <p align="center"><a href="https://pracha.me/way2bay/site/discovery/?task=disc-p0-way_home"><img src="docs/figures/replay/p0-way_home.png" alt="One request, two setups, on the map: a persona's way home from Stanford, curious about buried creeks; the graph program's picks (4 of 5 discovered) and the program loop's (3 of 5), with each judge's scores and critique" width="100%"></a></p>
 <p align="center"><i>One persona request, answered by a graph program and by a program loop, with the checker's verdict and both judges' critiques.
 <a href="https://pracha.me/way2bay/site/discovery/">Replay any request</a> · <a href="docs/figures/replay/p0-meet.png">another card</a></i></p>
@@ -73,6 +108,7 @@ Three questions, one real place (the San Francisco Bay Area), three open models,
 | [the MCP server](https://pracha.me/way2bay/site/mcp/) | the tools, for any agent: `uv run https://pracha.me/way2bay/site/mcp/way2bay_mcp.py` |
 | [the Lab page](https://pracha.me/way2bay/lab/) · [lab/README.md](lab/README.md) | benchmarks, results, and how the code is laid out |
 | [lab/DISCOVERY.md](lab/DISCOVERY.md) · [lab/RESULTS.md](lab/RESULTS.md) | the studies: discovery (C08); retrieval, plans, the solver and the graph (C01-C07) |
+| [way2bay-bench](https://huggingface.co/datasets/prabakaranchandran/way2bay-bench) · [way2bay-agent-traces](https://huggingface.co/datasets/prabakaranchandran/way2bay-agent-traces) | the tasks and every agent run, on Hugging Face |
 
 ## Discovery: retrieval or discovery?
 
@@ -111,8 +147,10 @@ the runs):
 | Inkling 2 Mini | 0.1 (0) | 0 (0) | 0.5 (3) | **2.2 (12)** | 2.1 (11) |
 | calls per task (Qwen) | 0 | 21.8 | 28.7 | **5.3** | 6.1 |
 
-Program vs search on the same tasks (sign test on discovered places): Qwen p < 0.001, Nemotron p = 0.02, Inkling
-p < 0.001; program vs graph tools: Inkling p = 0.001, Nemotron p = 0.02, Qwen level.
+Program vs search on the same tasks (sign test on discovered places): Qwen p < 0.001 and Inkling p < 0.001 hold after a
+Bonferroni correction over all 52 paired p-values (p < 0.00096); Nemotron p = 0.02 vs search and vs graph tools is
+**suggestive only**. Repeats (Nemotron, two runs of the same setup): the program passes 14/25 in both, dense search 10/25,
+not a significant difference (McNemar p = 0.29); one run's ranking is not yet a reliable one (eval audit, 2026-12-08).
 
 - **The program arm discovers the most, with the fewest calls,** on all three models.
 - **Structure matters most for the small model.** Inkling cannot discover with a search box (0 of 25) or graph tools (3);
@@ -223,10 +261,14 @@ person) goes to two LLM judges from other model families, blind, each comparison
 
 <p align="center"><img src="docs/figures/discovery_judging.svg" alt="How good is the judging: Claude Haiku 5.5 names the same best list in both orders 28% of the time and never picks the first list shown; DeepSeek V4.1 Flash is more consistent (68%) and unbiased; both judges' surprise scores track the checker weakly to moderately" width="100%"></p>
 
-| judge | same best list in both orders | picks the first · last list (chance 20%) | surprise vs checker (r, without memory) |
-|---|---|---|---|
-| Claude Haiku 5.5 | 14 of 50 | 0% · 37% | 0.28 |
-| DeepSeek V4.1 Flash | 13 of 19 | 20% · 25% | 0.43 |
+| judge | same best list in both orders | picks the first · last list (chance 20%) | surprise vs checker (r, without memory) | holding fit fixed |
+|---|---|---|---|---|
+| Claude Haiku 5.5 | 14 of 50 | 0% · 37% | 0.54 | 0.00 |
+| DeepSeek V4.1 Flash | 13 of 19 | 20% · 25% | 0.44 | −0.02 |
+
+The judges are told which picks are invented, off the request or of the wrong kind; all their agreement with the checker
+comes from that. On what they were blind to (whether a pick was already known or a search result), they agree with the
+checker not at all. Recomputed in the eval audit (2026-12-08); the next judging gives raw facts, not verdicts.
 
 - A single "best list" verdict is not reliable (Haiku prefers whatever it reads last); **scores averaged over both orders
   are**: the two judges agree within one point on 89% of surprise scores.

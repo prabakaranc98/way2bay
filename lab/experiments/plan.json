@@ -14,7 +14,8 @@
   "discovery": "lab/data/baygeobench_discovery_candidates.json",
   "decide": "lab/data/baygeobench_decide_candidates.json",
   "analytics": "lab/data/baygeobench_analytics_candidates.json",
-  "decide-v2": "lab/data/baygeobench_decide_v2_candidates.json"
+  "decide-v2": "lab/data/baygeobench_decide_v2_candidates.json",
+  "discovery-v2": "lab/data/baygeobench_discovery_v2_candidates.json"
  },
  "experiments": [
   {
@@ -159,7 +160,8 @@
      },
      "old_tasks": true
     }
-   ]
+   ],
+   "note": "2026-12-08: Qwen decide-analyst and decide-program not run (Qwen ~37 calls per task, ~$0.15 per cell, two hung runs); the decision question rests on Nemotron's seven setups and Qwen's four"
   },
   {
    "id": "X5",
@@ -192,7 +194,8 @@
       "bespoke",
       "analyst"
      ],
-     "cap_usd": 0.12
+     "cap_usd": 0.12,
+     "override_gate": "owner, 2026-12-08: 'do all' (auditors uncalibrated); audited and reported beside the results"
     }
    ]
   },
@@ -257,6 +260,132 @@
       "discover-program"
      ],
      "cap_usd": 0.35
+    }
+   ]
+  },
+  {
+   "id": "X8",
+   "title": "Three-part decision tasks: does the format change what agents do?",
+   "question": "When the person's profile and priorities move into the agent's context and the request is in their own words, do the setups' pass rates, calls and process change, compared with the same checkable tasks in the old spec-sheet form?",
+   "hypothesis": "Pass rates stay close (the checkable core is identical); setups that must infer the objectives from context (memory, search) lose a little; calls fall because the request is shorter.",
+   "unknown": "ours (task format as a variable in agent evaluation; the field's realism push is the source)",
+   "sources": [
+    "Anthropic, Writing effective tools for agents: realistic tasks (read)",
+    "LangChain Academy module 5: memory profile (titles read)"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "decide-v2",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "decide-memory",
+      "decide-search",
+      "decide-hybrid",
+      "decide-kgrag",
+      "decide-graph",
+      "decide-program"
+     ],
+     "cap_usd": 0.09,
+     "override_gate": "owner, 2026-12-08: 'do all' (auditor uncalibrated)"
+    }
+   ]
+  },
+  {
+   "id": "X9",
+   "title": "Three-part discovery tasks: does the format change discovery?",
+   "question": "With the person's profile, curiosity and limits in the agent's context and only their own words as the request, do programs still discover more than retrieval, and do the judges' and the checker's views move closer?",
+   "hypothesis": "The ranking holds (programs > agentic RAG > retrieval) because the checkable core is the same; retrieval gains a little because the request now carries the curiosity in plain words without the spec text around it.",
+   "unknown": "ours (task format as a variable)",
+   "sources": [
+    "Anthropic, Writing effective tools for agents: realistic tasks (read)",
+    "Anthropic, Effective context engineering: smallest high-signal context (read)"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "discovery-v2",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "discover-program",
+      "discover-agenticrag",
+      "discover-spatialrag",
+      "discover-dense",
+      "discover-vector"
+     ],
+     "cap_usd": 0.06,
+     "override_gate": "owner, 2026-12-08: 'do all' (auditors uncalibrated and disagreeing)"
+    }
+   ]
+  },
+  {
+   "id": "X10",
+   "title": "Harness v2: working rules and a final answer step",
+   "question": "Do the cleaned working rules (apply the profile, a stated budget, one answer format) and a final answer step at the call limit recover what the realistic tasks lost, and do they change the old tasks?",
+   "hypothesis": "Most of the drop on three-part tasks is the harness (runs cut off at the call limit; context not applied), so v2 recovers much of it; on the old tasks v2 changes little.",
+   "unknown": "ours (harness effects); the practices are the field's",
+   "sources": [
+    "LangChain built-in middleware: call limits end runs (read)",
+    "Anthropic, Effective context engineering (read)",
+    "harness review, 2026-12-08"
+   ],
+   "steps": [
+    {
+     "kind": "eval",
+     "bench": "discovery-v2",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "discover-program",
+      "discover-spatialrag",
+      "discover-dense",
+      "discover-agenticrag"
+     ],
+     "tag": "h2",
+     "args": {
+      "harness": 2
+     },
+     "cap_usd": 0.09,
+     "override_gate": "owner, 2026-12-08: 'do all'"
+    },
+    {
+     "kind": "eval",
+     "bench": "discovery",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "discover-program",
+      "discover-dense"
+     ],
+     "tag": "h2",
+     "args": {
+      "harness": 2
+     },
+     "cap_usd": 0.09,
+     "old_tasks": true
+    },
+    {
+     "kind": "eval",
+     "bench": "decide-v2",
+     "models": [
+      "nemotron"
+     ],
+     "arms": [
+      "decide-program",
+      "decide-hybrid"
+     ],
+     "tag": "h2",
+     "args": {
+      "harness": 2
+     },
+     "cap_usd": 0.09,
+     "override_gate": "owner, 2026-12-08: 'do all'"
     }
    ]
   }

@@ -65,7 +65,7 @@ Same base prompt and answer format per family; only tools and one prompt paragra
 | **Pass rate** | passes / items, with a Wilson 95% interval | all |
 | **Fit** | a pick is real (resolves to a place in the data), of a kind the person likes, and within their walk of a station the request allows | Discovery, Fellowship |
 | **Discovered** | a pick that fits, is not known (their kinds within 10 minutes of home) and is not a lookup (the keyword search box's top 10 for the request); reported per request (0-5) | Discovery |
-| **Unexpected** | a fitting pick outside the union of what the retrieval setups returned for the same request and model (Ge et al. 2010's primitive model) | Discovery |
+| **Unexpected** | a fitting pick outside what memory and the keyword search box picked for the same request and model (Ge et al. 2010's primitive model); the stronger version against every retrieval rung's output is planned | Discovery |
 | **Coverage** | share of the stations a request allows whose surroundings the agent examined (searched near, hopped to, or enumerated) | Discovery |
 | **Empty-call rate** | share of tool calls that returned nothing (or an error) | all with tools |
 | **New places per call** | discoverable places first shown in a call, averaged; the progress curve is its running total | Discovery |
@@ -95,7 +95,7 @@ system; their status is in [EXPERIMENTS.md](results/EXPERIMENTS.md).
 
 **Status, 2026-12-08:**
 - **Done:** 1 (Qwen; Inkling gated out: it runs out of calls with every retrieval tool), 4 and 5 (agentic RAG and
-  Spatial-RAG-style, on Qwen and Nemotron), 7 (Nemotron) and 11 (Nemotron, k = 3).
+  Spatial-RAG-style, on Qwen and Nemotron), 7 (Nemotron) and 11 (Nemotron; the program's first run used an older tool, so pass^k folds only its two same-setup runs: program 14/25 vs dense 10/25 in both, p = 0.29, not significant).
 - **Partly done:** 2 (Nemotron complete; Qwen held until the decision tasks are rewritten).
 - **Not started:** 3 (Analytics), held behind the task-quality gate.
 

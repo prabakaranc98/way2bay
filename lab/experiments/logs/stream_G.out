@@ -1,0 +1,19 @@
+budget: ledger left $1.872 · key left 1.7653661649999997 · planning reserve $0.25
+  X10|nemotron|discover-program|r1|h2                         25/25  est $0.000  (done)
+  X10|nemotron|discover-spatialrag|r1|h2                      25/25  est $0.000  (done)
+  X10|nemotron|discover-dense|r1|h2                           23/25  est $0.004  (this arm and model)
+  X10|nemotron|discover-agenticrag|r1|h2                       8/25  est $0.047  (this arm and model)
+  X10|nemotron|discover-program|r1|h2                          0/25  est $0.038  (this arm and model)
+  X10|nemotron|discover-dense|r1|h2                            0/25  est $0.045  (this arm and model)
+  X10|nemotron|decide-program|r1|h2                            0/22  est $0.029  (this arm and model)
+  X10|nemotron|decide-hybrid|r1|h2                             0/22  est $0.034  (this arm and model)
+estimated total $0.196 of $1.765 left
+  [10:41:21] X10|nemotron|discover-program|r1|h2 → complete
+  [10:41:22] X10|nemotron|discover-spatialrag|r1|h2 → complete
+  [11:04:01] X10|nemotron|discover-dense|r1|h2 → partial
+  [11:05:13] X10|nemotron|discover-agenticrag|r1|h2 → complete
+  [11:06:20] X10|nemotron|discover-program|r1|h2 → complete
+  [11:07:28] X10|nemotron|discover-dense|r1|h2 → complete
+  [11:08:48] X10|nemotron|decide-program|r1|h2 → complete
+  [11:15:03] X10|nemotron|decide-hybrid|r1|h2 → complete
+ledger $8.3647 · key {'usage': 8.503859145, 'limit': 10, 'limit_remaining': 1.4961408550000002, 'is_free_tier': False}

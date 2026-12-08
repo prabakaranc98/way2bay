@@ -19,6 +19,7 @@ import asyncio
 import hashlib
 import importlib.metadata as md
 import json
+import os
 import re
 import subprocess
 import sys
@@ -46,6 +47,15 @@ def prompt(item):
     if item.get("options") and item["answer_type"] == "choice":
         q += "\nOptions: " + "; ".join(item["options"])
     return q
+
+
+def context(item):
+    """Three-part tasks: what the assistant already knows (saved profile, stated priorities, house rules); None otherwise."""
+    if not item.get("profile"):
+        return None
+    return ("## What you already know about this person (their saved profile)\n" + item["profile"] +
+            (f"\n\n## What they told you earlier\n{item['priorities']}" if item.get("priorities") else "") +
+            (f"\n\n## House rules (how distances, times and choices are measured)\n{item['assumptions']}" if item.get("assumptions") else ""))
 
 
 def parse_answer(text):
@@ -87,6 +97,9 @@ def select(items, a):
 
 
 def manifest(a, arm, tools, bench):
+    from agents.baygeo import prompts as _P
+    _cfg = ARMS[arm]
+    sp = _cfg["prompt"] + (_P.WORKING_RULES.format(turns=a.turns or _cfg["turns"]) if a.harness >= 2 else "")
     def ver(p):
         try:
             return md.version(p)
@@ -100,8 +113,9 @@ def manifest(a, arm, tools, bench):
             "bench": {"name": bench["name"], "version": bench["version"], "frozen": bench.get("frozen")},
             "data_build_date": json.loads((ROOT / "site" / "data" / "meta.json").read_text()).get("build_date"),
             "served_mcp_sha256": hashlib.sha256(served.read_bytes()).hexdigest() if served.exists() else None,
-            "limits": {"model_calls": a.turns or cfg["turns"], "max_tokens_per_call": a.max_tokens, "meter": cfg["meter"], "timeout_s": a.timeout},
-            "system_prompt": cfg["prompt"], "system_prompt_sha256": hashlib.sha256(cfg["prompt"].encode()).hexdigest(),
+            "limits": {"model_calls": a.turns or cfg["turns"], "max_tokens_per_call": a.max_tokens, "meter": cfg["meter"], "timeout_s": a.timeout,
+                       **({"harness": a.harness} if a.harness > 1 else {})},
+            "system_prompt": sp, "system_prompt_sha256": hashlib.sha256(sp.encode()).hexdigest(),
             "tools": [{"name": t.name, "description": t.description, "schema": getattr(t, "args_schema", None)
                        if isinstance(getattr(t, "args_schema", None), dict) else None} for t in tools],
             "packages": {p: ver(p) for p in ("langchain", "langchain-core", "langgraph", "langchain-openrouter", "mcp",
@@ -111,17 +125,26 @@ def manifest(a, arm, tools, bench):
 
 async def run_item(a, arm, model, model_id, tools, item):
     m = ScriptedChat(policy=a.model, item=item) if a.model in FREE else model
-    tracer, agent = build_agent(arm, m, model_id, tools, a.turns)
+    tracer, agent = build_agent(arm, m, model_id, tools, a.turns, context(item), a.harness)
     turns = a.turns or ARMS[arm]["turns"]
     t0, err = time.time(), None
     messages = []
+    task = asyncio.ensure_future(agent.ainvoke({"messages": [{"role": "user", "content": prompt(item)}]},
+                                               config={"recursion_limit": 4 * turns + 6}))
     try:
-        out = await asyncio.wait_for(agent.ainvoke({"messages": [{"role": "user", "content": prompt(item)}]},
-                                                   config={"recursion_limit": 4 * turns + 6}), a.timeout)
+        # wait without awaiting the cancellation: a model call hung inside the HTTP client's worker thread never finishes
+        # cancelling, and awaiting it pinned a concurrency slot forever (2026-12-08); a timed-out item is an error, rerun later
+        done, _ = await asyncio.wait({task}, timeout=a.timeout)
+        if not done:
+            task.cancel()
+            raise TimeoutError(f"no answer within {a.timeout:.0f}s (abandoned)")
+        out = task.result()
         messages = transcript(out["messages"])
     except Exception as e:  # noqa: BLE001  recorded, not retried (the model client retries itself)
         err = f"{type(e).__name__}: {e}"[:400]
     models = [e for e in tracer.events if e["type"] == "model"]
+    if not err and models and models[-1].get("finish_reason") == "error" and not (models[-1].get("text") or "").strip():
+        err = "provider error: the last model call ended with finish_reason=error and no text"  # the harness's, not the model's
     tools_ev = [e for e in tracer.events if e["type"] == "tool"]
     last = models[-1] if models else {}
     parsed = parse_answer(last.get("text")) if not err else None
@@ -140,8 +163,10 @@ async def run_item(a, arm, model, model_id, tools, item):
            "error": err, "turns": len(models), "calls": [{"tool": e["name"], "args": e["args"], "error": e["error"]} for e in tools_ev],
            "cost_usd": round(tracer.cost, 8), "cost_estimated": tracer.estimated, "tokens": tracer.tokens,
            "served_by": last.get("served_by"), "seconds": round(time.time() - t0, 1), "correct": s, "correct_lenient": l,
+           "harness_version": a.harness, "forced_final": bool(getattr(getattr(tracer, "final", None), "forced", False)),
            **({"checks": checks, "tier": item.get("tier")} if checks is not None else {})}
     trace = {"type": "item", "id": item["id"], "skill": item["skill"], "arm": arm, "model": a.model, "question": prompt(item),
+             "context": context(item),
              "gold": item["gold"], "answer": answer, "confidence": row["confidence"], "stop": stop, "error": err,
              "correct": s, "correct_lenient": l, "checks": checks, "cost_usd": row["cost_usd"], "tokens": tracer.tokens,
              "reasoning_tokens": sum(e.get("reasoning_tokens") or 0 for e in models), "seconds": row["seconds"],
@@ -185,8 +210,15 @@ async def run_arm(a, arm, model, bench, items):
     if not todo:
         return
     async with mcp_tools(ARMS[arm]["tools"], a.server) as tools:
+        man = manifest(a, arm, tools, bench)
+        from evals.manifests import item_signatures, signature
+        before = set(item_signatures(tr_path).values()) - {None}
+        if before and signature(man) not in before and not a.allow_mixed:
+            print(f"  refused: {label} already holds items from another setup (prompt, tools or limits changed); "
+                  f"a run must not mix setups. Run it as a variant (--tag) or pass --allow-mixed.")
+            return
         with tr_path.open("a") as tf:
-            tf.write(json.dumps(manifest(a, arm, tools, bench), default=str) + "\n")
+            tf.write(json.dumps(man, default=str) + "\n")
         sem = asyncio.Semaphore(a.concurrency)
         lock = asyncio.Lock()
         stop = {"why": None}
@@ -232,6 +264,8 @@ def main():
     ap.add_argument("--rep", type=int, default=1, help="repetition number for reliability (pass^k); run 1 is the default files")
     ap.add_argument("--timeout", type=float, default=240)
     ap.add_argument("--max-tokens", type=int, default=MAX_TOKENS, help="output budget per model call (reasoning + answer); non-default runs get a ~tNk file")
+    ap.add_argument("--harness", type=int, default=1, help="1: as before; 2: working rules + a final answer step at the call limit (use with --tag h2)")
+    ap.add_argument("--allow-mixed", action="store_true", help="resume a run even if the setup changed (the run then mixes setups)")
     ap.add_argument("--tag", default=None, help="a variant name appended to the result files (e.g. idx2), for runs under a changed environment")
     ap.add_argument("--turns", type=int, default=None, help="model-call limit per item (default: the arm's); non-default runs get a ~cN file")
     a = ap.parse_args()
@@ -246,6 +280,8 @@ def main():
     asyncio.run(all_arms())
     if a.model not in FREE:
         print("OpenRouter key usage after:", openrouter_key_usage())
+    sys.stdout.flush()
+    os._exit(0)  # do not wait at exit for worker threads stuck in abandoned model calls
 
 
 if __name__ == "__main__":

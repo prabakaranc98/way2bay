@@ -6,10 +6,11 @@
    "pass": 3,
    "n": 148,
    "ran": 3,
-   "rate": 0.02,
+   "status": "partial",
+   "rate": 1.0,
    "ci95": [
-    0.007,
-    0.058
+    0.438,
+    1.0
    ],
    "answered": 3,
    "endings": {
@@ -34,10 +35,11 @@
    "pass": 1,
    "n": 148,
    "ran": 3,
-   "rate": 0.007,
+   "status": "partial",
+   "rate": 0.333,
    "ci95": [
-    0.001,
-    0.037
+    0.061,
+    0.792
    ],
    "answered": 2,
    "endings": {
@@ -59,26 +61,27 @@
   {
    "setup": "bespoke",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 141,
+   "pass": 146,
    "n": 148,
-   "ran": 148,
-   "rate": 0.953,
+   "ran": 147,
+   "status": "partial",
+   "rate": 0.993,
    "ci95": [
-    0.906,
-    0.977
+    0.962,
+    0.999
    ],
-   "answered": 147,
+   "answered": 146,
    "endings": {
-    "answer": 147,
+    "answer": 146,
     "turn_limit": 0,
     "length": 0,
     "format": 1
    },
-   "calls": 1.66,
+   "calls": 1.67,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.0,
-   "output_tokens": 276,
-   "input_tokens": 3794,
+   "output_tokens": 275,
+   "input_tokens": 3801,
    "seconds": 3.3,
    "usd_per_item": 0.00015,
    "usd_per_pass": 0.0002,
@@ -87,17 +90,18 @@
   {
    "setup": "closed",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 87,
+   "pass": 89,
    "n": 148,
-   "ran": 148,
-   "rate": 0.588,
+   "ran": 147,
+   "status": "partial",
+   "rate": 0.605,
    "ci95": [
-    0.507,
-    0.664
+    0.525,
+    0.681
    ],
-   "answered": 147,
+   "answered": 146,
    "endings": {
-    "answer": 147,
+    "answer": 146,
     "turn_limit": 0,
     "length": 0,
     "format": 1
@@ -105,7 +109,7 @@
    "calls": 0.0,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.0,
-   "output_tokens": 1593,
+   "output_tokens": 1591,
    "input_tokens": 109,
    "seconds": 7.5,
    "usd_per_item": 0.00028,
@@ -115,26 +119,27 @@
   {
    "setup": "guided",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 141,
+   "pass": 145,
    "n": 148,
-   "ran": 148,
-   "rate": 0.953,
+   "ran": 147,
+   "status": "partial",
+   "rate": 0.986,
    "ci95": [
-    0.906,
-    0.977
+    0.952,
+    0.996
    ],
-   "answered": 146,
+   "answered": 145,
    "endings": {
-    "answer": 146,
+    "answer": 145,
     "turn_limit": 0,
     "length": 0,
     "format": 2
    },
-   "calls": 1.91,
+   "calls": 1.92,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.0,
-   "output_tokens": 313,
-   "input_tokens": 7478,
+   "output_tokens": 312,
+   "input_tokens": 7495,
    "seconds": 3.9,
    "usd_per_item": 0.00024,
    "usd_per_pass": 0.0002,
@@ -143,17 +148,18 @@
   {
    "setup": "sql",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 142,
+   "pass": 146,
    "n": 148,
-   "ran": 148,
-   "rate": 0.959,
+   "ran": 147,
+   "status": "partial",
+   "rate": 0.993,
    "ci95": [
-    0.914,
-    0.981
+    0.962,
+    0.999
    ],
-   "answered": 147,
+   "answered": 146,
    "endings": {
-    "answer": 147,
+    "answer": 146,
     "turn_limit": 0,
     "length": 0,
     "format": 1
@@ -162,7 +168,7 @@
    "repeated_call_share": 0.004,
    "tool_error_share": 0.004,
    "output_tokens": 456,
-   "input_tokens": 4335,
+   "input_tokens": 4350,
    "seconds": 3.3,
    "usd_per_item": 0.00023,
    "usd_per_pass": 0.0002,
@@ -174,10 +180,11 @@
    "pass": 3,
    "n": 148,
    "ran": 3,
-   "rate": 0.02,
+   "status": "partial",
+   "rate": 1.0,
    "ci95": [
-    0.007,
-    0.058
+    0.438,
+    1.0
    ],
    "answered": 3,
    "endings": {
@@ -199,26 +206,27 @@
   {
    "setup": "bespoke",
    "model": "openrouter:qwen/qwen4-35b-a3b",
-   "pass": 142,
+   "pass": 146,
    "n": 148,
-   "ran": 148,
-   "rate": 0.959,
+   "ran": 147,
+   "status": "partial",
+   "rate": 0.993,
    "ci95": [
-    0.914,
-    0.981
+    0.962,
+    0.999
    ],
-   "answered": 147,
+   "answered": 146,
    "endings": {
-    "answer": 147,
+    "answer": 146,
     "turn_limit": 0,
     "length": 0,
     "format": 1
    },
-   "calls": 2.01,
+   "calls": 2.02,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.003,
-   "output_tokens": 222,
-   "input_tokens": 2843,
+   "output_tokens": 221,
+   "input_tokens": 2847,
    "seconds": 2.6,
    "usd_per_item": 0.00021,
    "usd_per_pass": 0.0002,
@@ -227,17 +235,18 @@
   {
    "setup": "closed",
    "model": "openrouter:qwen/qwen4-35b-a3b",
-   "pass": 90,
+   "pass": 94,
    "n": 148,
-   "ran": 148,
-   "rate": 0.608,
+   "ran": 147,
+   "status": "partial",
+   "rate": 0.639,
    "ci95": [
-    0.528,
-    0.683
+    0.559,
+    0.713
    ],
-   "answered": 142,
+   "answered": 141,
    "endings": {
-    "answer": 142,
+    "answer": 141,
     "turn_limit": 0,
     "length": 0,
     "format": 6
@@ -245,7 +254,7 @@
    "calls": 0.0,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.0,
-   "output_tokens": 1192,
+   "output_tokens": 1197,
    "input_tokens": 119,
    "seconds": 7.9,
    "usd_per_item": 0.00043,
@@ -255,45 +264,47 @@
   {
    "setup": "guided",
    "model": "openrouter:qwen/qwen4-35b-a3b",
-   "pass": 143,
+   "pass": 147,
    "n": 148,
-   "ran": 148,
-   "rate": 0.966,
+   "ran": 147,
+   "status": "partial",
+   "rate": 1.0,
    "ci95": [
-    0.923,
-    0.985
+    0.975,
+    1.0
    ],
-   "answered": 148,
+   "answered": 147,
    "endings": {
-    "answer": 148,
+    "answer": 147,
     "turn_limit": 0,
     "length": 0,
     "format": 0
    },
-   "calls": 2.11,
+   "calls": 2.12,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.01,
    "output_tokens": 191,
-   "input_tokens": 5678,
+   "input_tokens": 5686,
    "seconds": 2.8,
    "usd_per_item": 0.00025,
-   "usd_per_pass": 0.0003,
+   "usd_per_pass": 0.0002,
    "pass_hat_k": null
   },
   {
    "setup": "sql",
    "model": "openrouter:qwen/qwen4-35b-a3b",
-   "pass": 143,
+   "pass": 147,
    "n": 148,
-   "ran": 148,
-   "rate": 0.966,
+   "ran": 147,
+   "status": "partial",
+   "rate": 1.0,
    "ci95": [
-    0.923,
-    0.985
+    0.975,
+    1.0
    ],
-   "answered": 148,
+   "answered": 147,
    "endings": {
-    "answer": 148,
+    "answer": 147,
     "turn_limit": 0,
     "length": 0,
     "format": 0
@@ -301,9 +312,9 @@
    "calls": 2.03,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.01,
-   "output_tokens": 386,
-   "input_tokens": 3716,
-   "seconds": 3.7,
+   "output_tokens": 385,
+   "input_tokens": 3720,
+   "seconds": 3.6,
    "usd_per_item": 0.00029,
    "usd_per_pass": 0.0003,
    "pass_hat_k": null
@@ -311,26 +322,27 @@
   {
    "setup": "bespoke",
    "model": "openrouter:thinkingmachines/inkling-2-mini",
-   "pass": 143,
+   "pass": 144,
    "n": 148,
-   "ran": 148,
-   "rate": 0.966,
+   "ran": 147,
+   "status": "partial",
+   "rate": 0.98,
    "ci95": [
-    0.923,
-    0.985
+    0.942,
+    0.993
    ],
-   "answered": 147,
+   "answered": 146,
    "endings": {
-    "answer": 147,
+    "answer": 146,
     "turn_limit": 0,
     "length": 0,
     "format": 1
    },
-   "calls": 2.68,
+   "calls": 2.69,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.0,
-   "output_tokens": 640,
-   "input_tokens": 5266,
+   "output_tokens": 637,
+   "input_tokens": 5284,
    "seconds": 6.1,
    "usd_per_item": 0.00029,
    "usd_per_pass": 0.0003,
@@ -339,27 +351,28 @@
   {
    "setup": "closed",
    "model": "openrouter:thinkingmachines/inkling-2-mini",
-   "pass": 56,
+   "pass": 57,
    "n": 148,
-   "ran": 148,
-   "rate": 0.378,
+   "ran": 147,
+   "status": "partial",
+   "rate": 0.388,
    "ci95": [
-    0.304,
-    0.459
+    0.313,
+    0.468
    ],
    "answered": 107,
    "endings": {
     "answer": 107,
     "turn_limit": 0,
     "length": 0,
-    "format": 41
+    "format": 40
    },
    "calls": 0.0,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.0,
-   "output_tokens": 3193,
+   "output_tokens": 3161,
    "input_tokens": 119,
-   "seconds": 22.6,
+   "seconds": 22.1,
    "usd_per_item": 0.00061,
    "usd_per_pass": 0.0016,
    "pass_hat_k": null
@@ -367,17 +380,18 @@
   {
    "setup": "guided",
    "model": "openrouter:thinkingmachines/inkling-2-mini",
-   "pass": 142,
+   "pass": 146,
    "n": 148,
-   "ran": 148,
-   "rate": 0.959,
+   "ran": 147,
+   "status": "partial",
+   "rate": 0.993,
    "ci95": [
-    0.914,
-    0.981
+    0.962,
+    0.999
    ],
-   "answered": 148,
+   "answered": 147,
    "endings": {
-    "answer": 148,
+    "answer": 147,
     "turn_limit": 0,
     "length": 0,
     "format": 0
@@ -385,8 +399,8 @@
    "calls": 2.93,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.002,
-   "output_tokens": 494,
-   "input_tokens": 10406,
+   "output_tokens": 492,
+   "input_tokens": 10423,
    "seconds": 5.9,
    "usd_per_item": 0.00032,
    "usd_per_pass": 0.0003,
@@ -395,17 +409,18 @@
   {
    "setup": "sql",
    "model": "openrouter:thinkingmachines/inkling-2-mini",
-   "pass": 142,
+   "pass": 147,
    "n": 148,
-   "ran": 148,
-   "rate": 0.959,
+   "ran": 147,
+   "status": "partial",
+   "rate": 1.0,
    "ci95": [
-    0.914,
-    0.981
+    0.975,
+    1.0
    ],
-   "answered": 148,
+   "answered": 147,
    "endings": {
-    "answer": 148,
+    "answer": 147,
     "turn_limit": 0,
     "length": 0,
     "format": 0
@@ -413,8 +428,8 @@
    "calls": 2.51,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.008,
-   "output_tokens": 667,
-   "input_tokens": 5412,
+   "output_tokens": 659,
+   "input_tokens": 5408,
    "seconds": 5.4,
    "usd_per_item": 0.0003,
    "usd_per_pass": 0.0003,
@@ -428,10 +443,11 @@
    "pass": 16,
    "n": 51,
    "ran": 47,
-   "rate": 0.314,
+   "status": "partial",
+   "rate": 0.34,
    "ci95": [
-    0.203,
-    0.45
+    0.222,
+    0.483
    ],
    "answered": 19,
    "endings": {
@@ -456,6 +472,7 @@
    "pass": 5,
    "n": 51,
    "ran": 51,
+   "status": "complete",
    "rate": 0.098,
    "ci95": [
     0.043,
@@ -484,6 +501,7 @@
    "pass": 23,
    "n": 51,
    "ran": 51,
+   "status": "complete",
    "rate": 0.451,
    "ci95": [
     0.323,
@@ -512,10 +530,11 @@
    "pass": 6,
    "n": 51,
    "ran": 45,
-   "rate": 0.118,
+   "status": "partial",
+   "rate": 0.133,
    "ci95": [
-    0.055,
-    0.234
+    0.063,
+    0.262
    ],
    "answered": 31,
    "endings": {
@@ -540,6 +559,7 @@
    "pass": 0,
    "n": 51,
    "ran": 51,
+   "status": "complete",
    "rate": 0.0,
    "ci95": [
     0.0,
@@ -568,6 +588,7 @@
    "pass": 33,
    "n": 51,
    "ran": 51,
+   "status": "complete",
    "rate": 0.647,
    "ci95": [
     0.51,
@@ -588,16 +609,7 @@
    "seconds": 12.1,
    "usd_per_item": 0.00156,
    "usd_per_pass": 0.0024,
-   "pass_hat_k": {
-    "k": 2,
-    "items": 32,
-    "pass_hat_k": 0.438,
-    "pass_at_k": 0.875,
-    "per_run": [
-     0.625,
-     0.688
-    ]
-   }
+   "pass_hat_k": null
   },
   {
    "setup": "closed",
@@ -605,6 +617,7 @@
    "pass": 4,
    "n": 51,
    "ran": 51,
+   "status": "complete",
    "rate": 0.078,
    "ci95": [
     0.031,
@@ -633,6 +646,7 @@
    "pass": 34,
    "n": 51,
    "ran": 51,
+   "status": "complete",
    "rate": 0.667,
    "ci95": [
     0.53,
@@ -661,10 +675,11 @@
    "pass": 15,
    "n": 51,
    "ran": 31,
-   "rate": 0.294,
+   "status": "partial",
+   "rate": 0.484,
    "ci95": [
-    0.187,
-    0.43
+    0.32,
+    0.652
    ],
    "answered": 20,
    "endings": {
@@ -689,6 +704,7 @@
    "pass": 4,
    "n": 51,
    "ran": 51,
+   "status": "complete",
    "rate": 0.078,
    "ci95": [
     0.031,
@@ -717,10 +733,11 @@
    "pass": 22,
    "n": 51,
    "ran": 35,
-   "rate": 0.431,
+   "status": "partial",
+   "rate": 0.629,
    "ci95": [
-    0.305,
-    0.567
+    0.463,
+    0.768
    ],
    "answered": 25,
    "endings": {
@@ -742,13 +759,14 @@
   {
    "setup": "analyst",
    "model": "openrouter:qwen/qwen4-35b-a3b",
-   "pass": 45,
+   "pass": 44,
    "n": 51,
    "ran": 51,
-   "rate": 0.882,
+   "status": "complete",
+   "rate": 0.863,
    "ci95": [
-    0.766,
-    0.945
+    0.743,
+    0.932
    ],
    "answered": 51,
    "endings": {
@@ -764,17 +782,8 @@
    "input_tokens": 21855,
    "seconds": 13.6,
    "usd_per_item": 0.00092,
-   "usd_per_pass": 0.001,
-   "pass_hat_k": {
-    "k": 2,
-    "items": 51,
-    "pass_hat_k": 0.882,
-    "pass_at_k": 1.0,
-    "per_run": [
-     0.882,
-     1.0
-    ]
-   }
+   "usd_per_pass": 0.0011,
+   "pass_hat_k": null
   },
   {
    "setup": "closed",
@@ -782,6 +791,7 @@
    "pass": 8,
    "n": 51,
    "ran": 51,
+   "status": "complete",
    "rate": 0.157,
    "ci95": [
     0.082,
@@ -807,13 +817,14 @@
   {
    "setup": "solver",
    "model": "openrouter:qwen/qwen4-35b-a3b",
-   "pass": 50,
+   "pass": 48,
    "n": 51,
    "ran": 51,
-   "rate": 0.98,
+   "status": "complete",
+   "rate": 0.941,
    "ci95": [
-    0.897,
-    0.997
+    0.841,
+    0.98
    ],
    "answered": 51,
    "endings": {
@@ -833,10 +844,10 @@
    "pass_hat_k": {
     "k": 2,
     "items": 51,
-    "pass_hat_k": 0.961,
+    "pass_hat_k": 0.922,
     "pass_at_k": 1.0,
     "per_run": [
-     0.98,
+     0.941,
      0.98
     ]
    }
@@ -849,6 +860,7 @@
    "pass": 18,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.72,
    "ci95": [
     0.524,
@@ -877,6 +889,7 @@
    "pass": 14,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.56,
    "ci95": [
     0.371,
@@ -905,6 +918,7 @@
    "pass": 15,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.6,
    "ci95": [
     0.407,
@@ -933,6 +947,7 @@
    "pass": 14,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.56,
    "ci95": [
     0.371,
@@ -957,24 +972,54 @@
     "k": 3,
     "items": 25,
     "pass_hat_k": 0.24,
-    "pass_at_k": 0.8,
+    "pass_at_k": 0.76,
     "per_run": [
      0.56,
-     0.64,
+     0.6,
      0.52
     ]
    }
   },
   {
-   "setup": "discover-dense~idx2",
+   "setup": "discover-dense~h2",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 16,
+   "pass": 18,
    "n": 25,
    "ran": 25,
-   "rate": 0.64,
+   "status": "complete",
+   "rate": 0.72,
    "ci95": [
-    0.445,
-    0.798
+    0.524,
+    0.857
+   ],
+   "answered": 25,
+   "endings": {
+    "answer": 25,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 5.12,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3664,
+   "input_tokens": 27112,
+   "seconds": 9.9,
+   "usd_per_item": 0.00115,
+   "usd_per_pass": 0.0016,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "discover-dense~idx2",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 15,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.6,
+   "ci95": [
+    0.407,
+    0.766
    ],
    "answered": 25,
    "endings": {
@@ -990,19 +1035,20 @@
    "input_tokens": 32099,
    "seconds": 12.4,
    "usd_per_item": 0.00135,
-   "usd_per_pass": 0.0021,
+   "usd_per_pass": 0.0022,
    "pass_hat_k": null
   },
   {
    "setup": "discover-graph",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 13,
+   "pass": 12,
    "n": 25,
    "ran": 25,
-   "rate": 0.52,
+   "status": "complete",
+   "rate": 0.48,
    "ci95": [
-    0.335,
-    0.7
+    0.3,
+    0.665
    ],
    "answered": 17,
    "endings": {
@@ -1018,19 +1064,20 @@
    "input_tokens": 57155,
    "seconds": 12.4,
    "usd_per_item": 0.00181,
-   "usd_per_pass": 0.0035,
+   "usd_per_pass": 0.0038,
    "pass_hat_k": null
   },
   {
    "setup": "discover-graph~c28",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 17,
+   "pass": 16,
    "n": 25,
    "ran": 25,
-   "rate": 0.68,
+   "status": "complete",
+   "rate": 0.64,
    "ci95": [
-    0.484,
-    0.828
+    0.445,
+    0.798
    ],
    "answered": 23,
    "endings": {
@@ -1046,7 +1093,7 @@
    "input_tokens": 57116,
    "seconds": 16.9,
    "usd_per_item": 0.00166,
-   "usd_per_pass": 0.0024,
+   "usd_per_pass": 0.0026,
    "pass_hat_k": null
   },
   {
@@ -1055,6 +1102,7 @@
    "pass": 12,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.48,
    "ci95": [
     0.3,
@@ -1083,6 +1131,7 @@
    "pass": 9,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.36,
    "ci95": [
     0.202,
@@ -1111,6 +1160,7 @@
    "pass": 19,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.76,
    "ci95": [
     0.566,
@@ -1139,6 +1189,7 @@
    "pass": 0,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.0,
    "ci95": [
     0.0,
@@ -1167,6 +1218,7 @@
    "pass": 0,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.0,
    "ci95": [
     0.0,
@@ -1192,13 +1244,14 @@
   {
    "setup": "discover-program",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 20,
+   "pass": 19,
    "n": 25,
    "ran": 25,
-   "rate": 0.8,
+   "status": "complete",
+   "rate": 0.76,
    "ci95": [
-    0.609,
-    0.911
+    0.566,
+    0.885
    ],
    "answered": 24,
    "endings": {
@@ -1216,27 +1269,57 @@
    "usd_per_item": 0.0011,
    "usd_per_pass": 0.0014,
    "pass_hat_k": {
-    "k": 3,
+    "k": 2,
     "items": 25,
-    "pass_hat_k": 0.52,
-    "pass_at_k": 0.92,
+    "pass_hat_k": 0.56,
+    "pass_at_k": 0.88,
     "per_run": [
-     0.8,
      0.76,
      0.68
-    ]
+    ],
+    "note": "runs r1 used a different setup (prompt, tools or limits) and are left out"
    }
+  },
+  {
+   "setup": "discover-program~h2",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 20,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.8,
+   "ci95": [
+    0.609,
+    0.911
+   ],
+   "answered": 25,
+   "endings": {
+    "answer": 25,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 2.76,
+   "repeated_call_share": 0.087,
+   "tool_error_share": 0.058,
+   "output_tokens": 4192,
+   "input_tokens": 17782,
+   "seconds": 9.4,
+   "usd_per_item": 0.00112,
+   "usd_per_pass": 0.0014,
+   "pass_hat_k": null
   },
   {
    "setup": "discover-search",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 14,
+   "pass": 13,
    "n": 25,
    "ran": 25,
-   "rate": 0.56,
+   "status": "complete",
+   "rate": 0.52,
    "ci95": [
-    0.371,
-    0.733
+    0.335,
+    0.7
    ],
    "answered": 20,
    "endings": {
@@ -1252,7 +1335,7 @@
    "input_tokens": 33271,
    "seconds": 12.9,
    "usd_per_item": 0.00143,
-   "usd_per_pass": 0.0025,
+   "usd_per_pass": 0.0027,
    "pass_hat_k": null
   },
   {
@@ -1261,6 +1344,7 @@
    "pass": 14,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.56,
    "ci95": [
     0.371,
@@ -1289,6 +1373,7 @@
    "pass": 16,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.64,
    "ci95": [
     0.445,
@@ -1317,6 +1402,7 @@
    "pass": 11,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.44,
    "ci95": [
     0.267,
@@ -1342,13 +1428,14 @@
   {
    "setup": "discover-vector~idx2",
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
-   "pass": 17,
+   "pass": 16,
    "n": 25,
    "ran": 25,
-   "rate": 0.68,
+   "status": "complete",
+   "rate": 0.64,
    "ci95": [
-    0.484,
-    0.828
+    0.445,
+    0.798
    ],
    "answered": 24,
    "endings": {
@@ -1364,7 +1451,7 @@
    "input_tokens": 31318,
    "seconds": 11.3,
    "usd_per_item": 0.00131,
-   "usd_per_pass": 0.0019,
+   "usd_per_pass": 0.002,
    "pass_hat_k": null
   },
   {
@@ -1373,6 +1460,7 @@
    "pass": 17,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.68,
    "ci95": [
     0.484,
@@ -1401,6 +1489,7 @@
    "pass": 12,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.48,
    "ci95": [
     0.3,
@@ -1429,6 +1518,7 @@
    "pass": 15,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.6,
    "ci95": [
     0.407,
@@ -1457,6 +1547,7 @@
    "pass": 20,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.8,
    "ci95": [
     0.609,
@@ -1485,6 +1576,7 @@
    "pass": 18,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.72,
    "ci95": [
     0.524,
@@ -1513,6 +1605,7 @@
    "pass": 22,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.88,
    "ci95": [
     0.7,
@@ -1538,13 +1631,14 @@
   {
    "setup": "discover-loop",
    "model": "openrouter:qwen/qwen4-35b-a3b",
-   "pass": 21,
+   "pass": 20,
    "n": 25,
    "ran": 25,
-   "rate": 0.84,
+   "status": "complete",
+   "rate": 0.8,
    "ci95": [
-    0.653,
-    0.936
+    0.609,
+    0.911
    ],
    "answered": 25,
    "endings": {
@@ -1560,7 +1654,7 @@
    "input_tokens": 22579,
    "seconds": 38.9,
    "usd_per_item": 0.00248,
-   "usd_per_pass": 0.0029,
+   "usd_per_pass": 0.0031,
    "pass_hat_k": null
   },
   {
@@ -1569,6 +1663,7 @@
    "pass": 0,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.0,
    "ci95": [
     0.0,
@@ -1597,10 +1692,11 @@
    "pass": 19,
    "n": 25,
    "ran": 24,
-   "rate": 0.76,
+   "status": "partial",
+   "rate": 0.792,
    "ci95": [
-    0.566,
-    0.885
+    0.595,
+    0.908
    ],
    "answered": 23,
    "endings": {
@@ -1625,6 +1721,7 @@
    "pass": 22,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.88,
    "ci95": [
     0.7,
@@ -1653,6 +1750,7 @@
    "pass": 15,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.6,
    "ci95": [
     0.407,
@@ -1681,6 +1779,7 @@
    "pass": 18,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.72,
    "ci95": [
     0.524,
@@ -1709,10 +1808,11 @@
    "pass": 14,
    "n": 25,
    "ran": 24,
-   "rate": 0.56,
+   "status": "partial",
+   "rate": 0.583,
    "ci95": [
-    0.371,
-    0.733
+    0.388,
+    0.755
    ],
    "answered": 20,
    "endings": {
@@ -1737,10 +1837,11 @@
    "pass": 0,
    "n": 25,
    "ran": 5,
+   "status": "partial",
    "rate": 0.0,
    "ci95": [
     0.0,
-    0.133
+    0.434
    ],
    "answered": 0,
    "endings": {
@@ -1765,10 +1866,11 @@
    "pass": 0,
    "n": 25,
    "ran": 5,
+   "status": "partial",
    "rate": 0.0,
    "ci95": [
     0.0,
-    0.133
+    0.434
    ],
    "answered": 0,
    "endings": {
@@ -1793,6 +1895,7 @@
    "pass": 3,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.12,
    "ci95": [
     0.042,
@@ -1821,10 +1924,11 @@
    "pass": 6,
    "n": 25,
    "ran": 23,
-   "rate": 0.24,
+   "status": "partial",
+   "rate": 0.261,
    "ci95": [
-    0.115,
-    0.434
+    0.125,
+    0.465
    ],
    "answered": 9,
    "endings": {
@@ -1849,6 +1953,7 @@
    "pass": 11,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.44,
    "ci95": [
     0.267,
@@ -1877,6 +1982,7 @@
    "pass": 0,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.0,
    "ci95": [
     0.0,
@@ -1905,6 +2011,7 @@
    "pass": 12,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.48,
    "ci95": [
     0.3,
@@ -1933,6 +2040,7 @@
    "pass": 0,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.0,
    "ci95": [
     0.0,
@@ -1961,6 +2069,7 @@
    "pass": 2,
    "n": 25,
    "ran": 25,
+   "status": "complete",
    "rate": 0.08,
    "ci95": [
     0.022,
@@ -1991,10 +2100,11 @@
    "pass": 0,
    "n": 22,
    "ran": 3,
+   "status": "partial",
    "rate": 0.0,
    "ci95": [
     0.0,
-    0.149
+    0.562
    ],
    "answered": 0,
    "endings": {
@@ -2019,6 +2129,7 @@
    "pass": 3,
    "n": 22,
    "ran": 22,
+   "status": "complete",
    "rate": 0.136,
    "ci95": [
     0.047,
@@ -2047,6 +2158,7 @@
    "pass": 7,
    "n": 22,
    "ran": 22,
+   "status": "complete",
    "rate": 0.318,
    "ci95": [
     0.164,
@@ -2075,6 +2187,7 @@
    "pass": 4,
    "n": 22,
    "ran": 22,
+   "status": "complete",
    "rate": 0.182,
    "ci95": [
     0.073,
@@ -2103,6 +2216,7 @@
    "pass": 1,
    "n": 22,
    "ran": 22,
+   "status": "complete",
    "rate": 0.045,
    "ci95": [
     0.008,
@@ -2131,6 +2245,7 @@
    "pass": 7,
    "n": 22,
    "ran": 22,
+   "status": "complete",
    "rate": 0.318,
    "ci95": [
     0.164,
@@ -2159,6 +2274,7 @@
    "pass": 2,
    "n": 22,
    "ran": 22,
+   "status": "complete",
    "rate": 0.091,
    "ci95": [
     0.025,
@@ -2182,31 +2298,90 @@
    "pass_hat_k": null
   },
   {
+   "setup": "decide-graph",
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "pass": 10,
+   "n": 22,
+   "ran": 16,
+   "status": "partial",
+   "rate": 0.625,
+   "ci95": [
+    0.386,
+    0.815
+   ],
+   "answered": 13,
+   "endings": {
+    "answer": 13,
+    "turn_limit": 2,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 35.25,
+   "repeated_call_share": 0.002,
+   "tool_error_share": 0.004,
+   "output_tokens": 10952,
+   "input_tokens": 177939,
+   "seconds": 102.1,
+   "usd_per_item": 0.00892,
+   "usd_per_pass": 0.0143,
+   "pass_hat_k": null
+  },
+  {
    "setup": "decide-hybrid",
    "model": "openrouter:qwen/qwen4-35b-a3b",
    "pass": 7,
    "n": 22,
-   "ran": 21,
+   "ran": 22,
+   "status": "complete",
    "rate": 0.318,
    "ci95": [
     0.164,
     0.527
    ],
-   "answered": 15,
+   "answered": 16,
    "endings": {
-    "answer": 15,
+    "answer": 16,
     "turn_limit": 1,
     "length": 5,
     "format": 0
    },
-   "calls": 19.19,
+   "calls": 20.18,
    "repeated_call_share": 0.0,
    "tool_error_share": 0.0,
-   "output_tokens": 13589,
-   "input_tokens": 112876,
-   "seconds": 88.7,
-   "usd_per_item": 0.00769,
-   "usd_per_pass": 0.0231,
+   "output_tokens": 14197,
+   "input_tokens": 115200,
+   "seconds": 94.0,
+   "usd_per_item": 0.00805,
+   "usd_per_pass": 0.0253,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "decide-kgrag",
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "pass": 9,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.409,
+   "ci95": [
+    0.233,
+    0.613
+   ],
+   "answered": 14,
+   "endings": {
+    "answer": 14,
+    "turn_limit": 1,
+    "length": 7,
+    "format": 0
+   },
+   "calls": 19.14,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.002,
+   "output_tokens": 14265,
+   "input_tokens": 150104,
+   "seconds": 93.9,
+   "usd_per_item": 0.0096,
+   "usd_per_pass": 0.0235,
    "pass_hat_k": null
   },
   {
@@ -2215,10 +2390,11 @@
    "pass": 0,
    "n": 22,
    "ran": 3,
+   "status": "partial",
    "rate": 0.0,
    "ci95": [
     0.0,
-    0.149
+    0.562
    ],
    "answered": 0,
    "endings": {
@@ -2243,6 +2419,7 @@
    "pass": 9,
    "n": 22,
    "ran": 22,
+   "status": "complete",
    "rate": 0.409,
    "ci95": [
     0.233,
@@ -2263,6 +2440,766 @@
    "seconds": 81.1,
    "usd_per_item": 0.00663,
    "usd_per_pass": 0.0162,
+   "pass_hat_k": null
+  }
+ ],
+ "analytics": [
+  {
+   "setup": "analyst",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 5,
+   "n": 11,
+   "ran": 11,
+   "status": "complete",
+   "rate": 0.455,
+   "ci95": [
+    0.213,
+    0.72
+   ],
+   "answered": 9,
+   "endings": {
+    "answer": 9,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 2
+   },
+   "calls": 1.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.091,
+   "output_tokens": 654,
+   "input_tokens": 11709,
+   "seconds": 4.6,
+   "usd_per_item": 0.00064,
+   "usd_per_pass": 0.0014,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "bespoke",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 4,
+   "n": 11,
+   "ran": 11,
+   "status": "complete",
+   "rate": 0.364,
+   "ci95": [
+    0.152,
+    0.646
+   ],
+   "answered": 7,
+   "endings": {
+    "answer": 7,
+    "turn_limit": 1,
+    "length": 0,
+    "format": 3
+   },
+   "calls": 1.18,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.154,
+   "output_tokens": 477,
+   "input_tokens": 4096,
+   "seconds": 2.4,
+   "usd_per_item": 0.0002,
+   "usd_per_pass": 0.0006,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "closed",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 4,
+   "n": 11,
+   "ran": 11,
+   "status": "complete",
+   "rate": 0.364,
+   "ci95": [
+    0.152,
+    0.646
+   ],
+   "answered": 9,
+   "endings": {
+    "answer": 9,
+    "turn_limit": 0,
+    "length": 1,
+    "format": 1
+   },
+   "calls": 0.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 2412,
+   "input_tokens": 198,
+   "seconds": 9.0,
+   "usd_per_item": 0.00044,
+   "usd_per_pass": 0.0012,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "analyst",
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "pass": 11,
+   "n": 11,
+   "ran": 11,
+   "status": "complete",
+   "rate": 1.0,
+   "ci95": [
+    0.741,
+    1.0
+   ],
+   "answered": 11,
+   "endings": {
+    "answer": 11,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 2.18,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.083,
+   "output_tokens": 468,
+   "input_tokens": 10476,
+   "seconds": 7.9,
+   "usd_per_item": 0.00056,
+   "usd_per_pass": 0.0006,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "bespoke",
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "pass": 4,
+   "n": 11,
+   "ran": 11,
+   "status": "complete",
+   "rate": 0.364,
+   "ci95": [
+    0.152,
+    0.646
+   ],
+   "answered": 10,
+   "endings": {
+    "answer": 11,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 7.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.312,
+   "output_tokens": 2422,
+   "input_tokens": 9341,
+   "seconds": 20.9,
+   "usd_per_item": 0.00124,
+   "usd_per_pass": 0.0034,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "closed",
+   "model": "openrouter:qwen/qwen4-35b-a3b",
+   "pass": 5,
+   "n": 11,
+   "ran": 11,
+   "status": "complete",
+   "rate": 0.455,
+   "ci95": [
+    0.213,
+    0.72
+   ],
+   "answered": 10,
+   "endings": {
+    "answer": 10,
+    "turn_limit": 0,
+    "length": 1,
+    "format": 0
+   },
+   "calls": 0.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 2724,
+   "input_tokens": 206,
+   "seconds": 14.6,
+   "usd_per_item": 0.00094,
+   "usd_per_pass": 0.0021,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "analyst",
+   "model": "openrouter:thinkingmachines/inkling-2-mini",
+   "pass": 10,
+   "n": 11,
+   "ran": 10,
+   "status": "partial",
+   "rate": 1.0,
+   "ci95": [
+    0.722,
+    1.0
+   ],
+   "answered": 10,
+   "endings": {
+    "answer": 10,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 3.9,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.026,
+   "output_tokens": 1124,
+   "input_tokens": 20560,
+   "seconds": 10.0,
+   "usd_per_item": 0.00082,
+   "usd_per_pass": 0.0008,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "bespoke",
+   "model": "openrouter:thinkingmachines/inkling-2-mini",
+   "pass": 1,
+   "n": 11,
+   "ran": 8,
+   "status": "partial",
+   "rate": 0.125,
+   "ci95": [
+    0.022,
+    0.471
+   ],
+   "answered": 3,
+   "endings": {
+    "answer": 3,
+    "turn_limit": 5,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 7.75,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.161,
+   "output_tokens": 3606,
+   "input_tokens": 31453,
+   "seconds": 26.4,
+   "usd_per_item": 0.00192,
+   "usd_per_pass": 0.0154,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "closed",
+   "model": "openrouter:thinkingmachines/inkling-2-mini",
+   "pass": 3,
+   "n": 11,
+   "ran": 11,
+   "status": "complete",
+   "rate": 0.273,
+   "ci95": [
+    0.097,
+    0.566
+   ],
+   "answered": 8,
+   "endings": {
+    "answer": 8,
+    "turn_limit": 0,
+    "length": 3,
+    "format": 0
+   },
+   "calls": 0.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 4055,
+   "input_tokens": 209,
+   "seconds": 23.6,
+   "usd_per_item": 0.00166,
+   "usd_per_pass": 0.0061,
+   "pass_hat_k": null
+  }
+ ],
+ "decide-v2": [
+  {
+   "setup": "decide-graph",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 2,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.091,
+   "ci95": [
+    0.025,
+    0.278
+   ],
+   "answered": 14,
+   "endings": {
+    "answer": 14,
+    "turn_limit": 8,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 10.82,
+   "repeated_call_share": 0.013,
+   "tool_error_share": 0.067,
+   "output_tokens": 3201,
+   "input_tokens": 54716,
+   "seconds": 13.5,
+   "usd_per_item": 0.00149,
+   "usd_per_pass": 0.0164,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "decide-hybrid",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 5,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.227,
+   "ci95": [
+    0.101,
+    0.434
+   ],
+   "answered": 22,
+   "endings": {
+    "answer": 22,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 4.05,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 2766,
+   "input_tokens": 21823,
+   "seconds": 9.1,
+   "usd_per_item": 0.00096,
+   "usd_per_pass": 0.0042,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "decide-hybrid~h2",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 5,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.227,
+   "ci95": [
+    0.101,
+    0.434
+   ],
+   "answered": 20,
+   "endings": {
+    "answer": 20,
+    "turn_limit": 0,
+    "length": 2,
+    "format": 0
+   },
+   "calls": 4.91,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 3491,
+   "input_tokens": 28859,
+   "seconds": 61.8,
+   "usd_per_item": 0.00119,
+   "usd_per_pass": 0.0052,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "decide-kgrag",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 5,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.227,
+   "ci95": [
+    0.101,
+    0.434
+   ],
+   "answered": 22,
+   "endings": {
+    "answer": 22,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 4.14,
+   "repeated_call_share": 0.055,
+   "tool_error_share": 0.0,
+   "output_tokens": 3358,
+   "input_tokens": 40154,
+   "seconds": 9.7,
+   "usd_per_item": 0.00148,
+   "usd_per_pass": 0.0065,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "decide-memory",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 1,
+   "n": 22,
+   "ran": 19,
+   "status": "partial",
+   "rate": 0.053,
+   "ci95": [
+    0.009,
+    0.246
+   ],
+   "answered": 14,
+   "endings": {
+    "answer": 14,
+    "turn_limit": 0,
+    "length": 3,
+    "format": 2
+   },
+   "calls": 0.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 1549,
+   "input_tokens": 597,
+   "seconds": 6.0,
+   "usd_per_item": 0.00034,
+   "usd_per_pass": 0.0065,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "decide-program",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 8,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.364,
+   "ci95": [
+    0.197,
+    0.57
+   ],
+   "answered": 21,
+   "endings": {
+    "answer": 21,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 2.18,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.438,
+   "output_tokens": 3580,
+   "input_tokens": 12480,
+   "seconds": 71.9,
+   "usd_per_item": 0.00095,
+   "usd_per_pass": 0.0026,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "decide-program~h2",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 8,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.364,
+   "ci95": [
+    0.197,
+    0.57
+   ],
+   "answered": 19,
+   "endings": {
+    "answer": 19,
+    "turn_limit": 0,
+    "length": 3,
+    "format": 0
+   },
+   "calls": 2.05,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.378,
+   "output_tokens": 6490,
+   "input_tokens": 15578,
+   "seconds": 13.4,
+   "usd_per_item": 0.00145,
+   "usd_per_pass": 0.004,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "decide-search",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 7,
+   "n": 22,
+   "ran": 22,
+   "status": "complete",
+   "rate": 0.318,
+   "ci95": [
+    0.164,
+    0.527
+   ],
+   "answered": 14,
+   "endings": {
+    "answer": 14,
+    "turn_limit": 8,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 9.09,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.005,
+   "output_tokens": 2833,
+   "input_tokens": 35032,
+   "seconds": 12.2,
+   "usd_per_item": 0.00115,
+   "usd_per_pass": 0.0036,
+   "pass_hat_k": null
+  }
+ ],
+ "discovery-v2": [
+  {
+   "setup": "discover-agenticrag",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 1,
+   "n": 25,
+   "ran": 18,
+   "status": "partial",
+   "rate": 0.056,
+   "ci95": [
+    0.01,
+    0.258
+   ],
+   "answered": 3,
+   "endings": {
+    "answer": 3,
+    "turn_limit": 13,
+    "length": 1,
+    "format": 1
+   },
+   "calls": 14.39,
+   "repeated_call_share": 0.019,
+   "tool_error_share": 0.004,
+   "output_tokens": 2106,
+   "input_tokens": 76969,
+   "seconds": 22.7,
+   "usd_per_item": 0.00401,
+   "usd_per_pass": 0.0722,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "discover-agenticrag~h2",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 12,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.48,
+   "ci95": [
+    0.3,
+    0.665
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 10.08,
+   "repeated_call_share": 0.012,
+   "tool_error_share": 0.012,
+   "output_tokens": 3068,
+   "input_tokens": 61424,
+   "seconds": 15.1,
+   "usd_per_item": 0.0023,
+   "usd_per_pass": 0.0048,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "discover-dense",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 4,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.16,
+   "ci95": [
+    0.064,
+    0.347
+   ],
+   "answered": 12,
+   "endings": {
+    "answer": 12,
+    "turn_limit": 13,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 9.4,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.0,
+   "output_tokens": 1823,
+   "input_tokens": 52200,
+   "seconds": 12.9,
+   "usd_per_item": 0.00278,
+   "usd_per_pass": 0.0174,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "discover-dense~h2",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 7,
+   "n": 25,
+   "ran": 23,
+   "status": "partial",
+   "rate": 0.304,
+   "ci95": [
+    0.156,
+    0.509
+   ],
+   "answered": 20,
+   "endings": {
+    "answer": 20,
+    "turn_limit": 0,
+    "length": 1,
+    "format": 2
+   },
+   "calls": 9.0,
+   "repeated_call_share": 0.0,
+   "tool_error_share": 0.039,
+   "output_tokens": 2707,
+   "input_tokens": 51625,
+   "seconds": 20.2,
+   "usd_per_item": 0.00282,
+   "usd_per_pass": 0.0093,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "discover-program",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 8,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.32,
+   "ci95": [
+    0.172,
+    0.516
+   ],
+   "answered": 15,
+   "endings": {
+    "answer": 15,
+    "turn_limit": 10,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 5.48,
+   "repeated_call_share": 0.124,
+   "tool_error_share": 0.0,
+   "output_tokens": 2348,
+   "input_tokens": 29466,
+   "seconds": 9.1,
+   "usd_per_item": 0.00193,
+   "usd_per_pass": 0.006,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "discover-program~h2",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 15,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.6,
+   "ci95": [
+    0.407,
+    0.766
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 0,
+    "length": 1,
+    "format": 0
+   },
+   "calls": 5.64,
+   "repeated_call_share": 0.191,
+   "tool_error_share": 0.121,
+   "output_tokens": 3030,
+   "input_tokens": 34769,
+   "seconds": 17.2,
+   "usd_per_item": 0.00233,
+   "usd_per_pass": 0.0039,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "discover-spatialrag",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 7,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.28,
+   "ci95": [
+    0.143,
+    0.476
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 3.16,
+   "repeated_call_share": 0.025,
+   "tool_error_share": 0.0,
+   "output_tokens": 1535,
+   "input_tokens": 25551,
+   "seconds": 8.9,
+   "usd_per_item": 0.00151,
+   "usd_per_pass": 0.0054,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "discover-spatialrag~h2",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 12,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.48,
+   "ci95": [
+    0.3,
+    0.665
+   ],
+   "answered": 24,
+   "endings": {
+    "answer": 24,
+    "turn_limit": 0,
+    "length": 0,
+    "format": 1
+   },
+   "calls": 5.8,
+   "repeated_call_share": 0.041,
+   "tool_error_share": 0.0,
+   "output_tokens": 3567,
+   "input_tokens": 60262,
+   "seconds": 21.8,
+   "usd_per_item": 0.0033,
+   "usd_per_pass": 0.0069,
+   "pass_hat_k": null
+  },
+  {
+   "setup": "discover-vector",
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "pass": 2,
+   "n": 25,
+   "ran": 25,
+   "status": "complete",
+   "rate": 0.08,
+   "ci95": [
+    0.022,
+    0.25
+   ],
+   "answered": 9,
+   "endings": {
+    "answer": 9,
+    "turn_limit": 16,
+    "length": 0,
+    "format": 0
+   },
+   "calls": 10.36,
+   "repeated_call_share": 0.008,
+   "tool_error_share": 0.008,
+   "output_tokens": 1863,
+   "input_tokens": 53855,
+   "seconds": 13.2,
+   "usd_per_item": 0.00268,
+   "usd_per_pass": 0.0335,
    "pass_hat_k": null
   }
  ]

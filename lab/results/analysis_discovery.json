@@ -17,6 +17,7 @@
     "discovered": 0.0,
     "lookup": 0.0,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.0,
     "wrong_kind": 0.0,
     "ambiguous": 0.0,
@@ -55,30 +56,31 @@
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "arm": "discover-search",
    "n": 25,
-   "pass": 14,
-   "pass_rate": 0.56,
+   "pass": 13,
+   "pass_rate": 0.52,
    "ci95": [
-    0.371,
-    0.733
+    0.335,
+    0.7
    ],
-   "fit_per_task": 2.48,
-   "discovered_per_task": 2.12,
+   "fit_per_task": 2.32,
+   "discovered_per_task": 1.96,
    "unexpected_per_task": null,
    "status_share": {
-    "discovered": 0.662,
+    "discovered": 0.613,
     "lookup": 0.113,
     "known": 0.0,
+    "chain": 0.037,
     "off_request": 0.075,
-    "wrong_kind": 0.125,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.1,
+    "ambiguous": 0.037,
     "invented": 0.025,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.839,
+   "long_tail_share": 0.828,
    "path_ok_share": 1.0,
-   "stations_per_task": 1.64,
+   "stations_per_task": 1.56,
    "cost_per_task": 0.001427,
-   "cost_per_discovered": 0.000673,
+   "cost_per_discovered": 0.000728,
    "output_tokens_per_task": 3560,
    "reasoning_tokens_per_task": 2761,
    "answered": 20,
@@ -112,24 +114,25 @@
     0.371,
     0.733
    ],
-   "fit_per_task": 2.68,
-   "discovered_per_task": 2.04,
-   "unexpected_per_task": 2.24,
+   "fit_per_task": 2.64,
+   "discovered_per_task": 2.0,
+   "unexpected_per_task": 2.2,
    "status_share": {
-    "discovered": 0.6,
+    "discovered": 0.588,
     "lookup": 0.176,
     "known": 0.012,
+    "chain": 0.012,
     "off_request": 0.106,
     "wrong_kind": 0.071,
     "ambiguous": 0.0,
     "invented": 0.035,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.896,
+   "long_tail_share": 0.894,
    "path_ok_share": 1.0,
-   "stations_per_task": 1.68,
+   "stations_per_task": 1.64,
    "cost_per_task": 0.001424,
-   "cost_per_discovered": 0.000698,
+   "cost_per_discovered": 0.000712,
    "output_tokens_per_task": 3819,
    "reasoning_tokens_per_task": 3153,
    "answered": 22,
@@ -163,24 +166,25 @@
     0.371,
     0.733
    ],
-   "fit_per_task": 2.72,
-   "discovered_per_task": 2.12,
-   "unexpected_per_task": 2.12,
+   "fit_per_task": 2.6,
+   "discovered_per_task": 2.0,
+   "unexpected_per_task": 2.0,
    "status_share": {
-    "discovered": 0.589,
+    "discovered": 0.556,
     "lookup": 0.167,
     "known": 0.0,
+    "chain": 0.033,
     "off_request": 0.167,
-    "wrong_kind": 0.056,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.044,
+    "ambiguous": 0.011,
     "invented": 0.022,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.882,
+   "long_tail_share": 0.877,
    "path_ok_share": 1.0,
-   "stations_per_task": 1.8,
+   "stations_per_task": 1.72,
    "cost_per_task": 0.001392,
-   "cost_per_discovered": 0.000657,
+   "cost_per_discovered": 0.000696,
    "output_tokens_per_task": 3794,
    "reasoning_tokens_per_task": 3105,
    "answered": 24,
@@ -221,6 +225,7 @@
     "discovered": 0.558,
     "lookup": 0.151,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.128,
     "wrong_kind": 0.105,
     "ambiguous": 0.0,
@@ -273,6 +278,7 @@
     "discovered": 0.537,
     "lookup": 0.122,
     "known": 0.098,
+    "chain": 0.0,
     "off_request": 0.146,
     "wrong_kind": 0.073,
     "ambiguous": 0.0,
@@ -317,24 +323,25 @@
     0.445,
     0.798
    ],
-   "fit_per_task": 2.88,
-   "discovered_per_task": 2.52,
-   "unexpected_per_task": 2.56,
+   "fit_per_task": 2.72,
+   "discovered_per_task": 2.4,
+   "unexpected_per_task": 2.4,
    "status_share": {
-    "discovered": 0.677,
+    "discovered": 0.645,
     "lookup": 0.054,
-    "known": 0.043,
+    "known": 0.032,
+    "chain": 0.043,
     "off_request": 0.075,
     "wrong_kind": 0.108,
     "ambiguous": 0.0,
     "invented": 0.043,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.944,
+   "long_tail_share": 0.941,
    "path_ok_share": 1.0,
-   "stations_per_task": 2.24,
+   "stations_per_task": 2.2,
    "cost_per_task": 0.000905,
-   "cost_per_discovered": 0.000359,
+   "cost_per_discovered": 0.000377,
    "output_tokens_per_task": 3127,
    "reasoning_tokens_per_task": 2715,
    "answered": 25,
@@ -367,24 +374,25 @@
     0.524,
     0.857
    ],
-   "fit_per_task": 3.24,
-   "discovered_per_task": 2.52,
-   "unexpected_per_task": 2.6,
+   "fit_per_task": 3.04,
+   "discovered_per_task": 2.32,
+   "unexpected_per_task": 2.4,
    "status_share": {
-    "discovered": 0.724,
+    "discovered": 0.667,
     "lookup": 0.195,
     "known": 0.011,
+    "chain": 0.046,
     "off_request": 0.034,
     "wrong_kind": 0.034,
-    "ambiguous": 0.0,
+    "ambiguous": 0.011,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.889,
+   "long_tail_share": 0.882,
    "path_ok_share": 1.0,
    "stations_per_task": 1.92,
    "cost_per_task": 0.001599,
-   "cost_per_discovered": 0.000635,
+   "cost_per_discovered": 0.000689,
    "output_tokens_per_task": 3681,
    "reasoning_tokens_per_task": 2886,
    "answered": 23,
@@ -413,30 +421,31 @@
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "arm": "discover-graph",
    "n": 25,
-   "pass": 13,
-   "pass_rate": 0.52,
+   "pass": 12,
+   "pass_rate": 0.48,
    "ci95": [
-    0.335,
-    0.7
+    0.3,
+    0.665
    ],
-   "fit_per_task": 2.4,
-   "discovered_per_task": 1.84,
-   "unexpected_per_task": 1.92,
+   "fit_per_task": 2.28,
+   "discovered_per_task": 1.72,
+   "unexpected_per_task": 1.8,
    "status_share": {
-    "discovered": 0.639,
+    "discovered": 0.597,
     "lookup": 0.194,
     "known": 0.0,
+    "chain": 0.028,
     "off_request": 0.056,
-    "wrong_kind": 0.056,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.042,
+    "ambiguous": 0.028,
     "invented": 0.056,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.75,
+   "long_tail_share": 0.737,
    "path_ok_share": 1.0,
    "stations_per_task": 1.32,
    "cost_per_task": 0.001807,
-   "cost_per_discovered": 0.000982,
+   "cost_per_discovered": 0.001051,
    "output_tokens_per_task": 3406,
    "reasoning_tokens_per_task": 2493,
    "answered": 17,
@@ -464,30 +473,31 @@
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "arm": "discover-program",
    "n": 25,
-   "pass": 20,
-   "pass_rate": 0.8,
+   "pass": 19,
+   "pass_rate": 0.76,
    "ci95": [
-    0.609,
-    0.911
+    0.566,
+    0.885
    ],
-   "fit_per_task": 3.96,
-   "discovered_per_task": 3.36,
-   "unexpected_per_task": 3.8,
+   "fit_per_task": 3.6,
+   "discovered_per_task": 3.0,
+   "unexpected_per_task": 3.44,
    "status_share": {
-    "discovered": 0.824,
+    "discovered": 0.735,
     "lookup": 0.147,
     "known": 0.0,
+    "chain": 0.059,
     "off_request": 0.01,
     "wrong_kind": 0.01,
-    "ambiguous": 0.0,
+    "ambiguous": 0.029,
     "invented": 0.01,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.919,
+   "long_tail_share": 0.911,
    "path_ok_share": 1.0,
-   "stations_per_task": 3.44,
+   "stations_per_task": 3.12,
    "cost_per_task": 0.001101,
-   "cost_per_discovered": 0.000328,
+   "cost_per_discovered": 0.000367,
    "output_tokens_per_task": 3650,
    "reasoning_tokens_per_task": 3029,
    "answered": 24,
@@ -521,24 +531,25 @@
     0.566,
     0.885
    ],
-   "fit_per_task": 3.44,
-   "discovered_per_task": 2.56,
-   "unexpected_per_task": 3.04,
+   "fit_per_task": 3.32,
+   "discovered_per_task": 2.44,
+   "unexpected_per_task": 2.92,
    "status_share": {
-    "discovered": 0.667,
+    "discovered": 0.635,
     "lookup": 0.229,
     "known": 0.0,
+    "chain": 0.021,
     "off_request": 0.062,
     "wrong_kind": 0.0,
-    "ambiguous": 0.0,
+    "ambiguous": 0.01,
     "invented": 0.042,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.907,
+   "long_tail_share": 0.904,
    "path_ok_share": 1.0,
-   "stations_per_task": 2.64,
+   "stations_per_task": 2.52,
    "cost_per_task": 0.001296,
-   "cost_per_discovered": 0.000506,
+   "cost_per_discovered": 0.000531,
    "output_tokens_per_task": 3905,
    "reasoning_tokens_per_task": 3298,
    "answered": 25,
@@ -571,24 +582,25 @@
     0.407,
     0.766
    ],
-   "fit_per_task": 2.92,
-   "discovered_per_task": 2.32,
-   "unexpected_per_task": 2.16,
+   "fit_per_task": 2.8,
+   "discovered_per_task": 2.2,
+   "unexpected_per_task": 2.12,
    "status_share": {
-    "discovered": 0.674,
+    "discovered": 0.64,
     "lookup": 0.14,
     "known": 0.035,
+    "chain": 0.023,
     "off_request": 0.058,
     "wrong_kind": 0.081,
-    "ambiguous": 0.0,
+    "ambiguous": 0.012,
     "invented": 0.012,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.863,
+   "long_tail_share": 0.857,
    "path_ok_share": 1.0,
    "stations_per_task": 1.64,
    "cost_per_task": 0.001509,
-   "cost_per_discovered": 0.00065,
+   "cost_per_discovered": 0.000686,
    "output_tokens_per_task": 3997,
    "reasoning_tokens_per_task": 3333,
    "answered": 22,
@@ -614,32 +626,84 @@
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "arm": "discover-dense~h2",
+   "n": 25,
+   "pass": 18,
+   "pass_rate": 0.72,
+   "ci95": [
+    0.524,
+    0.857
+   ],
+   "fit_per_task": 3.08,
+   "discovered_per_task": 2.48,
+   "unexpected_per_task": 2.72,
+   "status_share": {
+    "discovered": 0.633,
+    "lookup": 0.112,
+    "known": 0.041,
+    "chain": 0.041,
+    "off_request": 0.082,
+    "wrong_kind": 0.082,
+    "ambiguous": 0.0,
+    "invented": 0.01,
+    "duplicate": 0.0
+   },
+   "long_tail_share": 0.87,
+   "path_ok_share": 1.0,
+   "stations_per_task": 2.04,
+   "cost_per_task": 0.001149,
+   "cost_per_discovered": 0.000463,
+   "output_tokens_per_task": 3664,
+   "reasoning_tokens_per_task": 3041,
+   "answered": 25,
+   "out_of_tokens": 0,
+   "out_of_calls": 0,
+   "no_parse": 0,
+   "seconds_per_task": 9.9,
+   "calls_per_task": 5.1,
+   "stops": {
+    "answer": 25
+   },
+   "judge": {
+    "curiosity": null,
+    "fit": null,
+    "surprise": null,
+    "explanation": null
+   },
+   "judge_model": "anthropic/claude-haiku-5.5",
+   "judge_n": 0,
+   "judge_best_both_orders": 0,
+   "judge_tasks_agreeing": 7
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "arm": "discover-dense~idx2",
    "n": 25,
-   "pass": 16,
-   "pass_rate": 0.64,
+   "pass": 15,
+   "pass_rate": 0.6,
    "ci95": [
-    0.445,
-    0.798
+    0.407,
+    0.766
    ],
-   "fit_per_task": 3.16,
-   "discovered_per_task": 2.52,
-   "unexpected_per_task": 2.68,
+   "fit_per_task": 3.0,
+   "discovered_per_task": 2.36,
+   "unexpected_per_task": 2.52,
    "status_share": {
-    "discovered": 0.663,
+    "discovered": 0.621,
     "lookup": 0.116,
     "known": 0.053,
+    "chain": 0.042,
     "off_request": 0.053,
     "wrong_kind": 0.063,
     "ambiguous": 0.011,
     "invented": 0.042,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.886,
+   "long_tail_share": 0.88,
    "path_ok_share": 0.987,
-   "stations_per_task": 2.08,
+   "stations_per_task": 2.0,
    "cost_per_task": 0.001349,
-   "cost_per_discovered": 0.000535,
+   "cost_per_discovered": 0.000572,
    "output_tokens_per_task": 4027,
    "reasoning_tokens_per_task": 3345,
    "answered": 25,
@@ -666,30 +730,31 @@
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "arm": "discover-dense~r2",
    "n": 25,
-   "pass": 16,
-   "pass_rate": 0.64,
+   "pass": 15,
+   "pass_rate": 0.6,
    "ci95": [
-    0.445,
-    0.798
+    0.407,
+    0.766
    ],
-   "fit_per_task": 2.96,
-   "discovered_per_task": 2.24,
-   "unexpected_per_task": 2.56,
+   "fit_per_task": 2.84,
+   "discovered_per_task": 2.12,
+   "unexpected_per_task": 2.44,
    "status_share": {
-    "discovered": 0.609,
+    "discovered": 0.576,
     "lookup": 0.185,
     "known": 0.011,
-    "off_request": 0.152,
+    "chain": 0.033,
+    "off_request": 0.141,
     "wrong_kind": 0.011,
-    "ambiguous": 0.0,
+    "ambiguous": 0.011,
     "invented": 0.033,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.959,
+   "long_tail_share": 0.958,
    "path_ok_share": 0.986,
    "stations_per_task": 1.64,
    "cost_per_task": 0.001275,
-   "cost_per_discovered": 0.000569,
+   "cost_per_discovered": 0.000601,
    "output_tokens_per_task": 3839,
    "reasoning_tokens_per_task": 3156,
    "answered": 24,
@@ -723,24 +788,25 @@
     0.335,
     0.7
    ],
-   "fit_per_task": 2.6,
-   "discovered_per_task": 2.08,
-   "unexpected_per_task": 2.28,
+   "fit_per_task": 2.52,
+   "discovered_per_task": 2.0,
+   "unexpected_per_task": 2.2,
    "status_share": {
-    "discovered": 0.591,
+    "discovered": 0.568,
     "lookup": 0.114,
     "known": 0.034,
-    "off_request": 0.148,
+    "chain": 0.011,
+    "off_request": 0.136,
     "wrong_kind": 0.091,
-    "ambiguous": 0.0,
+    "ambiguous": 0.023,
     "invented": 0.023,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.908,
+   "long_tail_share": 0.905,
    "path_ok_share": 1.0,
-   "stations_per_task": 1.56,
+   "stations_per_task": 1.52,
    "cost_per_task": 0.001271,
-   "cost_per_discovered": 0.000611,
+   "cost_per_discovered": 0.000635,
    "output_tokens_per_task": 3641,
    "reasoning_tokens_per_task": 3015,
    "answered": 24,
@@ -768,30 +834,31 @@
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "arm": "discover-graph~c28",
    "n": 25,
-   "pass": 17,
-   "pass_rate": 0.68,
+   "pass": 16,
+   "pass_rate": 0.64,
    "ci95": [
-    0.484,
-    0.828
+    0.445,
+    0.798
    ],
-   "fit_per_task": 3.16,
-   "discovered_per_task": 2.76,
-   "unexpected_per_task": 2.56,
+   "fit_per_task": 3.0,
+   "discovered_per_task": 2.6,
+   "unexpected_per_task": 2.44,
    "status_share": {
-    "discovered": 0.75,
+    "discovered": 0.707,
     "lookup": 0.076,
     "known": 0.033,
+    "chain": 0.022,
     "off_request": 0.0,
-    "wrong_kind": 0.087,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.076,
+    "ambiguous": 0.033,
     "invented": 0.054,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.861,
+   "long_tail_share": 0.853,
    "path_ok_share": 1.0,
-   "stations_per_task": 2.08,
+   "stations_per_task": 2.04,
    "cost_per_task": 0.001662,
-   "cost_per_discovered": 0.000602,
+   "cost_per_discovered": 0.000639,
    "output_tokens_per_task": 3839,
    "reasoning_tokens_per_task": 2565,
    "answered": 23,
@@ -825,24 +892,25 @@
     0.202,
     0.555
    ],
-   "fit_per_task": 2.32,
-   "discovered_per_task": 1.52,
-   "unexpected_per_task": 2.08,
+   "fit_per_task": 2.28,
+   "discovered_per_task": 1.48,
+   "unexpected_per_task": 2.04,
    "status_share": {
-    "discovered": 0.413,
+    "discovered": 0.402,
     "lookup": 0.185,
     "known": 0.033,
-    "off_request": 0.217,
-    "wrong_kind": 0.12,
-    "ambiguous": 0.0,
+    "chain": 0.0,
+    "off_request": 0.207,
+    "wrong_kind": 0.13,
+    "ambiguous": 0.011,
     "invented": 0.033,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.966,
-   "path_ok_share": 0.966,
-   "stations_per_task": 1.72,
+   "long_tail_share": 0.965,
+   "path_ok_share": 0.965,
+   "stations_per_task": 1.68,
    "cost_per_task": 0.000935,
-   "cost_per_discovered": 0.000615,
+   "cost_per_discovered": 0.000632,
    "output_tokens_per_task": 2806,
    "reasoning_tokens_per_task": 2347,
    "answered": 24,
@@ -883,6 +951,7 @@
     "discovered": 0.088,
     "lookup": 0.0,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.143,
     "wrong_kind": 0.121,
     "ambiguous": 0.0,
@@ -918,6 +987,57 @@
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
+   "arm": "discover-program~h2",
+   "n": 25,
+   "pass": 20,
+   "pass_rate": 0.8,
+   "ci95": [
+    0.609,
+    0.911
+   ],
+   "fit_per_task": 3.28,
+   "discovered_per_task": 2.84,
+   "unexpected_per_task": 2.92,
+   "status_share": {
+    "discovered": 0.755,
+    "lookup": 0.117,
+    "known": 0.0,
+    "chain": 0.032,
+    "off_request": 0.0,
+    "wrong_kind": 0.032,
+    "ambiguous": 0.043,
+    "invented": 0.021,
+    "duplicate": 0.0
+   },
+   "long_tail_share": 0.854,
+   "path_ok_share": 1.0,
+   "stations_per_task": 2.84,
+   "cost_per_task": 0.001117,
+   "cost_per_discovered": 0.000393,
+   "output_tokens_per_task": 4192,
+   "reasoning_tokens_per_task": 3513,
+   "answered": 25,
+   "out_of_tokens": 0,
+   "out_of_calls": 0,
+   "no_parse": 0,
+   "seconds_per_task": 9.4,
+   "calls_per_task": 2.8,
+   "stops": {
+    "answer": 25
+   },
+   "judge": {
+    "curiosity": null,
+    "fit": null,
+    "surprise": null,
+    "explanation": null
+   },
+   "judge_model": "anthropic/claude-haiku-5.5",
+   "judge_n": 0,
+   "judge_best_both_orders": 0,
+   "judge_tasks_agreeing": 7
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "arm": "discover-program~r2",
    "n": 25,
    "pass": 19,
@@ -926,24 +1046,25 @@
     0.566,
     0.885
    ],
-   "fit_per_task": 3.36,
-   "discovered_per_task": 3.0,
-   "unexpected_per_task": 2.92,
+   "fit_per_task": 3.16,
+   "discovered_per_task": 2.8,
+   "unexpected_per_task": 2.72,
    "status_share": {
-    "discovered": 0.806,
+    "discovered": 0.753,
     "lookup": 0.086,
     "known": 0.011,
+    "chain": 0.022,
     "off_request": 0.043,
     "wrong_kind": 0.0,
-    "ambiguous": 0.0,
+    "ambiguous": 0.032,
     "invented": 0.054,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.881,
-   "path_ok_share": 0.988,
-   "stations_per_task": 2.84,
+   "long_tail_share": 0.873,
+   "path_ok_share": 0.987,
+   "stations_per_task": 2.68,
    "cost_per_task": 0.001125,
-   "cost_per_discovered": 0.000375,
+   "cost_per_discovered": 0.000402,
    "output_tokens_per_task": 3964,
    "reasoning_tokens_per_task": 3331,
    "answered": 24,
@@ -977,24 +1098,25 @@
     0.484,
     0.828
    ],
-   "fit_per_task": 3.08,
-   "discovered_per_task": 2.68,
-   "unexpected_per_task": 2.76,
+   "fit_per_task": 2.8,
+   "discovered_per_task": 2.4,
+   "unexpected_per_task": 2.48,
    "status_share": {
-    "discovered": 0.691,
+    "discovered": 0.619,
     "lookup": 0.103,
     "known": 0.0,
+    "chain": 0.041,
     "off_request": 0.103,
     "wrong_kind": 0.01,
-    "ambiguous": 0.0,
+    "ambiguous": 0.031,
     "invented": 0.093,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.896,
-   "path_ok_share": 0.974,
-   "stations_per_task": 2.64,
+   "long_tail_share": 0.886,
+   "path_ok_share": 0.971,
+   "stations_per_task": 2.44,
    "cost_per_task": 0.001023,
-   "cost_per_discovered": 0.000382,
+   "cost_per_discovered": 0.000426,
    "output_tokens_per_task": 3810,
    "reasoning_tokens_per_task": 3158,
    "answered": 25,
@@ -1027,20 +1149,21 @@
     0.371,
     0.733
    ],
-   "fit_per_task": 3.04,
+   "fit_per_task": 3.0,
    "discovered_per_task": 2.2,
-   "unexpected_per_task": 2.28,
+   "unexpected_per_task": 2.24,
    "status_share": {
     "discovered": 0.573,
-    "lookup": 0.188,
+    "lookup": 0.177,
     "known": 0.031,
+    "chain": 0.01,
     "off_request": 0.073,
     "wrong_kind": 0.094,
     "ambiguous": 0.0,
     "invented": 0.042,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.816,
+   "long_tail_share": 0.813,
    "path_ok_share": 1.0,
    "stations_per_task": 2.08,
    "cost_per_task": 0.001492,
@@ -1072,30 +1195,31 @@
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "arm": "discover-vector~idx2",
    "n": 25,
-   "pass": 17,
-   "pass_rate": 0.68,
+   "pass": 16,
+   "pass_rate": 0.64,
    "ci95": [
-    0.484,
-    0.828
+    0.445,
+    0.798
    ],
-   "fit_per_task": 2.84,
-   "discovered_per_task": 2.24,
+   "fit_per_task": 2.8,
+   "discovered_per_task": 2.2,
    "unexpected_per_task": 2.36,
    "status_share": {
-    "discovered": 0.622,
+    "discovered": 0.611,
     "lookup": 0.167,
     "known": 0.0,
+    "chain": 0.011,
     "off_request": 0.1,
-    "wrong_kind": 0.1,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.089,
+    "ambiguous": 0.011,
     "invented": 0.011,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.887,
-   "path_ok_share": 0.972,
+   "long_tail_share": 0.886,
+   "path_ok_share": 0.971,
    "stations_per_task": 1.68,
    "cost_per_task": 0.001311,
-   "cost_per_discovered": 0.000585,
+   "cost_per_discovered": 0.000596,
    "output_tokens_per_task": 3701,
    "reasoning_tokens_per_task": 3101,
    "answered": 24,
@@ -1136,6 +1260,7 @@
     "discovered": 0.0,
     "lookup": 0.0,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.0,
     "wrong_kind": 0.0,
     "ambiguous": 0.0,
@@ -1179,24 +1304,25 @@
     0.407,
     0.766
    ],
-   "fit_per_task": 2.76,
-   "discovered_per_task": 2.24,
+   "fit_per_task": 2.6,
+   "discovered_per_task": 2.08,
    "unexpected_per_task": null,
    "status_share": {
-    "discovered": 0.544,
+    "discovered": 0.505,
     "lookup": 0.126,
     "known": 0.0,
+    "chain": 0.019,
     "off_request": 0.184,
     "wrong_kind": 0.146,
-    "ambiguous": 0.0,
+    "ambiguous": 0.019,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.855,
+   "long_tail_share": 0.846,
    "path_ok_share": 1.0,
    "stations_per_task": 1.76,
    "cost_per_task": 0.004499,
-   "cost_per_discovered": 0.002009,
+   "cost_per_discovered": 0.002163,
    "output_tokens_per_task": 8737,
    "reasoning_tokens_per_task": 6857,
    "answered": 22,
@@ -1238,9 +1364,10 @@
     "discovered": 0.617,
     "lookup": 0.064,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.202,
-    "wrong_kind": 0.117,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.106,
+    "ambiguous": 0.011,
     "invented": 0.0,
     "duplicate": 0.0
    },
@@ -1289,9 +1416,10 @@
     "discovered": 0.622,
     "lookup": 0.02,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.122,
-    "wrong_kind": 0.235,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.224,
+    "ambiguous": 0.01,
     "invented": 0.0,
     "duplicate": 0.0
    },
@@ -1333,24 +1461,25 @@
     0.388,
     0.755
    ],
-   "fit_per_task": 2.58,
-   "discovered_per_task": 2.38,
+   "fit_per_task": 2.54,
+   "discovered_per_task": 2.33,
    "unexpected_per_task": 2.0,
    "status_share": {
-    "discovered": 0.626,
+    "discovered": 0.615,
     "lookup": 0.055,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.121,
     "wrong_kind": 0.198,
-    "ambiguous": 0.0,
+    "ambiguous": 0.011,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.935,
+   "long_tail_share": 0.934,
    "path_ok_share": 1.0,
    "stations_per_task": 2.04,
    "cost_per_task": 0.005422,
-   "cost_per_discovered": 0.002283,
+   "cost_per_discovered": 0.002324,
    "output_tokens_per_task": 8960,
    "reasoning_tokens_per_task": 7116,
    "answered": 20,
@@ -1385,24 +1514,25 @@
     0.524,
     0.857
    ],
-   "fit_per_task": 3.28,
-   "discovered_per_task": 3.24,
-   "unexpected_per_task": 2.76,
+   "fit_per_task": 3.2,
+   "discovered_per_task": 3.16,
+   "unexpected_per_task": 2.72,
    "status_share": {
-    "discovered": 0.675,
+    "discovered": 0.658,
     "lookup": 0.008,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.133,
     "wrong_kind": 0.183,
-    "ambiguous": 0.0,
+    "ambiguous": 0.017,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.902,
+   "long_tail_share": 0.9,
    "path_ok_share": 1.0,
-   "stations_per_task": 2.52,
+   "stations_per_task": 2.48,
    "cost_per_task": 0.00458,
-   "cost_per_discovered": 0.001414,
+   "cost_per_discovered": 0.001449,
    "output_tokens_per_task": 7167,
    "reasoning_tokens_per_task": 5385,
    "answered": 25,
@@ -1435,24 +1565,25 @@
     0.524,
     0.857
    ],
-   "fit_per_task": 3.2,
-   "discovered_per_task": 3.0,
-   "unexpected_per_task": 2.44,
+   "fit_per_task": 3.12,
+   "discovered_per_task": 2.92,
+   "unexpected_per_task": 2.36,
    "status_share": {
-    "discovered": 0.625,
+    "discovered": 0.608,
     "lookup": 0.042,
     "known": 0.0,
+    "chain": 0.008,
     "off_request": 0.083,
     "wrong_kind": 0.25,
-    "ambiguous": 0.0,
+    "ambiguous": 0.008,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.875,
+   "long_tail_share": 0.872,
    "path_ok_share": 1.0,
-   "stations_per_task": 2.52,
+   "stations_per_task": 2.44,
    "cost_per_task": 0.003759,
-   "cost_per_discovered": 0.001253,
+   "cost_per_discovered": 0.001287,
    "output_tokens_per_task": 5792,
    "reasoning_tokens_per_task": 4035,
    "answered": 25,
@@ -1485,16 +1616,17 @@
     0.484,
     0.828
    ],
-   "fit_per_task": 3.16,
-   "discovered_per_task": 2.84,
-   "unexpected_per_task": 2.4,
+   "fit_per_task": 3.08,
+   "discovered_per_task": 2.76,
+   "unexpected_per_task": 2.36,
    "status_share": {
-    "discovered": 0.645,
+    "discovered": 0.627,
     "lookup": 0.073,
     "known": 0.0,
-    "off_request": 0.136,
+    "chain": 0.018,
+    "off_request": 0.127,
     "wrong_kind": 0.145,
-    "ambiguous": 0.0,
+    "ambiguous": 0.009,
     "invented": 0.0,
     "duplicate": 0.0
    },
@@ -1502,7 +1634,7 @@
    "path_ok_share": 1.0,
    "stations_per_task": 2.28,
    "cost_per_task": 0.004308,
-   "cost_per_discovered": 0.001517,
+   "cost_per_discovered": 0.001561,
    "output_tokens_per_task": 6933,
    "reasoning_tokens_per_task": 4877,
    "answered": 24,
@@ -1536,24 +1668,25 @@
     0.609,
     0.911
    ],
-   "fit_per_task": 3.64,
-   "discovered_per_task": 3.4,
-   "unexpected_per_task": 2.84,
+   "fit_per_task": 3.56,
+   "discovered_per_task": 3.32,
+   "unexpected_per_task": 2.8,
    "status_share": {
-    "discovered": 0.817,
+    "discovered": 0.798,
     "lookup": 0.058,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.019,
     "wrong_kind": 0.106,
-    "ambiguous": 0.0,
+    "ambiguous": 0.019,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.901,
+   "long_tail_share": 0.899,
    "path_ok_share": 1.0,
-   "stations_per_task": 2.28,
+   "stations_per_task": 2.24,
    "cost_per_task": 0.004231,
-   "cost_per_discovered": 0.001244,
+   "cost_per_discovered": 0.001274,
    "output_tokens_per_task": 7036,
    "reasoning_tokens_per_task": 4760,
    "answered": 22,
@@ -1588,24 +1721,25 @@
     0.7,
     0.958
    ],
-   "fit_per_task": 4.16,
-   "discovered_per_task": 3.88,
-   "unexpected_per_task": 3.52,
+   "fit_per_task": 3.96,
+   "discovered_per_task": 3.68,
+   "unexpected_per_task": 3.36,
    "status_share": {
-    "discovered": 0.808,
+    "discovered": 0.767,
     "lookup": 0.058,
     "known": 0.0,
+    "chain": 0.017,
     "off_request": 0.067,
     "wrong_kind": 0.067,
-    "ambiguous": 0.0,
+    "ambiguous": 0.025,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.981,
+   "long_tail_share": 0.98,
    "path_ok_share": 1.0,
-   "stations_per_task": 3.16,
+   "stations_per_task": 3.0,
    "cost_per_task": 0.002628,
-   "cost_per_discovered": 0.000677,
+   "cost_per_discovered": 0.000714,
    "output_tokens_per_task": 5228,
    "reasoning_tokens_per_task": 3778,
    "answered": 25,
@@ -1632,30 +1766,31 @@
    "model": "openrouter:qwen/qwen4-35b-a3b",
    "arm": "discover-loop",
    "n": 25,
-   "pass": 21,
-   "pass_rate": 0.84,
+   "pass": 20,
+   "pass_rate": 0.8,
    "ci95": [
-    0.653,
-    0.936
+    0.609,
+    0.911
    ],
-   "fit_per_task": 3.8,
-   "discovered_per_task": 3.52,
-   "unexpected_per_task": 3.0,
+   "fit_per_task": 3.48,
+   "discovered_per_task": 3.2,
+   "unexpected_per_task": 2.72,
    "status_share": {
-    "discovered": 0.733,
+    "discovered": 0.667,
     "lookup": 0.058,
     "known": 0.0,
+    "chain": 0.042,
     "off_request": 0.075,
     "wrong_kind": 0.125,
-    "ambiguous": 0.0,
+    "ambiguous": 0.025,
     "invented": 0.008,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.863,
+   "long_tail_share": 0.851,
    "path_ok_share": 1.0,
-   "stations_per_task": 3.16,
+   "stations_per_task": 2.88,
    "cost_per_task": 0.002475,
-   "cost_per_discovered": 0.000703,
+   "cost_per_discovered": 0.000774,
    "output_tokens_per_task": 4750,
    "reasoning_tokens_per_task": 3151,
    "answered": 25,
@@ -1688,24 +1823,25 @@
     0.595,
     0.908
    ],
-   "fit_per_task": 3.67,
-   "discovered_per_task": 3.29,
-   "unexpected_per_task": 2.88,
+   "fit_per_task": 3.54,
+   "discovered_per_task": 3.17,
+   "unexpected_per_task": 2.79,
    "status_share": {
-    "discovered": 0.718,
+    "discovered": 0.691,
     "lookup": 0.082,
     "known": 0.0,
+    "chain": 0.009,
     "off_request": 0.018,
-    "wrong_kind": 0.182,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.173,
+    "ambiguous": 0.027,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.955,
+   "long_tail_share": 0.953,
    "path_ok_share": 1.0,
    "stations_per_task": 2.71,
    "cost_per_task": 0.00321,
-   "cost_per_discovered": 0.000975,
+   "cost_per_discovered": 0.001014,
    "output_tokens_per_task": 6212,
    "reasoning_tokens_per_task": 4204,
    "answered": 23,
@@ -1739,24 +1875,25 @@
     0.7,
     0.958
    ],
-   "fit_per_task": 3.76,
-   "discovered_per_task": 3.52,
-   "unexpected_per_task": 3.12,
+   "fit_per_task": 3.64,
+   "discovered_per_task": 3.4,
+   "unexpected_per_task": 3.04,
    "status_share": {
-    "discovered": 0.752,
+    "discovered": 0.726,
     "lookup": 0.051,
     "known": 0.0,
+    "chain": 0.017,
     "off_request": 0.017,
-    "wrong_kind": 0.179,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.162,
+    "ambiguous": 0.026,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.904,
+   "long_tail_share": 0.901,
    "path_ok_share": 1.0,
-   "stations_per_task": 2.88,
+   "stations_per_task": 2.8,
    "cost_per_task": 0.00304,
-   "cost_per_discovered": 0.000864,
+   "cost_per_discovered": 0.000894,
    "output_tokens_per_task": 5882,
    "reasoning_tokens_per_task": 3724,
    "answered": 25,
@@ -1796,6 +1933,7 @@
     "discovered": 0.133,
     "lookup": 0.0,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.067,
     "wrong_kind": 0.0,
     "ambiguous": 0.067,
@@ -1848,6 +1986,7 @@
     "discovered": 0.0,
     "lookup": 0.0,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.0,
     "wrong_kind": 0.0,
     "ambiguous": 0.0,
@@ -1899,6 +2038,7 @@
     "discovered": 0.0,
     "lookup": 0.0,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.0,
     "wrong_kind": 0.0,
     "ambiguous": 0.0,
@@ -1949,6 +2089,7 @@
     "discovered": 0.0,
     "lookup": 0.0,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.0,
     "wrong_kind": 0.0,
     "ambiguous": 0.0,
@@ -1999,6 +2140,7 @@
     "discovered": 0.6,
     "lookup": 0.267,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.067,
     "wrong_kind": 0.067,
     "ambiguous": 0.0,
@@ -2045,24 +2187,25 @@
     0.125,
     0.465
    ],
-   "fit_per_task": 1.17,
-   "discovered_per_task": 1.13,
-   "unexpected_per_task": 1.17,
+   "fit_per_task": 1.09,
+   "discovered_per_task": 1.04,
+   "unexpected_per_task": 1.09,
    "status_share": {
-    "discovered": 0.591,
+    "discovered": 0.545,
     "lookup": 0.023,
     "known": 0.0,
+    "chain": 0.045,
     "off_request": 0.136,
     "wrong_kind": 0.25,
     "ambiguous": 0.0,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.889,
+   "long_tail_share": 0.88,
    "path_ok_share": 1.0,
-   "stations_per_task": 0.83,
+   "stations_per_task": 0.78,
    "cost_per_task": 0.006522,
-   "cost_per_discovered": 0.00577,
+   "cost_per_discovered": 0.006251,
    "output_tokens_per_task": 12975,
    "reasoning_tokens_per_task": 11452,
    "answered": 9,
@@ -2104,6 +2247,7 @@
     "discovered": 1.0,
     "lookup": 0.0,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.0,
     "wrong_kind": 0.0,
     "ambiguous": 0.0,
@@ -2149,24 +2293,25 @@
     0.3,
     0.665
    ],
-   "fit_per_task": 2.32,
-   "discovered_per_task": 2.2,
-   "unexpected_per_task": 2.32,
+   "fit_per_task": 2.24,
+   "discovered_per_task": 2.12,
+   "unexpected_per_task": 2.24,
    "status_share": {
-    "discovered": 0.948,
+    "discovered": 0.914,
     "lookup": 0.052,
     "known": 0.0,
+    "chain": 0.034,
     "off_request": 0.0,
     "wrong_kind": 0.0,
     "ambiguous": 0.0,
     "invented": 0.0,
     "duplicate": 0.0
    },
-   "long_tail_share": 0.983,
+   "long_tail_share": 0.982,
    "path_ok_share": 1.0,
    "stations_per_task": 1.68,
    "cost_per_task": 0.004287,
-   "cost_per_discovered": 0.001949,
+   "cost_per_discovered": 0.002022,
    "output_tokens_per_task": 10732,
    "reasoning_tokens_per_task": 9206,
    "answered": 12,
@@ -2201,16 +2346,17 @@
     0.267,
     0.629
    ],
-   "fit_per_task": 2.28,
-   "discovered_per_task": 2.08,
-   "unexpected_per_task": 2.28,
+   "fit_per_task": 2.24,
+   "discovered_per_task": 2.04,
+   "unexpected_per_task": 2.24,
    "status_share": {
-    "discovered": 0.788,
+    "discovered": 0.773,
     "lookup": 0.076,
     "known": 0.0,
+    "chain": 0.0,
     "off_request": 0.0,
-    "wrong_kind": 0.136,
-    "ambiguous": 0.0,
+    "wrong_kind": 0.121,
+    "ambiguous": 0.03,
     "invented": 0.0,
     "duplicate": 0.0
    },
@@ -2218,7 +2364,7 @@
    "path_ok_share": 1.0,
    "stations_per_task": 1.84,
    "cost_per_task": 0.004879,
-   "cost_per_discovered": 0.002346,
+   "cost_per_discovered": 0.002392,
    "output_tokens_per_task": 13289,
    "reasoning_tokens_per_task": 10790,
    "answered": 14,
@@ -2267,24 +2413,24 @@
    "way_home": {
     "n": 7,
     "pass": 3,
-    "discovered_per_task": 1.57
+    "discovered_per_task": 1.43
    },
    "outing": {
     "n": 9,
-    "pass": 7,
-    "discovered_per_task": 3.0
+    "pass": 6,
+    "discovered_per_task": 2.78
    },
    "meet": {
     "n": 9,
     "pass": 4,
-    "discovered_per_task": 1.67
+    "discovered_per_task": 1.56
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-bm25": {
    "way_home": {
     "n": 7,
     "pass": 3,
-    "discovered_per_task": 1.43
+    "discovered_per_task": 1.29
    },
    "outing": {
     "n": 9,
@@ -2306,12 +2452,12 @@
    "outing": {
     "n": 9,
     "pass": 6,
-    "discovered_per_task": 2.56
+    "discovered_per_task": 2.44
    },
    "meet": {
     "n": 9,
     "pass": 6,
-    "discovered_per_task": 2.33
+    "discovered_per_task": 2.11
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-vector": {
@@ -2352,7 +2498,7 @@
    "way_home": {
     "n": 7,
     "pass": 3,
-    "discovered_per_task": 1.43
+    "discovered_per_task": 1.14
    },
    "outing": {
     "n": 9,
@@ -2362,14 +2508,14 @@
    "meet": {
     "n": 9,
     "pass": 6,
-    "discovered_per_task": 2.89
+    "discovered_per_task": 2.78
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-agenticrag": {
    "way_home": {
     "n": 7,
     "pass": 3,
-    "discovered_per_task": 1.14
+    "discovered_per_task": 1.0
    },
    "outing": {
     "n": 9,
@@ -2379,14 +2525,14 @@
    "meet": {
     "n": 9,
     "pass": 6,
-    "discovered_per_task": 2.67
+    "discovered_per_task": 2.22
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-graph": {
    "way_home": {
     "n": 7,
-    "pass": 4,
-    "discovered_per_task": 1.57
+    "pass": 3,
+    "discovered_per_task": 1.43
    },
    "outing": {
     "n": 9,
@@ -2396,7 +2542,7 @@
    "meet": {
     "n": 9,
     "pass": 5,
-    "discovered_per_task": 2.0
+    "discovered_per_task": 1.78
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-program": {
@@ -2408,24 +2554,24 @@
    "outing": {
     "n": 9,
     "pass": 9,
-    "discovered_per_task": 4.22
+    "discovered_per_task": 3.56
    },
    "meet": {
     "n": 9,
-    "pass": 8,
-    "discovered_per_task": 3.89
+    "pass": 7,
+    "discovered_per_task": 3.56
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-loop": {
    "way_home": {
     "n": 7,
     "pass": 5,
-    "discovered_per_task": 2.0
+    "discovered_per_task": 1.86
    },
    "outing": {
     "n": 9,
     "pass": 8,
-    "discovered_per_task": 3.33
+    "discovered_per_task": 3.11
    },
    "meet": {
     "n": 9,
@@ -2437,17 +2583,34 @@
    "way_home": {
     "n": 7,
     "pass": 3,
-    "discovered_per_task": 1.14
+    "discovered_per_task": 1.0
    },
    "outing": {
     "n": 9,
     "pass": 7,
-    "discovered_per_task": 2.89
+    "discovered_per_task": 2.78
    },
    "meet": {
     "n": 9,
     "pass": 5,
-    "discovered_per_task": 2.67
+    "discovered_per_task": 2.56
+   }
+  },
+  "openrouter:nvidia/nemotron-3.5-lightning|discover-dense~h2": {
+   "way_home": {
+    "n": 7,
+    "pass": 4,
+    "discovered_per_task": 1.71
+   },
+   "outing": {
+    "n": 9,
+    "pass": 7,
+    "discovered_per_task": 3.0
+   },
+   "meet": {
+    "n": 9,
+    "pass": 7,
+    "discovered_per_task": 2.56
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-dense~idx2": {
@@ -2458,25 +2621,25 @@
    },
    "outing": {
     "n": 9,
-    "pass": 8,
-    "discovered_per_task": 3.33
+    "pass": 7,
+    "discovered_per_task": 3.11
    },
    "meet": {
     "n": 9,
     "pass": 6,
-    "discovered_per_task": 2.89
+    "discovered_per_task": 2.67
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-dense~r2": {
    "way_home": {
     "n": 7,
-    "pass": 2,
-    "discovered_per_task": 1.0
+    "pass": 1,
+    "discovered_per_task": 0.71
    },
    "outing": {
     "n": 9,
     "pass": 8,
-    "discovered_per_task": 3.22
+    "discovered_per_task": 3.11
    },
    "meet": {
     "n": 9,
@@ -2488,7 +2651,7 @@
    "way_home": {
     "n": 7,
     "pass": 2,
-    "discovered_per_task": 1.0
+    "discovered_per_task": 0.86
    },
    "outing": {
     "n": 9,
@@ -2498,7 +2661,7 @@
    "meet": {
     "n": 9,
     "pass": 6,
-    "discovered_per_task": 2.67
+    "discovered_per_task": 2.56
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-graph~c28": {
@@ -2509,13 +2672,13 @@
    },
    "outing": {
     "n": 9,
-    "pass": 8,
-    "discovered_per_task": 3.44
+    "pass": 7,
+    "discovered_per_task": 3.11
    },
    "meet": {
     "n": 9,
     "pass": 6,
-    "discovered_per_task": 2.56
+    "discovered_per_task": 2.44
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-kgrag~idx2": {
@@ -2527,7 +2690,7 @@
    "outing": {
     "n": 9,
     "pass": 4,
-    "discovered_per_task": 2.33
+    "discovered_per_task": 2.22
    },
    "meet": {
     "n": 9,
@@ -2552,21 +2715,38 @@
     "discovered_per_task": 0.33
    }
   },
-  "openrouter:nvidia/nemotron-3.5-lightning|discover-program~r2": {
+  "openrouter:nvidia/nemotron-3.5-lightning|discover-program~h2": {
    "way_home": {
     "n": 7,
-    "pass": 4,
-    "discovered_per_task": 2.0
+    "pass": 5,
+    "discovered_per_task": 2.29
    },
    "outing": {
     "n": 9,
-    "pass": 7,
+    "pass": 9,
     "discovered_per_task": 3.56
    },
    "meet": {
     "n": 9,
+    "pass": 6,
+    "discovered_per_task": 2.56
+   }
+  },
+  "openrouter:nvidia/nemotron-3.5-lightning|discover-program~r2": {
+   "way_home": {
+    "n": 7,
+    "pass": 4,
+    "discovered_per_task": 1.86
+   },
+   "outing": {
+    "n": 9,
+    "pass": 7,
+    "discovered_per_task": 3.33
+   },
+   "meet": {
+    "n": 9,
     "pass": 8,
-    "discovered_per_task": 3.22
+    "discovered_per_task": 3.0
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-program~r3": {
@@ -2578,12 +2758,12 @@
    "outing": {
     "n": 9,
     "pass": 7,
-    "discovered_per_task": 3.78
+    "discovered_per_task": 3.56
    },
    "meet": {
     "n": 9,
     "pass": 6,
-    "discovered_per_task": 2.33
+    "discovered_per_task": 1.78
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-search~c24": {
@@ -2606,8 +2786,8 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-vector~idx2": {
    "way_home": {
     "n": 7,
-    "pass": 2,
-    "discovered_per_task": 0.86
+    "pass": 1,
+    "discovered_per_task": 0.71
    },
    "outing": {
     "n": 9,
@@ -2641,12 +2821,12 @@
    "way_home": {
     "n": 7,
     "pass": 2,
-    "discovered_per_task": 1.14
+    "discovered_per_task": 1.0
    },
    "outing": {
     "n": 9,
     "pass": 7,
-    "discovered_per_task": 2.78
+    "discovered_per_task": 2.44
    },
    "meet": {
     "n": 9,
@@ -2697,7 +2877,7 @@
    "outing": {
     "n": 9,
     "pass": 7,
-    "discovered_per_task": 3.22
+    "discovered_per_task": 3.11
    },
    "meet": {
     "n": 9,
@@ -2714,7 +2894,7 @@
    "outing": {
     "n": 9,
     "pass": 9,
-    "discovered_per_task": 4.22
+    "discovered_per_task": 4.0
    },
    "meet": {
     "n": 9,
@@ -2731,7 +2911,7 @@
    "outing": {
     "n": 9,
     "pass": 8,
-    "discovered_per_task": 3.89
+    "discovered_per_task": 3.67
    },
    "meet": {
     "n": 9,
@@ -2748,12 +2928,12 @@
    "outing": {
     "n": 9,
     "pass": 8,
-    "discovered_per_task": 3.44
+    "discovered_per_task": 3.33
    },
    "meet": {
     "n": 9,
     "pass": 7,
-    "discovered_per_task": 3.33
+    "discovered_per_task": 3.22
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-graph": {
@@ -2765,7 +2945,7 @@
    "outing": {
     "n": 9,
     "pass": 8,
-    "discovered_per_task": 3.89
+    "discovered_per_task": 3.67
    },
    "meet": {
     "n": 9,
@@ -2777,34 +2957,34 @@
    "way_home": {
     "n": 7,
     "pass": 5,
-    "discovered_per_task": 3.0
+    "discovered_per_task": 2.86
    },
    "outing": {
     "n": 9,
     "pass": 9,
-    "discovered_per_task": 4.56
+    "discovered_per_task": 4.33
    },
    "meet": {
     "n": 9,
     "pass": 8,
-    "discovered_per_task": 3.89
+    "discovered_per_task": 3.67
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-loop": {
    "way_home": {
     "n": 7,
     "pass": 4,
-    "discovered_per_task": 2.14
+    "discovered_per_task": 2.0
    },
    "outing": {
     "n": 9,
     "pass": 9,
-    "discovered_per_task": 4.44
+    "discovered_per_task": 4.11
    },
    "meet": {
     "n": 9,
-    "pass": 8,
-    "discovered_per_task": 3.67
+    "pass": 7,
+    "discovered_per_task": 3.22
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-program2": {
@@ -2816,29 +2996,29 @@
    "outing": {
     "n": 9,
     "pass": 7,
-    "discovered_per_task": 3.44
+    "discovered_per_task": 3.22
    },
    "meet": {
     "n": 9,
     "pass": 8,
-    "discovered_per_task": 3.78
+    "discovered_per_task": 3.67
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-loop2": {
    "way_home": {
     "n": 7,
     "pass": 6,
-    "discovered_per_task": 2.86
+    "discovered_per_task": 2.71
    },
    "outing": {
     "n": 9,
     "pass": 8,
-    "discovered_per_task": 4.0
+    "discovered_per_task": 3.89
    },
    "meet": {
     "n": 9,
     "pass": 8,
-    "discovered_per_task": 3.56
+    "discovered_per_task": 3.44
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-memory": {
@@ -2930,12 +3110,12 @@
    "way_home": {
     "n": 6,
     "pass": 3,
-    "discovered_per_task": 1.83
+    "discovered_per_task": 1.67
    },
    "outing": {
     "n": 9,
     "pass": 3,
-    "discovered_per_task": 1.67
+    "discovered_per_task": 1.56
    },
    "meet": {
     "n": 8,
@@ -2969,12 +3149,12 @@
    "outing": {
     "n": 9,
     "pass": 4,
-    "discovered_per_task": 2.11
+    "discovered_per_task": 2.0
    },
    "meet": {
     "n": 9,
     "pass": 5,
-    "discovered_per_task": 2.67
+    "discovered_per_task": 2.56
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-loop": {
@@ -2991,7 +3171,7 @@
    "meet": {
     "n": 9,
     "pass": 2,
-    "discovered_per_task": 1.0
+    "discovered_per_task": 0.89
    }
   }
  },
@@ -3225,33 +3405,33 @@
    "tasks_naming_hypotheses": 25
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-program2": {
-   "programs": 172,
-   "tasks": 25,
-   "programs_per_task": 6.88,
-   "error_share": 0.029,
+   "programs": 164,
+   "tasks": 24,
+   "programs_per_task": 6.83,
+   "error_share": 0.03,
    "tasks_repaired": 2,
-   "steps_per_program": 5.5,
+   "steps_per_program": 5.49,
    "op_share": {
     "from": 0.0,
-    "route": 0.39,
-    "reach": 0.692,
-    "near": 0.971,
-    "long_tail": 0.337,
-    "match": 0.285,
-    "exclude": 0.884,
-    "rank": 0.267,
-    "diversify": 0.576,
-    "limit": 0.907,
+    "route": 0.36,
+    "reach": 0.726,
+    "near": 0.97,
+    "long_tail": 0.341,
+    "match": 0.287,
+    "exclude": 0.878,
+    "rank": 0.274,
+    "diversify": 0.555,
+    "limit": 0.902,
     "count_near": 0.0,
     "keep": 0.0,
     "pareto": 0.0
    },
    "encodes": {
-    "kinds_within_likes": 0.473,
-    "walk_within_limit": 0.982,
-    "excludes_home": 0.88,
-    "long_tail": 0.347,
-    "right_head": 0.856
+    "kinds_within_likes": 0.472,
+    "walk_within_limit": 0.981,
+    "excludes_home": 0.874,
+    "long_tail": 0.352,
+    "right_head": 0.849
    },
    "top_shapes": [
     [
@@ -3263,15 +3443,15 @@
      14
     ],
     [
-     "route>near>exclude>diversify",
-     13
-    ],
-    [
      "reach>near>exclude>long_tail>diversify",
      9
     ],
     [
      "reach>near>exclude",
+     9
+    ],
+    [
+     "route>near>exclude>diversify",
      9
     ],
     [
@@ -3339,38 +3519,38 @@
    "tasks_naming_hypotheses": 25
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-program": {
-   "programs": 168,
-   "tasks": 26,
-   "programs_per_task": 6.46,
+   "programs": 160,
+   "tasks": 25,
+   "programs_per_task": 6.4,
    "error_share": 0.0,
    "tasks_repaired": 0,
-   "steps_per_program": 4.38,
+   "steps_per_program": 4.36,
    "op_share": {
-    "from": 0.018,
-    "route": 0.417,
-    "reach": 0.583,
-    "near": 0.756,
-    "long_tail": 0.494,
+    "from": 0.019,
+    "route": 0.388,
+    "reach": 0.613,
+    "near": 0.75,
+    "long_tail": 0.487,
     "match": 0.0,
-    "exclude": 0.643,
-    "rank": 0.149,
-    "diversify": 0.357,
+    "exclude": 0.644,
+    "rank": 0.156,
+    "diversify": 0.35,
     "limit": 0.738,
     "count_near": 0.0,
     "keep": 0.0,
     "pareto": 0.0
    },
    "encodes": {
-    "kinds_within_likes": 0.643,
-    "walk_within_limit": 0.756,
-    "excludes_home": 0.643,
-    "long_tail": 0.494,
-    "right_head": 0.714
+    "kinds_within_likes": 0.631,
+    "walk_within_limit": 0.75,
+    "excludes_home": 0.644,
+    "long_tail": 0.487,
+    "right_head": 0.7
    },
    "top_shapes": [
     [
      "route",
-     26
+     25
     ],
     [
      "reach>near>exclude",
@@ -3396,61 +3576,61 @@
    "tasks_naming_hypotheses": 0
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-loop": {
-   "programs": 264,
-   "tasks": 29,
-   "programs_per_task": 9.1,
-   "error_share": 0.034,
-   "tasks_repaired": 8,
-   "steps_per_program": 4.96,
+   "programs": 225,
+   "tasks": 25,
+   "programs_per_task": 9.0,
+   "error_share": 0.036,
+   "tasks_repaired": 7,
+   "steps_per_program": 4.93,
    "op_share": {
-    "from": 0.08,
-    "route": 0.47,
-    "reach": 0.553,
-    "near": 0.932,
-    "long_tail": 0.504,
-    "match": 0.239,
-    "exclude": 0.67,
-    "rank": 0.049,
-    "diversify": 0.538,
-    "limit": 0.898,
+    "from": 0.093,
+    "route": 0.449,
+    "reach": 0.52,
+    "near": 0.929,
+    "long_tail": 0.507,
+    "match": 0.222,
+    "exclude": 0.684,
+    "rank": 0.053,
+    "diversify": 0.551,
+    "limit": 0.889,
     "count_near": 0.0,
     "keep": 0.0,
     "pareto": 0.0
    },
    "encodes": {
-    "kinds_within_likes": 0.427,
-    "walk_within_limit": 0.941,
-    "excludes_home": 0.675,
-    "long_tail": 0.506,
-    "right_head": 0.749
+    "kinds_within_likes": 0.41,
+    "walk_within_limit": 0.935,
+    "excludes_home": 0.687,
+    "long_tail": 0.507,
+    "right_head": 0.76
    },
    "top_shapes": [
     [
      "reach>near>exclude>long_tail>diversify",
-     19
-    ],
-    [
-     "route>near>exclude>diversify",
-     18
-    ],
-    [
-     "route>near",
-     15
+     16
     ],
     [
      "reach>near>exclude>diversify",
-     15
+     14
     ],
     [
      "route>near>exclude>long_tail>diversify",
      13
     ],
     [
+     "route>near>exclude>diversify",
+     13
+    ],
+    [
+     "route>near",
+     13
+    ],
+    [
      "route",
-     11
+     10
     ]
    ],
-   "tasks_naming_hypotheses": 29
+   "tasks_naming_hypotheses": 25
   }
  },
  "tools": {
@@ -3531,6 +3711,12 @@
    },
    "search_near": {}
   },
+  "openrouter:nvidia/nemotron-3.5-lightning|discover-dense~h2": {
+   "calls": {
+    "dense_search": 128
+   },
+   "search_near": {}
+  },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-dense~idx2": {
    "calls": {
     "dense_search": 155
@@ -3566,6 +3752,12 @@
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-memory~t32k": {
    "calls": {},
+   "search_near": {}
+  },
+  "openrouter:nvidia/nemotron-3.5-lightning|discover-program~h2": {
+   "calls": {
+    "discover": 69
+   },
    "search_near": {}
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-program~r2": {
@@ -3622,7 +3814,7 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-vector": {
    "calls": {
-    "semantic_search": 408
+    "semantic_search": 400
    },
    "search_near": {}
   },
@@ -3668,7 +3860,7 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-program2": {
    "calls": {
-    "discover": 172
+    "discover": 164
    },
    "search_near": {}
   },
@@ -3711,7 +3903,7 @@
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-kgrag": {
    "calls": {
-    "kg_retrieve": 356
+    "kg_retrieve": 317
    },
    "search_near": {}
   },
@@ -3726,13 +3918,13 @@
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-program": {
    "calls": {
-    "discover": 168
+    "discover": 160
    },
    "search_near": {}
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-loop": {
    "calls": {
-    "discover": 264
+    "discover": 225
    },
    "search_near": {}
   }
@@ -3741,22 +3933,22 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-search": {
    "mean_seen": [
     0.0,
-    0.6,
-    1.4,
-    3.88,
-    5.68,
-    6.88,
-    8.2,
-    9.96,
-    11.04,
-    11.56,
-    11.92,
-    12.28,
-    12.56,
-    12.56,
-    12.56,
-    12.56,
-    12.56
+    0.48,
+    1.2,
+    3.52,
+    5.16,
+    6.12,
+    7.4,
+    9.12,
+    10.2,
+    10.64,
+    11.0,
+    11.36,
+    11.64,
+    11.64,
+    11.64,
+    11.64,
+    11.64
    ],
    "calls_median": 9,
    "tasks": 25
@@ -3764,22 +3956,22 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-bm25": {
    "mean_seen": [
     0.0,
-    2.08,
-    4.48,
-    5.48,
-    6.96,
-    7.56,
-    8.36,
-    9.12,
-    9.44,
-    10.12,
-    10.24,
-    10.4,
-    10.4,
-    10.4,
-    10.4,
-    10.4,
-    10.4
+    1.84,
+    4.24,
+    5.2,
+    6.6,
+    7.16,
+    7.84,
+    8.52,
+    8.84,
+    9.36,
+    9.4,
+    9.52,
+    9.52,
+    9.52,
+    9.52,
+    9.52,
+    9.52
    ],
    "calls_median": 6,
    "tasks": 25
@@ -3787,22 +3979,22 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-dense": {
    "mean_seen": [
     0.0,
-    1.4,
-    3.76,
-    6.52,
-    7.64,
-    9.36,
-    10.28,
-    10.96,
-    11.36,
-    11.4,
-    11.4,
-    11.52,
-    11.52,
-    11.52,
-    11.52,
-    11.52,
-    11.52
+    1.2,
+    3.44,
+    6.12,
+    7.24,
+    8.84,
+    9.52,
+    10.2,
+    10.52,
+    10.56,
+    10.56,
+    10.68,
+    10.68,
+    10.68,
+    10.68,
+    10.68,
+    10.68
    ],
    "calls_median": 6,
    "tasks": 25
@@ -3810,22 +4002,22 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-vector": {
    "mean_seen": [
     0.0,
-    2.24,
-    4.28,
-    6.56,
-    8.2,
-    9.52,
-    10.16,
-    10.44,
-    10.96,
-    11.36,
-    11.36,
-    11.36,
-    11.4,
-    11.4,
-    11.4,
-    11.4,
-    11.4
+    1.96,
+    3.8,
+    5.76,
+    7.24,
+    8.4,
+    9.04,
+    9.28,
+    9.68,
+    10.08,
+    10.08,
+    10.08,
+    10.12,
+    10.12,
+    10.12,
+    10.12,
+    10.12
    ],
    "calls_median": 6,
    "tasks": 25
@@ -3833,22 +4025,22 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-kgrag": {
    "mean_seen": [
     0.0,
-    8.04,
-    10.8,
-    11.24,
-    11.4,
-    11.72,
-    11.72,
-    11.72,
-    11.72,
-    11.72,
-    11.72,
-    11.72,
-    11.72,
-    11.72,
-    11.72,
-    11.72,
-    11.72
+    7.28,
+    9.84,
+    10.2,
+    10.32,
+    10.6,
+    10.6,
+    10.6,
+    10.6,
+    10.6,
+    10.6,
+    10.6,
+    10.6,
+    10.6,
+    10.6,
+    10.6,
+    10.6
    ],
    "calls_median": 2,
    "tasks": 25
@@ -3856,22 +4048,22 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-spatialrag": {
    "mean_seen": [
     0.0,
-    6.28,
-    8.36,
-    9.2,
-    9.2,
-    9.32,
-    9.32,
-    9.32,
-    9.32,
-    9.32,
-    9.32,
-    9.32,
-    9.32,
-    9.32,
-    9.32,
-    9.32,
-    9.32
+    5.32,
+    7.16,
+    7.92,
+    7.92,
+    8.04,
+    8.04,
+    8.04,
+    8.04,
+    8.04,
+    8.04,
+    8.04,
+    8.04,
+    8.04,
+    8.04,
+    8.04,
+    8.04
    ],
    "calls_median": 2,
    "tasks": 25
@@ -3879,22 +4071,22 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-agenticrag": {
    "mean_seen": [
     0.0,
-    3.56,
-    6.12,
-    7.76,
-    9.32,
-    9.76,
-    9.96,
-    10.64,
-    11.32,
-    11.52,
-    11.84,
-    11.84,
-    11.88,
-    11.88,
-    11.88,
-    11.88,
-    11.88
+    2.8,
+    5.32,
+    6.88,
+    8.24,
+    8.64,
+    8.84,
+    9.52,
+    10.2,
+    10.4,
+    10.72,
+    10.72,
+    10.76,
+    10.76,
+    10.76,
+    10.76,
+    10.76
    ],
    "calls_median": 10,
    "tasks": 25
@@ -3904,20 +4096,20 @@
     0.0,
     0.0,
     0.64,
-    2.16,
-    4.28,
-    5.04,
-    6.44,
-    8.08,
-    9.84,
-    11.64,
+    2.04,
+    4.0,
+    4.6,
+    6.0,
+    7.6,
+    9.12,
+    10.92,
+    11.68,
     12.44,
-    13.28,
-    13.96,
-    14.48,
-    14.72,
-    14.72,
-    14.72
+    12.96,
+    13.48,
+    13.72,
+    13.72,
+    13.72
    ],
    "calls_median": 12,
    "tasks": 25
@@ -3925,22 +4117,22 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-program": {
    "mean_seen": [
     0.0,
-    3.28,
-    6.16,
+    2.84,
+    5.6,
+    5.88,
+    6.24,
     6.44,
-    6.8,
-    7.0,
-    7.0,
-    7.0,
-    7.08,
-    7.08,
-    7.08,
-    7.08,
-    7.08,
-    7.08,
-    7.08,
-    7.08,
-    7.08
+    6.44,
+    6.44,
+    6.52,
+    6.52,
+    6.52,
+    6.52,
+    6.52,
+    6.52,
+    6.52,
+    6.52,
+    6.52
    ],
    "calls_median": 2,
    "tasks": 25
@@ -3948,22 +4140,22 @@
   "openrouter:nvidia/nemotron-3.5-lightning|discover-loop": {
    "mean_seen": [
     0.0,
-    3.44,
-    5.48,
-    7.16,
-    8.56,
+    3.08,
+    5.12,
+    6.72,
+    8.08,
+    9.0,
     9.52,
-    10.08,
-    10.08,
-    10.08,
-    10.08,
-    10.08,
-    10.08,
-    10.08,
-    10.08,
-    10.08,
-    10.08,
-    10.08
+    9.52,
+    9.52,
+    9.52,
+    9.52,
+    9.52,
+    9.52,
+    9.52,
+    9.52,
+    9.52,
+    9.52
    ],
    "calls_median": 3,
    "tasks": 25
@@ -3971,22 +4163,22 @@
   "openrouter:qwen/qwen4-35b-a3b|discover-search": {
    "mean_seen": [
     0.0,
-    1.2,
-    3.12,
-    4.04,
-    4.28,
-    5.56,
-    6.6,
-    7.52,
-    8.52,
-    8.88,
-    10.24,
-    10.64,
-    10.8,
-    11.16,
-    12.44,
-    13.08,
-    13.52
+    1.04,
+    2.68,
+    3.6,
+    3.8,
+    4.96,
+    6.0,
+    6.8,
+    7.72,
+    8.08,
+    9.4,
+    9.72,
+    9.8,
+    10.04,
+    11.32,
+    11.96,
+    12.4
    ],
    "calls_median": 20,
    "tasks": 25
@@ -3996,20 +4188,20 @@
     0.0,
     0.36,
     1.28,
-    3.08,
-    5.72,
-    7.92,
-    10.24,
-    11.6,
-    14.68,
-    15.76,
-    17.24,
-    19.08,
-    20.96,
-    21.84,
-    23.72,
-    24.96,
-    26.0
+    2.88,
+    5.24,
+    7.28,
+    9.36,
+    10.68,
+    13.68,
+    14.72,
+    16.08,
+    17.76,
+    19.52,
+    20.4,
+    22.16,
+    23.32,
+    24.28
    ],
    "calls_median": 19,
    "tasks": 25
@@ -4017,68 +4209,68 @@
   "openrouter:qwen/qwen4-35b-a3b|discover-dense": {
    "mean_seen": [
     0.0,
-    0.45,
-    0.92,
-    2.08,
-    3.08,
-    4.04,
-    5.65,
-    6.88,
-    7.53,
-    8.33,
-    9.49,
-    10.16,
-    11.0,
-    11.76,
-    12.53,
-    13.12,
-    14.12
+    0.84,
+    1.64,
+    3.56,
+    5.48,
+    7.32,
+    10.28,
+    12.4,
+    13.6,
+    15.08,
+    16.92,
+    18.12,
+    19.68,
+    21.0,
+    22.32,
+    23.4,
+    25.2
    ],
-   "calls_median": 15,
-   "tasks": 49
+   "calls_median": 20,
+   "tasks": 25
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-vector": {
    "mean_seen": [
     0.0,
     1.0,
-    1.44,
-    3.08,
-    5.4,
-    7.16,
-    9.56,
-    11.36,
-    12.4,
-    14.52,
-    16.64,
-    18.08,
-    19.24,
-    20.12,
-    20.84,
-    21.68,
-    22.24
+    1.33,
+    2.67,
+    4.88,
+    6.58,
+    8.96,
+    10.71,
+    11.33,
+    13.33,
+    15.38,
+    16.75,
+    17.83,
+    18.75,
+    19.46,
+    20.33,
+    20.88
    ],
-   "calls_median": 16,
-   "tasks": 25
+   "calls_median": 19,
+   "tasks": 24
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-kgrag": {
    "mean_seen": [
     0.0,
-    5.28,
-    10.08,
-    13.44,
-    16.44,
-    18.68,
-    20.88,
-    22.52,
-    24.16,
-    25.44,
-    25.84,
-    26.2,
-    26.64,
-    26.8,
-    26.8,
-    27.08,
-    27.08
+    4.92,
+    9.36,
+    12.2,
+    14.88,
+    16.96,
+    18.84,
+    20.2,
+    21.56,
+    22.8,
+    23.16,
+    23.48,
+    23.88,
+    24.04,
+    24.04,
+    24.32,
+    24.32
    ],
    "calls_median": 9,
    "tasks": 25
@@ -4086,22 +4278,22 @@
   "openrouter:qwen/qwen4-35b-a3b|discover-spatialrag": {
    "mean_seen": [
     0.0,
-    4.36,
-    8.52,
-    11.2,
-    14.2,
-    16.6,
-    19.52,
-    21.0,
-    21.76,
-    22.28,
-    23.08,
-    23.44,
-    24.2,
-    24.32,
-    24.4,
-    24.6,
-    24.6
+    3.48,
+    7.2,
+    9.6,
+    12.48,
+    14.8,
+    17.6,
+    18.88,
+    19.64,
+    20.08,
+    20.88,
+    21.24,
+    21.96,
+    22.0,
+    22.0,
+    22.12,
+    22.12
    ],
    "calls_median": 8,
    "tasks": 25
@@ -4109,22 +4301,22 @@
   "openrouter:qwen/qwen4-35b-a3b|discover-agenticrag": {
    "mean_seen": [
     0.0,
-    1.52,
-    3.48,
-    6.16,
-    8.36,
-    10.72,
-    12.16,
-    12.84,
-    13.68,
-    14.64,
-    15.36,
-    16.0,
-    17.16,
-    17.72,
-    18.08,
-    18.56,
-    18.76
+    1.44,
+    3.32,
+    5.68,
+    7.68,
+    10.0,
+    11.4,
+    12.0,
+    12.76,
+    13.56,
+    14.28,
+    14.88,
+    15.88,
+    16.4,
+    16.76,
+    17.2,
+    17.36
    ],
    "calls_median": 20,
    "tasks": 25
@@ -4134,20 +4326,20 @@
     0.0,
     0.0,
     0.0,
-    0.52,
-    1.92,
-    3.84,
-    6.04,
-    7.96,
-    11.16,
-    13.6,
-    15.24,
-    17.56,
-    20.36,
-    22.4,
-    23.68,
-    24.6,
-    25.36
+    0.36,
+    1.64,
+    3.56,
+    5.76,
+    7.52,
+    10.52,
+    12.8,
+    14.36,
+    16.56,
+    19.28,
+    21.2,
+    22.48,
+    23.4,
+    24.16
    ],
    "calls_median": 25,
    "tasks": 25
@@ -4155,22 +4347,22 @@
   "openrouter:qwen/qwen4-35b-a3b|discover-program": {
    "mean_seen": [
     0.0,
-    7.16,
-    11.8,
-    16.2,
-    19.0,
-    21.48,
-    23.52,
-    24.08,
-    24.84,
-    24.96,
-    25.0,
-    25.08,
-    25.2,
-    25.28,
-    25.36,
-    25.36,
-    25.36
+    6.32,
+    10.72,
+    14.64,
+    17.08,
+    19.36,
+    21.2,
+    21.76,
+    22.52,
+    22.64,
+    22.68,
+    22.76,
+    22.88,
+    22.96,
+    23.04,
+    23.04,
+    23.04
    ],
    "calls_median": 5,
    "tasks": 25
@@ -4178,22 +4370,22 @@
   "openrouter:qwen/qwen4-35b-a3b|discover-loop": {
    "mean_seen": [
     0.0,
-    7.52,
-    12.76,
-    16.76,
-    20.48,
-    23.08,
+    6.72,
+    11.8,
+    15.44,
+    19.0,
+    21.4,
+    23.0,
+    24.44,
     24.72,
-    26.48,
-    26.76,
-    27.08,
-    27.6,
-    27.68,
-    27.76,
-    27.76,
-    27.76,
-    27.76,
-    27.76
+    24.96,
+    25.48,
+    25.56,
+    25.64,
+    25.64,
+    25.64,
+    25.64,
+    25.64
    ],
    "calls_median": 6,
    "tasks": 25
@@ -4201,45 +4393,45 @@
   "openrouter:qwen/qwen4-35b-a3b|discover-program2": {
    "mean_seen": [
     0.0,
-    7.08,
-    10.92,
-    14.52,
-    16.64,
-    18.72,
-    20.76,
-    21.76,
-    22.44,
-    23.6,
-    24.2,
-    24.4,
-    24.76,
-    24.96,
-    25.36,
-    25.36,
-    25.36
+    6.29,
+    9.71,
+    13.25,
+    15.33,
+    17.29,
+    19.12,
+    19.92,
+    20.58,
+    21.54,
+    22.08,
+    22.29,
+    22.67,
+    22.88,
+    23.29,
+    23.29,
+    23.29
    ],
    "calls_median": 6,
-   "tasks": 25
+   "tasks": 24
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-loop2": {
    "mean_seen": [
     0.0,
-    5.6,
-    8.56,
-    11.36,
-    14.56,
-    17.16,
+    5.2,
+    7.96,
+    10.64,
+    13.52,
+    15.4,
+    17.28,
+    18.16,
     19.04,
+    19.88,
     19.92,
-    20.84,
-    21.72,
-    21.76,
-    22.24,
-    22.24,
-    22.4,
-    22.8,
-    22.8,
-    22.8
+    20.2,
+    20.2,
+    20.36,
+    20.76,
+    20.76,
+    20.76
    ],
    "calls_median": 6,
    "tasks": 25
@@ -4249,20 +4441,20 @@
     0.0,
     0.16,
     0.44,
-    1.32,
-    2.28,
-    2.88,
-    3.36,
-    3.52,
+    1.2,
+    2.08,
+    2.64,
+    3.08,
+    3.24,
+    3.8,
+    4.12,
     4.2,
-    4.52,
-    4.6,
-    5.6,
-    5.96,
-    6.08,
-    6.24,
-    6.24,
-    6.64
+    5.2,
+    5.56,
+    5.68,
+    5.84,
+    5.84,
+    6.24
    ],
    "calls_median": 12,
    "tasks": 25
@@ -4299,16 +4491,16 @@
     1.6,
     4.0,
     4.6,
-    5.6,
-    7.4,
-    7.6,
-    8.6,
-    11.0,
-    11.2,
-    14.0,
-    14.4,
-    14.4,
-    14.4
+    5.4,
+    6.6,
+    6.8,
+    7.8,
+    10.2,
+    10.4,
+    13.2,
+    13.4,
+    13.4,
+    13.4
    ],
    "calls_median": 13,
    "tasks": 5
@@ -4316,22 +4508,22 @@
   "openrouter:thinkingmachines/inkling-2-mini|discover-vector": {
    "mean_seen": [
     0.0,
-    0.76,
-    1.52,
-    2.28,
-    4.04,
-    4.68,
-    5.12,
-    5.92,
-    6.32,
-    7.24,
-    7.84,
-    8.32,
-    8.44,
-    8.84,
-    9.12,
-    9.52,
-    9.76
+    0.68,
+    1.36,
+    2.08,
+    3.8,
+    4.28,
+    4.72,
+    5.52,
+    5.88,
+    6.76,
+    7.28,
+    7.68,
+    7.76,
+    8.12,
+    8.4,
+    8.76,
+    8.96
    ],
    "calls_median": 12,
    "tasks": 25
@@ -4339,25 +4531,25 @@
   "openrouter:thinkingmachines/inkling-2-mini|discover-kgrag": {
    "mean_seen": [
     0.0,
-    3.27,
-    5.46,
-    9.0,
-    12.04,
-    13.85,
-    15.23,
-    16.88,
-    19.69,
-    21.85,
-    23.5,
-    24.23,
-    25.54,
-    26.54,
-    26.88,
-    27.0,
-    27.19
+    2.52,
+    4.65,
+    7.83,
+    10.3,
+    12.09,
+    13.35,
+    15.04,
+    17.96,
+    20.17,
+    21.61,
+    22.17,
+    22.87,
+    23.96,
+    24.13,
+    24.22,
+    24.43
    ],
    "calls_median": 12,
-   "tasks": 26
+   "tasks": 23
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-graph": {
    "mean_seen": [
@@ -4365,19 +4557,19 @@
     0.0,
     0.0,
     0.6,
-    1.24,
-    1.76,
-    2.96,
-    4.72,
-    7.08,
-    10.64,
-    12.32,
-    14.76,
-    18.36,
-    19.92,
-    21.68,
-    23.0,
-    23.88
+    1.16,
+    1.68,
+    2.8,
+    4.44,
+    6.56,
+    10.0,
+    11.64,
+    14.0,
+    17.56,
+    19.12,
+    20.68,
+    21.84,
+    22.56
    ],
    "calls_median": 31,
    "tasks": 25
@@ -4385,48 +4577,48 @@
   "openrouter:thinkingmachines/inkling-2-mini|discover-program": {
    "mean_seen": [
     0.0,
-    5.96,
-    10.08,
-    14.08,
-    17.0,
-    19.58,
-    21.38,
-    22.08,
-    22.62,
-    23.62,
-    24.69,
-    24.69,
-    24.69,
-    25.27,
-    25.27,
-    25.27,
-    25.27
+    5.52,
+    9.4,
+    12.88,
+    15.12,
+    17.44,
+    18.84,
+    19.44,
+    19.8,
+    20.84,
+    21.96,
+    21.96,
+    21.96,
+    22.56,
+    22.56,
+    22.56,
+    22.56
    ],
    "calls_median": 7,
-   "tasks": 26
+   "tasks": 25
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-loop": {
    "mean_seen": [
     0.0,
-    5.93,
-    9.14,
-    11.83,
-    13.48,
-    15.07,
-    17.21,
-    19.45,
-    21.1,
-    22.34,
-    23.21,
-    24.24,
-    24.62,
-    25.17,
-    25.45,
-    25.45,
-    25.45
+    5.52,
+    8.28,
+    10.8,
+    12.64,
+    14.08,
+    16.12,
+    18.36,
+    20.08,
+    21.16,
+    21.92,
+    22.84,
+    23.16,
+    23.72,
+    24.04,
+    24.04,
+    24.04
    ],
    "calls_median": 10,
-   "tasks": 29
+   "tasks": 25
   }
  },
  "paired": [
@@ -4434,7 +4626,7 @@
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "discover-memory",
    "n": 25,
-   "program_only": 20,
+   "program_only": 19,
    "other_only": 0,
    "mcnemar_p": 0.0,
    "more": 21,
@@ -4446,85 +4638,85 @@
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "discover-search",
    "n": 25,
-   "program_only": 7,
-   "other_only": 1,
-   "mcnemar_p": 0.0703,
-   "more": 13,
-   "fewer": 3,
-   "tie": 9,
-   "sign_p": 0.0213
+   "program_only": 8,
+   "other_only": 2,
+   "mcnemar_p": 0.1094,
+   "more": 14,
+   "fewer": 6,
+   "tie": 5,
+   "sign_p": 0.1153
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "discover-bm25",
    "n": 25,
    "program_only": 7,
-   "other_only": 1,
-   "mcnemar_p": 0.0703,
-   "more": 18,
-   "fewer": 2,
-   "tie": 5,
-   "sign_p": 0.0004
+   "other_only": 2,
+   "mcnemar_p": 0.1797,
+   "more": 15,
+   "fewer": 3,
+   "tie": 7,
+   "sign_p": 0.0075
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "discover-dense",
    "n": 25,
    "program_only": 7,
-   "other_only": 1,
-   "mcnemar_p": 0.0703,
-   "more": 16,
-   "fewer": 2,
-   "tie": 7,
-   "sign_p": 0.0013
+   "other_only": 2,
+   "mcnemar_p": 0.1797,
+   "more": 14,
+   "fewer": 3,
+   "tie": 8,
+   "sign_p": 0.0127
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "discover-vector",
    "n": 25,
    "program_only": 10,
-   "other_only": 1,
-   "mcnemar_p": 0.0117,
-   "more": 16,
-   "fewer": 2,
-   "tie": 7,
-   "sign_p": 0.0013
+   "other_only": 2,
+   "mcnemar_p": 0.0386,
+   "more": 14,
+   "fewer": 3,
+   "tie": 8,
+   "sign_p": 0.0127
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "discover-kgrag",
    "n": 25,
-   "program_only": 8,
+   "program_only": 7,
    "other_only": 0,
-   "mcnemar_p": 0.0078,
-   "more": 16,
+   "mcnemar_p": 0.0156,
+   "more": 14,
    "fewer": 2,
-   "tie": 7,
-   "sign_p": 0.0013
+   "tie": 9,
+   "sign_p": 0.0042
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "discover-spatialrag",
    "n": 25,
    "program_only": 5,
-   "other_only": 1,
-   "mcnemar_p": 0.2188,
-   "more": 14,
+   "other_only": 2,
+   "mcnemar_p": 0.4531,
+   "more": 12,
    "fewer": 4,
-   "tie": 7,
-   "sign_p": 0.0309
+   "tie": 9,
+   "sign_p": 0.0768
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "discover-agenticrag",
    "n": 25,
-   "program_only": 4,
+   "program_only": 3,
    "other_only": 2,
-   "mcnemar_p": 0.6875,
-   "more": 16,
-   "fewer": 3,
+   "mcnemar_p": 1.0,
+   "more": 14,
+   "fewer": 5,
    "tie": 6,
-   "sign_p": 0.0044
+   "sign_p": 0.0636
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
@@ -4533,22 +4725,22 @@
    "program_only": 9,
    "other_only": 2,
    "mcnemar_p": 0.0654,
-   "more": 15,
-   "fewer": 4,
+   "more": 14,
+   "fewer": 5,
    "tie": 6,
-   "sign_p": 0.0192
+   "sign_p": 0.0636
   },
   {
    "model": "openrouter:nvidia/nemotron-3.5-lightning",
    "other": "discover-loop",
    "n": 25,
    "program_only": 3,
-   "other_only": 2,
+   "other_only": 3,
    "mcnemar_p": 1.0,
-   "more": 15,
-   "fewer": 5,
-   "tie": 5,
-   "sign_p": 0.0414
+   "more": 11,
+   "fewer": 6,
+   "tie": 8,
+   "sign_p": 0.3323
   },
   {
    "model": "openrouter:qwen/qwen4-35b-a3b",
@@ -4594,9 +4786,9 @@
    "other_only": 0,
    "mcnemar_p": 0.0156,
    "more": 16,
-   "fewer": 2,
-   "tie": 7,
-   "sign_p": 0.0013
+   "fewer": 3,
+   "tie": 6,
+   "sign_p": 0.0044
   },
   {
    "model": "openrouter:qwen/qwen4-35b-a3b",
@@ -4605,9 +4797,9 @@
    "program_only": 7,
    "other_only": 0,
    "mcnemar_p": 0.0156,
-   "more": 18,
+   "more": 16,
    "fewer": 0,
-   "tie": 6,
+   "tie": 8,
    "sign_p": 0.0
   },
   {
@@ -4618,9 +4810,9 @@
    "other_only": 0,
    "mcnemar_p": 0.125,
    "more": 8,
-   "fewer": 3,
-   "tie": 14,
-   "sign_p": 0.2266
+   "fewer": 6,
+   "tie": 11,
+   "sign_p": 0.7905
   },
   {
    "model": "openrouter:qwen/qwen4-35b-a3b",
@@ -4629,10 +4821,10 @@
    "program_only": 4,
    "other_only": 0,
    "mcnemar_p": 0.125,
-   "more": 13,
-   "fewer": 2,
+   "more": 12,
+   "fewer": 3,
    "tie": 10,
-   "sign_p": 0.0074
+   "sign_p": 0.0352
   },
   {
    "model": "openrouter:qwen/qwen4-35b-a3b",
@@ -4641,10 +4833,10 @@
    "program_only": 5,
    "other_only": 0,
    "mcnemar_p": 0.0625,
-   "more": 15,
-   "fewer": 2,
-   "tie": 8,
-   "sign_p": 0.0023
+   "more": 14,
+   "fewer": 4,
+   "tie": 7,
+   "sign_p": 0.0309
   },
   {
    "model": "openrouter:qwen/qwen4-35b-a3b",
@@ -4653,22 +4845,22 @@
    "program_only": 3,
    "other_only": 1,
    "mcnemar_p": 0.625,
-   "more": 10,
+   "more": 8,
    "fewer": 6,
-   "tie": 9,
-   "sign_p": 0.4545
+   "tie": 11,
+   "sign_p": 0.7905
   },
   {
    "model": "openrouter:qwen/qwen4-35b-a3b",
    "other": "discover-loop",
    "n": 25,
-   "program_only": 1,
+   "program_only": 2,
    "other_only": 0,
-   "mcnemar_p": 1.0,
-   "more": 11,
-   "fewer": 4,
+   "mcnemar_p": 0.5,
+   "more": 12,
+   "fewer": 3,
    "tie": 10,
-   "sign_p": 0.1185
+   "sign_p": 0.0352
   },
   {
    "model": "openrouter:thinkingmachines/inkling-2-mini",
@@ -4713,10 +4905,10 @@
    "program_only": 7,
    "other_only": 3,
    "mcnemar_p": 0.3438,
-   "more": 8,
-   "fewer": 4,
-   "tie": 11,
-   "sign_p": 0.3877
+   "more": 7,
+   "fewer": 3,
+   "tie": 13,
+   "sign_p": 0.3438
   },
   {
    "model": "openrouter:thinkingmachines/inkling-2-mini",
@@ -4725,10 +4917,10 @@
    "program_only": 9,
    "other_only": 0,
    "mcnemar_p": 0.0039,
-   "more": 11,
+   "more": 10,
    "fewer": 0,
-   "tie": 14,
-   "sign_p": 0.001
+   "tie": 15,
+   "sign_p": 0.002
   },
   {
    "model": "openrouter:thinkingmachines/inkling-2-mini",
@@ -4746,14 +4938,14 @@
  "calls": {
   "openrouter:nvidia/nemotron-3.5-lightning|discover-search": {
    "calls": 226,
-   "new": 78,
-   "nothing_new": 118,
+   "new": 74,
+   "nothing_new": 122,
    "outside": 29,
    "planning": 0,
    "error": 1,
    "share": {
-    "new": 0.345,
-    "nothing_new": 0.522,
+    "new": 0.327,
+    "nothing_new": 0.54,
     "outside": 0.128,
     "planning": 0.0,
     "error": 0.004
@@ -4761,14 +4953,14 @@
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-bm25": {
    "calls": 171,
-   "new": 59,
-   "nothing_new": 55,
+   "new": 55,
+   "nothing_new": 59,
    "outside": 56,
    "planning": 0,
    "error": 1,
    "share": {
-    "new": 0.345,
-    "nothing_new": 0.322,
+    "new": 0.322,
+    "nothing_new": 0.345,
     "outside": 0.327,
     "planning": 0.0,
     "error": 0.006
@@ -4791,14 +4983,14 @@
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-vector": {
    "calls": 150,
-   "new": 62,
-   "nothing_new": 50,
+   "new": 58,
+   "nothing_new": 54,
    "outside": 38,
    "planning": 0,
    "error": 0,
    "share": {
-    "new": 0.413,
-    "nothing_new": 0.333,
+    "new": 0.387,
+    "nothing_new": 0.36,
     "outside": 0.253,
     "planning": 0.0,
     "error": 0.0
@@ -4806,14 +4998,14 @@
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-kgrag": {
    "calls": 55,
-   "new": 22,
-   "nothing_new": 13,
+   "new": 20,
+   "nothing_new": 15,
    "outside": 20,
    "planning": 0,
    "error": 0,
    "share": {
-    "new": 0.4,
-    "nothing_new": 0.236,
+    "new": 0.364,
+    "nothing_new": 0.273,
     "outside": 0.364,
     "planning": 0.0,
     "error": 0.0
@@ -4836,14 +5028,14 @@
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-agenticrag": {
    "calls": 240,
-   "new": 58,
-   "nothing_new": 57,
+   "new": 57,
+   "nothing_new": 58,
    "outside": 23,
    "planning": 102,
    "error": 0,
    "share": {
-    "new": 0.242,
-    "nothing_new": 0.237,
+    "new": 0.237,
+    "nothing_new": 0.242,
     "outside": 0.096,
     "planning": 0.425,
     "error": 0.0
@@ -4851,14 +5043,14 @@
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-graph": {
    "calls": 284,
-   "new": 106,
-   "nothing_new": 97,
+   "new": 102,
+   "nothing_new": 101,
    "outside": 12,
    "planning": 69,
    "error": 0,
    "share": {
-    "new": 0.373,
-    "nothing_new": 0.342,
+    "new": 0.359,
+    "nothing_new": 0.356,
     "outside": 0.042,
     "planning": 0.243,
     "error": 0.0
@@ -4866,14 +5058,14 @@
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-program": {
    "calls": 67,
-   "new": 41,
-   "nothing_new": 24,
+   "new": 40,
+   "nothing_new": 25,
    "outside": 0,
    "planning": 0,
    "error": 2,
    "share": {
-    "new": 0.612,
-    "nothing_new": 0.358,
+    "new": 0.597,
+    "nothing_new": 0.373,
     "outside": 0.0,
     "planning": 0.0,
     "error": 0.03
@@ -4881,14 +5073,14 @@
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-loop": {
    "calls": 87,
-   "new": 46,
-   "nothing_new": 38,
+   "new": 45,
+   "nothing_new": 39,
    "outside": 0,
    "planning": 0,
    "error": 3,
    "share": {
-    "new": 0.529,
-    "nothing_new": 0.437,
+    "new": 0.517,
+    "nothing_new": 0.448,
     "outside": 0.0,
     "planning": 0.0,
     "error": 0.034
@@ -4896,14 +5088,14 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-search": {
    "calls": 546,
-   "new": 133,
-   "nothing_new": 216,
+   "new": 127,
+   "nothing_new": 222,
    "outside": 168,
    "planning": 0,
    "error": 29,
    "share": {
-    "new": 0.244,
-    "nothing_new": 0.396,
+    "new": 0.233,
+    "nothing_new": 0.407,
     "outside": 0.308,
     "planning": 0.0,
     "error": 0.053
@@ -4911,14 +5103,14 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-bm25": {
    "calls": 517,
-   "new": 179,
-   "nothing_new": 128,
+   "new": 171,
+   "nothing_new": 136,
    "outside": 201,
    "planning": 0,
    "error": 9,
    "share": {
-    "new": 0.346,
-    "nothing_new": 0.248,
+    "new": 0.331,
+    "nothing_new": 0.263,
     "outside": 0.389,
     "planning": 0.0,
     "error": 0.017
@@ -4926,44 +5118,44 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-dense": {
    "calls": 581,
-   "new": 238,
-   "nothing_new": 143,
+   "new": 231,
+   "nothing_new": 150,
    "outside": 186,
    "planning": 0,
    "error": 14,
    "share": {
-    "new": 0.41,
-    "nothing_new": 0.246,
+    "new": 0.398,
+    "nothing_new": 0.258,
     "outside": 0.32,
     "planning": 0.0,
     "error": 0.024
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-vector": {
-   "calls": 408,
-   "new": 165,
-   "nothing_new": 90,
+   "calls": 400,
+   "new": 158,
+   "nothing_new": 89,
    "outside": 141,
    "planning": 0,
    "error": 12,
    "share": {
-    "new": 0.404,
-    "nothing_new": 0.221,
-    "outside": 0.346,
+    "new": 0.395,
+    "nothing_new": 0.223,
+    "outside": 0.352,
     "planning": 0.0,
-    "error": 0.029
+    "error": 0.03
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-kgrag": {
    "calls": 255,
-   "new": 125,
-   "nothing_new": 42,
+   "new": 118,
+   "nothing_new": 49,
    "outside": 85,
    "planning": 0,
    "error": 3,
    "share": {
-    "new": 0.49,
-    "nothing_new": 0.165,
+    "new": 0.463,
+    "nothing_new": 0.192,
     "outside": 0.333,
     "planning": 0.0,
     "error": 0.012
@@ -4986,14 +5178,14 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-agenticrag": {
    "calls": 562,
-   "new": 145,
-   "nothing_new": 69,
+   "new": 137,
+   "nothing_new": 77,
    "outside": 93,
    "planning": 248,
    "error": 7,
    "share": {
-    "new": 0.258,
-    "nothing_new": 0.123,
+    "new": 0.244,
+    "nothing_new": 0.137,
     "outside": 0.165,
     "planning": 0.441,
     "error": 0.012
@@ -5001,14 +5193,14 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-graph": {
    "calls": 718,
-   "new": 257,
-   "nothing_new": 185,
+   "new": 247,
+   "nothing_new": 195,
    "outside": 12,
    "planning": 260,
    "error": 4,
    "share": {
-    "new": 0.358,
-    "nothing_new": 0.258,
+    "new": 0.344,
+    "nothing_new": 0.272,
     "outside": 0.017,
     "planning": 0.362,
     "error": 0.006
@@ -5016,14 +5208,14 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-program": {
    "calls": 132,
-   "new": 106,
-   "nothing_new": 23,
+   "new": 105,
+   "nothing_new": 24,
    "outside": 0,
    "planning": 0,
    "error": 3,
    "share": {
-    "new": 0.803,
-    "nothing_new": 0.174,
+    "new": 0.795,
+    "nothing_new": 0.182,
     "outside": 0.0,
     "planning": 0.0,
     "error": 0.023
@@ -5031,44 +5223,44 @@
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-loop": {
    "calls": 152,
-   "new": 110,
-   "nothing_new": 33,
+   "new": 109,
+   "nothing_new": 34,
    "outside": 0,
    "planning": 0,
    "error": 9,
    "share": {
-    "new": 0.724,
-    "nothing_new": 0.217,
+    "new": 0.717,
+    "nothing_new": 0.224,
     "outside": 0.0,
     "planning": 0.0,
     "error": 0.059
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-program2": {
-   "calls": 172,
-   "new": 117,
+   "calls": 164,
+   "new": 109,
    "nothing_new": 50,
    "outside": 0,
    "planning": 0,
    "error": 5,
    "share": {
-    "new": 0.68,
-    "nothing_new": 0.291,
+    "new": 0.665,
+    "nothing_new": 0.305,
     "outside": 0.0,
     "planning": 0.0,
-    "error": 0.029
+    "error": 0.03
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-loop2": {
    "calls": 174,
-   "new": 110,
-   "nothing_new": 59,
+   "new": 106,
+   "nothing_new": 63,
    "outside": 0,
    "planning": 0,
    "error": 5,
    "share": {
-    "new": 0.632,
-    "nothing_new": 0.339,
+    "new": 0.609,
+    "nothing_new": 0.362,
     "outside": 0.0,
     "planning": 0.0,
     "error": 0.029
@@ -5076,14 +5268,14 @@
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-search": {
    "calls": 356,
-   "new": 62,
-   "nothing_new": 124,
+   "new": 59,
+   "nothing_new": 127,
    "outside": 152,
    "planning": 0,
    "error": 18,
    "share": {
-    "new": 0.174,
-    "nothing_new": 0.348,
+    "new": 0.166,
+    "nothing_new": 0.357,
     "outside": 0.427,
     "planning": 0.0,
     "error": 0.051
@@ -5121,77 +5313,77 @@
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-vector": {
    "calls": 315,
-   "new": 66,
-   "nothing_new": 107,
+   "new": 63,
+   "nothing_new": 110,
    "outside": 128,
    "planning": 0,
    "error": 14,
    "share": {
-    "new": 0.21,
-    "nothing_new": 0.34,
+    "new": 0.2,
+    "nothing_new": 0.349,
     "outside": 0.406,
     "planning": 0.0,
     "error": 0.044
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-kgrag": {
-   "calls": 356,
-   "new": 135,
-   "nothing_new": 108,
-   "outside": 112,
+   "calls": 317,
+   "new": 119,
+   "nothing_new": 95,
+   "outside": 103,
    "planning": 0,
-   "error": 1,
+   "error": 0,
    "share": {
-    "new": 0.379,
-    "nothing_new": 0.303,
-    "outside": 0.315,
+    "new": 0.375,
+    "nothing_new": 0.3,
+    "outside": 0.325,
     "planning": 0.0,
-    "error": 0.003
+    "error": 0.0
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-graph": {
    "calls": 763,
-   "new": 267,
-   "nothing_new": 302,
+   "new": 254,
+   "nothing_new": 315,
    "outside": 6,
    "planning": 187,
    "error": 1,
    "share": {
-    "new": 0.35,
-    "nothing_new": 0.396,
+    "new": 0.333,
+    "nothing_new": 0.413,
     "outside": 0.008,
     "planning": 0.245,
     "error": 0.001
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-program": {
-   "calls": 168,
-   "new": 103,
-   "nothing_new": 65,
+   "calls": 160,
+   "new": 96,
+   "nothing_new": 64,
    "outside": 0,
    "planning": 0,
    "error": 0,
    "share": {
-    "new": 0.613,
-    "nothing_new": 0.387,
+    "new": 0.6,
+    "nothing_new": 0.4,
     "outside": 0.0,
     "planning": 0.0,
     "error": 0.0
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-loop": {
-   "calls": 264,
-   "new": 148,
-   "nothing_new": 107,
+   "calls": 225,
+   "new": 123,
+   "nothing_new": 94,
    "outside": 0,
    "planning": 0,
-   "error": 9,
+   "error": 8,
    "share": {
-    "new": 0.561,
-    "nothing_new": 0.405,
+    "new": 0.547,
+    "nothing_new": 0.418,
     "outside": 0.0,
     "planning": 0.0,
-    "error": 0.034
+    "error": 0.036
    }
   }
  },
@@ -5204,6 +5396,7 @@
    "last_list_chosen": 0.34,
    "surprise_vs_discovered_r": 0.62,
    "surprise_vs_discovered_r_tool_arms": 0.54,
+   "surprise_vs_discovered_partial_given_fit": 0.0,
    "pairs_scored": 719
   },
   "deepseek/deepseek-v4.1-flash-1017": {
@@ -5213,7 +5406,8 @@
    "chance": 0.2,
    "last_list_chosen": 0.25,
    "surprise_vs_discovered_r": 0.6,
-   "surprise_vs_discovered_r_tool_arms": 0.43,
+   "surprise_vs_discovered_r_tool_arms": 0.44,
+   "surprise_vs_discovered_partial_given_fit": -0.02,
    "pairs_scored": 230
   }
  },
@@ -5229,8 +5423,8 @@
    "top5_share": 0.908,
    "shown_per_task": 9.3,
    "picked_per_task": 4.1,
-   "discovered_share_shown": 0.759,
-   "discovered_share_picked": 0.824
+   "discovered_share_shown": 0.698,
+   "discovered_share_picked": 0.735
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-loop": {
    "picks": 96,
@@ -5243,8 +5437,8 @@
    "top5_share": 0.625,
    "shown_per_task": 18.0,
    "picked_per_task": 3.8,
-   "discovered_share_shown": 0.551,
-   "discovered_share_picked": 0.667
+   "discovered_share_shown": 0.529,
+   "discovered_share_picked": 0.635
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-program": {
    "picks": 120,
@@ -5257,8 +5451,8 @@
    "top5_share": 0.546,
    "shown_per_task": 33.9,
    "picked_per_task": 4.8,
-   "discovered_share_shown": 0.712,
-   "discovered_share_picked": 0.808
+   "discovered_share_shown": 0.677,
+   "discovered_share_picked": 0.767
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-loop": {
    "picks": 120,
@@ -5271,8 +5465,8 @@
    "top5_share": 0.496,
    "shown_per_task": 41.0,
    "picked_per_task": 4.8,
-   "discovered_share_shown": 0.654,
-   "discovered_share_picked": 0.733
+   "discovered_share_shown": 0.624,
+   "discovered_share_picked": 0.667
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-program2": {
    "picks": 110,
@@ -5282,10 +5476,10 @@
    },
    "median_rank": 5,
    "top5_share": 0.573,
-   "shown_per_task": 38.9,
-   "picked_per_task": 4.4,
-   "discovered_share_shown": 0.619,
-   "discovered_share_picked": 0.718
+   "shown_per_task": 38.8,
+   "picked_per_task": 4.6,
+   "discovered_share_shown": 0.595,
+   "discovered_share_picked": 0.691
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-loop2": {
    "picks": 117,
@@ -5298,8 +5492,8 @@
    "top5_share": 0.569,
    "shown_per_task": 34.8,
    "picked_per_task": 4.7,
-   "discovered_share_shown": 0.625,
-   "discovered_share_picked": 0.752
+   "discovered_share_shown": 0.594,
+   "discovered_share_picked": 0.726
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-program": {
    "picks": 58,
@@ -5310,24 +5504,23 @@
    },
    "median_rank": 4,
    "top5_share": 0.632,
-   "shown_per_task": 30.9,
-   "picked_per_task": 2.3,
-   "discovered_share_shown": 0.815,
-   "discovered_share_picked": 0.948
+   "shown_per_task": 30.5,
+   "picked_per_task": 2.4,
+   "discovered_share_shown": 0.765,
+   "discovered_share_picked": 0.914
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-loop": {
-   "picks": 79,
+   "picks": 66,
    "source": {
-    "a later program": 0.633,
-    "first program": 0.329,
-    "not shown by any program": 0.038
+    "a later program": 0.636,
+    "first program": 0.364
    },
    "median_rank": 4,
-   "top5_share": 0.658,
-   "shown_per_task": 45.2,
+   "top5_share": 0.667,
+   "shown_per_task": 45.3,
    "picked_per_task": 2.9,
-   "discovered_share_shown": 0.579,
-   "discovered_share_picked": 0.772
+   "discovered_share_shown": 0.575,
+   "discovered_share_picked": 0.773
   }
  },
  "diagnostics": {
@@ -5336,10 +5529,12 @@
    "empty_calls": 0.332,
    "calls": 226,
    "picks": {
-    "discovered": 0.662,
-    "wrong_kind": 0.125,
+    "discovered": 0.613,
+    "wrong_kind": 0.1,
     "off_request": 0.075,
     "lookup": 0.113,
+    "ambiguous": 0.037,
+    "chain": 0.037,
     "invented": 0.025
    }
   },
@@ -5348,8 +5543,9 @@
    "empty_calls": 0.123,
    "calls": 171,
    "picks": {
-    "discovered": 0.6,
+    "discovered": 0.588,
     "wrong_kind": 0.071,
+    "chain": 0.012,
     "invented": 0.035,
     "off_request": 0.106,
     "lookup": 0.176,
@@ -5362,10 +5558,12 @@
    "calls": 168,
    "picks": {
     "off_request": 0.167,
-    "discovered": 0.589,
+    "discovered": 0.556,
+    "chain": 0.033,
     "lookup": 0.167,
-    "wrong_kind": 0.056,
-    "invented": 0.022
+    "wrong_kind": 0.044,
+    "invented": 0.022,
+    "ambiguous": 0.011
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-vector": {
@@ -5398,10 +5596,11 @@
    "empty_calls": null,
    "calls": 0,
    "picks": {
-    "discovered": 0.677,
+    "discovered": 0.645,
     "off_request": 0.075,
     "wrong_kind": 0.108,
-    "known": 0.043,
+    "chain": 0.043,
+    "known": 0.032,
     "lookup": 0.054,
     "invented": 0.043
    }
@@ -5414,8 +5613,10 @@
     "wrong_kind": 0.034,
     "known": 0.011,
     "lookup": 0.195,
-    "discovered": 0.724,
-    "off_request": 0.034
+    "discovered": 0.667,
+    "ambiguous": 0.011,
+    "off_request": 0.034,
+    "chain": 0.046
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-graph": {
@@ -5423,11 +5624,13 @@
    "empty_calls": 0.239,
    "calls": 284,
    "picks": {
-    "discovered": 0.639,
+    "discovered": 0.597,
     "invented": 0.056,
-    "wrong_kind": 0.056,
+    "wrong_kind": 0.042,
     "lookup": 0.194,
-    "off_request": 0.056
+    "off_request": 0.056,
+    "ambiguous": 0.028,
+    "chain": 0.028
    }
   },
   "openrouter:nvidia/nemotron-3.5-lightning|discover-program": {
@@ -5435,7 +5638,9 @@
    "empty_calls": 0.03,
    "calls": 67,
    "picks": {
-    "discovered": 0.824,
+    "discovered": 0.735,
+    "ambiguous": 0.029,
+    "chain": 0.059,
     "lookup": 0.147,
     "wrong_kind": 0.01,
     "invented": 0.01,
@@ -5447,10 +5652,12 @@
    "empty_calls": 0.034,
    "calls": 87,
    "picks": {
-    "discovered": 0.667,
+    "discovered": 0.635,
+    "chain": 0.021,
     "lookup": 0.229,
     "off_request": 0.062,
-    "invented": 0.042
+    "invented": 0.042,
+    "ambiguous": 0.01
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-search": {
@@ -5460,8 +5667,10 @@
    "picks": {
     "wrong_kind": 0.146,
     "off_request": 0.184,
-    "discovered": 0.544,
-    "lookup": 0.126
+    "discovered": 0.505,
+    "lookup": 0.126,
+    "chain": 0.019,
+    "ambiguous": 0.019
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-bm25": {
@@ -5472,29 +5681,32 @@
     "lookup": 0.064,
     "discovered": 0.617,
     "off_request": 0.202,
-    "wrong_kind": 0.117
+    "wrong_kind": 0.106,
+    "ambiguous": 0.011
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-dense": {
-   "coverage": 0.293,
+   "coverage": 0.574,
    "empty_calls": 0.059,
    "calls": 581,
    "picks": {
     "lookup": 0.02,
     "off_request": 0.122,
     "discovered": 0.622,
-    "wrong_kind": 0.235
+    "wrong_kind": 0.224,
+    "ambiguous": 0.01
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-vector": {
-   "coverage": 0.383,
+   "coverage": 0.369,
    "empty_calls": 0.037,
-   "calls": 408,
+   "calls": 400,
    "picks": {
-    "discovered": 0.626,
+    "discovered": 0.615,
     "off_request": 0.121,
     "wrong_kind": 0.198,
-    "lookup": 0.055
+    "lookup": 0.055,
+    "ambiguous": 0.011
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-kgrag": {
@@ -5503,9 +5715,10 @@
    "calls": 255,
    "picks": {
     "wrong_kind": 0.183,
-    "discovered": 0.675,
+    "discovered": 0.658,
     "off_request": 0.133,
-    "lookup": 0.008
+    "lookup": 0.008,
+    "ambiguous": 0.017
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-spatialrag": {
@@ -5515,8 +5728,10 @@
    "picks": {
     "off_request": 0.083,
     "wrong_kind": 0.25,
-    "discovered": 0.625,
-    "lookup": 0.042
+    "discovered": 0.608,
+    "lookup": 0.042,
+    "ambiguous": 0.008,
+    "chain": 0.008
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-agenticrag": {
@@ -5524,10 +5739,12 @@
    "empty_calls": 0.086,
    "calls": 314,
    "picks": {
-    "discovered": 0.645,
+    "discovered": 0.627,
     "wrong_kind": 0.145,
-    "off_request": 0.136,
-    "lookup": 0.073
+    "off_request": 0.127,
+    "lookup": 0.073,
+    "ambiguous": 0.009,
+    "chain": 0.018
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-graph": {
@@ -5535,10 +5752,11 @@
    "empty_calls": 0.152,
    "calls": 718,
    "picks": {
-    "discovered": 0.817,
+    "discovered": 0.798,
     "wrong_kind": 0.106,
     "lookup": 0.058,
-    "off_request": 0.019
+    "off_request": 0.019,
+    "ambiguous": 0.019
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-program": {
@@ -5546,10 +5764,12 @@
    "empty_calls": 0.03,
    "calls": 132,
    "picks": {
-    "discovered": 0.808,
+    "discovered": 0.767,
     "wrong_kind": 0.067,
+    "chain": 0.017,
     "lookup": 0.058,
-    "off_request": 0.067
+    "off_request": 0.067,
+    "ambiguous": 0.025
    }
   },
   "openrouter:qwen/qwen4-35b-a3b|discover-loop": {
@@ -5558,10 +5778,12 @@
    "calls": 152,
    "picks": {
     "wrong_kind": 0.125,
-    "discovered": 0.733,
+    "discovered": 0.667,
     "off_request": 0.075,
     "lookup": 0.058,
-    "invented": 0.008
+    "chain": 0.042,
+    "invented": 0.008,
+    "ambiguous": 0.025
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-search": {
@@ -5594,14 +5816,15 @@
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-kgrag": {
-   "coverage": 0.764,
-   "empty_calls": 0.003,
-   "calls": 356,
+   "coverage": 0.778,
+   "empty_calls": 0.0,
+   "calls": 317,
    "picks": {
     "off_request": 0.136,
-    "discovered": 0.591,
+    "discovered": 0.545,
     "wrong_kind": 0.25,
-    "lookup": 0.023
+    "lookup": 0.023,
+    "chain": 0.045
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-graph": {
@@ -5613,22 +5836,24 @@
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-program": {
-   "coverage": 0.962,
+   "coverage": 0.96,
    "empty_calls": 0.0,
-   "calls": 168,
+   "calls": 160,
    "picks": {
-    "discovered": 0.948,
+    "discovered": 0.914,
+    "chain": 0.034,
     "lookup": 0.052
    }
   },
   "openrouter:thinkingmachines/inkling-2-mini|discover-loop": {
-   "coverage": 0.903,
-   "empty_calls": 0.038,
-   "calls": 264,
+   "coverage": 0.887,
+   "empty_calls": 0.04,
+   "calls": 225,
    "picks": {
-    "discovered": 0.788,
-    "wrong_kind": 0.136,
-    "lookup": 0.076
+    "discovered": 0.773,
+    "wrong_kind": 0.121,
+    "lookup": 0.076,
+    "ambiguous": 0.03
    }
   }
  }

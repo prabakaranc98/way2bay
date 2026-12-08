@@ -63,8 +63,9 @@ async def main_async(a):
             return
         order = arms[:]
         random.Random(int(hashlib.sha256(f"{item['id']}|{a.agent_model}".encode()).hexdigest(), 16)).shuffle(order)
-        if pas == 2:
-            order = order[::-1]  # the swap
+        if pas == 2:  # a rotation by half: no list keeps its position (a reversal left the middle one in place)
+            k = max(1, len(order) // 2)
+            order = order[k:] + order[:k]
         labels = {chr(65 + i): arm for i, arm in enumerate(order)}
         lists = [(lab, *detail(rows[arm][item["id"]])) for lab, arm in labels.items()]
         async with sem:
